@@ -1,0 +1,125 @@
+items:
+  - id: jp-corporate-credit
+    type: observation
+    label:
+      zh: 日本非金融企业名义信用
+      en: Japan nominal non-financial corporate credit
+    source_id: BIS
+    period: "1997Q4–2002Q4"
+    chart_id: 01-credit
+    series_id: jp_bis_nfc_credit_nominal
+    calculation: endpoint_percent_change
+    value: -21.34
+    unit: percent
+    vintage: "2026-09-14"
+    definition:
+      zh: 各部门提供的信用存量，采用 BIS 市值与断点调整口径。以日元名义余额期末除以期初再减一。
+      en: Outstanding credit from all sectors on the BIS market-value, break-adjusted basis. Divide the ending nominal yen balance by the starting balance and subtract one.
+  - id: cn-corporate-credit
+    type: observation
+    label:
+      zh: 中国非金融企业名义信用
+      en: China nominal non-financial corporate credit
+    source_id: BIS
+    period: "2021Q4–2026Q1"
+    chart_id: 01-credit
+    series_id: cn_bis_nfc_credit_nominal
+    calculation: endpoint_percent_change
+    value: 44.74
+    unit: percent
+    vintage: "2026-09-14"
+    definition:
+      zh: 采用与日本同类 BIS 定义，在本币内计算期末较期初名义余额变化。
+      en: Use the corresponding BIS definition and compare ending and starting nominal balances in local currency.
+  - id: cn-manufacturing-gdp
+    type: observation
+    label:
+      zh: 中国制造业实际增加值同比
+      en: China real manufacturing value added, year on year
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261020_1965658.html
+    period: "2026Q1–Q3"
+    release_date: "2026-10-20"
+    value: 5.6
+    unit: percent
+    definition:
+      zh: GDP 初步核算表 1 制造业行前三季度累计同比，增速按不变价计算。
+      en: Year-on-year change for the first three quarters, at constant prices, from the manufacturing row in Table 1 of the preliminary GDP release.
+  - id: cn-property-investment
+    type: observation
+    label:
+      zh: 中国房地产开发投资累计同比
+      en: China property development investment, year to date
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965840.html
+    period: "2026-10"
+    release_date: "2026-11-16"
+    chart_id: 02-housing
+    series_id: cn_property_development_investment_ytd_yoy
+    value: -21.6
+    unit: percent
+    definition:
+      zh: 全国房地产开发投资 1–10 月名义累计同比，按国家统计局可比口径。
+      en: National property development investment, nominal January–October year-on-year change on the NBS comparable basis.
+  - id: cn-land-revenue
+    type: observation
+    label:
+      zh: 地方国有土地使用权出让收入累计同比
+      en: Local revenue from land-use-right conveyance, year to date
+    source_id: MOF
+    url: https://gks.mof.gov.cn/tongjishuju/202611/t20261119_4004986.htm
+    period: "2026-10"
+    release_date: "2026-11-20"
+    chart_id: 02-housing
+    series_id: cn_land_conveyance_revenue_ytd_yoy
+    value: -25.8
+    unit: percent
+    definition:
+      zh: 地方政府性基金预算本级收入中的土地使用权出让收入，1–10 月名义累计同比。
+      en: Nominal January–October year-on-year change in land-use-right conveyance revenue within local government-managed fund budgets.
+  - id: cn-household-apc
+    type: observation
+    label:
+      zh: 中国住户平均消费倾向的同季变化
+      en: Same-quarter change in China’s average propensity to consume
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965612.html
+    period: "2025Q3–2026Q3"
+    release_date: "2026-10-19"
+    chart_id: 04-households
+    series_id: cn_household_average_propensity_to_consume
+    calculation: same_quarter_percentage_point_change
+    value: -1.06
+    unit: percentage_points
+    definition:
+      zh: 同季累计人均名义消费支出除以人均名义可支配收入，按原值相减后取两位小数。季度统计不含自产自用部分。
+      en: Divide cumulative nominal consumption per person by nominal disposable income per person for the same quarter of each year, then subtract the unrounded ratios and round to two decimals. Quarterly figures exclude own-production consumption.
+  - id: cn-household-real-growth
+    type: observation
+    label:
+      zh: 中国住户实际消费与实际收入增速差
+      en: China real household consumption growth less real income growth
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965612.html
+    period: "2026Q1–Q3"
+    release_date: "2026-10-19"
+    calculation: growth_rate_difference
+    value: -1.7
+    unit: percentage_points
+    definition:
+      zh: 全国人均实际消费同比增速减去人均实际可支配收入同比增速。取同次前三季度住户调查发布。
+      en: Real consumption growth per person minus real disposable-income growth per person, using the same household survey release for the first three quarters.
+  - id: cn-graduates
+    type: observation
+    label:
+      zh: 中国普通高校毕业生预计规模
+      en: Projected size of China’s graduating higher education cohort
+    source_id: CN_MOE
+    period: "2026"
+    chart_id: 05-employment
+    series_id: cn_university_graduates_projected
+    value: 12700000
+    unit: persons
+    definition:
+      zh: 教育部披露的普通高校毕业生预计规模，衡量劳动力入场供给背景。
+      en: Ministry of Education projection for graduates of regular higher education institutions, a measure of the size of the incoming labor-market cohort.

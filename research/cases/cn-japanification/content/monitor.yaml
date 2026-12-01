@@ -1,0 +1,120 @@
+summary:
+  zh: 中国呈现局部出清、结构分化与选择性求稳。企业总信用仍扩张，地产、地方财政和青年就业入口承压，先进制造增长向利润、工资和消费的传导仍待检验。
+  en: China is seeing localized balance-sheet adjustment, diverging sector outcomes and a selective shift toward stability. Aggregate corporate credit is still expanding. Property, local public finances and entry-level hiring remain under pressure, while the pass-through from advanced manufacturing growth to profits, wages and consumption remains an open question.
+headline_evidence:
+  - id: corporate-credit-divergence
+    type: observation
+    title:
+      zh: 企业总信用走势分化
+      en: Aggregate corporate credit took different paths
+    observation:
+      zh: 在各自固定观察窗内，日本非金融企业名义信用收缩，中国则扩张。
+      en: Nominal credit to non-financial corporations contracted in Japan and expanded in China over their respective fixed comparison windows.
+    interpretation:
+      zh: 这是对中国企业全国同步削债的反证。BIS 企业总量包含国企、民企及可能被归为企业的部分地方融资平台，局部出清仍有可能。
+      en: This weighs against nationwide synchronized corporate deleveraging. The BIS aggregate covers state-owned and private firms and can include local government financing vehicles classified as corporations. Localized adjustment may still be underway.
+    evidence_refs: [jp-corporate-credit, cn-corporate-credit]
+  - id: industry-property-divergence
+    type: observation
+    title:
+      zh: 制造产出扩张，地产与土地财政承压
+      en: Manufacturing grew as property and land revenues came under pressure
+    observation:
+      zh: 制造业实际增加值同比增长，同期附近的房地产开发投资和地方土地出让收入以名义累计同比计仍下降。
+      en: Real manufacturing value added increased year on year. In a nearby reporting window, property development investment and local land-conveyance revenue still fell in nominal year-to-date terms.
+    interpretation:
+      zh: 产出扩张与地产财政出清并存。需追踪制造盈利、同工序实际工资与居民需求，判断增长如何传导。
+      en: Output growth is occurring alongside property and local fiscal adjustment. Manufacturing profitability, real wages for comparable jobs and household demand will show how far that growth reaches.
+    evidence_refs: [cn-manufacturing-gdp, cn-property-investment, cn-land-revenue]
+  - id: households-and-labor-entry
+    type: observation
+    title:
+      zh: 消费倾向回落，毕业队列规模扩大
+      en: Households spent a smaller income share as a large graduate cohort approached
+    observation:
+      zh: 前三季度平均消费倾向低于上年同季，教育部公布的本届高校毕业生规模为预计值。
+      en: The average propensity to consume was lower in the first three quarters than a year earlier. The Ministry of Education figure for the graduating class is a projection.
+    interpretation:
+      zh: 收支差异与毕业规模分别描述需求和劳动力供给。判断求稳动机与初职伤痕还需合同、工资和后续流动数据。
+      en: Household spending and cohort size describe demand and labor supply respectively. Contract quality, wages and subsequent mobility are needed to assess preferences for job security and lasting career effects.
+    evidence_refs: [cn-household-apc, cn-graduates]
+scenarios:
+  - id: a
+    type: scenario_condition
+    status: watch
+    title:
+      zh: A · 居民接棒与正循环
+      en: A · Household demand leads the recovery
+    trigger:
+      zh: 风险项目加速交付，核心城市量价逐步企稳，长期收入和保障改善降低家庭预防性储蓄。
+      en: Faster delivery of at-risk homes, stabilizing sales and prices in core cities, and better income security reduce the need for precautionary saving.
+    confirmation:
+      zh: 重点城市存量风险项目未交付套数连续四季实质下降，核心城市新房与二手房同比降幅同步收窄，租金收益率与无风险利率的利差形成可核验底部。全国居民实际消费增速减实际可支配收入增速连续四季至少为 −0.5 个百分点，同季消费倾向、低收入组消费和青年初职转正率同步改善。
+      en: Undelivered units in tracked at-risk projects decline materially for four straight quarters. Year-on-year price declines narrow for both new and resale homes in core cities, with a measurable floor in rental yields relative to the risk-free rate. Real household consumption growth minus real disposable-income growth is at least −0.5 percentage points for four straight quarters, corroborated by same-quarter spending propensity, lower-income households’ spending and conversion to regular employment among new entrants.
+    reconsider_if:
+      zh: 二手房放量但风险库存未消化，或实际消费连续四季落后实际收入至少 1 个百分点，撤回居民接棒判断。若主要由补贴前置带动，观察退坡后至少两季。
+      en: Withdraw the household-led recovery assessment if resale volumes rise while the at-risk backlog persists, or if real consumption growth trails real income growth by at least 1 percentage point for four consecutive quarters. Where subsidies pulled purchases forward, observe at least two quarters after they taper.
+    asset_pricing:
+      zh: 观察效率型零售、都市圈维修翻新和社区服务的同店订单、复购、应收账龄与经营现金流，核对盈利改善能否兑现。
+      en: Track same-store orders, repeat purchases, receivables aging and operating cash flow in efficient retail, metropolitan home repairs and local services to test whether earnings improve.
+    evidence_refs: [cn-property-investment, cn-household-apc, cn-household-real-growth]
+  - id: b
+    type: scenario_condition
+    status: watch
+    title:
+      zh: B · 信用外溢与低通胀固化
+      en: B · Credit stress spills over and low inflation persists
+    trigger:
+      zh: 地产和土地收入下降、地方拖欠扩散，高敞口区域银行的资产质量、息差和资本缓冲同时承压。
+      en: Falling property activity and land revenues spread local payment arrears, putting pressure on asset quality, margins and capital buffers at highly exposed regional banks.
+    confirmation:
+      zh: 预先划定的高敞口银行样本中，至少半数的关注类及重组贷款去重占比四季累计上升至少 1 个百分点，且核心一级资本缓冲同步收窄。对同地区健康非地产民企，高敞口行相对低敞口行的批贷率或新增授信连续两季显著转弱，优先比较同一借款人在不同银行的待遇。
+      en: In a predefined sample of highly exposed banks, at least half see the deduplicated share of special-mention and restructured loans rise by at least 1 percentage point over four quarters, alongside narrower CET1 buffers. For healthy private firms outside property in the same region, loan approvals or new credit at high-exposure banks deteriorate materially versus lower-exposure peers for two consecutive quarters. Prefer comparisons of the same borrower across lenders.
+    reconsider_if:
+      zh: 两类银行审批相近而企业申请普遍减少，支持需求偏弱。若损失确认、核销和补资后正常授信持续恢复，撤回外溢持续的判断。
+      en: Similar approvals across lenders alongside fewer applications favor a weak-demand explanation. Withdraw the persistent-spillover assessment if regular lending recovers after losses are recognized, written off and capital is replenished.
+    asset_pricing:
+      zh: 比较利率债久期与高自由现金流资产的压力敞口。对高杠杆地产及依赖地方财政的供应商检查应收账龄、减值和有追索权保理。
+      en: Compare duration exposure in government bonds with the stress tolerance of assets generating strong free cash flow. Examine receivables aging, impairments and recourse factoring at leveraged property firms and suppliers reliant on local budgets.
+    evidence_refs: [cn-land-revenue, cn-property-investment]
+  - id: c
+    type: scenario_condition
+    status: draft_baseline
+    review_status: draft
+    title:
+      zh: C · 制造出海领先，国内回报与工资传导偏弱
+      en: C · Manufacturing expands abroad while domestic returns and wages lag
+    trigger:
+      zh: 先进制造和海外业务扩张，同时国内地产修复偏慢，需求不足和产能竞争压制产品价格及利润。
+      en: Advanced manufacturing and overseas operations expand while a slow property recovery, weak demand and capacity competition constrain domestic prices and margins.
+    confirmation:
+      zh: 固定样本中海外增量投入资本回报率（ROIC）持续高于可比国内项目，且海外资本开支占比持续上升。国内现金利润率与同工序实际工资在至少连续两份年报中偏弱，并交叉核对出口量价、用工和产能利用率。
+      en: In a fixed sample, incremental return on invested capital (ROIC) abroad remains above that of comparable domestic projects as the share of overseas capital expenditure rises. Domestic cash margins and real wages for comparable jobs stay weak in at least two successive annual disclosures, checked against export volumes and prices, employment and capacity utilization.
+    reconsider_if:
+      zh: 若国内现金回报改善，或海外增长持续带动国内采购、研发、实际工资和现金流，上调互补升级解释。若海外 ROIC 下滑、利润依赖补贴或长期无法汇回母公司，撤回海外高回报前提。
+      en: Give greater weight to complementary upgrading if domestic cash returns recover or overseas growth durably raises domestic purchases, R&D, real wages and cash flow. Withdraw the high-return premise if overseas ROIC falls, profits depend on subsidies or cash persistently fails to reach the parent.
+    asset_pricing:
+      zh: 跟踪硬科技、服务化出海与高自由现金流红利的相对定价，比较境内外增量 ROIC、单位毛利、后市场收入和母公司收现。
+      en: Track valuations across hard technology, global businesses with service revenues and high-free-cash-flow dividend payers. Compare incremental ROIC at home and abroad, unit margins, aftermarket income and cash received by the parent.
+    evidence_refs: [cn-manufacturing-gdp, cn-corporate-credit]
+chart_notes:
+  01-credit:
+    title:
+      zh: 日本企业总信用曾收缩，中国比较窗内仍扩张
+      en: Corporate credit contracted in Japan and grew in China over the comparison windows
+    observation:
+      zh: BIS 固定比较窗显示日本非金融企业名义信用下降，中国同期定义下的名义信用上升。两国金额用各自本币，债务占 GDP 比重单列。
+      en: Over the fixed BIS windows, nominal credit to non-financial corporations fell in Japan and rose in China under the same series definition. Nominal credits use separate local currencies, with debt-to-GDP shares shown separately.
+    mechanism:
+      zh: 全国总量与局部抵押品冲击可以共存。名义余额衡量还本后的净存量变化，债务占 GDP 比重也受分母增长影响。
+      en: Aggregate credit growth can coexist with collateral stress in specific sectors. Nominal balances track net changes in outstanding credit. Debt-to-GDP shares also reflect changes in the denominator.
+    reconsider_if:
+      zh: 若高抵押敞口群体与低敞口对照组的展期、净偿债和新增授信显示压力持续扩散，再评估全国同步削债风险。
+      en: Reassess the risk of synchronized deleveraging if rollovers, net repayments and new lending show sustained spillovers from high-collateral-exposure borrowers to lower-exposure groups.
+    similarity:
+      zh: 房价和抵押品缩水都可能令部分借款人优先修复资产负债表。
+      en: Falling collateral values can lead exposed borrowers in either country to prioritize balance-sheet repair.
+    counterevidence:
+      zh: 中国非金融企业名义余额扩张，与日本危机比较窗内的企业总信用收缩方向相反。
+      en: Growth in China’s nominal corporate credit balance contrasts with the aggregate contraction over Japan’s crisis window.
+    evidence_refs: [jp-corporate-credit, cn-corporate-credit]
