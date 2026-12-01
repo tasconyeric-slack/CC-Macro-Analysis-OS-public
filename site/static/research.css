@@ -1,4 +1,7 @@
 /* Masonry Red tokens and existing chart/memo primitives only. */
+.research-tracks { margin-block:var(--mr-space-xxl) 0; }
+.research-tile--featured { border:1px solid var(--rule); background:var(--mr-surface-soft); }
+.research-tile--featured h2 { margin:var(--mr-space-xs) 0 var(--mr-space-sm); padding:0; border:0; font-size:24px; }
 .research-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--mr-space-xl); margin-block:var(--mr-space-xxl); }
 .research-tile { min-width:0; padding:var(--mr-space-xl); background:var(--mr-surface-card); border-radius:var(--mr-radius-md); }
 .research-tile h3 { margin-top:var(--mr-space-sm); }
