@@ -107,15 +107,15 @@ indicators:
     period: "2026-10"
     frequency: monthly
     basis:
-      zh: 新房投资、新建商品房销售面积与预收款同比仍降，二手网签面积同比上升，分层城市价格表现分化。跟踪重点城市未交付风险库存、销售回款和租金收益率。
-      en: Investment, new commercial property sales area and customer advances were down year on year, while registered resale area rose and price trends varied by city tier. Track undelivered at-risk units, cash from sales and rental yields in core cities.
+      zh: 新房投资、新建商品房销售面积与预收款同比仍降，二手网签面积同比上升，分层城市价格表现分化。住建部另有全国累计交付披露，重点城市按季同口径的未交付风险库存仍缺。跟踪销售回款和租金收益率。
+      en: Investment, new commercial property sales area and customer advances were down year on year, while registered resale area rose and price trends varied by city tier. The housing ministry reports cumulative deliveries nationally. Comparable quarterly counts of still-undelivered at-risk units in core cities remain unavailable. Track cash from sales and rental yields.
     improvement:
       zh: 未交付风险库存连续四季下降，核心城市二手房价企稳且租金收益率超过按揭成本。
       en: At-risk undelivered stock falls for four quarters, resale prices stabilize in core cities and rental yields exceed mortgage costs.
     reverse_signal:
       zh: 二手成交增加但价格续跌，未交付缺口扩大或房企预收款跌幅加深。
       en: Resale volumes rise as prices continue to fall, the undelivered backlog expands or developer advances decline faster.
-    evidence_refs: [cn-property-investment, cn-city-house-prices]
+    evidence_refs: [cn-property-investment, cn-city-house-prices, cn-housing-delivery-disclosure]
   - id: local-fiscal-and-debt-resolution
     type: interpretation
     title:
@@ -143,15 +143,15 @@ indicators:
     period: "2026Q3"
     frequency: quarterly
     basis:
-      zh: 行业监管数据提供不良贷款、净息差和资本背景。当前缺少高敞口区域行关注类与重组贷款去重口径，以及同一健康民企跨行申请和审批的可比数据。
-      en: Supervisory aggregates give context on non-performing loans, margins and capital. Comparable data are missing on deduplicated special-mention and restructured loans at highly exposed regional banks and on applications and approvals for the same healthy firms across lenders.
+      zh: 金融监管总局披露行业资产质量、息差和资本数据，人民银行问卷另有贷款需求和审批松紧指数。审批指数反映银行家对条件松紧的判断。高敞口区域行的去重贷款与同一健康民企跨行申请、批贷数据仍缺。
+      en: The financial regulator reports industry asset quality, margins and capital. The central bank separately publishes bankers’ views on loan demand and approval conditions. Deduplicated loan categories for highly exposed regional banks and applications and approvals for the same healthy firms across lenders remain unavailable.
     improvement:
       zh: 透明核销与定向补资后，高低敞口行对健康民企的授信差异收敛。
       en: Transparent write-offs and targeted recapitalization are followed by a narrowing lending gap for healthy private firms across high- and low-exposure banks.
     reverse_signal:
       zh: 高敞口样本至少半数相关贷款占比四季累升至少 1 个百分点、资本缓冲收窄，健康民企相对批贷率或新增授信连续两季显著走弱。
       en: At least half the high-exposure sample sees covered loans rise by at least 1 percentage point over four quarters and capital buffers narrow, alongside a material relative deterioration in approvals or new credit to healthy private firms for two quarters.
-    evidence_refs: [cn-bank-supervision]
+    evidence_refs: [cn-bank-supervision, pboc-bankers-demand, pboc-bankers-approval, cn-credit-report-access]
   - id: sector-credit-and-household-spending
     type: interpretation
     title:
@@ -252,38 +252,39 @@ indicators:
       zh: 资本市场治理与回报
       en: Market governance and shareholder returns
     status: gray
-    period: null
+    period: "2025 / 2026H1"
     known_as_of: "2026-11"
     frequency: mixed
     frequencies: [quarterly, annual]
     basis:
-      zh: 暂缺按同一 A/H 股样本核对的分红总额、已注销回购、正常化 ROE 与分红现金覆盖率。历史日本回报仅作方法对照。
-      en: Comparable aggregate dividends, completed buyback cancellations, normalized ROE and dividend cash coverage across a fixed A/H-share sample are still missing. Historical Japanese returns provide a methodological comparison.
+      zh: 上交所年报与半年报汇总提供沪市分红背景。已宣告分红与实际实施分别查证。按同一 A/H 股样本复算的已注销回购、正常化 ROE 和分红现金覆盖仍缺，故本项标灰。
+      en: Shanghai Stock Exchange summaries provide context on Shanghai-listed dividends. Verify announced and paid dividends separately. Completed cancellations, normalized ROE and cash coverage still lack a reconciled fixed A/H-share sample, so this row remains gray.
     improvement:
       zh: 正常化 ROE 企稳回升，注销式回购持续，适用非金融企业的正常化自由现金流覆盖现金分红至少 1.2 倍。
       en: Normalized ROE stabilizes and improves, buyback cancellations continue, and applicable nonfinancial firms cover cash dividends at least 1.2 times from normalized free cash flow.
     reverse_signal:
       zh: 利润下降后举债维持分红，或回购缺少注销、破净治理未改变资本配置。
       en: Firms borrow to sustain dividends after earnings fall, repurchased shares remain outstanding as treasury stock, or low price-to-book reviews leave capital allocation unchanged.
-    evidence_refs: [nikkei-returns, msci-dividend-returns]
+    evidence_refs: [sse-dividend-summary-2025, sse-dividend-summary-2026h1, nikkei-returns, msci-dividend-returns]
   - id: population-and-spatial-patterns
     type: interpretation
     title:
       zh: 人口与空间格局
       en: Population and spatial patterns
     status: yellow
-    period: "2025"
-    frequency: annual
+    period: "2025 / 2024"
+    frequency: mixed
+    frequencies: [annual, irregular_survey]
     basis:
-      zh: 年度统计显示总人口下降、城镇常住人口占比上升。核心都市圈青年净迁移、单人户、无酬劳动时间和托育覆盖需按各自调查频率补证。
-      en: Annual data show a falling total population and a rising urban resident share. Youth net migration to core metros, one-person households, unpaid work and childcare coverage require separate survey evidence at their own frequencies.
+      zh: 年度统计显示总人口下降、城镇常住人口占比上升。另补入国家统计局低频调查的全国无酬劳动时间。核心都市圈青年净迁移、单人户与托育覆盖仍需同口径资料。
+      en: Annual data show a falling total population and a rising urban resident share. The national time-use survey adds an infrequent observation on unpaid work. Youth net migration to core metros, one-person households and childcare coverage still require comparable local data.
     improvement:
       zh: 核心都市圈扩容公共服务吸纳新市民，托育与社保可携带性改善。
       en: Core metros expand public services for new residents while childcare access and social insurance portability improve.
     reverse_signal:
       zh: 人口加速集中于少数枢纽，非核心地区的空置率与财政压力同时上升。
       en: Population concentrates faster in a few hubs while vacancies and fiscal pressure rise together elsewhere.
-    evidence_refs: [cn-annual-2025]
+    evidence_refs: [cn-annual-2025, cn-unpaid-labor-2024]
 revision_rule:
   type: scenario_condition
   consecutive_quarters: 4
@@ -622,9 +623,9 @@ employment:
       status: gray
       months_after_graduation: [6, 12, 36]
       detail:
-        zh: 本专题缺少按同一届毕业生匹配的公开 6、12、36 个月纵向记录，尤其缺少可连续比较的 36 个月序列。年龄组失业率、横截面就业比例及国考人数只能反映各自时点或渠道。
-        en: This monitor lacks comparable public records following the same graduating cohorts at 6, 12 and 36 months, especially a consistent series through month 36. Age-band unemployment, cross-sectional employment shares and exam counts describe specific periods or channels.
-    evidence_refs: [cn-age-unemployment, jp-cohort-scars]
+        zh: 教育部已建立就业跟踪调查，部分高校也公开同届毕业生的单时点数据。本专题仍缺少公开、同口径、可连续比较的 6、12、36 个月同队列合同、社保、实际工资和转岗记录，尤其缺少 36 个月序列。
+        en: The Ministry of Education runs a graduate follow-up survey, and some universities publish single-date outcomes for a graduating class. Comparable public cohort records for contracts, social insurance, real wages and job transitions at 6, 12 and 36 months remain unavailable, especially the 36-month series.
+    evidence_refs: [cn-age-unemployment, jp-cohort-scars, cn-moe-graduate-followup, cn-graduate-campus-disclosure]
   methodology:
     - id: jp-exam-2012-break
       break_period: "2012"

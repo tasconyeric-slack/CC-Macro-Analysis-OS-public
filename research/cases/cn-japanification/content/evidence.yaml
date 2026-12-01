@@ -221,8 +221,9 @@ items:
     label:
       zh: "人民银行银行家问卷及审批指数说明"
       en: "PBOC bankers’ survey and approval index"
-    url: "https://www.pbc.gov.cn/diaochatongjisi/fileDir/resource/cms/2025/03/2025032117151243875.pdf"
-    period: "2024Q4"
+    url: "https://www.pbc.gov.cn/diaochatongjisi/116219/116227/2026012320124966002/index.html"
+    period: "2025Q4"
+    release_date: "2026-01-23"
     definition:
       zh: "官方调查和附录指标说明提供信贷需求及审批背景，无法匹配借款人与银行。"
       en: "The official survey and its appendix provide context on credit demand and approvals, without matching borrowers to lenders."
@@ -802,6 +803,122 @@ items:
     definition:
       zh: "日本财务省表 6s-1-1，历年、未季调、日元计值。使用 2026-11-10 修订版本，含按 BPM6 重述的年份，2025 年初值另列。"
       en: "Japan Ministry of Finance table 6s-1-1, calendar-year data in yen, unadjusted for seasonality. The 2026-11-10 vintage includes years restated on a BPM6 basis. The preliminary 2025 release is shown separately."
+  - id: pboc-bankers-demand
+    type: observation
+    label:
+      zh: 人民银行银行家问卷总体贷款需求指数
+      en: PBOC bankers’ survey overall loan demand index
+    url: https://www.pbc.gov.cn/diaochatongjisi/116219/116227/2026012320124966002/2026012320122541796.pdf#page=3
+    period: "2025Q4"
+    release_date: "2026-01-23"
+    value: 55.5
+    unit: percent
+    publication: attributed_observations
+    definition:
+      zh: 全国银行家问卷附表的扩散指数，反映受访银行家对本行贷款需求的判断。
+      en: National survey diffusion index from the report appendix, based on bankers’ assessment of loan demand at their own banks.
+  - id: pboc-bankers-approval
+    type: observation
+    label:
+      zh: 人民银行银行家问卷银行贷款审批指数
+      en: PBOC bankers’ survey bank loan approval index
+    url: https://www.pbc.gov.cn/diaochatongjisi/116219/116227/2026012320124966002/2026012320122541796.pdf#page=3
+    period: "2025Q4"
+    release_date: "2026-01-23"
+    value: 53.1
+    unit: percent
+    publication: attributed_observations
+    original_sha256: "9724a7b608810bfd2dc3f41f1ae8ea7811a48f33c7eed0e6b6e5cc240475b7af"
+    definition:
+      zh: 全国银行家问卷附表的扩散指数，按审批条件放松、不变和收紧的回答编制。它不能计算任何一类银行的实际批贷率。
+      en: National survey diffusion index from the report appendix, based on whether bankers report easing, unchanged or tighter approval conditions. It cannot be used to calculate actual approval rates for a group of banks.
+  - id: cn-credit-report-access
+    type: public_document
+    label:
+      zh: 中国人民银行征信中心企业信用报告查询说明
+      en: PBOC Credit Reference Center guidance on business credit reports
+    url: https://www.pbccrc.org.cn/zxfw/qy/jd/20250319/d6ea186122ae42b198dfd65eedb57a40.html
+    period: "2025"
+    publication: link_only
+    definition:
+      zh: 说明企业信用报告的报送、查询与授权。该公开说明未提供可下载的企业跨行批贷面板。
+      en: Explains reporting, access and authorization for business credit reports. The public guidance provides no downloadable panel of firm loan approvals across lenders.
+  - id: cn-housing-delivery-disclosure
+    type: observation
+    label:
+      zh: 全国已售难交付住房累计交付
+      en: Cumulative deliveries of presold homes previously facing delivery difficulties
+    url: https://www.mohurd.gov.cn/xinwen/jsyw/art/2025/art_09d559f5409e45aeaa9e874af395d2d5.html
+    period: "2025-10-11"
+    release_date: "2025-10-11"
+    exclusive_lower_bound: 7500000
+    unit: homes
+    publication: attributed_observations
+    definition:
+      zh: 住建部在国新办发布会上披露，全国累计交付超过 750 万套已售难交付住房。该读数是交付流量累计值，情景 A 还需要重点城市同口径的期末未交付存量。
+      en: At the SCIO press conference the housing ministry reported cumulative nationwide deliveries of more than 7.5 million presold homes that had faced delivery difficulties. Scenario A also requires comparable period-end counts of undelivered units in core cities.
+  - id: cn-moe-graduate-followup
+    type: public_document
+    label:
+      zh: 教育部高校毕业生就业状况跟踪调查
+      en: Ministry of Education graduate employment follow-up survey
+    url: https://www.moe.gov.cn/srcsite/A15/s3265/202009/t20200927_491672.html
+    period: "2020"
+    publication: link_only
+    definition:
+      zh: 教育部发布开展就业状况跟踪调查的原始通知。公告说明调查与报告安排，未发布本科毕业生可比月份的纵向明细。
+      en: Ministry notice establishing graduate employment follow-up, describing the survey and reporting arrangements. The notice does not release matched undergraduate outcomes by month since graduation.
+  - id: cn-graduate-campus-disclosure
+    type: public_document
+    label:
+      zh: 西安交通大学毕业生就业质量报告
+      en: Xi’an Jiaotong University graduate employment quality report
+    url: https://xxgk.xjtu.edu.cn/info/1059/9535.htm
+    period: "2025"
+    publication: link_only
+    definition:
+      zh: 单校 2025 届的官方公开报告，以 2025-12-12 为统计时点。可作为公开口径实例，覆盖限于该校及该统计时点。
+      en: The university’s public report on its 2025 cohort uses 2025-12-12 as the reporting cutoff. Its coverage is limited to that institution and reporting date.
+  - id: cn-unpaid-labor-2024
+    type: observation
+    label:
+      zh: 全国居民日均无酬劳动时间
+      en: National average daily time spent in unpaid labor
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfb/202410/t20241031_1957216.html
+    period: "2024"
+    release_date: "2024-10-31"
+    value: 125
+    unit: minutes_per_day
+    publication: attributed_observations
+    definition:
+      zh: 全国时间利用调查表 1 的全体受访居民加权日均值，换算为分钟。无酬劳动包括无酬家务、家庭陪伴与照料、购买商品或服务、无报酬实习和志愿活动。
+      en: Weighted daily average across all surveyed residents in Table 1, converted to minutes. Unpaid labor includes housework, family care, shopping for goods or services, unpaid internships and volunteering.
+  - id: sse-dividend-summary-2025
+    type: public_document
+    label:
+      zh: 沪市主板公司年度分红与现金流汇总
+      en: Shanghai main-board annual dividend and cash flow summary
+    url: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260430_10817333.shtml
+    period: "2025"
+    release_date: "2026-04-30"
+    publication: link_only
+    definition:
+      zh: 上交所的沪市主板公司年报汇总，提供分红和公司经营现金流信息。沪市主板样本覆盖与 A/H 股统一样本不同。
+      en: Shanghai Stock Exchange annual-report summary for its main-board firms, including dividend and operating cash flow information. Its coverage differs from a unified A/H-share sample.
+  - id: sse-dividend-summary-2026h1
+    type: public_document
+    label:
+      zh: 沪市公司半年报中期分红汇总
+      en: Shanghai-listed firms’ interim dividend summary
+    url: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260830_10830362.shtml
+    period: "2026H1"
+    release_date: "2026-08-30"
+    publication: link_only
+    definition:
+      zh: 上交所披露沪市公司宣告的中期分红，公告范围包括计划，评价现金支付仍需核对公司实施公告。
+      en: The exchange summarizes announced interim dividends at Shanghai-listed companies. Confirm cash payments separately using company implementation notices.
+
 views:
   - id: view-koo
     type: external_viewpoint
@@ -943,6 +1060,21 @@ update_log:
       zh: 全国企业名义信用仍扩张。区域银行跨行批贷与毕业队列数据仍有缺口，不能确认 B 或长期就业伤痕。
       en: Aggregate nominal corporate credit continues to grow. Matched regional-bank approvals and graduation-cohort data remain incomplete, leaving B and lasting career scars unconfirmed.
     evidence_refs: [bis-credit, cn-land-revenue, cn-gdp-deflator, cn-household-apc, cn-manufacturing-profits]
+  - id: december-2026-public-source-check
+    type: interpretation
+    as_of: "2026-12-01"
+    review_status: draft
+    title:
+      zh: 核查缺失监测数据的公开来源
+      en: Public source check for monitoring gaps
+    summary:
+      zh: 补录官方银行家问卷、全国住房累计交付、居民无酬劳动调查和交易所分红披露，并登记毕业跟踪调查及单校披露。新增数据按原始范围和期间引用。
+      en: Add the official bankers’ survey, nationwide cumulative home deliveries, the time-use survey and exchange dividend disclosures, and record the graduate follow-up survey and one university report. Cite each item using its original coverage and period.
+    counterevidence:
+      zh: 匹配借款人的跨行审批、重点城市四季未交付风险库存、全国同队列长期就业和同口径 A/H 股注销回购仍缺。
+      en: Matched borrower approvals across banks, four-quarter at-risk housing backlogs in core cities, nationwide longitudinal graduate outcomes and comparable A/H-share buyback cancellations remain unavailable.
+    evidence_refs: [pboc-bankers-demand, pboc-bankers-approval, cn-housing-delivery-disclosure, cn-unpaid-labor-2024, cn-moe-graduate-followup, cn-graduate-campus-disclosure, sse-dividend-summary-2025, sse-dividend-summary-2026h1]
+
 calculations:
   - id: credit-replay
     title:
