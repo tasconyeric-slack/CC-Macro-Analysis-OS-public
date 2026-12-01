@@ -29,8 +29,8 @@ headline_evidence:
   - id: households-and-labor-entry
     type: observation
     title:
-      zh: 消费倾向回落，毕业队列规模扩大
-      en: Households spent a smaller income share as a large graduate cohort approached
+      zh: 消费倾向回落，毕业生规模处于高位
+      en: Households spent a smaller income share as a large cohort entered the labor market
     observation:
       zh: 前三季度平均消费倾向低于上年同季，教育部公布的本届高校毕业生规模为预计值。
       en: The average propensity to consume was lower in the first three quarters than a year earlier. The Ministry of Education figure for the graduating class is a projection.
@@ -76,7 +76,7 @@ scenarios:
     asset_pricing:
       zh: 比较利率债久期与高自由现金流资产的压力敞口。对高杠杆地产及依赖地方财政的供应商检查应收账龄、减值和有追索权保理。
       en: Compare duration exposure in government bonds with the stress tolerance of assets generating strong free cash flow. Examine receivables aging, impairments and recourse factoring at leveraged property firms and suppliers reliant on local budgets.
-    evidence_refs: [cn-land-revenue, cn-property-investment]
+    evidence_refs: [cn-land-revenue, cn-property-investment, cn-bank-supervision]
   - id: c
     type: scenario_condition
     status: draft_baseline
@@ -96,25 +96,694 @@ scenarios:
     asset_pricing:
       zh: 跟踪硬科技、服务化出海与高自由现金流红利的相对定价，比较境内外增量 ROIC、单位毛利、后市场收入和母公司收现。
       en: Track valuations across hard technology, global businesses with service revenues and high-free-cash-flow dividend payers. Compare incremental ROIC at home and abroad, unit margins, aftermarket income and cash received by the parent.
-    evidence_refs: [cn-manufacturing-gdp, cn-corporate-credit]
+    evidence_refs: [cn-manufacturing-gdp, cn-corporate-credit, cn-manufacturing-profits, cn-bop]
+indicators:
+  - id: housing-delivery-and-prices
+    type: interpretation
+    title:
+      zh: 住房交付与量价
+      en: Housing delivery, sales and prices
+    status: yellow
+    period: "2026-10"
+    frequency: monthly
+    basis:
+      zh: 新房投资、新建商品房销售面积与预收款同比仍降，二手网签面积同比上升，分层城市价格表现分化。跟踪重点城市未交付风险库存、销售回款和租金收益率。
+      en: Investment, new commercial property sales area and customer advances were down year on year, while registered resale area rose and price trends varied by city tier. Track undelivered at-risk units, cash from sales and rental yields in core cities.
+    improvement:
+      zh: 未交付风险库存连续四季下降，核心城市二手房价企稳且租金收益率超过按揭成本。
+      en: At-risk undelivered stock falls for four quarters, resale prices stabilize in core cities and rental yields exceed mortgage costs.
+    reverse_signal:
+      zh: 二手成交增加但价格续跌，未交付缺口扩大或房企预收款跌幅加深。
+      en: Resale volumes rise as prices continue to fall, the undelivered backlog expands or developer advances decline faster.
+    evidence_refs: [cn-property-investment, cn-city-house-prices]
+  - id: local-fiscal-and-debt-resolution
+    type: interpretation
+    title:
+      zh: 地方财政与化债
+      en: Local finances and debt resolution
+    status: yellow
+    period: "2026-10"
+    frequency: monthly
+    basis:
+      zh: 累计土地出让收入跌幅较上月收窄，但收入仍大幅低于上年同期。政府性基金预算与一般公共预算分别观察，清欠实付和新增支出需单列。
+      en: The year-to-date fall in land-conveyance revenue narrowed from a month earlier, but revenue still fell sharply year on year. Track government-managed funds separately from the general public budget, and identify actual arrears payments and new spending.
+    improvement:
+      zh: 土地收入降幅持续明显收窄，地方清偿企业欠款加快，民生与社保转移占比上升。
+      en: Land-revenue declines narrow materially and durably, local authorities pay arrears to firms faster, and the share of welfare and social-security transfers rises.
+    reverse_signal:
+      zh: 土地收入重新深跌，政府性基金缺口挤压公共服务、采购或工程结算。
+      en: Land revenue falls sharply again and funding gaps crowd out public services, procurement or contractor payments.
+    evidence_refs: [cn-land-revenue, cn-debt-swap]
+  - id: bank-quality-and-credit-supply
+    type: interpretation
+    title:
+      zh: 银行质量与信用供给
+      en: Bank asset quality and credit supply
+    status: gray
+    period: "2026Q3"
+    frequency: quarterly
+    basis:
+      zh: 行业监管数据提供不良贷款、净息差和资本背景。当前缺少高敞口区域行关注类与重组贷款去重口径，以及同一健康民企跨行申请和审批的可比数据。
+      en: Supervisory aggregates give context on non-performing loans, margins and capital. Comparable data are missing on deduplicated special-mention and restructured loans at highly exposed regional banks and on applications and approvals for the same healthy firms across lenders.
+    improvement:
+      zh: 透明核销与定向补资后，高低敞口行对健康民企的授信差异收敛。
+      en: Transparent write-offs and targeted recapitalization are followed by a narrowing lending gap for healthy private firms across high- and low-exposure banks.
+    reverse_signal:
+      zh: 高敞口样本至少半数相关贷款占比四季累升至少 1 个百分点、资本缓冲收窄，健康民企相对批贷率或新增授信连续两季显著走弱。
+      en: At least half the high-exposure sample sees covered loans rise by at least 1 percentage point over four quarters and capital buffers narrow, alongside a material relative deterioration in approvals or new credit to healthy private firms for two quarters.
+    evidence_refs: [cn-bank-supervision]
+  - id: sector-credit-and-household-spending
+    type: interpretation
+    title:
+      zh: 部门信用与居民消费
+      en: Sector credit and household spending
+    status: yellow
+    period: "2026Q1 / 2026Q3"
+    frequency: quarterly
+    basis:
+      zh: BIS 固定窗企业和住户名义信用总量上升，期末为 2026Q1。住户调查到 2026Q3 的同季消费倾向下降，实际消费增速落后实际收入增速。继续观察补贴退坡后的留存。
+      en: Aggregate nominal corporate and household credit rose in the fixed BIS window ending in 2026Q1. By 2026Q3 the household survey showed a lower same-quarter spending propensity and real spending lagging real income. Track whether demand persists after subsidies taper.
+    improvement:
+      zh: 实际消费增速减实际收入增速连续四季至少为 −0.5 个百分点，同季消费倾向回升且退坡后消费保持。
+      en: Real spending growth minus real income growth is at least −0.5 percentage points for four quarters, with spending propensity rising and demand holding after subsidies taper.
+    reverse_signal:
+      zh: 住户名义信用余额转为收缩，实际消费增速连续四季落后实际收入至少 1 个百分点，且可核验的预防性储蓄指标走高。
+      en: Nominal household credit contracts, real spending growth trails real income by at least 1 percentage point for four quarters and measurable indicators of precautionary saving rise.
+    evidence_refs: [cn-corporate-credit, bis-credit, cn-household-apc, cn-household-real-growth]
+  - id: prices-and-nominal-cycle
+    type: interpretation
+    title:
+      zh: 物价与名义循环
+      en: Prices and the nominal cycle
+    status: yellow
+    period: "2026Q3 / 2026-10"
+    frequency: mixed
+    frequencies: [quarterly, monthly]
+    basis:
+      zh: 三季度平减指数为正但较二季度回落。10 月 PPI 同比涨幅扩大，核心 CPI 涨幅收窄。分别观察季频名义 GDP 与平减指数，以及月频核心 CPI、PPI 和利润向工资的传导。
+      en: The third-quarter GDP deflator was positive but eased from the second quarter. October PPI inflation accelerated and core CPI inflation eased. Track quarterly nominal GDP and the deflator alongside monthly core CPI, PPI and the pass-through from profits to wages.
+    improvement:
+      zh: 平减指数与 PPI 持续为正，核心 CPI 温和升至 1.5% 以上，利润与工资改善相互印证。
+      en: The deflator and PPI stay positive, core CPI rises moderately above 1.5%, and improvements in profits and wages corroborate each other.
+    reverse_signal:
+      zh: 平减指数与 PPI 持续为负、核心 CPI 接近零，名义债务的实际负担抬升。
+      en: The deflator and PPI stay negative, core CPI approaches zero and the real burden of nominal debt rises.
+    evidence_refs: [cn-gdp-deflator, cn-core-cpi, cn-ppi]
+  - id: youth-cohorts-and-job-security
+    type: interpretation
+    title:
+      zh: 青年队列与求稳度
+      en: Youth cohorts and demand for job security
+    status: yellow
+    period: "2026-10 / 2026"
+    frequency: mixed
+    frequencies: [monthly, annual, longitudinal]
+    basis:
+      zh: 10 月两组非在校青年失业率较 9 月回落，仍高于 30–59 岁组。国考使用招录年度。毕业后 6、12、36 个月的合同、社保与工资仍缺少连续可比的同队列覆盖。
+      en: Unemployment in both nonstudent youth brackets fell in October from September but remained above the 30–59 bracket. Civil service figures use recruitment-cycle years. Comparable cohort coverage for contracts, social insurance and wages at 6, 12 and 36 months remains incomplete.
+    improvement:
+      zh: 民营企业正式招聘和实际起薪改善，国考实考倍率与重复备考时间持续回落。
+      en: Regular hiring and real starting wages improve at private firms, while the exam attendance-to-places ratio and time spent preparing for repeat attempts persistently decline.
+    reverse_signal:
+      zh: 青年与 30–59 岁失业率差扩大，或总就业企稳时合同质量及三年转入正式岗位的比例继续下降。
+      en: The youth unemployment gap versus ages 30–59 widens, or contract quality and three-year transitions to regular work deteriorate as aggregate employment stabilizes.
+    evidence_refs: [cn-age-unemployment, cn-graduates, cn-national-exam-attended, cn-national-exam-planned-hires]
+  - id: manufacturing-profitability
+    type: interpretation
+    title:
+      zh: 制造盈利与产能竞争治理
+      en: Manufacturing profitability and capacity competition
+    status: yellow
+    period: "2026Q3 / 2026-10"
+    frequency: mixed
+    frequencies: [monthly, quarterly]
+    basis:
+      zh: 前三季度制造业实际增加值增长。1–10 月规上制造业利润总额同比增长，电子设备与汽车、电气机械的盈利方向相反。持续跟踪行业产能利用率、利润率、投资和同工序实际工资。
+      en: Real manufacturing value added grew in the first three quarters. January–October profits at above-designated-size manufacturers rose overall, with electronics moving in the opposite direction to autos and electrical equipment. Track capacity utilization, margins, investment and real wages for comparable jobs.
+    improvement:
+      zh: 落后产能退出，利用率、毛利率和股本回报改善，制造业实际工资同步上升。
+      en: Obsolete capacity exits, utilization, gross margins and return on equity improve, and real manufacturing wages rise alongside them.
+    reverse_signal:
+      zh: 产量与出口量扩张，但售价、毛利和国内同工序实际工资持续下滑。
+      en: Output and export volumes expand while prices, margins and real wages for comparable domestic jobs keep falling.
+    evidence_refs: [cn-manufacturing-gdp, cn-manufacturing-profits]
+  - id: overseas-expansion-and-bop
+    type: interpretation
+    title:
+      zh: 出海质量与国际收支
+      en: Quality of overseas expansion and the balance of payments
+    status: yellow
+    period: "2026Q1–Q3 / 2025"
+    frequency: mixed
+    frequencies: [quarterly, annual]
+    basis:
+      zh: 中国前三季度初步表仍显示货物顺差与初次收入逆差，日本历年初值则以初次收入顺差支撑。企业境内外增量回报、现金汇回和本土研发须用固定样本披露核实。
+      en: China’s preliminary first-three-quarter figures still show a goods surplus and primary-income deficit. Japan’s preliminary calendar-year anchor is supported by a primary-income surplus. Verify incremental returns at home and abroad, cash remittances and domestic R&D using disclosures for a fixed firm sample.
+    improvement:
+      zh: 海外毛利和增量回报高于国内可比业务，带动本土采购、研发、母公司收现，初次收入逆差收窄。
+      en: Overseas margins and incremental returns exceed comparable domestic operations, local procurement, R&D and parent cash receipts grow, and the primary-income deficit narrows.
+    reverse_signal:
+      zh: 海外营收增加但回报下滑，依赖补贴、本地应收骤增或现金长期无法汇回。
+      en: Overseas revenue grows as returns fall, with subsidy dependence, rising local receivables or cash that persistently fails to reach the parent.
+    evidence_refs: [cn-bop, jp-bop]
+  - id: market-governance-and-returns
+    type: interpretation
+    title:
+      zh: 资本市场治理与回报
+      en: Market governance and shareholder returns
+    status: gray
+    period: null
+    known_as_of: "2026-11"
+    frequency: mixed
+    frequencies: [quarterly, annual]
+    basis:
+      zh: 暂缺按同一 A/H 股样本核对的分红总额、已注销回购、正常化 ROE 与分红现金覆盖率。历史日本回报仅作方法对照。
+      en: Comparable aggregate dividends, completed buyback cancellations, normalized ROE and dividend cash coverage across a fixed A/H-share sample are still missing. Historical Japanese returns provide a methodological comparison.
+    improvement:
+      zh: 正常化 ROE 企稳回升，注销式回购持续，适用非金融企业的正常化自由现金流覆盖现金分红至少 1.2 倍。
+      en: Normalized ROE stabilizes and improves, buyback cancellations continue, and applicable nonfinancial firms cover cash dividends at least 1.2 times from normalized free cash flow.
+    reverse_signal:
+      zh: 利润下降后举债维持分红，或回购缺少注销、破净治理未改变资本配置。
+      en: Firms borrow to sustain dividends after earnings fall, repurchased shares remain outstanding as treasury stock, or low price-to-book reviews leave capital allocation unchanged.
+    evidence_refs: [nikkei-returns, msci-dividend-returns]
+  - id: population-and-spatial-patterns
+    type: interpretation
+    title:
+      zh: 人口与空间格局
+      en: Population and spatial patterns
+    status: yellow
+    period: "2025"
+    frequency: annual
+    basis:
+      zh: 年度统计显示总人口下降、城镇常住人口占比上升。核心都市圈青年净迁移、单人户、无酬劳动时间和托育覆盖需按各自调查频率补证。
+      en: Annual data show a falling total population and a rising urban resident share. Youth net migration to core metros, one-person households, unpaid work and childcare coverage require separate survey evidence at their own frequencies.
+    improvement:
+      zh: 核心都市圈扩容公共服务吸纳新市民，托育与社保可携带性改善。
+      en: Core metros expand public services for new residents while childcare access and social insurance portability improve.
+    reverse_signal:
+      zh: 人口加速集中于少数枢纽，非核心地区的空置率与财政压力同时上升。
+      en: Population concentrates faster in a few hubs while vacancies and fiscal pressure rise together elsewhere.
+    evidence_refs: [cn-annual-2025]
+revision_rule:
+  type: scenario_condition
+  consecutive_quarters: 4
+  minimum_aligned_pillars: 3
+  requires_credit_spillover_for_b: true
+  pillars:
+    - id: loss-transparency
+      title:
+        zh: 损失透明度
+        en: Loss transparency
+      measure:
+        zh: 实际住房交付、风险库存核对、清欠实付及损失确认。
+        en: Actual home delivery, reconciled at-risk stock, arrears paid and losses recognized.
+    - id: regional-bank-capital
+      title:
+        zh: 区域银行资本与授信
+        en: Regional bank capital and credit supply
+      measure:
+        zh: 资本缓冲和健康非地产民企在不同敞口银行的新增授信。
+        en: Capital buffers and new lending to healthy private firms outside property across banks with different exposure.
+    - id: private-investment-and-profits
+      title:
+        zh: 私人投资与制造业盈利
+        en: Private investment and manufacturing profits
+      measure:
+        zh: 可比私人投资、行业利润率和产能利用率。
+        en: Comparable private investment, industry margins and capacity utilization.
+    - id: core-inflation-and-deflator
+      title:
+        zh: 核心通胀与 GDP 平减指数
+        en: Core inflation and the GDP deflator
+      measure:
+        zh: 核心 CPI 及平减指数的同向、持续变化。
+        en: Sustained movements in core CPI and the deflator in the same direction.
+    - id: spending-propensity-and-wages
+      title:
+        zh: 居民消费倾向与实际工资
+        en: Household spending propensity and real wages
+      measure:
+        zh: 同季累计消费倾向与可比劳动者实际工资。
+        en: Same-quarter cumulative spending propensity and real wages for comparable workers.
+  upgrade_a:
+    zh: 至少三项支柱在同一组连续四个季度逐季同步改善，上调对 A 的研究倾向。
+    en: Give A greater weight if at least three of the same pillars improve in each quarter of a shared four-quarter window.
+  upgrade_b:
+    zh: 至少三项支柱在同一组连续四个季度逐季同步恶化，并观测到高敞口区域行缩减对健康借款人的相对信用供给，上调对 B 的研究倾向。
+    en: Give B greater weight if at least three of the same pillars deteriorate in each quarter of a shared four-quarter window and high-exposure regional banks demonstrably cut relative credit supply to healthy borrowers.
+  scope:
+    zh: 地区和行业分别验证，三个情景可并存。缺项留灰，年报和人口数据保留原频率。季报记录触发项、反证与判断变化。
+    en: Verify by region and industry, since scenarios can coexist. Keep missing inputs gray and retain annual disclosure and population frequencies. Log triggers, counterevidence and assessment changes each quarter.
+mechanisms:
+  title:
+    zh: 机制对照与关键反证
+    en: Mechanisms and counterevidence
+  summary:
+    zh: 日本的住房和金融调整提供了可检验的传导线索。对中国，先追踪住房损失由谁承担、正常企业能否获得授信，再检验产出能否转化为居民收入和消费。
+    en: Japan's property and financial adjustment offers mechanisms to test. In China, trace who absorbs housing losses and whether creditworthy firms retain access to credit, then test whether output gains feed into household income and consumption.
+  dimensions:
+    - id: development-stage
+      title: {zh: "发展阶段", en: "Stage of development"}
+    - id: balance-sheets
+      title: {zh: "资产负债表", en: "Balance sheets"}
+    - id: institutional-constraints
+      title: {zh: "制度约束", en: "Institutional constraints"}
+    - id: external-environment
+      title: {zh: "外部环境与产业适配", en: "External environment and industrial adaptation"}
+  matrix:
+    - id: development-and-urbanization
+      dimension: development-stage
+      title: {zh: "发展阶段与城镇化", en: "Development and urbanization"}
+      japan:
+        zh: 泡沫破裂前，日本已是高收入经济体，工业化与基础设施建设趋于成熟。
+        en: Japan entered the property downturn as a high-income economy with mature industry and infrastructure.
+      china:
+        zh: 常住人口城镇化仍在推进，跨城迁移、户籍与公共服务覆盖影响人口流入地的真实需求。
+        en: Urbanization by place of residence continues. Migration, household registration and access to public services shape demand in cities that gain population.
+      comparability:
+        zh: 两国都面临地产与基建扩张边际回报下降的问题。
+        en: Both economies face diminishing returns to further property and infrastructure expansion.
+      counterevidence:
+        zh: 人均收入和公共服务仍有追赶空间。用人口净流入、就业密度、存量住房利用率与服务供给检验回报，按都市圈与人口流出地区分开看。
+        en: Per-capita income and public services still have room to catch up. Test returns against net migration, job density, occupancy of existing housing and service provision, distinguishing metro areas from places losing population.
+      evidence_refs: [cn-annual-2025, boj-bubble]
+    - id: aging-and-demographics
+      dimension: development-stage
+      title: {zh: "人口结构与老龄化", en: "Demographics and aging"}
+      japan:
+        zh: 日本在泡沫破裂时已达高收入水平，劳动年龄人口和总人口随后先后见顶。
+        en: Japan had reached high-income status by the time its bubble burst. Its working-age population and total population peaked later, at different points.
+      china:
+        zh: 中国总人口已下降，老龄化在更低的人均收入水平上推进，地区人口走势分化。
+        en: China's population is already declining, and it is aging at a lower level of per-capita income. Population trends vary by region.
+      comparability:
+        zh: 劳动力供给与家庭结构变化会改变新增住房需求、储蓄动机和照护支出。
+        en: Changes in labor supply and household composition affect demand for new homes, saving motives and spending on care.
+      counterevidence:
+        zh: 年龄结构只能提供长期约束。检验生产率、参保和照护覆盖能否缓冲压力，并用家庭规模与迁移校验当地住房需求。
+        en: Age structure provides a long-run constraint. Test whether productivity and access to pensions and care offset the pressure, and use household size and migration to assess local housing demand.
+      evidence_refs: [cn-annual-2025, jp-population-history]
+    - id: bubble-assets-and-leverage
+      dimension: balance-sheets
+      title: {zh: "泡沫载体与杠杆分布", en: "Bubble assets and distribution of leverage"}
+      japan:
+        zh: 商业地产与股价共振，土地抵押贷款把企业资产缩水传导至银行和非银机构。
+        en: Commercial real estate and equities rose together. Land-backed lending transmitted corporate asset losses to banks and nonbank lenders.
+      china:
+        zh: 住宅调整同时影响按揭家庭、依赖预售回款的开发商、施工供应商、地方政府及融资平台，以及对这些部门有敞口的银行。
+        en: The housing adjustment affects mortgaged households, presale-dependent developers, contractors and suppliers, local governments and their financing vehicles, and lenders exposed to these borrowers.
+      comparability:
+        zh: 房价下行可同时压低抵押品估值与净值，并通过现金回款延误拖累消费和投资。
+        en: Falling property prices can erode collateral and net worth, while delayed payments can weigh on consumption and investment.
+      counterevidence:
+        zh: 中国企业总信用在比较窗内仍扩张，局部削债仍可能被其他部门或所有制群体的扩张抵消。分别观察未交付项目、销售与回款、供应商账龄、土地收入和银行资本。
+        en: China's aggregate corporate credit expanded over the comparison window. Retrenchment in some groups may be offset by expansion in others. Track unfinished projects, sales and cash collections, supplier receivables, land revenue and bank capital separately.
+      evidence_refs: [boj-bubble, bis-credit, bis-housing, cn-property-investment, cn-land-revenue]
+    - id: banking-and-loss-resolution
+      dimension: balance-sheets
+      title: {zh: "金融体制与坏账处置", en: "Banking structure and loss resolution"}
+      japan:
+        zh: 地产损失经主银行和非银机构积累，坏账确认滞后，银证机构在 1997–1998 年接连倒闭，信用网络出现压力。
+        en: Property losses accumulated at main banks and nonbanks. Loss recognition lagged, and successive financial institution failures in 1997–1998 strained Japan's credit network.
+      china:
+        zh: 国有大行在信用体系中居主导地位。监测重点放在涉房与地方平台敞口高的区域机构，以及它们对当地正常企业的新增授信。
+        en: Large state-owned banks dominate the credit system. The monitoring priority is regional lenders with high exposure to property and local financing vehicles, and their new lending to creditworthy local firms.
+      comparability:
+        zh: 反复展期会延迟损失暴露。若回收不足、资本缓冲收窄，压力可能传到风险敞口以外的借款人。
+        en: Repeated extensions can defer loss recognition. Poor recoveries and shrinking capital buffers could then spill over to borrowers outside the exposed sectors.
+      counterevidence:
+        zh: 行业平均值只能作为背景。需分别看关注类和重组贷款、实际核销及补资，以及同一借款人在不同银行的审批变化。
+        en: Industry averages provide context. Assess special-mention and restructured loans, actual write-offs and recapitalization, and changes in approval for the same borrower across banks.
+      evidence_refs: [boj-credit-crisis, pboc-bankers-survey, cn-debt-swap]
+    - id: youth-employment-and-mobility
+      dimension: institutional-constraints
+      title: {zh: "青年就业制度与流动", en: "Youth employment and mobility"}
+      japan:
+        zh: 在长期雇佣与集中校招并存的企业，调整常先落在新卒招聘。初职进入正规就业的机会变差，一些群体的长期就业和工资也受影响。
+        en: At firms combining long-term employment with coordinated graduate recruitment, adjustment often came first through reduced entry-level hiring. Access to regular jobs worsened at graduation, with longer-term employment and wage effects for some groups.
+      china:
+        zh: 青年和成熟年龄组的城镇失业率分化，国考竞争与毕业生规模提供就业入口背景。跨城、跨行业、新制造业和平台工作是可能的流动渠道。
+        en: Urban unemployment differs between younger and prime-age groups. Civil-service competition and cohort size provide context for labor-market entry. Moving across cities or industries, advanced manufacturing and platform work are potential routes.
+      comparability:
+        zh: 私营岗位收缩可能提高稳定岗位的吸引力。家庭资源影响青年能负担多久的求职、备考或继续学习。
+        en: A contraction in private hiring can make stable jobs more attractive. Family resources shape how long young people can afford to search, prepare for exams or continue studying.
+      counterevidence:
+        zh: 检验新行业是否提供可持续的正式岗位、参保及实际工资增长，并跟踪首职后的跨行业或跨城转岗。仅有报考和分龄失业率无法识别毕业队列伤痕。
+        en: Test whether new sectors provide durable formal jobs, social insurance and real wage growth, and follow moves across industries and cities after the first job. Exam and age-band figures alone cannot identify cohort scarring.
+      evidence_refs: [jp-cohort-scars, jp-civil-service, cn-age-unemployment, cn-graduates, cn-national-exam-attended]
+    - id: policy-space-and-capital-account
+      dimension: institutional-constraints
+      title: {zh: "财政货币空间与资本项目", en: "Fiscal and monetary space and the capital account"}
+      japan:
+        zh: 泡沫破裂后利率下调，日本银行于 1999 年实施零利率政策。1997 年财政收紧、亚洲金融危机与国内金融机构倒闭相继发生。
+        en: Rates fell after the bubble burst, and the Bank of Japan introduced its zero interest rate policy in 1999. Fiscal tightening, the Asian financial crisis and domestic financial failures followed one another in 1997.
+      china:
+        zh: 基准期内中国仍有正的名义政策利率及结构性工具，资本项目实行审慎管理。中央可协调地方债务置换，地方土地收入约束依旧存在。
+        en: China entered the baseline period with a positive nominal policy rate, targeted tools and managed capital flows. The central government can coordinate local debt swaps, while local budgets still face pressure from land revenue.
+      comparability:
+        zh: 当借款人优先修复资产负债表，降息向借款和支出的传导可能受阻。财政支持的时点与实际支出去向同样重要。
+        en: When borrowers prioritize balance-sheet repair, rate cuts may transmit weakly to borrowing and spending. The timing and actual use of fiscal support also matter.
+      counterevidence:
+        zh: 用中央资金的实际拨付、地方清欠到账以及居民和民企支出检验传导。化债本金、利息节省与新增需求分开记账，并观察国有银行资金是否流向健康借款人。
+        en: Test transmission against actual central disbursements, settlement of local arrears, and spending by households and private firms. Track refinanced principal, interest savings and new demand separately, and check whether state-bank funding reaches creditworthy borrowers.
+      evidence_refs: [boj-credit-crisis, cn-monetary-policy-q3, cn-debt-swap, cn-land-revenue]
+    - id: technology-and-manufacturing
+      dimension: external-environment
+      title: {zh: "科技纵深与制造业禀赋", en: "Technology and manufacturing capabilities"}
+      japan:
+        zh: 日本在汽车、家电及部分上游环节仍有实力，个人电脑、软件和半导体分工的演变改变了垂直整合模式的竞争条件。
+        en: Japan retained strengths in autos, appliances and parts of the upstream supply chain. Changes in personal computing, software and semiconductor specialization altered the competitive conditions for vertical integration.
+      china:
+        zh: 中国制造业产出增长，同时具备 AI 应用和新能源供应链基础。各行业转化为利润和工资的能力需分别验证。
+        en: Chinese manufacturing output has grown, and China has capabilities in AI applications and clean-energy supply chains. How far those gains feed into profits and wages needs sector-level testing.
+      comparability:
+        zh: 产量增长若伴随价格竞争和低利用率，资本回报、现金流和工资传导可能仍偏弱。
+        en: If output growth comes with price competition and low utilization, returns on capital, cash flow and wage transmission can remain weak.
+      counterevidence:
+        zh: 同时出现产能利用率、现金毛利、增量资本回报与实际工资的持续改善，才支持产业升级向国内收入扩散。海外准入和技术获取条件也影响回报。
+        en: Sustained gains in utilization, cash margins, incremental returns on capital and real wages would support broader domestic income gains from upgrading. Market access and access to technology also affect returns.
+      evidence_refs: [cn-annual-2025, cn-manufacturing-gdp]
+    - id: geopolitics-and-balance-of-payments
+      dimension: external-environment
+      title: {zh: "地缘政治与国际收支", en: "Geopolitics and the balance of payments"}
+      japan:
+        zh: 日本经历汇率与贸易摩擦，长期海外资产积累推动经常账户结构转向初次收入顺差。
+        en: Japan faced exchange-rate and trade friction. Over time, accumulation of foreign assets shifted its current account toward a primary-income surplus.
+      china:
+        zh: 中国经常账户的主要支撑仍是货物贸易。观察窗内初次收入为逆差，海外项目还须面对关税、原产地与市场准入约束。
+        en: Goods trade remains the main support for China's current account. The observed window shows a primary-income deficit, while overseas projects also face tariffs, rules of origin and market-access constraints.
+      comparability:
+        zh: 企业可能通过出海弥补国内需求偏弱，海外资产能否产生稳定收益取决于项目回报、所在地经营条件和现金回流。
+        en: Firms may expand abroad when domestic demand weakens. Durable earnings depend on project returns, host-market conditions and cash repatriation.
+      counterevidence:
+        zh: 区分应计初次收入、再投资收益与母公司实收分红。中日展示窗口和本币不同，优先比较各国内部结构。
+        en: Distinguish accrued primary income and reinvested earnings from dividends actually received by the parent. With different reporting windows and domestic currencies, compare the composition within each economy first.
+      evidence_refs: [boj-bubble, cn-bop, jp-bop]
+  buffers:
+    - id: per-capita-catch-up
+      matrix_id: development-and-urbanization
+      title: {zh: "人均追赶空间", en: "Scope for per-capita catch-up"}
+      detail:
+        zh: 人均资本、现代服务和公共服务仍可追赶，收益取决于新增资本能否流向生产率较高的用途。
+        en: Capital per person, modern services and public services can still catch up. The gains depend on directing new investment toward more productive uses.
+      evidence_refs: [cn-annual-2025]
+    - id: state-banks-and-capital-management
+      matrix_id: banking-and-loss-resolution
+      title: {zh: "国有大行与资本项目审慎管理", en: "State banks and managed capital flows"}
+      detail:
+        zh: 存款基础与政策协调可缓和流动性冲击。缓冲能否持续仍取决于损失确认、资本补充和新增信贷配置。
+        en: The deposit base and policy coordination can cushion liquidity shocks. Durability still depends on loss recognition, recapitalization and how new credit is allocated.
+      evidence_refs: [cn-monetary-policy-q3, cn-debt-swap]
+    - id: urban-clusters-and-integrated-market
+      matrix_id: development-and-urbanization
+      title: {zh: "都市圈与统一大市场", en: "Metro areas and market integration"}
+      detail:
+        zh: 人口和就业集聚可支撑公共服务与存量住房改造。公共服务可及性、跨城流动和本地需求决定实际容量。
+        en: Concentration of people and jobs can support public services and upgrades to existing homes. Actual capacity depends on service access, mobility and local demand.
+      evidence_refs: [cn-annual-2025]
+    - id: ai-and-clean-energy
+      matrix_id: technology-and-manufacturing
+      title: {zh: "AI 与新能源产业链", en: "AI and clean-energy supply chains"}
+      detail:
+        zh: 新技术提供生产率和产业升级机会，兑现要看可持续单位利润、付费需求、出口准入和国内工资传导。
+        en: New technology offers productivity and upgrading opportunities. Monitor durable unit margins, paying customers, export access and transmission to domestic wages.
+      evidence_refs: [cn-annual-2025, cn-manufacturing-gdp]
+    - id: positive-rates-and-central-policy-capacity
+      matrix_id: policy-space-and-capital-account
+      title: {zh: "正政策利率与中央政策空间", en: "Positive policy rates and central policy capacity"}
+      detail:
+        zh: 正政策利率与中央信用有助于处理融资压力。中央和地方财政能力有差异，最终效果取决于资金到达借款人、企业和家庭的方式。
+        en: A positive policy rate and central financing capacity can ease financing pressure. Central and local fiscal capacity differ, and outcomes depend on how funding reaches borrowers, firms and households.
+      evidence_refs: [cn-monetary-policy-q3, cn-debt-swap]
+  constraints:
+    - id: aging-before-affluence
+      matrix_id: aging-and-demographics
+      title: {zh: "未富先老", en: "Aging at a lower income level"}
+      detail:
+        zh: 老龄化和总人口下降把生产率提升、基本养老支付及照护供给的压力集中在更低的人均收入阶段。
+        en: Aging and population decline increase pressure on productivity, basic pension financing and care provision at a lower level of income per person.
+      evidence_refs: [cn-annual-2025, jp-population-history]
+    - id: housing-wealth-and-land-finance
+      matrix_id: bubble-assets-and-leverage
+      title: {zh: "住房财富与土地财政双重绑定", en: "Housing wealth and local reliance on land revenue"}
+      detail:
+        zh: 同一轮住宅调整可能挤压家庭财富和现金流，又通过卖地收入影响地方采购及工程结算，最终把压力传给供应商和高敞口银行。
+        en: The same housing downturn can squeeze household wealth and cash flow, erode land revenue, delay local procurement and project payments, and transmit pressure to suppliers and exposed banks.
+      evidence_refs: [bis-housing, cn-household-apc, cn-property-investment, cn-land-revenue]
+propositions:
+  - id: collateral-and-voluntary-deleveraging
+    kind: hypothesis
+    title: {zh: "高地产抵押暴露群体是否主动削债？", en: "Do borrowers with greater property collateral exposure choose to reduce debt?"}
+    hypothesis:
+      zh: 抵押品和住房财富缩水可能使高暴露企业或家庭主动减少借款、提前偿债并压低支出。
+      en: Declining collateral and housing wealth may lead highly exposed firms or households to borrow less, repay debt early and cut spending.
+    minimum_evidence:
+      zh: 按城市能级、行业和期初杠杆匹配高低暴露企业，跟踪抵押估值、订单、授信条件、实际申请、还款与净再融资、现金持有和实际资本开支。住户端另查提前还贷动机、收入预期与预防性储蓄。
+      en: Match high- and low-exposure firms by city tier, industry and initial leverage. Track collateral values, orders, credit terms, applications, repayments, net refinancing, cash holdings and real capital spending. For households, examine early mortgage repayment motives, income expectations and precautionary saving.
+    counterevidence:
+      zh: 在利率、授信额度和订单景气相近时，两组的主动还款、借款需求及资本开支没有显著分化。
+      en: Voluntary repayment, borrowing demand and capital spending follow similar paths across exposure groups under comparable rates, credit limits and order conditions.
+    boundary:
+      zh: 信用余额和消费倾向提供总量背景。主动削债须区分低借款需求、被动断贷、资产核销与部门分类变化。
+      en: Credit stocks and household spending ratios provide aggregate context. Identifying voluntary deleveraging requires distinguishing it from forced credit withdrawal, write-offs and changes in sector classification.
+    evidence_refs: [bis-credit, bis-housing, cn-household-apc]
+  - id: bank-stress-and-credit-supply
+    kind: hypothesis
+    title: {zh: "银行压力是否波及正常企业的新增授信？", en: "Does bank stress reduce new credit to otherwise sound firms?"}
+    hypothesis:
+      zh: 涉房及平台贷款潜在损失消耗区域行资本，压力可能从暴露部门传至健康的非地产民营企业。
+      en: Potential losses on property and local financing vehicle loans can erode regional bank capital and restrict credit to sound private firms outside real estate.
+    minimum_evidence:
+      zh: 对同一健康借款人或同风险组比较高、低敞口银行的批贷概率、额度、成本及新增放款。联查关注类与重组贷款并去重，跟踪不良迁徙、展期和核心一级资本缓冲。银行家问卷的贷款需求和审批指数提供背景。
+      en: Compare approvals, credit limits, costs and new lending from high- and low-exposure banks for the same healthy borrower or comparable risk group. Deduplicate special-mention and restructured loans and track migration into nonperforming status, extensions and common equity Tier 1 buffers. The bankers' survey provides context on demand and approvals.
+    counterevidence:
+      zh: 跨行审批和额度走势相近，同时各类企业有效申请普遍下降，支持需求走弱。高敞口行核销、补资后正常授信持续恢复，会削弱外溢持续性的判断。
+      en: Similar approval and credit-limit trends across banks, alongside a broad fall in viable applications, favor a weak-demand explanation. A durable recovery in normal lending after write-offs and recapitalization at exposed banks weakens the case for persistent spillovers.
+    boundary:
+      zh: 公开行业指标无法替代跨行借款人配对。缺少该微观证据时，信用供给外溢仍待检验。
+      en: Public industry indicators cannot substitute for matched borrower-bank data. Credit-supply spillovers remain unconfirmed without that evidence.
+    evidence_refs: [pboc-bankers-survey, boj-credit-crisis, bis-credit]
+  - id: debt-swaps-and-final-demand
+    kind: hypothesis
+    title: {zh: "地方化债是否带来新增需求？", en: "Do local debt swaps generate new demand?"}
+    hypothesis:
+      zh: 置换可缓解到期和利息压力。实际清欠、新增公共购买及居民转移如何流入企业和家庭，决定能否增加最终需求。
+      en: Debt swaps can ease refinancing and interest pressure. Their effect on final demand depends on actual arrears payments, new public purchases and transfers reaching firms and households.
+    minimum_evidence:
+      zh: 分列置换本金、净节息、清欠实付、新增公共购买和居民转移，追踪预算执行及银行到账日期。比较高、低债务暴露地区企业和居民的实际支出变化，避免把清欠重复列为新增采购。
+      en: Record principal refinanced, net interest savings, arrears actually paid, new public purchases and household transfers separately. Track budget execution and cash receipt dates, compare actual spending in high- and low-exposure regions, and count past purchases settled through arrears only once.
+    counterevidence:
+      zh: 消费和私人投资在清欠和资金拨付前已明显回升，或低债务暴露地区同期改善幅度相近，削弱化债形成新增需求的解释。
+      en: An earlier rebound in consumption and private investment before arrears and funds are disbursed, or similar gains in less indebted regions, weakens the case that debt relief generated the new demand.
+    boundary:
+      zh: 公布的债券规模、实际现金流和最终需求属于不同观测口径。
+      en: Announced bond issuance, actual cash flows and final demand measure different things.
+    evidence_refs: [cn-debt-swap, cn-land-revenue]
+  - id: overseas-returns-and-domestic-investment
+    kind: hypothesis
+    title: {zh: "出海投资是否替代本土投资？", en: "Does overseas investment displace domestic investment?"}
+    hypothesis:
+      zh: 若境外可比项目增量资本回报较高，资产负债表健康的企业可能把新增资本配置向海外。
+      en: Firms with healthy balance sheets may allocate more new capital abroad when like-for-like overseas projects offer higher incremental returns.
+    minimum_evidence:
+      zh: 固定低杠杆样本并按行业、所有制和出口依赖度分层。核对境内外同口径增量投入资本回报率、国内资本开支与新增借款、对外直接投资，以及国内采购、装备、研发和工资联动。
+      en: Use a fixed sample of low-leverage firms stratified by sector, ownership and export dependence. Match incremental domestic and overseas returns on invested capital, domestic capital spending and new borrowing, outward direct investment, and links to domestic procurement, equipment orders, R&D and wages.
+    counterevidence:
+      zh: 国内资本回报与海外投资同步走高，且海外项目持续带动境内采购、研发、工资与资本开支，支持互补升级。
+      en: Rising domestic returns alongside overseas expansion, with overseas projects consistently supporting domestic sourcing, R&D, wages and capital spending, favors a complementary expansion.
+    boundary:
+      zh: 经常账户及对外投资总量只提供背景。利润应计与母公司实收现金分开核验，海外收入占比无法识别增量回报。
+      en: Balance-of-payments and outward investment totals provide context. Verify accrual income and cash received by the parent separately. The overseas sales share cannot identify incremental returns.
+    evidence_refs: [cn-bop, jp-bop, cn-manufacturing-gdp]
+employment:
+  title: {zh: "就业冰河期与求稳", en: "Youth employment and the search for stability"}
+  chart_id: "05-employment"
+  quantity:
+    title: {zh: "就业入口与数量", en: "Entry into the labor market"}
+    observation:
+      zh: 用分年龄城镇调查失业率观察就业入口。高校毕业生预计规模提供劳动力供给背景，国考各阶段人数和计划名额反映单一招录渠道的竞争。
+      en: Use urban surveyed unemployment by age to assess conditions at entry. Projected graduate numbers provide labor-supply context, and exam-stage counts and planned appointments measure competition in one recruitment channel.
+    evidence_refs: [cn-age-unemployment, cn-graduates, cn-national-exam-qualified, cn-national-exam-attended, cn-national-exam-planned-hires]
+  quality:
+    title: {zh: "首职质量与长期伤痕", en: "First-job quality and lasting scars"}
+    observation:
+      zh: 日本的毕业队列研究发现，景气较弱时进入劳动力市场，部分早期男性队列毕业多年后的正规就业和劳动收入仍偏低，高中毕业男性的差距更持久，大学毕业男性有较多追赶。女性、不同学历及地区需分组判断。
+      en: Japanese cohort research finds that, for some earlier male cohorts, entering during a downturn was associated with lower regular employment and earnings years later. Gaps were more persistent for male high school graduates, while men with university degrees showed more catch-up. Assess results separately by gender, education and region.
+    boundary:
+      zh: 较晚样本中，毕业时当地景气对后续就业与收入的边际影响减弱，冰河期后队列的估计效应已不显著。一些冰河期后的队列仍未回到泡沫期水平。研究按推定毕业年构建合成队列，使用调查时居住地，迁移选择、毕业年份误差以及年龄、时期与队列的识别限制均影响解释。
+      en: In the later sample, the estimated effects of local conditions at entry on employment and earnings weakened and were no longer statistically significant for post-ice-age cohorts. Some of those cohorts still remained below bubble-era levels. The study constructs synthetic cohorts from estimated school-leaving years and uses residence at survey. Migration selection, uncertainty in graduation dates and age-period-cohort identification limit interpretation.
+    evidence_refs: [jp-cohort-scars]
+  mobility:
+    title: {zh: "转岗、参保与队列缺口", en: "Job mobility, social insurance and missing cohort data"}
+    interpretation:
+      zh: 中国需要按实际毕业年份连接合同类型、社保参保与缴费连续性、实际工资、跨城或跨行业转岗，并按性别、学历、毕业地区和首职类型分层。应追踪低质量首职能否转为稳定就业，以及何时发生。
+      en: China's cohort evidence needs to link actual graduation years with contract type, social insurance coverage and contribution continuity, real wages, and moves across cities or industries. Stratify by gender, education, region at graduation and first-job type, and measure whether and when low-quality first jobs lead to stable employment.
+    data_gap:
+      status: gray
+      months_after_graduation: [6, 12, 36]
+      detail:
+        zh: 本专题缺少按同一届毕业生匹配的公开 6、12、36 个月纵向记录，尤其缺少可连续比较的 36 个月序列。年龄组失业率、横截面就业比例及国考人数只能反映各自时点或渠道。
+        en: This monitor lacks comparable public records following the same graduating cohorts at 6, 12 and 36 months, especially a consistent series through month 36. Age-band unemployment, cross-sectional employment shares and exam counts describe specific periods or channels.
+    evidence_refs: [cn-age-unemployment, jp-cohort-scars]
+  methodology:
+    - id: jp-exam-2012-break
+      break_period: "2012"
+      title: {zh: "日本国家公务员考试改制", en: "Japan's national civil-service exam reform"}
+      detail:
+        zh: 旧制合计Ⅰ类和Ⅱ类。2012 年起另画综合职的院卒者与大卒程度考类，加上一般职大卒程度考类。两段各用同年 3 月本科毕业总人数作分母，每百人报名人次含往届生及重复报考。
+        en: The old system combines Type I and II applications. From 2012 the separate series combines graduate- and university-level Comprehensive Service with university-level General Service. Both divide by all undergraduate completions in March of the corresponding year. Applications per 100 graduates include earlier graduates and repeat applications.
+      evidence_refs: [jp-civil-service]
+    - id: cn-unemployment-2023-12-break
+      break_period: "2023-12"
+      title: {zh: "中国分年龄失业率改口径", en: "China's change in age-specific unemployment methodology"}
+      detail:
+        zh: 图中旧口径只列 2023 年 1–6 月散点。新口径从 2023 年 12 月开始，次年 1 月公布，按月覆盖不含在校生的 16–24 岁、25–29 岁与 30–59 岁城镇劳动力。两组青年差值按同月百分点计算。
+        en: The chart displays January–June 2023 under the old methodology as separate points. The new series was first published in January 2024 for December 2023 and covers urban labor force participants aged 16–24, 25–29 and 30–59, excluding students. The gaps compare each youth group with ages 30–59 for the same month and are measured in percentage points.
+      evidence_refs: [cn-age-unemployment]
+  exams:
+    - id: jp-national-service
+      title: {zh: "日本国家公务员报考的阶段变化", en: "Shifts in applications for Japan's national civil service"}
+      observation:
+        zh: 旧Ⅰ、Ⅱ类每百名本科毕业生报名人次在 1989–1995 年上升，全国失业高位的 2002 年已从 1995 年高点回落。2015 年后新制部分考类的招录压力转向吸引考生。
+        en: Under Types I and II, applications per 100 university graduates rose from 1989 to 1995. By 2002, when national unemployment was high, applications per 100 graduates had fallen from their 1995 level. After 2015, some exam categories under the new system faced growing difficulty attracting candidates.
+      boundary:
+        zh: 私营就业风险、招录名额、资格变化、备考成本和家庭支持都可能影响报名。日本图为报名人次与本科毕业生之比，中国国考倍率为实考人数与计划招录人数之比，各自独立解读。
+        en: Private-sector job risk, planned hires, eligibility changes, preparation costs and family resources can all affect participation. Japan's series divides applications by undergraduate graduates. China's ratio divides exam attendance by planned hires.
+      evidence_refs: [jp-civil-service]
+    - id: cn-national-service
+      title: {zh: "中国 2026 年度国考", en: "China's 2026 national civil-service exam"}
+      cycle: "2026"
+      exam_date: "2025-11-30"
+      chart_collection: cn_exam_context
+      metrics:
+        - id: qualified
+          series_id: cn_national_exam_qualified
+          label: {zh: "通过用人单位资格审查", en: "Passed eligibility screening"}
+          evidence_refs: [cn-national-exam-qualified]
+        - id: attended
+          series_id: cn_national_exam_attended
+          label: {zh: "实际参加公共科目笔试", en: "Sat the written general-subject exam"}
+          evidence_refs: [cn-national-exam-attended]
+        - id: planned-hires
+          series_id: cn_national_exam_planned_hires
+          label: {zh: "计划招录名额", en: "Planned appointments"}
+          evidence_refs: [cn-national-exam-planned-hires]
+        - id: attended-per-planned-hire
+          label: {zh: "每个计划名额对应实考人数", en: "Exam attendees per planned appointment"}
+          numerator_series_id: cn_national_exam_attended
+          denominator_series_id: cn_national_exam_planned_hires
+          rounding_digits: 1
+          evidence_refs: [cn-national-exam-attended, cn-national-exam-planned-hires]
+      boundary:
+        zh: 实考倍率由公开实考人数除以计划招录名额复算。最终录用和当届高校毕业生的报考率需要独立数据。
+        en: Divide the published attendance count by planned appointments. Final hires and the share of a graduating class that applies require separate data.
+      evidence_refs: [cn-national-exam-qualified, cn-national-exam-attended, cn-national-exam-planned-hires]
 chart_notes:
   01-credit:
     title:
-      zh: 日本企业总信用曾收缩，中国比较窗内仍扩张
-      en: Corporate credit contracted in Japan and grew in China over the comparison windows
+      zh: "中国企业总信用扩张，有别于日本的名义收缩"
+      en: "Aggregate corporate credit expanded in China and contracted in Japan"
     observation:
-      zh: BIS 固定比较窗显示日本非金融企业名义信用下降，中国同期定义下的名义信用上升。两国金额用各自本币，债务占 GDP 比重单列。
-      en: Over the fixed BIS windows, nominal credit to non-financial corporations fell in Japan and rose in China under the same series definition. Nominal credits use separate local currencies, with debt-to-GDP shares shown separately.
+      zh: "BIS 冻结比较窗内，日本非金融企业名义信用于 1997Q4–2002Q4 收缩，中国于 2021Q4–2026Q1 扩张。中国住户及为住户服务的非营利机构信用余额增加，占 GDP 比重下降。"
+      en: "In the frozen BIS comparison windows, nominal credit to non-financial corporations contracted in Japan in 1997Q4–2002Q4 and expanded in China in 2021Q4–2026Q1. Chinese household and household-serving nonprofit credit rose in nominal terms and fell as a share of GDP."
     mechanism:
-      zh: 全国总量与局部抵押品冲击可以共存。名义余额衡量还本后的净存量变化，债务占 GDP 比重也受分母增长影响。
-      en: Aggregate credit growth can coexist with collateral stress in specific sectors. Nominal balances track net changes in outstanding credit. Debt-to-GDP shares also reflect changes in the denominator.
+      zh: "抵押品缩水可能让高敞口借款人优先偿债。部门信用余额也受新增融资、估值和重分类影响，仅凭总量难以区分借款意愿与信贷供给。"
+      en: "Falling collateral values can lead highly exposed borrowers to prioritize debt repayment. New borrowing, valuation and reclassification all affect the outstanding stock, so the aggregate alone cannot distinguish credit demand from supply."
     reconsider_if:
-      zh: 若高抵押敞口群体与低敞口对照组的展期、净偿债和新增授信显示压力持续扩散，再评估全国同步削债风险。
-      en: Reassess the risk of synchronized deleveraging if rollovers, net repayments and new lending show sustained spillovers from high-collateral-exposure borrowers to lower-exposure groups.
+      zh: "若剔除估值和部门迁移后，企业信用持续净收缩并跨行业、跨所有制扩散，同时高敞口银行对健康民企的新增授信相对收紧，应重估全国性信用外溢风险。"
+      en: "Reassess the risk of nationwide spillovers if corporate credit keeps contracting across industries and ownership groups after valuation and reclassification adjustments, while highly exposed banks tighten new credit to healthy private firms relative to other lenders."
     similarity:
-      zh: 房价和抵押品缩水都可能令部分借款人优先修复资产负债表。
-      en: Falling collateral values can lead exposed borrowers in either country to prioritize balance-sheet repair.
+      zh: "两国样本窗内住户信用占 GDP 比重均下降，住房抵押品承压值得跟踪。"
+      en: "Household credit fell as a share of GDP in both windows, making housing collateral stress worth tracking."
     counterevidence:
-      zh: 中国非金融企业名义余额扩张，与日本危机比较窗内的企业总信用收缩方向相反。
-      en: Growth in China’s nominal corporate credit balance contrasts with the aggregate contraction over Japan’s crisis window.
-    evidence_refs: [jp-corporate-credit, cn-corporate-credit]
+      zh: "两国基线窗口长度不同。中国企业信用总量扩张，但总量涵盖国企、民企和可能归入企业部门的部分地方融资平台，局部缩表可以同时发生。"
+      en: "The baseline windows differ in length. China's aggregate corporate credit expanded and covers state-owned and private firms, as well as some local-government financing vehicles where classified as corporations. Borrowers in individual sectors can deleverage over the same period."
+    evidence_refs: [bis-credit, jp-corporate-credit, cn-corporate-credit]
+  02-housing:
+    title:
+      zh: "住房价格调整伴随中国地产投资和土地收入下滑"
+      en: "China’s housing correction coincides with lower property investment and land revenue"
+    observation:
+      zh: "以各自局部峰值为 100，中国 2021Q3 和日本 1991Q1 的 BIS 实际价格指标在第 19 季均低于峰值，中国样本的回撤更大。中国 2026 年 1–10 月地产开发投资和土地出让收入均同比下降。"
+      en: "Rebased to their local peaks in 2021Q3 for China and 1991Q1 for Japan, both BIS real price series were below their peaks 19 quarters later. China's series fell further. Chinese property development investment and land-conveyance revenue both declined year on year in January–October 2026."
+    mechanism:
+      zh: "住房抵押品和开发商回款承压时，拿地及新开发活动可能走弱，地方土地收入也会承压。"
+      en: "Pressure on housing collateral and developers' cash collections can weaken land purchases and new development, putting pressure on local land revenue."
+    reconsider_if:
+      zh: "若重点城市未交付风险项目连续四季减少，新房与二手房同比跌幅同步收窄，并伴随土地收入与开发投资企稳，应下调地产与财政相互拖累的风险判断。"
+      en: "Reassess the risk of housing and fiscal stress reinforcing each other if at-risk unfinished projects fall for four quarters in key cities, year-on-year declines in both new and existing home prices narrow, and land revenue and development investment stabilize."
+    similarity:
+      zh: "两次峰后调整都持续多年，符合抵押品价值长期承压的情形。"
+      en: "Both corrections lasted several years, consistent with prolonged pressure on collateral values."
+    counterevidence:
+      zh: "局部峰值重基准后可比较调整进度。中国峰值段覆盖 70 城二手住宅，日本泡沫期的 BIS 指标采用城市住宅用地价格，跌幅的精确差异受覆盖和历史拼接影响。"
+      en: "Rebasing to local peaks aligns the timing of the corrections. The Chinese series around its peak covers existing homes in 70 cities. For Japan's bubble era, the BIS uses urban residential land prices. Coverage and historical splicing affect the exact difference in declines."
+    evidence_refs: [bis-housing, cn-property-investment, cn-land-revenue]
+  03-prices:
+    title:
+      zh: "中国生产价格回升快于核心通胀"
+      en: "Producer prices have rebounded faster than core inflation in China"
+    observation:
+      zh: "中国隐含 GDP 平减指数于 2026Q2 转为同比正增长，Q3 仍为正。10 月工业生产者出厂价格同比涨幅扩大，核心 CPI 涨幅回落。"
+      en: "China's implied GDP deflator turned positive year on year in 2026Q2 and stayed positive in Q3. In October, factory-gate inflation accelerated while core CPI inflation eased."
+    mechanism:
+      zh: "出厂价格反弹可以先于居民端需求改善。判断名义收入和偿债能力是否改善，还需观察定价改善能否传到核心消费价格、工资和企业现金流。"
+      en: "Factory-gate prices can rebound ahead of household demand. Assessing nominal incomes and debt-service capacity also requires evidence that firmer prices are reaching core consumer prices, wages and corporate cash flow."
+    reconsider_if:
+      zh: "若核心通胀和 GDP 平减指数连续四季同步改善，并伴随工资和现金流改善，应上调名义循环修复判断。若两项持续回落，应重新评估低通胀风险。"
+      en: "Strengthen the nominal recovery assessment if core inflation and the GDP deflator improve together for four consecutive quarters alongside wages and cash flow. Reassess low-inflation risk if both measures weaken persistently."
+    similarity:
+      zh: "日本 1990 年代后期 GDP 平减指数、扣除生鲜食品的 CPI 和国内企业物价曾同时转弱。多种价格指标持续同向才构成更强的类比证据。"
+      en: "Japan's GDP deflator, CPI excluding fresh food and domestic corporate goods prices weakened together in the late 1990s. Sustained weakness across several price measures would make the analogy stronger."
+    counterevidence:
+      zh: "中国最新平减指数为正。中国核心 CPI 扣除食品和能源，日本扣除生鲜食品。两国生产价格的商品覆盖有别，日本 GDP 平减指数在 1995Q1 切换基准。"
+      en: "China's latest GDP deflator reading is positive. China's core CPI excludes food and energy, while Japan's excludes fresh food. The producer indices cover different goods, and Japan's GDP deflator series changes benchmark in 1995Q1."
+    evidence_refs: [cn-gdp-deflator, cn-core-cpi, cn-ppi, jp-gdp-deflator, jp-gdp-deflator-legacy, jp-core-cpi, jp-cgpi]
+  04-households:
+    title:
+      zh: "中国住户消费支出占收入的比重下降"
+      en: "Chinese households spent a smaller share of disposable income"
+    observation:
+      zh: "中国全国人均名义消费支出占人均名义可支配收入的比重在 2026 年前三季度低于 2025 年同期。日本国民账户显示，1997–2002 年住户储蓄率下降。"
+      en: "China's nationwide nominal per capita consumption expenditure was a smaller share of nominal per capita disposable income in January–September 2026 than in the same period of 2025. Japan's national accounts show a falling household saving rate from 1997 to 2002."
+    mechanism:
+      zh: "消费相对收入走弱与预防性储蓄相符。就业风险、住房财富和家庭结构也能影响这一比率，需要结合收入和就业资料辨别。"
+      en: "Weaker consumption relative to income is consistent with precautionary saving. Employment risk, housing wealth and household composition can also move the ratio, so income and labor data help distinguish the channels."
+    reconsider_if:
+      zh: "若同季累计消费倾向持续回升，且实际消费增速与实际可支配收入增速之差连续四季至少为 −0.5 个百分点，居民需求接棒的证据将增强。若回升主要来自补贴，观察退坡后至少两季。"
+      en: "A sustained same-period rise in the spending share, alongside real consumption growth within 0.5 percentage points of real disposable income growth or higher for four straight quarters, would strengthen the case for a household-led recovery. Where subsidies drive the pickup, check persistence for at least two quarters after they taper."
+    similarity:
+      zh: "减弱的收入预期可能压低支出增速，住房与就业压力还可能改变住户储蓄行为。"
+      en: "Weaker income expectations can slow spending growth, and housing and employment stress can change saving behavior."
+    counterevidence:
+      zh: "日本后段储蓄率下降，限制了储蓄率会持续上升的类比。中国同季累计住户调查比率与日本历年国民账户储蓄率口径有别。中国年度调查含自产自用，日本储蓄率分母含养老金调整且序列于 1994 年切换口径。"
+      en: "Japan's later decline in saving limits an analogy based on persistently rising saving rates. China uses same-period cumulative household survey ratios and includes own production for own use in the annual survey. Japan uses calendar-year national accounts with a pension adjustment in the saving-rate denominator and a series break in 1994."
+    evidence_refs: [cn-household-apc, jp-household-saving, jp-household-saving-legacy]
+  05-employment:
+    title:
+      zh: "中国青年失业率较高，日本公务员报考热度经历多次变化"
+      en: "Youth unemployment is higher in China, while civil-service exam demand varied in Japan"
+    observation:
+      zh: "2026 年 10 月，中国非在校青年两组城镇调查失业率均高于 30–59 岁组。日本旧Ⅰ／Ⅱ类每百名本科毕业生报考人次在 1990 年代中期上升，至 2002 年低于 1995 年。"
+      en: "In October 2026, both Chinese youth groups excluding enrolled students had higher urban survey unemployment rates than the 30–59 group. Japan's old Type I/II exams saw more applications per 100 undergraduate graduates in the mid-1990s, with intensity lower in 2002 than in 1995."
+    mechanism:
+      zh: "正式初职机会收窄会提高稳定岗位的吸引力。日本报考人次可能含重复报名，按 2012 年改制分段。中国旧失业序列单列，排除在校学生的新口径始于 2023 年 12 月。"
+      en: "Scarcer formal entry-level jobs can make stable employment more attractive. Japanese counts may include repeat applications and are split at the 2012 exam reform. China's earlier unemployment series is shown separately, and the student-excluded series begins in December 2023."
+    reconsider_if:
+      zh: "若青年失业率差持续缩小，且毕业后 6、12、36 个月的正式合同、社保覆盖、实际工资和转岗结果共同改善，应下调毕业队列伤痕风险。当前图表提供年龄组和报考截面，队列判断仍需跟踪数据。"
+      en: "Reduce the risk assessment for cohort scarring if youth unemployment gaps narrow persistently and matched graduate cohorts show better formal contracts, social insurance coverage, real wages and job transitions at 6, 12 and 36 months. The chart tracks age groups and applications, so the cohort assessment still requires longitudinal data."
+    evidence_refs: [cn-age-unemployment, jp-civil-service, jp-undergraduate-graduates]
+  06-bop:
+    title:
+      zh: "中国经常账户顺差主要来自货物，日本主要来自初次收入"
+      en: "Goods drive China's current-account surplus and primary income drives Japan's"
+    observation:
+      zh: "按初值，中国 2026 年前三季度货物顺差、初次收入逆差，日本 2025 历年货物逆差、初次收入顺差。日本修订历史中，2006 年是初次收入顺差超过货物顺差的典型年份。两项初值的币种和观察期不同，比较的是各国内部构成。"
+      en: "In the preliminary releases, China ran a goods surplus and a primary-income deficit in January–September 2026. Japan ran a goods deficit and a primary-income surplus in calendar 2025. In Japan's revised history, 2006 is a clear example of primary income exceeding the goods surplus. The preliminary figures cover different periods and currencies, so the comparison focuses on each country's composition."
+    mechanism:
+      zh: "经常账户分项有助于区分出口与海外资产收益的贡献。初次收入包含应计再投资收益，判断母公司回报还需实收分红或其他可核验回流。"
+      en: "Current-account components distinguish the contribution of exports from that of returns on overseas assets. Primary income includes accrued reinvested earnings, and assessing parent-company returns also requires evidence of cash dividends received or other verified remittances."
+    reconsider_if:
+      zh: "若中国初次收入逆差持续收窄，同时可比企业样本的海外增量资本回报率、母公司现金回流和国内采购或研发共同改善，应重估出海对国内收益的带动。"
+      en: "Reassess the domestic gains from overseas expansion if China's primary-income deficit keeps narrowing and comparable firms show higher incremental returns overseas, stronger cash remittances to parent companies, and gains in domestic procurement or R&D."
+    evidence_refs: [cn-bop, jp-bop, jp-bop-history, jp-bop-legacy, jp-bop-legacy-split]
