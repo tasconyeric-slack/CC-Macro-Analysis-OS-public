@@ -1,0 +1,1134 @@
+items:
+  - id: jp-corporate-credit
+    type: observation
+    label:
+      zh: 日本非金融企业名义信用
+      en: Japan nominal non-financial corporate credit
+    source_id: BIS
+    period: "1997Q4–2002Q4"
+    chart_id: 01-credit
+    series_id: jp_bis_nfc_credit_nominal
+    calculation: endpoint_percent_change
+    value: -21.34
+    unit: percent
+    vintage: "2026-09-14"
+    definition:
+      zh: 各部门提供的信用存量，采用 BIS 市值与断点调整口径。以日元名义余额期末除以期初再减一。
+      en: Outstanding credit from all sectors on the BIS market-value, break-adjusted basis. Divide the ending nominal yen balance by the starting balance and subtract one.
+  - id: cn-corporate-credit
+    type: observation
+    label:
+      zh: 中国非金融企业名义信用
+      en: China nominal non-financial corporate credit
+    source_id: BIS
+    period: "2021Q4–2026Q1"
+    chart_id: 01-credit
+    series_id: cn_bis_nfc_credit_nominal
+    calculation: endpoint_percent_change
+    value: 44.74
+    unit: percent
+    vintage: "2026-09-14"
+    definition:
+      zh: 采用与日本同类 BIS 定义，在本币内计算期末较期初名义余额变化。
+      en: Use the corresponding BIS definition and compare ending and starting nominal balances in local currency.
+  - id: cn-manufacturing-gdp
+    type: observation
+    label:
+      zh: 中国制造业实际增加值同比
+      en: China real manufacturing value added, year on year
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261020_1965658.html
+    period: "2026Q1–Q3"
+    release_date: "2026-10-20"
+    value: 5.6
+    unit: percent
+    definition:
+      zh: GDP 初步核算表 1 制造业行前三季度累计同比，增速按不变价计算。
+      en: Year-on-year change for the first three quarters, at constant prices, from the manufacturing row in Table 1 of the preliminary GDP release.
+  - id: cn-property-investment
+    type: observation
+    label:
+      zh: 中国房地产开发投资累计同比
+      en: China property development investment, year to date
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965840.html
+    period: "2026-10"
+    release_date: "2026-11-16"
+    chart_id: 02-housing
+    series_id: cn_property_development_investment_ytd_yoy
+    value: -21.6
+    unit: percent
+    definition:
+      zh: 全国房地产开发投资 1–10 月名义累计同比，按国家统计局可比口径。
+      en: National property development investment, nominal January–October year-on-year change on the NBS comparable basis.
+  - id: cn-land-revenue
+    type: observation
+    label:
+      zh: 地方国有土地使用权出让收入累计同比
+      en: Local revenue from land-use-right conveyance, year to date
+    source_id: MOF
+    url: https://gks.mof.gov.cn/tongjishuju/202611/t20261119_4004986.htm
+    period: "2026-10"
+    release_date: "2026-11-20"
+    chart_id: 02-housing
+    series_id: cn_land_conveyance_revenue_ytd_yoy
+    value: -25.8
+    unit: percent
+    definition:
+      zh: 地方政府性基金预算本级收入中的土地使用权出让收入，1–10 月名义累计同比。
+      en: Nominal January–October year-on-year change in land-use-right conveyance revenue within local government-managed fund budgets.
+  - id: cn-household-apc
+    type: observation
+    label:
+      zh: 中国住户平均消费倾向的同季变化
+      en: Same-quarter change in China’s average propensity to consume
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965612.html
+    period: "2025Q3–2026Q3"
+    release_date: "2026-10-19"
+    chart_id: 04-households
+    series_id: cn_household_average_propensity_to_consume
+    calculation: same_quarter_percentage_point_change
+    value: -1.06
+    unit: percentage_points
+    definition:
+      zh: 同季累计人均名义消费支出除以人均名义可支配收入，按原值相减后取两位小数。季度统计不含自产自用的收入和消费。
+      en: Divide cumulative nominal consumption per person by nominal disposable income per person for the same quarter of each year, then subtract the unrounded ratios and round to two decimals. Quarterly figures exclude income and consumption from goods produced for own use.
+  - id: cn-household-real-growth
+    type: observation
+    label:
+      zh: 中国住户实际消费与实际收入增速差
+      en: China real household consumption growth less real income growth
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfb/202610/t20261019_1965612.html
+    period: "2026Q1–Q3"
+    release_date: "2026-10-19"
+    calculation: growth_rate_difference
+    value: -1.7
+    unit: percentage_points
+    definition:
+      zh: 全国人均实际消费同比增速减去人均实际可支配收入同比增速。取同次前三季度住户调查发布。
+      en: Real consumption growth per person minus real disposable-income growth per person, using the same household survey release for the first three quarters.
+  - id: cn-graduates
+    type: observation
+    label:
+      zh: 中国普通高校毕业生预计规模
+      en: Projected size of China’s graduating higher education cohort
+    source_id: CN_MOE
+    period: "2026"
+    release_date: "2026-06-15"
+    chart_id: 05-employment
+    series_id: cn_university_graduates_projected
+    value: 12700000
+    unit: persons
+    definition:
+      zh: 教育部披露的普通高校毕业生预计规模，衡量劳动力入场供给背景。
+      en: Ministry of Education projection for graduates of regular higher education institutions, a measure of the size of the incoming labor-market cohort.
+  - id: bis-credit
+    type: observation
+    label:
+      zh: "BIS 非金融企业及住户信用"
+      en: "BIS non-financial corporate and household credit"
+    source_id: BIS
+    period: "1997Q4–2002Q4 / 2021Q4–2026Q1"
+    chart_id: "01-credit"
+    definition:
+      zh: "各部门提供的信用，市值、断点调整。住户含为住户服务的非营利机构。各国名义本币余额及 GDP 占比分开比较，固定窗版本为 2026-09-14。"
+      en: "Credit from all sectors, at market value and adjusted for breaks. Households include nonprofit institutions serving households. Compare local-currency balances and GDP shares separately. The fixed windows use the 2026-09-14 vintage."
+  - id: bis-housing
+    type: observation
+    label:
+      zh: "BIS 实际住宅价格及峰值基准"
+      en: "BIS real residential property prices and peak rebasing"
+    source_id: BIS
+    url: "https://www.bis.org/pages/statistics/pp-documentation.pdf"
+    period: "1985Q1–2025Q4 / 2005Q2–2026Q2"
+    chart_id: "02-housing"
+    vintage: "2026-11-26"
+    definition:
+      zh: "在日本 1985Q1–1997Q4、中国 2005Q2–2021Q4 各自选峰，指数除以峰值乘以 100。日本历史段采用城市住宅用地价格，中国峰值附近覆盖 70 城二手住宅。"
+      en: "Find each peak within 1985Q1–1997Q4 for Japan and 2005Q2–2021Q4 for China. Divide each index by its peak and multiply by 100. Japan's early series uses urban residential land prices. China's series around the peak covers existing homes in 70 cities."
+  - id: cn-city-house-prices
+    type: observation
+    label:
+      zh: "70 城新房与二手住宅价格"
+      en: "New and resale home prices in 70 Chinese cities"
+    source_id: NBS
+    url: "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261116_1965836.html"
+    period: "2026-10"
+    release_date: "2026-11-16"
+    definition:
+      zh: "国家统计局分城新建商品住宅与二手住宅销售价格指数，按各城市和市场分别观察。"
+      en: "NBS sales-price indices for new commercial and resale homes, reported by city and market."
+  - id: cn-bank-supervision
+    type: observation
+    label:
+      zh: "中国银行业监管指标"
+      en: "Chinese banking supervisory indicators"
+    url: "https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=1279786"
+    period: "2026Q3"
+    release_date: "2026-11-20"
+    definition:
+      zh: "金融监管总局季末监管指标。商业银行资产质量指标为法人口径，仅作行业背景，无法识别同一借款人的跨行授信。"
+      en: "Quarter-end supervisory indicators from the National Financial Regulatory Administration. Commercial-bank asset quality statistics cover legal entities and give sector context. They cannot identify lending to the same borrower across banks."
+  - id: cn-manufacturing-profits
+    type: observation
+    label:
+      zh: "中国规上制造业利润分行业"
+      en: "Profits by industry at above-designated-size Chinese manufacturers"
+    source_id: NBS
+    url: "https://www.stats.gov.cn/sj/zxfb/202611/t20261127_1965949.html"
+    period: "2026-10"
+    release_date: "2026-11-27"
+    definition:
+      zh: "表 1 制造业利润总额和表 3 分行业利润，按可比口径计算名义累计同比。"
+      en: "Tables 1 and 3 report manufacturing and industry profits, on a comparable nominal year-to-date year-on-year basis."
+  - id: cn-annual-2025
+    type: observation
+    label:
+      zh: "中国国民经济和社会发展统计公报"
+      en: "China statistical communiqué on economic and social development"
+    source_id: NBS
+    url: "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html"
+    period: "2025"
+    release_date: "2026-02-28"
+    definition:
+      zh: "年度人口、年龄结构、出生及死亡、城镇常住人口等全国数据。"
+      en: "Annual national population, age structure, births, deaths and urban resident counts."
+  - id: cn-debt-swap
+    type: public_document
+    label:
+      zh: "政府债务管理报告与地方化债"
+      en: "Government debt management and local debt resolution"
+    source_id: MOF
+    url: "https://zwgls.mof.gov.cn/gzdt/202511/t20251102_3975538.htm"
+    period: "2024–2025"
+    definition:
+      zh: "国务院政府债务管理报告中的置换安排及风险化解背景。置换规模与地方实际清欠支付分别核实。"
+      en: "State Council report on government debt management, including swaps and risk resolution. Verify swap amounts and actual local arrears payments separately."
+  - id: cn-monetary-policy-q3
+    type: public_document
+    label:
+      zh: "中国货币政策执行报告"
+      en: "China monetary policy report"
+    url: "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026111116292271519/index.html"
+    period: "2026Q3"
+    definition:
+      zh: "人民银行关于货币政策工具、利率与传导的季度报告。"
+      en: "Quarterly report from the People’s Bank of China on policy tools, rates and transmission."
+  - id: pboc-bankers-survey
+    type: public_document
+    label:
+      zh: "人民银行银行家问卷及审批指数说明"
+      en: "PBOC bankers’ survey and approval index"
+    url: "https://www.pbc.gov.cn/diaochatongjisi/116219/116227/2026012320124966002/index.html"
+    period: "2025Q4"
+    release_date: "2026-01-23"
+    definition:
+      zh: "官方调查和附录指标说明提供信贷需求及审批背景，无法匹配借款人与银行。"
+      en: "The official survey and its appendix provide context on credit demand and approvals, without matching borrowers to lenders."
+  - id: boj-bubble
+    type: public_document
+    label:
+      zh: "日本银行金融研究所泡沫与政策研究"
+      en: "Bank of Japan IMES study of the asset bubble and policy"
+    url: "https://www.imes.boj.or.jp/research/papers/english/me19-s1-14.pdf"
+    period: "1980s–1990s"
+    definition:
+      zh: "日本银行研究人员讨论资产价格、信用扩张与宏观政策。"
+      en: "Bank of Japan researchers examine asset prices, credit expansion and macroeconomic policy."
+  - id: boj-credit-crisis
+    type: public_document
+    label:
+      zh: "日本银行关于金融危机和损失确认的回顾"
+      en: "Bank of Japan review of the financial crisis and loss recognition"
+    url: "https://www2.boj.or.jp/archive/en/announcements/press/koen_2000/ko0009b.htm"
+    period: "1990s"
+    definition:
+      zh: "日本银行对银行资产、信贷紧缩及政策时序的公开回顾。"
+      en: "Public Bank of Japan account of bank assets, the credit squeeze and policy timing."
+  - id: jp-population-history
+    type: observation
+    label:
+      zh: "日本总务省人口结构历史表"
+      en: "Japan Statistics Bureau historical population structure"
+    url: "https://www.stat.go.jp/data/nenkan/70nenkan/zenbun/jp70/book/pageindices/index93.html"
+    period: "1990s–2010s"
+    definition:
+      zh: "日本统计年鉴按年龄及历年观察人口结构和劳动年龄人口。"
+      en: "Japan Statistical Yearbook historical age structure and working-age population."
+  - id: cn-age-unemployment
+    type: observation
+    label:
+      zh: "中国分年龄城镇调查失业率"
+      en: "Urban surveyed unemployment in China by age"
+    source_id: NBS
+    url: "https://www.stats.gov.cn/sj/zxfb/202401/t20240117_1946641.html"
+    period: "2023-12–2026-10"
+    chart_id: "05-employment"
+    series_id: "cn_urban_unemployment_16_24"
+    vintage: "2026-12-01"
+    definition:
+      zh: "分龄新口径排除在校生，16–24 岁与 25–29 岁分别和 30–59 岁按同月差值比较。旧口径散点单列。"
+      en: "The new age bands exclude enrolled students. Ages 16–24 and 25–29 are each compared with ages 30–59 for the same month. Old-definition observations are shown separately."
+  - id: jp-civil-service
+    type: observation
+    label:
+      zh: "日本国家公务员报考人次与本科毕业生"
+      en: "Japan national civil-service applications and undergraduate graduates"
+    source_id: JINJI
+    period: "1985–2025"
+    chart_id: "05-employment"
+    definition:
+      zh: "人事院旧Ⅰ／Ⅱ类或新制综合职（院卒、大卒）及大卒一般职报名人次，除以文部科学省同年本科毕业生数并乘以 100。2012 年分段，报名包含往届及重复报考。"
+      en: "Divide National Personnel Authority applications in old Types I and II or new Comprehensive (graduate and university) and university-level General Service by MEXT undergraduate graduates that year and multiply by 100. Split at 2012. Applications may include earlier graduates and repeat entries."
+  - id: jp-undergraduate-graduates
+    type: observation
+    label:
+      zh: "日本本科毕业生分母"
+      en: "Japan undergraduate graduate denominator"
+    source_id: MEXT
+    period: "1985–2025"
+    chart_id: "05-employment"
+    series_id: "jp_university_undergraduate_graduates"
+    definition:
+      zh: "学校基本调查总结表 13 的大学本科毕业总数。"
+      en: "School Basic Survey summary table 13, total university undergraduate graduates."
+  - id: cn-national-exam-qualified
+    type: observation
+    label:
+      zh: "中国国考通过资格审查人数"
+      en: "China national exam eligibility screenings passed"
+    source_id: CN_NCSA
+    url: "https://www.sdxc.gov.cn/sy/jrywsy/202512/t20251201_17120088.htm"
+    period: "2026"
+    chart_id: "05-employment"
+    series_id: "cn_national_exam_qualified"
+    release_date: "2025-12-01"
+    definition:
+      zh: "2026 招录年度，用人单位资格审查通过人数。"
+      en: "People who passed the hiring agencies’ eligibility screening for the 2026 recruitment cycle."
+  - id: cn-national-exam-attended
+    type: observation
+    label:
+      zh: "中国国考实际笔试人数"
+      en: "China national written exam attendees"
+    source_id: CN_NCSA
+    url: "https://www.xunwu.gov.cn/xwxxxgk/xwrs721e/202511/ef85c289d7994744aef07dc95096c7bd.shtml"
+    period: "2026"
+    chart_id: "05-employment"
+    series_id: "cn_national_exam_attended"
+    release_date: "2025-11-30"
+    definition:
+      zh: "2026 招录年度实际参加公共科目笔试人数。笔试于 2025-11-30 举行。"
+      en: "People who sat the general-subject written exam for the 2026 recruitment cycle. The exam took place on 2025-11-30."
+  - id: cn-national-exam-planned-hires
+    type: observation
+    label:
+      zh: "中国国考计划招录名额"
+      en: "China national exam planned appointments"
+    source_id: CN_NCSA
+    url: "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202510/t20251015_4224547.html"
+    period: "2026"
+    chart_id: "05-employment"
+    series_id: "cn_national_exam_planned_hires"
+    release_date: "2025-10-15"
+    definition:
+      zh: "2026 招录年度计划招录人数，可作为实考倍率分母。"
+      en: "Planned appointments for the 2026 recruitment cycle, the denominator of the attendance-to-places ratio."
+  - id: jp-cohort-scars
+    type: research
+    label:
+      zh: "近藤绚子的日本毕业队列研究"
+      en: "Ayako Kondo’s study of Japanese graduation cohorts"
+    url: "https://www.rieti.go.jp/en/publications/summary/23060008.html"
+    period: "1984–2013"
+    publication: "link_only"
+    definition:
+      zh: "研究按推定毕业年构建队列，分组检验毕业时景气与后来正规就业、收入的关联。"
+      en: "The study forms cohorts by estimated graduation year and examines how local conditions at entry relate to later regular employment and earnings."
+  - id: cn-bop
+    type: observation
+    label:
+      zh: "中国国际收支前三季度初值"
+      en: "China preliminary balance of payments for the first three quarters"
+    source_id: SAFE
+    url: "https://www.safe.gov.cn/safe/2026/1113/28095.html"
+    period: "2026Q3"
+    chart_id: "06-bop"
+    release_date: "2026-11-13"
+    definition:
+      zh: "外汇局 BPM6 初步表前三季累计口径，图中金额换算为人民币万亿元。季度单期另外保留。"
+      en: "SAFE preliminary BPM6 table, first-three-quarter cumulative basis. The chart uses trillions of yuan. The standalone third quarter is kept separately."
+  - id: jp-bop
+    type: observation
+    label:
+      zh: "日本历年国际收支初值"
+      en: "Japan preliminary calendar-year balance of payments"
+    source_id: JP_MOF_PRELIM
+    period: "2025"
+    chart_id: "06-bop"
+    release_date: "2026-02-09"
+    definition:
+      zh: "日本财务省 2025 历年初值，图中金额为万亿日元，后续修订在年度序列中单列。"
+      en: "Japan Ministry of Finance preliminary calendar-year 2025 release, shown in trillions of yen. The annual series publishes the later revision separately."
+  - id: jp-bop-legacy
+    type: public_document
+    label:
+      zh: "日本历史国际收支口径"
+      en: "Japan historical balance-of-payments basis"
+    source_id: JP_MOF_BPM5
+    period: "1985–1995"
+    chart_id: "06-bop"
+    definition:
+      zh: "1985–1987 年仅提供货物与服务合计。1988–1995 年分项使用日本财务省历史表 63。"
+      en: "Goods and services are combined in 1985–1987. Their 1988–1995 split is from Japan Ministry of Finance historical table 63."
+  - id: jp-bop-legacy-split
+    type: public_document
+    label:
+      zh: "日本历史货物与服务分项"
+      en: "Japan historical goods and services split"
+    source_id: JP_MOF_BPM5_T63
+    period: "1988–1995"
+    chart_id: "06-bop"
+    definition:
+      zh: "财务省财政史表 63 的货物、服务分项，与历史总表可能有舍入残差。"
+      en: "Goods and services from Ministry of Finance historical table 63. Rounding can leave a residual against the historical summary."
+  - id: nikkei-returns
+    type: public_document
+    label:
+      zh: "日经 225 年末价格与含息指数"
+      en: "Nikkei 225 year-end price and total return indices"
+    source_id: NIKKEI
+    period: "1989–2024"
+    publication: "link_only"
+    definition:
+      zh: "在日经提供的日元年末价格与含息指数内比较起点差异。含息指数含股息再投资。指数原表见授权方。"
+      en: "Compare entry dates using Nikkei’s yen-denominated year-end price and total return levels. Total returns include reinvested dividends. See the index provider for the source tables."
+  - id: msci-dividend-returns
+    type: public_document
+    label:
+      zh: "MSCI 日本高股息及母指数"
+      en: "MSCI Japan High Dividend Yield and parent index"
+    source_id: MSCI
+    period: "2013–2024"
+    publication: "link_only"
+    definition:
+      zh: "用 MSCI 官方事实表美元净收益，在两组完整历年内分别复利并比较累计收益。原值参见指数提供方。"
+      en: "Compound official MSCI USD net returns over the two complete calendar-year windows and compare cumulative performance. The index provider supplies the source figures."
+  - id: koo-pursued-economy
+    type: external_viewpoint
+    label:
+      zh: "辜朝明《被追赶的经济体》公开节选"
+      en: "Richard Koo, Pursued Economy excerpt"
+    url: "https://catalogimages.wiley.com/images/db/pdf/9781119984276.excerpt.pdf#page=4"
+    period: "2022"
+    publication: "link_only"
+    definition:
+      zh: "公开首章节选讨论泡沫后的私人部门偿债行为，以及成本优势改变后海外投资如何影响国内需求。"
+      en: "The publisher's first-chapter excerpt addresses private debt repayment after a bubble and how overseas investment can affect domestic demand as cost advantages shift."
+  - id: rogoff-yang-property
+    type: external_viewpoint
+    label:
+      zh: "Rogoff 与 Yang 的中日房地产比较"
+      en: "Rogoff and Yang on real estate in China and Japan"
+    url: "https://www.brookings.edu/wp-content/uploads/2026/03/4_Rogoff-Yang_unembargoed.pdf"
+    period: "2026-03"
+    publication: "link_only"
+    definition:
+      zh: "作者的会议稿比较供给过剩、人口与住房财富如何放大两国的地产调整。"
+      en: "The authors' conference draft compares how overbuilding, demographics and housing wealth amplify property adjustments in the two countries."
+  - id: posen-self-insurance
+    type: external_viewpoint
+    label:
+      zh: "PIIE：Adam Posen 的自我保险框架"
+      en: "PIIE: Adam Posen on self-insurance"
+    url: "https://www.piie.com/sites/default/files/2023-09/2023-09-07posen-ppt.pdf"
+    period: "2023-09"
+    publication: "link_only"
+    definition:
+      zh: "作者公开演示提出家庭和中小企业在不确定性下提高流动性偏好、减少投资及耐用品支出。"
+      en: "The author's public slides argue that uncertainty can increase household and small-business demand for liquidity while depressing investment and durable purchases."
+  - id: goldman-japanification
+    type: external_viewpoint
+    label:
+      zh: "高盛研究的日本化比较"
+      en: "Goldman Sachs Research on Japanification"
+    url: "https://www.goldmansachs.com/insights/articles/is-chinas-economy-facing-japanification"
+    period: "2023-10"
+    publication: "link_only"
+    definition:
+      zh: "高盛公开解读比较两国债务、地产、人口与政策空间，指出结果依赖政策和结构条件。"
+      en: "Goldman Sachs' public note compares debt, property, demographics and policy room, and frames the outcome as conditional on policy and structure."
+  - id: imf-article-iv
+    type: external_viewpoint
+    label:
+      zh: "IMF 中国第四条磋商"
+      en: "IMF Article IV consultation on China"
+    url: "https://www.imf.org/en/publications/cr/issues/2026/02/17/peoples-republic-of-china-2025-article-iv-consultation-press-release-staff-report-and-574028"
+    period: "2026-02"
+    publication: "link_only"
+    definition:
+      zh: "工作人员报告讨论地产调整、地方债、内需不足，以及由出口向消费再平衡。"
+      en: "The staff report discusses property adjustment, local debt, weak domestic demand and rebalancing from exports toward consumption."
+  - id: noguchi-heisei
+    type: external_viewpoint
+    label:
+      zh: "野口悠纪雄的平成经济分析"
+      en: "Yukio Noguchi's analysis of the Heisei economy"
+    url: "https://www.gentosha.co.jp/book/detail/9784344034259/"
+    period: "2019"
+    publication: "link_only"
+    definition:
+      zh: "出版社原书介绍与目录，供查阅野口对技术转型和日本企业组织的讨论。"
+      en: "Publisher description and contents for Noguchi's account of technological change and Japanese corporate organization."
+  - id: kaneko-loss-recognition
+    type: external_viewpoint
+    label:
+      zh: "金子胜与神野直彦的制度改革讨论"
+      en: "Masaru Kaneko and Naohiko Jinno on institutional reform"
+    url: "https://www.nhk-book.co.jp/detail/000000883812012.html"
+    period: "2012"
+    publication: "link_only"
+    definition:
+      zh: "原书出版社导读记录金子关于严格査定坏账、金融机构重组与政策责任的论点。"
+      en: "The original publisher's description documents Kaneko's case for rigorous bad-loan assessment, financial restructuring and accountability."
+  - id: tsuru-low-temperature
+    type: external_viewpoint
+    label:
+      zh: "鹤光太郎、前田佐惠子与村田启子的低温经济研究"
+      en: "Kotaro Tsuru, Saeko Maeda and Keiko Murata on Japan’s low-growth economy"
+    url: "https://bookplus.nikkei.com/atcl/catalog/2019/9784532134976/"
+    period: "2019"
+    publication: "link_only"
+    definition:
+      zh: "出版社目录列出部门余额、劳动市场、企业行为、家庭储蓄和政策的多渠道解释。"
+      en: "The publisher's contents outline explanations spanning sector balances, labor markets, firm behavior, household saving and policy."
+  - id: jp-household-size
+    type: case_reference
+    label:
+      zh: "日本家庭规模历史表"
+      en: "Japan historical household size"
+    url: "https://www.stat.go.jp/data/nenkan/72nenkan/zenbun/jp72/book/pageindices/index100.html"
+    period: "1990–2020"
+    publication: "link_only"
+    definition:
+      zh: "总务省统计局表 2-13，家庭总量与单人户。"
+      en: "Statistics Bureau table 2-13 on household totals and one-person households."
+  - id: uniqlo-history
+    type: case_reference
+    label:
+      zh: "迅销与优衣库发展沿革"
+      en: "Fast Retailing and Uniqlo history"
+    url: "https://www.fastretailing.com/eng/about/history/2003.html"
+    period: "1963–2003"
+    publication: "link_only"
+    definition:
+      zh: "迅销公开公司历史，供回溯商品开发和门店模式。"
+      en: "Fast Retailing's official history for examining product development and store formats."
+  - id: nitori-history
+    type: case_reference
+    label:
+      zh: "宜得利发展沿革"
+      en: "Nitori corporate history"
+    url: "https://www.nitorihd.co.jp/about_us/history.html"
+    period: "1967–"
+    publication: "link_only"
+    definition:
+      zh: "宜得利公开公司历史，包含进口采购、供应链及物流发展。"
+      en: "Nitori's official corporate history, including imports, sourcing and logistics."
+  - id: donki-business-model
+    type: case_reference
+    label:
+      zh: "堂吉诃德零售模式"
+      en: "Don Quijote retail model"
+    url: "https://ppih.co.jp/en/corp/social/"
+    period: "—"
+    publication: "link_only"
+    definition:
+      zh: "控股公司公开的门店经营资料，作为折扣零售案例阅读。"
+      en: "Public parent-company material on store operations, used as a discount retail case."
+  - id: daiei-restructuring
+    type: case_reference
+    label:
+      zh: "大荣企业沿革与重整"
+      en: "Daiei corporate history and restructuring"
+    url: "https://www.daiei.co.jp/corporate/history/"
+    period: "2004"
+    publication: "link_only"
+    definition:
+      zh: "公司沿革记载接受产业再生支持。"
+      en: "Company history records industrial revitalization support."
+  - id: daiichi-sankyo-collaboration
+    type: case_reference
+    label:
+      zh: "第一三共跨境授权披露"
+      en: "Daiichi Sankyo cross-border licensing disclosure"
+    url: "https://www.daiichisankyo.com/files/investors/library/quarterly_result/2023/FY2023_Consolidated_FS_and_Independent_Auditors_Report.pdf#page=78"
+    period: "FY2023"
+    publication: "link_only"
+    definition:
+      zh: "原始合并报表中的共同开发及商业化协议附注。"
+      en: "Original consolidated financial statement notes on the joint development and commercialization agreement."
+  - id: jr-central-transport
+    type: case_reference
+    label:
+      zh: "JR 东海综合报告"
+      en: "JR Central integrated report"
+    url: "https://global.jr-central.co.jp/en/company/ir/annualreport/_pdf/annualreport2024.pdf#page=23"
+    period: "FY2024"
+    publication: "link_only"
+    definition:
+      zh: "公司综合报告的客流和经营资料。"
+      en: "Company integrated report on traffic and operations."
+  - id: jp-care-payor
+    type: case_reference
+    label:
+      zh: "日本介护服务经营调查"
+      en: "Japan long-term care provider economics survey"
+    url: "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/jittai23/dl/r05_gaiyo.pdf"
+    period: "FY2022"
+    publication: "link_only"
+    definition:
+      zh: "厚生劳动省按介护服务类型公布的经营收支调查。"
+      en: "Health ministry survey of provider income and costs by long-term care service."
+  - id: shin-etsu-materials
+    type: case_reference
+    label:
+      zh: "信越化学产品资料"
+      en: "Shin-Etsu Chemical product information"
+    url: "https://www.shinetsu.co.jp/en/products-2/"
+    period: "—"
+    publication: "link_only"
+    definition:
+      zh: "公司产品目录，供区分半导体材料和其他业务。"
+      en: "Corporate product catalog distinguishing semiconductor materials from other operations."
+  - id: tokyo-electron-rd
+    type: case_reference
+    label:
+      zh: "东京电子研发披露"
+      en: "Tokyo Electron R&D disclosure"
+    url: "https://www.tel.com/sustainability/competitiveness/research-development/"
+    period: "—"
+    publication: "link_only"
+    definition:
+      zh: "公司公开的半导体工艺设备和合作研发资料。"
+      en: "Corporate disclosure on semiconductor process equipment and collaborative research."
+  - id: sharp-fy2012
+    type: case_reference
+    label:
+      zh: "夏普历史财务披露"
+      en: "Sharp historical financial results"
+    url: "https://global.sharp/corporate/ir/event/press/1303_44_01.html"
+    period: "FY2012"
+    publication: "link_only"
+    definition:
+      zh: "夏普截至 2013 年 3 月财年的业绩披露，供检验液晶周期与减值。"
+      en: "Sharp results for the fiscal year ended March 2013, used to examine the LCD cycle and impairments."
+  - id: kikkoman-overseas
+    type: case_reference
+    label:
+      zh: "龟甲万海外业务沿革"
+      en: "Kikkoman overseas expansion history"
+    url: "https://www.kikkoman.com/en/corporate/history/outline/"
+    period: "1957–"
+    publication: "link_only"
+    definition:
+      zh: "公司历史中的海外销售渠道和本地生产。"
+      en: "Company history on overseas sales channels and local production."
+  - id: yaohan-reorganization
+    type: case_reference
+    label:
+      zh: "八佰伴企业重整案例"
+      en: "Yaohan corporate reorganization case"
+    url: "https://www.rieti.go.jp/en/events/03010801/pdf/Xu.pdf"
+    period: "1997"
+    publication: "link_only"
+    definition:
+      zh: "RIETI 刊载的原始案例研究，含八佰伴重整记录。"
+      en: "Original case research hosted by RIETI, including Yaohan's reorganization filing."
+  - id: tse-capital-cost
+    type: case_reference
+    label:
+      zh: "东证资本成本与股价行动"
+      en: "Tokyo Stock Exchange action on cost of capital and share price"
+    url: "https://www.jpx.co.jp/english/news/1020/e20230414-01.html"
+    period: "2023-04"
+    publication: "link_only"
+    definition:
+      zh: "东证官方说明，覆盖 Prime 与 Standard 市场的治理披露请求。"
+      en: "Tokyo Stock Exchange's explanation of the disclosure request for Prime and Standard markets."
+  - id: jp-financial-failures
+    type: case_reference
+    label:
+      zh: "日本银行及寿险失败案例"
+      en: "Japan bank and life-insurer failure cases"
+    url: "https://www.fsa.go.jp/news/18/20070330-5/02.pdf"
+    period: "1990s–2000s"
+    publication: "link_only"
+    definition:
+      zh: "日本金融厅公开的银行与寿险破产案例研究。"
+      en: "Japan Financial Services Agency's published case studies of bank and life insurer failures."
+  - id: basel-irrbb
+    type: case_reference
+    label:
+      zh: "巴塞尔银行账簿利率风险"
+      en: "Basel interest rate risk in the banking book"
+    url: "https://www.bis.org/committees/bcbs/basel-framework/standard/srp/31/inforce/2026-01-01/published/2024-07-16"
+    period: "2026-01"
+    publication: "link_only"
+    definition:
+      zh: "巴塞尔监管框架 SRP31 中的经济价值和收益衡量。"
+      en: "Measures of economic value and earnings under the Basel Framework's SRP31."
+
+  - id: cn-gdp-deflator
+    type: observation
+    label:
+      zh: "中国隐含 GDP 平减指数"
+      en: "China implied GDP deflator"
+    source_id: NBS
+    url: https://data.stats.gov.cn/
+    period: "2020Q1–2026Q3"
+    chart_id: 03-prices
+    series_id: cn_gdp_deflator_yoy
+    definition:
+      zh: "Track 01 以单季现价 GDP 同比增长因子除以同季不变价 GDP 同比增长因子，再减一。2026Q3 名义输入为 2026-11-08 抓取的修订值，修订发布日未知。"
+      en: "Track 01 divides the year-on-year growth factor of quarterly GDP at current prices by the corresponding real GDP growth factor and subtracts one. The nominal 2026Q3 input uses a revision retrieved on 2026-11-08. The revision date is unknown."
+  - id: cn-core-cpi
+    type: observation
+    label:
+      zh: "中国核心 CPI"
+      en: "China core CPI"
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfb/202611/t20261109_1965795.html
+    period: "2021-01–2026-10"
+    chart_id: 03-prices
+    series_id: cn_core_cpi_yoy
+    definition:
+      zh: "全国居民消费价格扣除食品和能源后的月度同比。2026 年 10 月观测于 11 月 9 日发布。"
+      en: "Monthly year-on-year change in nationwide consumer prices excluding food and energy. The October 2026 observation was released on 9 November."
+  - id: cn-ppi
+    type: observation
+    label:
+      zh: "中国工业生产者出厂价格"
+      en: "China industrial producer factory-gate prices"
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfb/202611/t20261109_1965794.html
+    period: "2019-01–2026-10"
+    chart_id: 03-prices
+    series_id: cn_ppi_yoy
+    definition:
+      zh: "全国工业生产者出厂价格的月度同比。2026 年 10 月观测于 11 月 9 日发布。"
+      en: "Monthly year-on-year change in national industrial producer factory-gate prices. The October 2026 observation was released on 9 November."
+  - id: jp-gdp-deflator
+    type: observation
+    label:
+      zh: "日本 GDP 平减指数（2020 年基准）"
+      en: "Japan GDP deflator (2020 benchmark)"
+    source_id: ESRI_GDP_2020
+    period: "1995Q1–2025Q4"
+    chart_id: 03-prices
+    series_id: jp_gdp_deflator_yoy
+    definition:
+      zh: "内阁府支出法 GDP 季度原序列平减指数同比。快照版本为 2026-02-16，与旧基准分段展示。"
+      en: "Year-on-year change in the Cabinet Office's original quarterly expenditure-side GDP deflator. The 2026-02-16 vintage is plotted separately from the older benchmark."
+  - id: jp-gdp-deflator-legacy
+    type: observation
+    label:
+      zh: "日本 GDP 平减指数（2000 年基准）"
+      en: "Japan GDP deflator (2000 benchmark)"
+    source_id: ESRI_GDP_2000
+    period: "1985Q1–1994Q4"
+    chart_id: 03-prices
+    series_id: jp_gdp_deflator_yoy
+    definition:
+      zh: "内阁府 2007 年度国民经济核算的支出法 GDP 季度链式平减指数同比，2026-12-01 收录。"
+      en: "Year-on-year quarterly change in the chain deflator for expenditure-side GDP from the Cabinet Office's 2007 annual national accounts, captured on 2026-12-01."
+  - id: jp-core-cpi
+    type: observation
+    label:
+      zh: "日本 CPI（扣除生鲜食品）"
+      en: "Japan CPI excluding fresh food"
+    source_id: JP_CPI
+    period: "1985-01–2025-12"
+    chart_id: 03-prices
+    series_id: jp_core_cpi_yoy
+    definition:
+      zh: "日本总务省统计局全国 CPI，扣除生鲜食品。基于 2025 年基准衔接指数复算月度同比，版本为 2026-11-20。"
+      en: "Statistics Bureau of Japan nationwide CPI excluding fresh food. Monthly year-on-year changes are calculated from the linked 2025 reference-base index in the 2026-11-20 vintage."
+  - id: jp-cgpi
+    type: observation
+    label:
+      zh: "日本国内企业物价指数"
+      en: "Japan domestic Corporate Goods Price Index"
+    source_id: BOJ_CGPI
+    period: "1985-01–2025-12"
+    chart_id: 03-prices
+    series_id: jp_cgpi_yoy
+    definition:
+      zh: "日本银行国内企业物价指数，覆盖国内企业货物全品目。基于 2020 年基准衔接指数复算月度同比，版本为 2026-11-12。"
+      en: "Bank of Japan domestic Corporate Goods Price Index, all commodities. Monthly year-on-year changes are calculated from the linked 2020 reference-base index in the 2026-11-12 vintage."
+  - id: jp-household-saving
+    type: observation
+    label:
+      zh: "日本住户国民账户储蓄率（2008 SNA）"
+      en: "Japan national-accounts household saving rate (2008 SNA)"
+    source_id: ESRI_HH_2008SNA
+    period: "1994–2025"
+    chart_id: 04-households
+    series_id: jp_household_saving_ratio
+    definition:
+      zh: "日本内阁府 2020 年基准历年住户账户。净储蓄除以净可支配收入与养老金调整之和，版本为 2026-04-08。"
+      en: "Japan Cabinet Office calendar-year household accounts on the 2020 benchmark. Net saving is divided by net disposable income plus the pension adjustment. The vintage is 2026-04-08."
+  - id: jp-household-saving-legacy
+    type: observation
+    label:
+      zh: "日本住户国民账户储蓄率（1993 SNA）"
+      en: "Japan national-accounts household saving rate (1993 SNA)"
+    source_id: ESRI_HH_1993SNA
+    period: "1985–1993"
+    chart_id: 04-households
+    series_id: jp_household_saving_ratio
+    definition:
+      zh: "日本内阁府 2007 年度核算的历年住户可支配收入使用账户。2026-12-01 收录，与 1994 年起的 2008 SNA 序列分段。"
+      en: "Calendar-year household use-of-disposable-income accounts from the Cabinet Office's 2007 annual national accounts, captured on 2026-12-01 and plotted separately from the 2008 SNA series beginning in 1994."
+  - id: jp-bop-history
+    type: observation
+    label:
+      zh: "日本国际收支历史修订序列（BPM6）"
+      en: "Japan historical balance of payments, revised (BPM6)"
+    source_id: JP_MOF_BPM6
+    period: "1996–2025"
+    chart_id: 06-bop
+    definition:
+      zh: "日本财务省表 6s-1-1，历年、未季调、日元计值。使用 2026-11-10 修订版本，含按 BPM6 重述的年份，2025 年初值另列。"
+      en: "Japan Ministry of Finance table 6s-1-1, calendar-year data in yen, unadjusted for seasonality. The 2026-11-10 vintage includes years restated on a BPM6 basis. The preliminary 2025 release is shown separately."
+  - id: pboc-bankers-demand
+    type: observation
+    label:
+      zh: 人民银行银行家问卷总体贷款需求指数
+      en: PBOC bankers’ survey overall loan demand index
+    url: https://www.pbc.gov.cn/diaochatongjisi/116219/116227/2026012320124966002/2026012320122541796.pdf#page=3
+    period: "2025Q4"
+    release_date: "2026-01-23"
+    value: 55.5
+    unit: percent
+    publication: attributed_observations
+    definition:
+      zh: 全国银行家问卷附表的扩散指数，反映受访银行家对本行贷款需求的判断。
+      en: National survey diffusion index from the report appendix, based on bankers’ assessment of loan demand at their own banks.
+  - id: pboc-bankers-approval
+    type: observation
+    label:
+      zh: 人民银行银行家问卷银行贷款审批指数
+      en: PBOC bankers’ survey bank loan approval index
+    url: https://www.pbc.gov.cn/diaochatongjisi/116219/116227/2026012320124966002/2026012320122541796.pdf#page=3
+    period: "2025Q4"
+    release_date: "2026-01-23"
+    value: 53.1
+    unit: percent
+    publication: attributed_observations
+    original_sha256: "9724a7b608810bfd2dc3f41f1ae8ea7811a48f33c7eed0e6b6e5cc240475b7af"
+    definition:
+      zh: 全国银行家问卷附表的扩散指数，按审批条件放松、不变和收紧的回答编制。它不能计算任何一类银行的实际批贷率。
+      en: National survey diffusion index from the report appendix, based on whether bankers report easing, unchanged or tighter approval conditions. It cannot be used to calculate actual approval rates for a group of banks.
+  - id: cn-credit-report-access
+    type: public_document
+    label:
+      zh: 中国人民银行征信中心企业信用报告查询说明
+      en: PBOC Credit Reference Center guidance on business credit reports
+    url: https://www.pbccrc.org.cn/zxfw/qy/jd/20250319/d6ea186122ae42b198dfd65eedb57a40.html
+    period: "2025"
+    publication: link_only
+    definition:
+      zh: 说明企业信用报告的报送、查询与授权。该公开说明未提供可下载的企业跨行批贷面板。
+      en: Explains reporting, access and authorization for business credit reports. The public guidance provides no downloadable panel of firm loan approvals across lenders.
+  - id: cn-housing-delivery-disclosure
+    type: observation
+    label:
+      zh: 全国已售难交付住房累计交付
+      en: Cumulative deliveries of presold homes previously facing delivery difficulties
+    url: https://www.mohurd.gov.cn/xinwen/jsyw/art/2025/art_09d559f5409e45aeaa9e874af395d2d5.html
+    period: "2025-10-11"
+    release_date: "2025-10-11"
+    exclusive_lower_bound: 7500000
+    unit: homes
+    publication: attributed_observations
+    definition:
+      zh: 住建部在国新办发布会上披露，全国累计交付超过 750 万套已售难交付住房。该读数是交付流量累计值，情景 A 还需要重点城市同口径的期末未交付存量。
+      en: At the SCIO press conference the housing ministry reported cumulative nationwide deliveries of more than 7.5 million presold homes that had faced delivery difficulties. Scenario A also requires comparable period-end counts of undelivered units in core cities.
+  - id: cn-moe-graduate-followup
+    type: public_document
+    label:
+      zh: 教育部高校毕业生就业状况跟踪调查
+      en: Ministry of Education graduate employment follow-up survey
+    url: https://www.moe.gov.cn/srcsite/A15/s3265/202009/t20200927_491672.html
+    period: "2020"
+    publication: link_only
+    definition:
+      zh: 教育部发布开展就业状况跟踪调查的原始通知。公告说明调查与报告安排，未发布本科毕业生可比月份的纵向明细。
+      en: Ministry notice establishing graduate employment follow-up, describing the survey and reporting arrangements. The notice does not release matched undergraduate outcomes by month since graduation.
+  - id: cn-graduate-campus-disclosure
+    type: public_document
+    label:
+      zh: 西安交通大学毕业生就业质量报告
+      en: Xi’an Jiaotong University graduate employment quality report
+    url: https://xxgk.xjtu.edu.cn/info/1059/9535.htm
+    period: "2025"
+    publication: link_only
+    definition:
+      zh: 单校 2025 届的官方公开报告，以 2025-12-12 为统计时点。可作为公开口径实例，覆盖限于该校及该统计时点。
+      en: The university’s public report on its 2025 cohort uses 2025-12-12 as the reporting cutoff. Its coverage is limited to that institution and reporting date.
+  - id: cn-unpaid-labor-2024
+    type: observation
+    label:
+      zh: 全国居民日均无酬劳动时间
+      en: National average daily time spent in unpaid labor
+    source_id: NBS
+    url: https://www.stats.gov.cn/sj/zxfb/202410/t20241031_1957216.html
+    period: "2024"
+    release_date: "2024-10-31"
+    value: 125
+    unit: minutes_per_day
+    publication: attributed_observations
+    definition:
+      zh: 全国时间利用调查表 1 的全体受访居民加权日均值，换算为分钟。无酬劳动包括无酬家务、家庭陪伴与照料、购买商品或服务、无报酬实习和志愿活动。
+      en: Weighted daily average across all surveyed residents in Table 1, converted to minutes. Unpaid labor includes housework, family care, shopping for goods or services, unpaid internships and volunteering.
+  - id: sse-dividend-summary-2025
+    type: public_document
+    label:
+      zh: 沪市主板公司年度分红与现金流汇总
+      en: Shanghai main-board annual dividend and cash flow summary
+    url: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260430_10817333.shtml
+    period: "2025"
+    release_date: "2026-04-30"
+    publication: link_only
+    definition:
+      zh: 上交所的沪市主板公司年报汇总，提供分红和公司经营现金流信息。沪市主板样本覆盖与 A/H 股统一样本不同。
+      en: Shanghai Stock Exchange annual-report summary for its main-board firms, including dividend and operating cash flow information. Its coverage differs from a unified A/H-share sample.
+  - id: sse-dividend-summary-2026h1
+    type: public_document
+    label:
+      zh: 沪市公司半年报中期分红汇总
+      en: Shanghai-listed firms’ interim dividend summary
+    url: https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260830_10830362.shtml
+    period: "2026H1"
+    release_date: "2026-08-30"
+    publication: link_only
+    definition:
+      zh: 上交所披露沪市公司宣告的中期分红，公告范围包括计划，评价现金支付仍需核对公司实施公告。
+      en: The exchange summarizes announced interim dividends at Shanghai-listed companies. Confirm cash payments separately using company implementation notices.
+
+views:
+  - id: view-koo
+    type: external_viewpoint
+    title:
+      zh: "辜朝明 · 资产负债表衰退与被追赶经济体"
+      en: "Richard Koo · Balance-sheet recession and the pursued economy"
+    claim:
+      zh: "泡沫后，部分借款人可能优先主动还债。即使资产负债表健康，国内外资本回报差也可能把投资推向海外。"
+      en: "After a bubble, some borrowers may prioritize voluntary debt repayment. Even firms with sound balance sheets may shift investment abroad when returns diverge."
+    applies_when:
+      zh: "在可比融资与订单条件下，高抵押暴露借款人持续净偿债；或固定样本出现海外增量 ROIC 优势和国内投资趋弱。"
+      en: "Look for persistent net repayment among borrowers with high collateral exposure under comparable financing and order conditions, or stronger incremental overseas ROIC alongside weaker domestic investment in a fixed sample."
+    counterevidence:
+      zh: "中国企业总信用扩张削弱全国同步削债解释。若海外业务同时拉动国内投资、采购及工资，支持互补而非替代。"
+      en: "China’s aggregate credit expansion weighs against synchronized deleveraging. Stronger domestic investment, sourcing and wages alongside overseas growth would support complementarity."
+    evidence_refs: [koo-pursued-economy, bis-credit, cn-bop]
+  - id: view-rogoff-yang
+    type: external_viewpoint
+    title:
+      zh: "Kenneth Rogoff、Yuanchen Yang · 地产与财富效应"
+      en: "Kenneth Rogoff and Yuanchen Yang · Property and wealth effects"
+    claim:
+      zh: "住房供给过剩、人口变化与家庭对住房财富的敞口，可以让地产调整长期拖累总需求。"
+      en: "Overbuilding, demographic change and household exposure to housing wealth can prolong the drag from a property adjustment."
+    applies_when:
+      zh: "用地区库存、人口、交付、价格和家庭支出核对传导，区分各国住房统计覆盖及基准。"
+      en: "Test transmission with regional data on inventory, population, deliveries, prices and spending, allowing for different housing coverage and benchmarks."
+    counterevidence:
+      zh: "重点城市风险项目交付改善、库存下降，随后出现居民支出的持续回升，会限制深度财富拖累的解释。"
+      en: "A sustained spending recovery following better delivery and falling at-risk inventory in core cities would limit the scope of the wealth-drag explanation."
+    evidence_refs: [rogoff-yang-property, bis-housing, cn-household-apc]
+  - id: view-posen
+    type: external_viewpoint
+    title:
+      zh: "Adam Posen（PIIE）· 自我保险与流动性偏好"
+      en: "Adam Posen (PIIE) · Self-insurance and liquidity preference"
+    claim:
+      zh: "持续不确定性可能促使家庭与中小企业增加流动性储备，把耐用品支出和私人投资推迟。"
+      en: "Persistent uncertainty may prompt households and small businesses to hold more liquidity and postpone durable purchases and private investment."
+    applies_when:
+      zh: "结合预期与资产配置调查，比较收入、房产敞口和授信相近群体的储蓄及投资反应。"
+      en: "Use expectations and portfolio surveys to compare saving and investment among groups with similar income, property exposure and access to credit."
+    counterevidence:
+      zh: "若可信政策与收入保障改善后现金持有下降、非补贴消费与私人投资同步修复，持续性自我保险解释减弱。"
+      en: "The persistent self-insurance explanation weakens if better policy credibility and income security are followed by lower cash holdings and recovery in unsubsidized spending and private investment."
+    evidence_refs: [posen-self-insurance, cn-household-apc]
+  - id: view-goldman
+    type: external_viewpoint
+    title:
+      zh: "高盛研究 · 比较日本化风险与结构差异"
+      en: "Goldman Sachs Research · Japanification risk and structural differences"
+    claim:
+      zh: "债务、房产与老龄化构成可比风险；发展阶段和政策空间会改变调整路径。"
+      en: "Debt, property and aging create parallels, while the stage of development and room for policy can change the adjustment path."
+    applies_when:
+      zh: "对比国内需求、生产率追赶和政策传导，避免把不同时期的宏观状态按单一指标对齐。"
+      en: "Compare domestic demand, productivity catch-up and policy transmission, taking account of differences in the historical periods."
+    counterevidence:
+      zh: "若政策支持长期只稳定融资而无法恢复家庭需求和健康企业授信，结构与政策空间带来的缓冲需要重估。"
+      en: "Reassess the buffer from structural differences and policy room if support stabilizes financing for an extended period while household demand and healthy firms’ credit fail to recover."
+    evidence_refs: [goldman-japanification, cn-annual-2025, cn-household-real-growth]
+  - id: view-imf
+    type: external_viewpoint
+    title:
+      zh: "IMF · 地产、地方债与内需再平衡"
+      en: "IMF · Property, local debt and demand rebalancing"
+    claim:
+      zh: "地产调整和地方债压力抑制内需，强出口提供缓冲，转向居民消费需要财政和结构改革。"
+      en: "Property adjustment and local debt weigh on demand, strong exports provide a buffer, and a shift toward consumption requires fiscal and structural reforms."
+    applies_when:
+      zh: "跟踪实际清欠、社保转移、实际居民消费与核心价格，再与出口及经常账户构成对照。"
+      en: "Track arrears actually paid, social insurance transfers, real household spending and core prices alongside exports and current-account composition."
+    counterevidence:
+      zh: "持续的消费与实际工资改善、初次收入和私人投资修复会削弱对出口补位及低通胀延续的判断。"
+      en: "Sustained improvements in consumption, real wages, primary income and private investment would weaken the case for continued dependence on exports and subdued inflation."
+    evidence_refs: [imf-article-iv, cn-bop, cn-household-real-growth]
+  - id: view-noguchi
+    type: external_viewpoint
+    title:
+      zh: "野口悠纪雄 · 技术转型与企业组织"
+      en: "Yukio Noguchi · Technological change and corporate organization"
+    claim:
+      zh: "长期停滞也可从旧企业组织未能适应技术周期和国际分工变化理解。"
+      en: "Long stagnation can also reflect established corporate structures failing to adjust to technological change and new patterns of international specialization."
+    applies_when:
+      zh: "核对行业研发、工艺验证、盈利与人力配置，区分产出扩张和生产率提升。"
+      en: "Check industry R&D, process qualification, profitability and workforce allocation to distinguish output gains from productivity growth."
+    counterevidence:
+      zh: "先进制造和服务生产率持续提升，并传导至国内实际工资与现金回报，会削弱产业僵化解释。"
+      en: "Sustained productivity growth in advanced manufacturing and services that raises domestic real wages and cash returns would weaken the structural-rigidity explanation."
+    evidence_refs: [noguchi-heisei, cn-manufacturing-gdp, cn-manufacturing-profits]
+  - id: view-kaneko
+    type: external_viewpoint
+    title:
+      zh: "金子胜 · 延迟确认损失与出清"
+      en: "Masaru Kaneko · Delayed loss recognition and resolution"
+    claim:
+      zh: "在坏账确认迟缓时，反复续贷可能保住旧借款人，却拖延重组并占用可贷资本。"
+      en: "When loss recognition lags, repeated lending can keep existing borrowers afloat while delaying restructuring and tying up lending capacity."
+    applies_when:
+      zh: "需要观察展期、实际回收、核销和补资，以及同一健康借款人在不同银行的授信差异。"
+      en: "Look for extensions, recoveries, write-offs, recapitalization and differences in credit to the same healthy borrower across lenders."
+    counterevidence:
+      zh: "若损失及时核销且补资后健康企业授信恢复，持续挤出的解释减弱。"
+      en: "The persistent crowding-out explanation weakens if losses are written off promptly and credit to healthy firms normalizes after recapitalization."
+    evidence_refs: [kaneko-loss-recognition, boj-credit-crisis, cn-bank-supervision]
+  - id: view-tsuru
+    type: external_viewpoint
+    title:
+      zh: "鹤光太郎、前田佐惠子、村田启子 · 低温经济"
+      en: "Kotaro Tsuru, Saeko Maeda and Keiko Murata · Japan’s low-growth economy"
+    claim:
+      zh: "低增长与低通胀可能由部门余额、劳动市场、企业行为、储蓄和政策共同强化。"
+      en: "Sector balances, labor markets, firm behavior, saving and policy can reinforce low growth and subdued inflation."
+    applies_when:
+      zh: "观察几个渠道是否同向持续，并检验行业、地区和年龄群体有无分化。"
+      en: "Look for persistent alignment across channels, and test for divergence across industries, regions and age groups."
+    counterevidence:
+      zh: "若价格改善与正式就业、工资和家庭支出持续同向，削弱低温均衡自我强化的解释。"
+      en: "If better price readings are accompanied by sustained gains in formal employment, wages and household spending, the self-reinforcing low-growth explanation weakens."
+    evidence_refs: [tsuru-low-temperature, jp-gdp-deflator, jp-household-saving, jp-cohort-scars]
+
+update_log:
+  - id: november-2026-baseline
+    type: interpretation
+    as_of: "2026-11"
+    compiled_on: "2026-12-01"
+    review_status: draft
+    title:
+      zh: 2026 年 11 月研究基准草案
+      en: November 2026 research baseline draft
+    summary:
+      zh: 建立 C 为待 Owner 确认的基准，A 跟踪居民接棒，B 跟踪区域信用供给外溢。企业总信用反证、住户支出倾向和行业利润分化共同限定类比范围。
+      en: Record C as the working baseline pending owner review. Track household-led recovery under A and regional credit spillovers under B. Aggregate corporate credit, household spending propensity and divergent industry profits set the limits of the analogy.
+    trigger:
+      zh: 固定跨国比较窗，纳入 11 月公开的地产、财政、物价与工业利润读数。
+      en: Freeze the cross-country comparison windows and record the property, fiscal, price and industrial profit releases available in November.
+    counterevidence:
+      zh: 全国企业名义信用仍扩张。区域银行跨行批贷与毕业队列数据仍有缺口，不能确认 B 或长期就业伤痕。
+      en: Aggregate nominal corporate credit continues to grow. Matched regional-bank approvals and graduation-cohort data remain incomplete, leaving B and lasting career scars unconfirmed.
+    evidence_refs: [bis-credit, cn-land-revenue, cn-gdp-deflator, cn-household-apc, cn-manufacturing-profits]
+  - id: december-2026-public-source-check
+    type: interpretation
+    as_of: "2026-12-01"
+    review_status: draft
+    title:
+      zh: 核查缺失监测数据的公开来源
+      en: Public source check for monitoring gaps
+    summary:
+      zh: 补录官方银行家问卷、全国住房累计交付、居民无酬劳动调查和交易所分红披露，并登记毕业跟踪调查及单校披露。新增数据按原始范围和期间引用。
+      en: Add the official bankers’ survey, nationwide cumulative home deliveries, the time-use survey and exchange dividend disclosures, and record the graduate follow-up survey and one university report. Cite each item using its original coverage and period.
+    counterevidence:
+      zh: 匹配借款人的跨行审批、重点城市四季未交付风险库存、全国同队列长期就业和同口径 A/H 股注销回购仍缺。
+      en: Matched borrower approvals across banks, four-quarter at-risk housing backlogs in core cities, nationwide longitudinal graduate outcomes and comparable A/H-share buyback cancellations remain unavailable.
+    evidence_refs: [pboc-bankers-demand, pboc-bankers-approval, cn-housing-delivery-disclosure, cn-unpaid-labor-2024, cn-moe-graduate-followup, cn-graduate-campus-disclosure, sse-dividend-summary-2025, sse-dividend-summary-2026h1]
+
+calculations:
+  - id: credit-replay
+    title:
+      zh: "信用固定窗复算"
+      en: "Reproduce the fixed credit comparison"
+    definition:
+      zh: "同一 BIS 定义下，在各国本币计算 100 ×（期末余额 ÷ 期初余额 − 1）。GDP 占比按原报告值分别显示。"
+      en: "For each country's BIS series, calculate 100 × (end balance ÷ start balance − 1) in local currency. Show reported GDP shares separately."
+    evidence_refs: [jp-corporate-credit, cn-corporate-credit]
+  - id: housing-peak-rebase
+    title:
+      zh: "住宅价格峰值重基准"
+      en: "Rebase housing to each local peak"
+    definition:
+      zh: "在事先标明的各国选峰窗中以最高实质指数为 100，用距峰季度对齐，其它系列保留真实周期与原单位。"
+      en: "Find the highest real index in each country's stated search window, set it to 100 and align by quarters since peak. Other series retain actual periods and original units."
+    evidence_refs: [bis-housing, cn-property-investment, cn-land-revenue]
+  - id: deflator-replay
+    title:
+      zh: "价格同比与平减指数"
+      en: "Year-on-year prices and the GDP deflator"
+    definition:
+      zh: "中国隐含 GDP 平减指数按 Track 01 同季名义和实际增长因子计算。日本 CPI 与企业物价从各自衔接指数算同比，GDP 平减指数保留基准断点。"
+      en: "Track 01 computes China’s implied GDP deflator from same-quarter nominal and real growth factors. Japan's CPI and corporate goods series use year-on-year changes in the corresponding linked indices. Preserve the Japanese GDP-deflator benchmark break."
+    evidence_refs: [cn-gdp-deflator, cn-core-cpi, cn-ppi, jp-gdp-deflator, jp-gdp-deflator-legacy, jp-core-cpi, jp-cgpi]
+  - id: household-replay
+    title:
+      zh: "住户消费倾向与储蓄率"
+      en: "Household spending propensity and saving rate"
+    definition:
+      zh: "中国人均名义累计消费支出除以人均名义累计可支配收入，按同季比较。日本使用国民账户净储蓄率，1994 年分段并保留养老金调整。"
+      en: "Divide cumulative nominal Chinese spending per person by disposable income per person and compare the same quarter across years. Japan uses the national-accounts net saving rate, with a break in 1994 and the relevant pension adjustment."
+    evidence_refs: [cn-household-apc, jp-household-saving, jp-household-saving-legacy]
+  - id: employment-replay
+    title:
+      zh: "就业口径与国考倍率"
+      en: "Employment series and exam ratios"
+    definition:
+      zh: "日本分改制前后，以报考人次除以同年本科毕业生并乘以 100。中国以公共科目笔试实考人数除以计划招录数，资格审查人数单列。"
+      en: "Within each Japanese exam regime, divide applications by same-year undergraduate graduates and multiply by 100. For China, divide general-subject written exam attendance by planned hires and report eligibility screenings separately."
+    evidence_refs: [jp-civil-service, jp-undergraduate-graduates, cn-age-unemployment, cn-national-exam-qualified, cn-national-exam-attended, cn-national-exam-planned-hires]
+  - id: bop-replay
+    title:
+      zh: "经常账户构成与原值版本"
+      en: "Current-account composition and vintages"
+    definition:
+      zh: "经常账户由货物、服务、初次收入、二次收入加总。使用各自本币万亿分面，初值与修订值分别标注；日本历史货物与服务拆分按原表覆盖。"
+      en: "The current account sums goods, services, primary income and secondary income. Use separate local-currency trillion panels, label preliminary and revised values, and preserve the source coverage of Japan’s historical split."
+    evidence_refs: [cn-bop, jp-bop, jp-bop-history, jp-bop-legacy, jp-bop-legacy-split]
+  - id: returns-replay
+    title:
+      zh: "历史回报复算与使用许可"
+      en: "Historical return reproduction and use terms"
+    definition:
+      zh: "日经同口径年末指数用期末除期初减一。MSCI 在相同美元净收益口径内连乘年度收益因子后减一。可按原始提供方资料与买方部分的窗口复算。"
+      en: "For comparable Nikkei year-end levels, divide end by start and subtract one. For MSCI, compound annual USD net-return factors and subtract one. Reproduce the results using the provider materials and windows listed in the buy-side section."
+    evidence_refs: [nikkei-returns, msci-dividend-returns]

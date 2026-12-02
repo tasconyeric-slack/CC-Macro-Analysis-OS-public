@@ -18,7 +18,8 @@ a11y:
   nav: Main navigation
 
 nav:
-  research: Research editions
+  research: Research
+  japanification: Japanification
   news: News
   daily: Daily
   data: Data
@@ -49,6 +50,9 @@ page:
   memo:
     title: Deep Dive
     description: "Why the price side has turned while broad domestic-demand confirmation is still absent, with conditional research implications."
+  japanification:
+    title: China Japanification Monitor
+    description: "Six empirical evidence charts, falsifiable 2027–2029 scenarios, and a buy-side playbook comparing China's structural divergence against Japan's post-bubble experience."
   evidence:
     title: Thesis & Evidence
     description: "Hypotheses, evidence tests, policy context and the preregistered terminal decision rules behind the thesis."
@@ -858,3 +862,111 @@ review:
   action:
     approve: approve
     edit: edit
+
+jp:
+  tracks_heading: Thematic research tracks
+  track02_kicker: "Track 02 · Structural monitor"
+  open_special: Open monitor
+  baseline_date: Research baseline
+  chart_date: Chart data as of
+  window_label: Scenario window
+  toc_label: Section navigation
+  sec01_short: "01 View & scenarios"
+  sec02_short: "02 Mechanisms & charts 1–4"
+  sec03_short: "03 Employment & stability"
+  sec04_short: "04 Buy-side playbook"
+  sec05_short: "05 Views & evidence"
+  headline_evidence_title: Headline evidence
+  scenarios_title: "2027–2029 scenario dashboard"
+  scenarios_sub: "Scenario window {window}. Scenarios are tracked in parallel without probabilities or a composite score."
+  trigger_label: Trigger mechanism
+  confirm_label: Confirmation threshold
+  reconsider_label: Counterevidence & withdrawal
+  asset_label: Asset-pricing watch
+  filter_themes_by_scenario: Filter buy-side themes by scenario
+  monitor_table_title: Ten-row quarterly monitor
+  monitor_table_legend: "Status uses symbol and text together: Improving (green), Deteriorating (red), Mixed (yellow), Missing / stale (gray)."
+  col_indicator: Indicator
+  col_status: Status
+  col_period: Period
+  col_basis: Basis
+  col_counter: Counter-signal
+  pillars_title: Five-pillar revision rule
+  upgrade_a_label: Criteria to raise Scenario A
+  upgrade_b_label: Criteria to raise Scenario B
+  sec02_title: Mechanism comparison & key counterevidence
+  sec02_desc: Four-dimension comparison matrix, five buffers and two constraints, empirical charts 1–4, and four financial transmission propositions.
+  col_dim: Dimension & item
+  col_jp_mech: Japan mechanism
+  col_cn_obs: China observation
+  col_comp: Comparability
+  col_counter_cond: Counterevidence or conditions
+  chart_tag: "Evidence chart {n}"
+  c1_toggle_label: Toggle credit metric basis
+  c1_nominal: Local-currency balance
+  c1_gdp: Debt / GDP share
+  cn_label: China
+  jp_label: Japan
+  obs_label: What is observed
+  mech_label: Mechanism & boundaries
+  similarity_label: Signals of similar mechanism
+  counterevidence_label: Counterevidence or boundaries
+  evidence_label: Evidence
+  open_evidence_lib: Open evidence library
+  download_json: Download public snapshot JSON
+  copy_link: Copy anchor
+  propositions_title: Four financial transmission propositions
+  prop_signal: Minimal observable signal
+  prop_falsify: Falsification & alternative explanation
+  sec03_title: Employment Ice Age & security-seeking society
+  sec03_desc: Comparing Japan's graduate-cohort scarring with China's entry-level labor market across quantity, quality, and mobility.
+  emp_jp_title: Japan graduate-cohort employment and wage scarring
+  emp_cn_title: China youth labor entry and civil-service signals
+  emp_gap_title: Explicit data gap
+  emp_gap_default: Public continuous cohort data tracking China's university graduates at 6, 12, and 36 months (contract type, social security continuity, real wages, and job mobility) is unavailable. V1 explicitly flags this 36-month cohort gap rather than substituting single-point surveys.
+  sec04_title: Buy-side playbook & red-flag map
+  sec04_desc: Five investment themes filterable by scenario and industry; expand any card for Japan benchmarks, counterexamples, China angle, financial red flags, and withdrawal triggers.
+  filter_scenario: Filter by scenario
+  filter_industry: Filter by industry
+  filter_all: All
+  scenario_a_chip: Scenario A
+  scenario_b_chip: Scenario B
+  scenario_c_chip: Scenario C
+  scenario_short_a: Scenario A
+  scenario_short_b: Scenario B
+  scenario_short_c: Scenario C
+  showing_themes: "Showing {n} of {total} themes"
+  open_drawer: Expand research drawer (benchmarks / counterexamples / business model / red flags / withdrawal)
+  d_jp_bench: Japan benchmarks
+  d_jp_counter: Japan counterexamples
+  d_cn_opp: China angle
+  d_biz: Business model & moat
+  d_redflags: Financial screening & red flags
+  d_reconsider: Withdrawal triggers
+  filter_empty: No themes match the current scenario and industry filter combination. Reset one of the filters to see more.
+  valuation_title: Sector valuation anchors & applicability
+  red_flags_title: Six red flags to avoid
+  returns_title: Historical returns review & anti-survivorship protocol
+  col_sample: Index / sample
+  col_window: Window
+  col_return: Verified return
+  col_note: Basis & caveat
+  sec05_title: "05 Viewpoint matrix, evidence sources & public downloads (expand)"
+  views_title: External viewpoint matrix
+  col_author: Author / institution
+  col_thesis: Core thesis
+  col_conditions: Applicability
+  evidence_items_title: Evidence items & recalculation basis
+  back_to_chart: Back to chart
+  vintage_label: Vintage
+  official_source: Official source
+  downloads_title: Redistributable public snapshots
+  downloads_note: These six JSON files contain only attributed official statistics permitted for redistribution. Link-only index or commercial sources are referenced externally without file downloads.
+  sources_title: Source registry & licensing boundaries
+  col_source: Publisher
+  col_coverage: Coverage
+  col_license: Redistribution boundary
+  link_only_tag: Link only (no download)
+  public_snapshot_tag: Public statistical snapshot
+  terms_link: Terms
+  update_log_title: Monitor update log

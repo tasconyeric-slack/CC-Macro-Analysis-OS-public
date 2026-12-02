@@ -2,6 +2,14 @@
 {% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
 {% block body %}
 <header class="memo-head"><div><div class="eyebrow">CC Macro</div><h1>{{ t('research.title') }}</h1><p>{{ t('research.description') }}</p></div></header>
+<section class="research-tracks" aria-label="{{ t('jp.tracks_heading') }}">
+  <article class="research-tile research-tile--featured">
+    <div class="eyebrow">{{ t('jp.track02_kicker') }} · {{ jp.as_of }} · {{ jp.review_label }}</div>
+    <h2><a href="japanification.html">{{ jp.title }}</a></h2>
+    <p>{{ jp.summary }}</p>
+    <p><a class="mr-btn mr-btn--primary" href="japanification.html">{{ t('jp.open_special') }} ›</a></p>
+  </article>
+</section>
 <div class="research-grid">
 {% for kind in ['weekly','monthly'] %}{% set e = research_editions|selectattr('edition_type','equalto',kind)|first %}{% if e %}{{ r.edition_card(e, t('research.' ~ kind)) }}{% endif %}{% endfor %}
 </div>

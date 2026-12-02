@@ -1,0 +1,161 @@
+as_of: '2026-12-01'
+edited_by: CC Macro
+sources:
+  BIS:
+    publisher: Bank for International Settlements
+    url: https://data.bis.org/bulkdownload
+    terms: https://www.bis.org/about/legal/permitted-use-statistics
+    redistribution: attributed_statistics
+    credit:
+      dataset: BIS,WS_TC,2.0
+      series_key: 'Q:{CN|JP}:{N|H}:A:M:{XDC|770}:A'
+      meanings:
+        N: Non-financial corporations
+        H: Households and NPISH
+        XDC: Billions of local currency
+        '770': Percent of GDP
+      vintage: '2026-09-14'
+      transformation: Divide XDC by 1000 for trillions. Keep percent of GDP as reported.
+    housing:
+      dataset: BIS,WS_SPP,1.0
+      series_key: 'Q:{CN|JP}:R:628'
+      vintage: '2026-11-26'
+      transformation: Real index (2010=100) divided by the peak within the stated search window and multiplied by 100.
+    attribution_note: Translations and transformations by CC Macro are unofficial.
+  ESRI_GDP_2000:
+    publisher: Japan Cabinet Office ESRI
+    url: https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h19/21annual_report_j2.html
+    terms: https://www.cao.go.jp/notice/rule.html
+    redistribution: attributed_statistics
+    key: 2007 annual report, 2000 benchmark, quarterly chain deflator YoY, GDP expenditure approach
+    coverage: 1985Q1–1994Q4
+  ESRI_GDP_2020:
+    publisher: Japan Cabinet Office ESRI
+    url: https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2025/qe254/gdemenuja.html
+    terms: https://www.cao.go.jp/notice/rule.html
+    redistribution: attributed_statistics
+    key: Deflators, Original Series, GDP expenditure approach, YoY, 2020 benchmark
+    coverage: 1995Q1–2025Q4
+  JP_CPI:
+    publisher: Statistics Bureau of Japan
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000040482943
+    terms: https://www.e-stat.go.jp/en/terms-of-use
+    redistribution: attributed_statistics
+    key: '0161'
+    definition: All items less fresh food, nationwide, linked 2025 reference base. YoY calculated by CC Macro.
+    coverage: 1985-01–2025-12
+  BOJ_CGPI:
+    publisher: Bank of Japan
+    url: https://www.stat-search.boj.or.jp/info/dload.html
+    terms: https://www.stat-search.boj.or.jp/ssi/docs/info/notice.html
+    redistribution: noncommercial_attributed_statistics
+    key: "PR01'PRCG20_2200000000"
+    originals:
+      - https://www.stat-search.boj.or.jp/info/cgpilink1.csv
+      - https://www.stat-search.boj.or.jp/info/cgpi_m_jp.zip
+    definition: Domestic corporate goods, all commodities, linked 2020 reference base. YoY calculated by CC Macro.
+    coverage: 1985-01–2025-12
+  ESRI_HH_1993SNA:
+    publisher: Japan Cabinet Office ESRI
+    url: https://www.esri.cao.go.jp/jp/sna/data/data_list/kakuhou/files/h19/21annual_report_j2.html
+    terms: https://www.cao.go.jp/notice/rule.html
+    redistribution: attributed_statistics
+    key: 2007 annual report, household sector, calendar-year use of disposable income account
+    coverage: 1985–1993
+  ESRI_HH_2008SNA:
+    publisher: Japan Cabinet Office ESRI
+    url: https://www.esri.cao.go.jp/jp/sna/data/data_list/kakei/files/files_kakei.html
+    terms: https://www.cao.go.jp/notice/rule.html
+    redistribution: attributed_statistics
+    key: 2025Q4 workbook, calendar-year reference series, 2020 benchmark
+    coverage: 1994–2025
+  JINJI:
+    publisher: National Personnel Authority of Japan
+    url: https://www.jinji.go.jp/kouho_houdo/sankoudata.html
+    terms: https://www.jinji.go.jp/shinsei/notice.html
+    redistribution: attributed_statistics
+    key: Annual application counts; old Type I and II, and post-2012 comprehensive and university-level general exams.
+    coverage: 1985–2025
+  MEXT:
+    publisher: Japan Ministry of Education, Culture, Sports, Science and Technology
+    url: https://www.e-stat.go.jp/stat-search/files?stat_infid=000031852313
+    terms: https://www.e-stat.go.jp/en/terms-of-use
+    redistribution: attributed_statistics
+    key: School Basic Survey summary table 13, university (undergraduate) graduates.
+    coverage: 1985–2025
+  JP_MOF_BPM5:
+    publisher: Japan Ministry of Finance
+    url: https://www.mof.go.jp/policy/international_policy/reference/balance_of_payments/notice/summarycy.pdf
+    terms: https://www.mof.go.jp/english/about_mof/notice/index.html
+    redistribution: attributed_statistics
+    key: Calendar year summary, BPM4 reorganized on a BPM5 basis.
+    coverage: 1985–1995
+  JP_MOF_BPM6:
+    publisher: Japan Ministry of Finance
+    url: https://www.mof.go.jp/english/policy/international_policy/reference/balance_of_payments/ebpnet.htm
+    terms: https://www.mof.go.jp/english/about_mof/notice/index.html
+    redistribution: attributed_statistics
+    key: Table 6s-1-1, calendar year, NSA, includes years restated from BPM5.
+    coverage: 1996–2025
+  JP_MOF_BPM5_T63:
+    publisher: Japan Ministry of Finance Policy Research Institute
+    url: https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/12_1.pdf#page=184
+    terms: https://www.mof.go.jp/english/about_mof/notice/index.html
+    redistribution: attributed_statistics
+    key: Table 63, part 1, published BPM5 goods and services balances.
+    coverage: 1988–1995
+  JP_MOF_PRELIM:
+    publisher: Japan Ministry of Finance
+    url: https://www.mof.go.jp/policy/international_policy/reference/balance_of_payments/preliminary/pg2025cy.htm
+    terms: https://www.mof.go.jp/english/about_mof/notice/index.html
+    redistribution: attributed_statistics
+    key: 2025 calendar-year preliminary release, preserved for the cross-country anchor.
+  NBS:
+    publisher: National Bureau of Statistics of China
+    url: https://data.stats.gov.cn/
+    redistribution: attributed_observations
+    reproductions:
+      housing_investment: '9206137ccf03460daa74b7799e0f3c31/205e08cba8c2409980db58c98da91b6f'
+      household_income: 'ec2d57ed282f456e8d025aff035b4fad/bb5699c5ad534b568cca7c946227225a'
+      household_consumption: '71e8c15775d242b8b212edb4cab6e808/8e8fb36d72e544658caebd7419900d2a'
+      age_16_24: 'ee3b7046b390415b9b7745e3d16f6052/bd6da1abb26046c2acb38aa701d90e86'
+      age_25_29: 'ee3b7046b390415b9b7745e3d16f6052/7bc1bd5daeac48ae8bb413c34ece1d08'
+      age_30_59: 'ee3b7046b390415b9b7745e3d16f6052/c03a36c9562246b6bc8aab010951ef1c'
+    age_break: https://www.stats.gov.cn/sj/zxfb/202401/t20240117_1946641.html
+    track01: [cn_core_cpi_yoy, cn_ppi_yoy, cn_ngdp_q, cn_rgdp_yoy, cn_property_sales_area_ytd_yoy]
+  MOF:
+    publisher: Ministry of Finance of China
+    url: https://gks.mof.gov.cn/tongjishuju/
+    redistribution: attributed_observations
+    key: Local revenue from granting state-owned land use rights, official year-to-date YoY.
+  SAFE:
+    publisher: State Administration of Foreign Exchange
+    url: https://www.safe.gov.cn/safe/tjsj1/index.html
+    redistribution: attributed_observations
+    key: BPM6 current account, balances in CNY, period and release status as published.
+  CN_NCSA:
+    publisher: National Civil Service Administration figures, via official government publications
+    url: https://www.xunwu.gov.cn/xwxxxgk/xwrs721e/202511/ef85c289d7994744aef07dc95096c7bd.shtml
+    redistribution: attributed_observations
+    key: Recruitment cycle year. The 2026 examination took place on 2025-11-30.
+  CN_MOE:
+    publisher: Ministry of Education of China
+    url: https://hudong.moe.gov.cn/jyb_xwfb/s5147/202606/t20260615_1440719.html
+    redistribution: attributed_observations
+    key: Projected regular higher education graduates, class of 2026.
+  NIKKEI:
+    publisher: Nikkei Inc.
+    url: https://indexes.nikkei.co.jp/en/nkave/archives/data?list=annually
+    terms: https://indexes.nikkei.co.jp/nkave/license/index.en.html
+    redistribution: link_only
+    validation_inputs:
+      - https://indexes.nikkei.co.jp/en/nkave/statistics/dataload?list=annually&group=3
+      - https://indexes.nikkei.co.jp/en/nkave/statistics/dataload?list=annually&group=5
+      - https://indexes.nikkei.co.jp/atoz/2020/12/202011.html
+      - https://indexes.nikkei.co.jp/nkave/historical/nikkei_225_total_return_index_monthly_en.csv
+  MSCI:
+    publisher: MSCI
+    url: https://www.msci.com/documents/10199/255599/msci-japan-high-dividend-yield-index-usd-net.pdf
+    terms: https://www.msci.com/legal/index-terms
+    redistribution: link_only
+    key: Annual USD net returns, MSCI Japan High Dividend Yield and its MSCI Japan parent.

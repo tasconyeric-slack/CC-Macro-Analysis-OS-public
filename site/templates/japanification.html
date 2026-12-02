@@ -1,0 +1,666 @@
+{% extends "base.html" %}
+{% import "_macros.html" as mx with context %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ asset }}japanification.css">
+{% endblock %}
+
+{% macro ref_links(refs) -%}
+{% if refs %}
+<div class="jp-refs">
+  <span class="jp-refs-label">{{ t('jp.evidence_label') }}</span>
+  {% for r in refs %}<a class="jp-ref-chip" href="{{ r.anchor }}">{{ r.label }}</a>{% endfor %}
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro chart_commentary(ch) -%}
+{% if ch.observation or ch.mechanism or ch.reconsider_if %}
+<dl class="jp-three-line">
+  {% if ch.observation %}<div class="jp-three-row"><dt>{{ t('jp.obs_label') }}</dt><dd>{{ ch.observation }}</dd></div>{% endif %}
+  {% if ch.mechanism %}<div class="jp-three-row"><dt>{{ t('jp.mech_label') }}</dt><dd>{{ ch.mechanism }}</dd></div>{% endif %}
+  {% if ch.reconsider_if %}<div class="jp-three-row"><dt>{{ t('jp.reconsider_label') }}</dt><dd>{{ ch.reconsider_if }}</dd></div>{% endif %}
+</dl>
+{% endif %}
+{% if ch.similarity or ch.counterevidence %}
+<div class="grid2 jp-dual-notes">
+  <div class="jp-note-box"><h4>{{ t('jp.similarity_label') }}</h4><p>{{ ch.similarity }}</p></div>
+  <div class="jp-note-box jp-note-counter"><h4>{{ t('jp.counterevidence_label') }}</h4><p>{{ ch.counterevidence }}</p></div>
+</div>
+{% endif %}
+<div class="jp-chart-foot">
+  {{ ref_links(ch.refs) }}
+  <div class="jp-chart-actions">
+    <a class="jp-subtle-link" href="#section-05">{{ t('jp.open_evidence_lib') }} ›</a>
+    <a class="jp-subtle-link" href="{{ ch.download_href }}" download>{{ t('jp.download_json') }}</a>
+    <button type="button" class="jp-copy-btn" data-copy-hash="#{{ ch.anchor }}">{{ t('jp.copy_link') }}</button>
+  </div>
+</div>
+{%- endmacro %}
+
+{% block body %}
+<article class="jp-page">
+  {# ==================== HERO / SECTION 01 ==================== #}
+  <header class="jp-hero" id="section-01">
+    <div class="jp-hero-meta">
+      <a class="jp-back-link" href="research.html">‹ {{ t('nav.research') }}</a>
+      <span class="pill tone-warn">{{ jp.review_label }}</span>
+      <span class="tag">{{ t('jp.baseline_date') }} {{ jp.as_of }}</span>
+      <span class="tag">{{ t('jp.chart_date') }} {{ jp.chart_data_as_of }}</span>
+      <span class="tag">{{ t('jp.window_label') }} {{ jp.scenario_window }}</span>
+    </div>
+    <h1>{{ jp.title }}</h1>
+    {% if jp.summary %}<p class="jp-summary">{{ jp.summary }}</p>{% endif %}
+    <nav class="mr-chips jp-toc" aria-label="{{ t('jp.toc_label') }}">
+      <a class="mr-chip" href="#section-01">{{ t('jp.sec01_short') }}</a>
+      <a class="mr-chip" href="#section-02">{{ t('jp.sec02_short') }}</a>
+      <a class="mr-chip" href="#section-03">{{ t('jp.sec03_short') }}</a>
+      <a class="mr-chip" href="#section-04">{{ t('jp.sec04_short') }}</a>
+      <a class="mr-chip" href="#section-05">{{ t('jp.sec05_short') }}</a>
+    </nav>
+  </header>
+
+  {% if jp.headline_evidence %}
+  <section class="jp-band-section" aria-labelledby="jp-headline-heading">
+    <h2 id="jp-headline-heading">{{ t('jp.headline_evidence_title') }}</h2>
+    <div class="grid3 jp-headline-grid">
+      {% for h in jp.headline_evidence %}
+      <article class="card jp-ev-card" id="headline-{{ h.id }}">
+        <h3>{{ h.title }}</h3>
+        <p class="jp-ev-obs"><strong>{{ t('jp.obs_label') }}{{ colon_s }}</strong>{{ h.observation }}</p>
+        <p class="jp-ev-interp">{{ h.interpretation }}</p>
+        {{ ref_links(h.refs) }}
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if jp.scenarios %}
+  <section class="jp-band-section" aria-labelledby="jp-scenarios-heading">
+    <div class="jp-section-head">
+      <div>
+        <h2 id="jp-scenarios-heading">{{ t('jp.scenarios_title') }}</h2>
+        <p class="muted small">{{ t('jp.scenarios_sub', window=jp.scenario_window) }}</p>
+      </div>
+    </div>
+    <div class="grid3 jp-scenario-grid">
+      {% for sc in jp.scenarios %}
+      <article class="card jp-scenario-card{% if sc.status == 'draft_baseline' %} is-baseline{% endif %}" id="{{ sc.anchor }}">
+        <div class="jp-card-top">
+          <span class="tag">{{ sc.status_label }}</span>
+          <button type="button" class="jp-copy-btn" data-copy-hash="#{{ sc.anchor }}">{{ t('jp.copy_link') }}</button>
+        </div>
+        <h3>{{ sc.title }}</h3>
+        <dl class="jp-dl">
+          <dt>{{ t('jp.trigger_label') }}</dt><dd>{{ sc.trigger }}</dd>
+          <dt>{{ t('jp.confirm_label') }}</dt><dd>{{ sc.confirmation }}</dd>
+          <dt>{{ t('jp.reconsider_label') }}</dt><dd>{{ sc.reconsider_if }}</dd>
+          <dt>{{ t('jp.asset_label') }}</dt><dd>{{ sc.asset_pricing }}</dd>
+        </dl>
+        <div class="jp-scenario-foot">
+          {{ ref_links(sc.refs) }}
+          <a class="jp-subtle-link" href="#section-04" data-jump-scenario="{{ sc.id }}">{{ t('jp.filter_themes_by_scenario') }} ›</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if jp.indicators %}
+  <section class="jp-band-section" aria-labelledby="jp-monitor-heading">
+    <h2 id="jp-monitor-heading">{{ t('jp.monitor_table_title') }}</h2>
+    <p class="muted small">{{ t('jp.monitor_table_legend') }}</p>
+    <div class="tablewrap">
+      <table class="jp-table">
+        <thead>
+          <tr>
+            <th>{{ t('jp.col_indicator') }}</th>
+            <th>{{ t('jp.col_status') }}</th>
+            <th>{{ t('jp.col_period') }}</th>
+            <th>{{ t('jp.col_basis') }}</th>
+            <th>{{ t('jp.col_counter') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ind in jp.indicators %}
+          <tr id="ind-{{ ind.id }}">
+            <td><strong>{{ ind.name }}</strong>{% if ind.frequency %}<div class="small muted">{{ ind.frequency }}</div>{% endif %}</td>
+            <td class="nowrap"><span class="jp-status jp-status--{{ ind.status }}"><span aria-hidden="true">{{ ind.status_symbol }}</span> {{ ind.status_label }}</span></td>
+            <td class="nowrap mono">{{ ind.period }}</td>
+            <td>{{ ind.basis }}{{ ref_links(ind.refs) }}</td>
+            <td>{{ ind.counter_signal }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if jp.revision_rule %}
+  <section class="jp-band-section" aria-labelledby="jp-pillars-heading">
+    <div class="card jp-pillars-card">
+      <h2 id="jp-pillars-heading">{{ t('jp.pillars_title') }}</h2>
+      {% if jp.revision_rule.summary %}<p>{{ jp.revision_rule.summary }}</p>{% endif %}
+      {% if jp.revision_rule.pillars %}
+      <ol class="jp-pillar-list">
+        {% for p in jp.revision_rule.pillars %}
+        <li><strong>{{ p.name }}</strong>{% if p.detail %} — {{ p.detail }}{% endif %}</li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+      <div class="grid2 jp-pillar-rules">
+        {% if jp.revision_rule.upgrade_a %}<div class="jp-note-box"><h4>{{ t('jp.upgrade_a_label') }}</h4><p>{{ jp.revision_rule.upgrade_a }}</p></div>{% endif %}
+        {% if jp.revision_rule.upgrade_b %}<div class="jp-note-box"><h4>{{ t('jp.upgrade_b_label') }}</h4><p>{{ jp.revision_rule.upgrade_b }}</p></div>{% endif %}
+      </div>
+      {% if jp.revision_rule.constraints %}<p class="small muted">{{ jp.revision_rule.constraints }}</p>{% endif %}
+    </div>
+  </section>
+  {% endif %}
+
+  {# ==================== SECTION 02: MECHANISMS & CHARTS 1-4 ==================== #}
+  <section class="jp-major" id="section-02" aria-labelledby="jp-sec02-heading">
+    <div class="jp-section-head">
+      <div>
+        <div class="eyebrow">02</div>
+        <h2 id="jp-sec02-heading">{{ t('jp.sec02_title') }}</h2>
+        <p class="muted">{{ t('jp.sec02_desc') }}</p>
+      </div>
+    </div>
+
+    {% if jp.mechanisms %}
+    <div class="tablewrap jp-mech-wrap">
+      <table class="jp-table">
+        <thead>
+          <tr>
+            <th>{{ t('jp.col_dim') }}</th>
+            <th>{{ t('jp.col_jp_mech') }}</th>
+            <th>{{ t('jp.col_cn_obs') }}</th>
+            <th>{{ t('jp.col_comp') }}</th>
+            <th>{{ t('jp.col_counter_cond') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in jp.mechanisms %}
+          <tr id="mech-{{ m.id }}">
+            <td>
+              <div class="small muted">{{ m.dimension }}</div>
+              <strong>{{ m.item }}</strong>
+              {% for mod in m.modifiers %}<div class="jp-mod-note"><span class="tag">{{ mod.title }}</span> <span class="small muted">{{ mod.detail }}</span></div>{% endfor %}
+            </td>
+            <td>{{ m.japan }}</td>
+            <td>{{ m.china }}</td>
+            <td>{{ m.comparability }}</td>
+            <td>{{ m.counterevidence }}{{ ref_links(m.refs) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {# ---- Chart 1: Credit with nominal vs % GDP toggle ---- #}
+    {% set c1 = jp.charts['01-credit'] %}
+    <section class="chartcard jp-chart-block" id="{{ c1.anchor }}" data-credit-chart>
+      <div class="jp-chart-top">
+        <div>
+          <div class="eyebrow">{{ t('jp.chart_tag', n=1) }} · {{ c1.as_of }}</div>
+          <h3>{{ c1.title }}</h3>
+        </div>
+        <div class="mr-chips mr-chips--sm jp-toggle-group" role="group" aria-label="{{ t('jp.c1_toggle_label') }}">
+          <button type="button" class="mr-chip" data-credit-view="nominal" aria-pressed="true">{{ t('jp.c1_nominal') }}</button>
+          <button type="button" class="mr-chip" data-credit-view="percent_gdp" aria-pressed="false">{{ t('jp.c1_gdp') }}</button>
+        </div>
+      </div>
+      <div class="grid2 jp-facet-grid" data-credit-panel="nominal">
+        {% for f in c1.facets_nominal %}
+        <div class="jp-facet">
+          <div class="jp-facet-head"><strong>{{ f.heading }}</strong><span class="small muted">{{ f.unit }}</span></div>
+          <div class="jp-badge-row">{% for b in f.badges %}<span class="jp-legend-pill {{ b.cls }}">{{ b.label }}: <strong>{{ b.value }}</strong></span>{% endfor %}</div>
+          {{ f.svg }}
+        </div>
+        {% endfor %}
+      </div>
+      <div class="grid2 jp-facet-grid jp-js-hidden" data-credit-panel="percent_gdp">
+        {% for f in c1.facets_gdp %}
+        <div class="jp-facet">
+          <div class="jp-facet-head"><strong>{{ f.heading }}</strong><span class="small muted">{{ f.unit }}</span></div>
+          <div class="jp-badge-row">{% for b in f.badges %}<span class="jp-legend-pill {{ b.cls }}">{{ b.label }}: <strong>{{ b.value }}</strong></span>{% endfor %}</div>
+          {{ f.svg }}
+        </div>
+        {% endfor %}
+      </div>
+      <p class="small muted jp-meta-note">{{ c1.meta_note }}</p>
+      {{ chart_commentary(c1) }}
+    </section>
+
+    {# ---- Chart 2: Housing peak + China calendar sub-chart ---- #}
+    {% set c2 = jp.charts['02-housing'] %}
+    <section class="chartcard jp-chart-block" id="{{ c2.anchor }}">
+      <div class="eyebrow">{{ t('jp.chart_tag', n=2) }} · {{ c2.as_of }}</div>
+      <h3>{{ c2.title }}</h3>
+      <div class="grid2 jp-facet-grid">
+        <div class="jp-facet">
+          <div class="jp-facet-head"><strong>{{ c2.peak_heading }}</strong></div>
+          <div class="jp-badge-row">{% for b in c2.peak_badges %}<span class="jp-legend-pill {{ b.cls }}">{{ b.label }}: <strong>{{ b.value }}</strong></span>{% endfor %}</div>
+          {{ c2.peak_svg }}
+        </div>
+        <div class="jp-facet">
+          <div class="jp-facet-head"><strong>{{ c2.cn_heading }}</strong></div>
+          <div class="jp-badge-row">{% for b in c2.cn_badges %}<span class="jp-legend-pill {{ b.cls }}">{{ b.label }}: <strong>{{ b.value }}</strong></span>{% endfor %}</div>
+          {{ c2.cn_svg }}
+        </div>
+      </div>
+      <p class="small muted jp-meta-note">{{ c2.meta_note }}</p>
+      {{ chart_commentary(c2) }}
+    </section>
+
+    {# ---- Chart 3: Prices 3 facets ---- #}
+    {% set c3 = jp.charts['03-prices'] %}
+    <section class="chartcard jp-chart-block" id="{{ c3.anchor }}">
+      <div class="eyebrow">{{ t('jp.chart_tag', n=3) }} · {{ c3.as_of }}</div>
+      <h3>{{ c3.title }}</h3>
+      <div class="jp-price-stack">
+        {% for f in c3.facets %}
+        <div class="jp-price-row">
+          <div class="jp-facet-head">
+            <strong>{{ f.title }}</strong>
+            <span class="small muted">{{ t('jp.cn_label') }} {{ f.cn_latest }} · {{ t('jp.jp_label') }} {{ f.jp_latest }}</span>
+          </div>
+          <p class="small muted jp-scope-note">{{ f.note }}</p>
+          <div class="grid2 jp-facet-grid">
+            <div class="jp-facet"><div class="small muted">{{ t('jp.cn_label') }}</div>{{ f.cn_svg }}</div>
+            <div class="jp-facet"><div class="small muted">{{ t('jp.jp_label') }}</div>{{ f.jp_svg }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {{ chart_commentary(c3) }}
+    </section>
+
+    {# ---- Chart 4: Households CN APC + JP SNA saving ratio ---- #}
+    {% set c4 = jp.charts['04-households'] %}
+    <section class="chartcard jp-chart-block" id="{{ c4.anchor }}">
+      <div class="eyebrow">{{ t('jp.chart_tag', n=4) }} · {{ c4.as_of }}</div>
+      <h3>{{ c4.title }}</h3>
+      <div class="grid2 jp-facet-grid">
+        <div class="jp-facet">
+          <div class="jp-facet-head"><strong>{{ c4.cn_heading }}</strong></div>
+          <div class="jp-badge-row">{% for b in c4.cn_badges %}<span class="jp-legend-pill {{ b.cls }}">{{ b.label }}: <strong>{{ b.value }}</strong></span>{% endfor %}</div>
+          {{ c4.cn_svg }}
+          <p class="small muted">{{ c4.cn_note }}</p>
+        </div>
+        <div class="jp-facet">
+          <div class="jp-facet-head"><strong>{{ c4.jp_heading }}</strong></div>
+          <div class="jp-badge-row">{% for b in c4.jp_badges %}<span class="jp-legend-pill {{ b.cls }}">{{ b.label }}: <strong>{{ b.value }}</strong></span>{% endfor %}</div>
+          {{ c4.jp_svg }}
+          <p class="small muted">{{ c4.jp_note }}</p>
+        </div>
+      </div>
+      {{ chart_commentary(c4) }}
+    </section>
+
+    {% if jp.propositions %}
+    <section class="jp-band-section" aria-labelledby="jp-props-heading">
+      <h3 id="jp-props-heading">{{ t('jp.propositions_title') }}</h3>
+      <div class="grid2 jp-prop-grid">
+        {% for pr in jp.propositions %}
+        <article class="card jp-prop-card" id="prop-{{ pr.id }}">
+          <h4>{{ pr.title }}</h4>
+          {% if pr.hypothesis %}<p>{{ pr.hypothesis }}</p>{% endif %}
+          <p class="small"><strong>{{ t('jp.prop_signal') }}{{ colon_s }}</strong>{{ pr.signal }}</p>
+          <p class="small"><strong>{{ t('jp.prop_falsify') }}{{ colon_s }}</strong>{{ pr.falsification }}</p>
+          {% if pr.boundary %}<p class="small muted">{{ pr.boundary }}</p>{% endif %}
+          {{ ref_links(pr.refs) }}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </section>
+
+  {# ==================== SECTION 03: EMPLOYMENT ICE AGE ==================== #}
+  <section class="jp-major" id="section-03" aria-labelledby="jp-sec03-heading">
+    <div class="jp-section-head">
+      <div>
+        <div class="eyebrow">03</div>
+        <h2 id="jp-sec03-heading">{{ t('jp.sec03_title') }}</h2>
+        <p class="muted">{{ t('jp.sec03_desc') }}</p>
+      </div>
+    </div>
+
+    {% set c5 = jp.charts['05-employment'] %}
+    <section class="chartcard jp-chart-block" id="{{ c5.anchor }}">
+      <div class="eyebrow">{{ t('jp.chart_tag', n=5) }} · {{ c5.as_of }}</div>
+      <h3>{{ c5.title }}</h3>
+      <div class="grid2 jp-facet-grid">
+        <div class="jp-facet">
+          <div class="jp-facet-head"><strong>{{ c5.jp_heading }}</strong></div>
+          <div class="jp-badge-row">{% for b in c5.jp_badges %}<span class="jp-legend-pill {{ b.cls }}">{{ b.label }}: <strong>{{ b.value }}</strong></span>{% endfor %}</div>
+          {{ c5.jp_svg }}
+          <p class="small muted">{{ c5.jp_note }}</p>
+        </div>
+        <div class="jp-facet">
+          <div class="jp-facet-head"><strong>{{ c5.cn_heading }}</strong></div>
+          <div class="jp-badge-row">{% for b in c5.cn_badges %}<span class="jp-legend-pill {{ b.cls }}">{{ b.label }}: <strong>{{ b.value }}</strong></span>{% endfor %}</div>
+          {{ c5.cn_svg }}
+          <p class="small muted">{{ c5.cn_note }}</p>
+        </div>
+      </div>
+      <div class="jp-exam-strip">
+        {% for ec in c5.exam_cards %}
+        <div class="jp-exam-tile">
+          <span class="small muted">{{ ec.label }}</span>
+          <strong>{{ ec.value }}</strong>
+          <span class="small muted">{{ ec.sub }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {{ chart_commentary(c5) }}
+    </section>
+
+    {% if jp.employment %}
+    <div class="grid3 jp-emp-notes">
+      {% if jp.employment.quantity %}
+      <article class="card">
+        <h3>{{ jp.employment.quantity.title }}</h3>
+        <p class="small">{{ jp.employment.quantity.text }}</p>
+        {{ ref_links(jp.employment.quantity.refs) }}
+      </article>
+      {% endif %}
+      {% if jp.employment.quality %}
+      <article class="card">
+        <h3>{{ jp.employment.quality.title }}</h3>
+        <p class="small">{{ jp.employment.quality.text }}</p>
+        {% if jp.employment.quality.boundary %}<p class="small muted">{{ jp.employment.quality.boundary }}</p>{% endif %}
+        {{ ref_links(jp.employment.quality.refs) }}
+      </article>
+      {% endif %}
+      {% if jp.employment.mobility %}
+      <article class="card">
+        <h3>{{ jp.employment.mobility.title }}</h3>
+        <p class="small">{{ jp.employment.mobility.text }}</p>
+        {{ ref_links(jp.employment.mobility.refs) }}
+      </article>
+      {% endif %}
+    </div>
+    {% if jp.employment.exams %}
+    <div class="grid2 jp-emp-notes">
+      {% for ex in jp.employment.exams %}
+      <article class="card">
+        <h4>{{ ex.title }}</h4>
+        <p class="small">{{ ex.observation }}</p>
+        {% if ex.boundary %}<p class="small muted">{{ ex.boundary }}</p>{% endif %}
+        {{ ref_links(ex.refs) }}
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if jp.employment.mobility and jp.employment.mobility.data_gap %}
+    <div class="empty-state jp-gap-box">
+      <strong>{{ t('jp.emp_gap_title') }}</strong>
+      <p>{{ jp.employment.mobility.data_gap }}</p>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="empty-state jp-gap-box">
+      <strong>{{ t('jp.emp_gap_title') }}</strong>
+      <p>{{ t('jp.emp_gap_default') }}</p>
+    </div>
+    {% endif %}
+  </section>
+
+  {# ==================== SECTION 04: BUY-SIDE PLAYBOOK & CHART 6 ==================== #}
+  <section class="jp-major" id="section-04" aria-labelledby="jp-sec04-heading">
+    <div class="jp-section-head">
+      <div>
+        <div class="eyebrow">04</div>
+        <h2 id="jp-sec04-heading">{{ t('jp.sec04_title') }}</h2>
+        <p class="muted">{{ t('jp.sec04_desc') }}</p>
+      </div>
+    </div>
+
+    {# Combinable scenario × industry filter bar #}
+    <div class="jp-filter-bar" data-buyside-filters>
+      <div class="jp-filter-group">
+        <span class="small muted">{{ t('jp.filter_scenario') }}</span>
+        <div class="mr-chips mr-chips--sm" role="group" aria-label="{{ t('jp.filter_scenario') }}">
+          <button type="button" class="mr-chip" data-filter-scenario="all" aria-pressed="true">{{ t('jp.filter_all') }}</button>
+          <button type="button" class="mr-chip" data-filter-scenario="a" aria-pressed="false">{{ t('jp.scenario_a_chip') }}</button>
+          <button type="button" class="mr-chip" data-filter-scenario="b" aria-pressed="false">{{ t('jp.scenario_b_chip') }}</button>
+          <button type="button" class="mr-chip" data-filter-scenario="c" aria-pressed="false">{{ t('jp.scenario_c_chip') }}</button>
+        </div>
+      </div>
+      {% if jp.industries|length > 1 %}
+      <div class="jp-filter-group">
+        <span class="small muted">{{ t('jp.filter_industry') }}</span>
+        <div class="mr-chips mr-chips--sm" role="group" aria-label="{{ t('jp.filter_industry') }}">
+          <button type="button" class="mr-chip" data-filter-industry="all" aria-pressed="true">{{ t('jp.filter_all') }}</button>
+          {% for ind in jp.industries %}
+          <button type="button" class="mr-chip" data-filter-industry="{{ ind.key }}" aria-pressed="false">{{ ind.label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      <p class="small muted jp-filter-count" data-filter-count aria-live="polite">{{ t('jp.showing_themes', n=jp.themes|length, total=jp.themes|length) }}</p>
+    </div>
+
+    <div class="jp-theme-list" data-theme-list>
+      {% for th in jp.themes %}
+      <article class="card jp-theme-card" id="{{ th.anchor }}" data-scenarios="{{ th.scenarios|join(',') }}" data-industry="{{ th.industry_key }}">
+        <div class="jp-card-top">
+          <div class="jp-theme-tags">
+            <span class="tag">{{ th.industry }}</span>
+            {% for sc in th.scenarios %}<span class="tag">{{ t('jp.scenario_short_' ~ sc) }}</span>{% endfor %}
+          </div>
+          <button type="button" class="jp-copy-btn" data-copy-hash="#{{ th.anchor }}">{{ t('jp.copy_link') }}</button>
+        </div>
+        <h3>{{ th.title }}</h3>
+        <p>{{ th.summary }}</p>
+        <details class="jp-drawer">
+          <summary>{{ t('jp.open_drawer') }}</summary>
+          <dl class="jp-dl jp-drawer-dl">
+            {% if th.detail.japan_benchmarks %}<dt>{{ t('jp.d_jp_bench') }}</dt><dd>{{ th.detail.japan_benchmarks }}</dd>{% endif %}
+            {% if th.detail.japan_counterexamples %}<dt>{{ t('jp.d_jp_counter') }}</dt><dd>{{ th.detail.japan_counterexamples }}</dd>{% endif %}
+            {% if th.detail.china_opportunity %}<dt>{{ t('jp.d_cn_opp') }}</dt><dd>{{ th.detail.china_opportunity }}</dd>{% endif %}
+            {% if th.detail.business_model %}<dt>{{ t('jp.d_biz') }}</dt><dd>{{ th.detail.business_model }}</dd>{% endif %}
+            {% if th.detail.financial_red_flags %}<dt>{{ t('jp.d_redflags') }}</dt><dd>{{ th.detail.financial_red_flags }}</dd>{% endif %}
+            {% if th.detail.reconsider_if %}<dt>{{ t('jp.d_reconsider') }}</dt><dd>{{ th.detail.reconsider_if }}</dd>{% endif %}
+          </dl>
+          {{ ref_links(th.refs) }}
+        </details>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="empty-state jp-filter-empty" data-filter-empty hidden>{{ t('jp.filter_empty') }}</p>
+
+    {# ---- Chart 6: Current account & primary income ---- #}
+    {% set c6 = jp.charts['06-bop'] %}
+    <section class="chartcard jp-chart-block" id="{{ c6.anchor }}">
+      <div class="eyebrow">{{ t('jp.chart_tag', n=6) }} · {{ c6.as_of }}</div>
+      <h3>{{ c6.title }}</h3>
+      <div class="grid2 jp-facet-grid">
+        <div class="jp-facet">
+          <div class="jp-facet-head"><strong>{{ c6.cn_heading }}</strong></div>
+          <div class="jp-badge-row">{% for b in c6.cn_badges %}<span class="jp-legend-pill {{ b.cls }}">{{ b.label }}: <strong>{{ b.value }}</strong></span>{% endfor %}</div>
+          {{ c6.cn_svg }}
+          <p class="small muted">{{ c6.cn_note }}</p>
+        </div>
+        <div class="jp-facet">
+          <div class="jp-facet-head"><strong>{{ c6.jp_heading }}</strong></div>
+          <div class="jp-badge-row">{% for b in c6.jp_badges %}<span class="jp-legend-pill {{ b.cls }}">{{ b.label }}: <strong>{{ b.value }}</strong></span>{% endfor %}</div>
+          {{ c6.jp_svg }}
+          <p class="small muted">{{ c6.jp_note }}</p>
+        </div>
+      </div>
+      {{ chart_commentary(c6) }}
+    </section>
+
+    {% if jp.valuation_anchors %}
+    <section class="jp-band-section" aria-labelledby="jp-val-heading">
+      <h3 id="jp-val-heading">{{ t('jp.valuation_title') }}</h3>
+      <div class="grid2">
+        {% for va in jp.valuation_anchors %}
+        <article class="card" id="val-{{ va.id }}">
+          <h4>{{ va.sector }}</h4>
+          <p><strong>{{ va.metric }}</strong></p>
+          <p class="small">{{ va.conditions }}</p>
+          {{ ref_links(va.refs) }}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if jp.red_flags %}
+    <section class="jp-band-section" aria-labelledby="jp-rf-heading">
+      <h3 id="jp-rf-heading">{{ t('jp.red_flags_title') }}</h3>
+      <div class="grid3">
+        {% for rf in jp.red_flags %}
+        <article class="card jp-rf-card" id="rf-{{ rf.id }}">
+          <h4>{{ rf.title }}</h4>
+          <p class="small">{{ rf.detail }}</p>
+          {{ ref_links(rf.refs) }}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if jp.returns_context %}
+    <section class="jp-band-section" aria-labelledby="jp-ret-heading">
+      <div class="card">
+        <h3 id="jp-ret-heading">{{ t('jp.returns_title') }}</h3>
+        {% if jp.returns_context.summary %}<p>{{ jp.returns_context.summary }}</p>{% endif %}
+        {% if jp.returns_context.groups %}
+        <div class="grid2 jp-dual-notes">
+          {% for g in jp.returns_context.groups %}
+          <div class="jp-note-box jp-note-counter" id="ret-{{ g.id }}">
+            <h4>{{ g.title }}{% if g.currency %} <span class="tag">{{ g.currency }}</span>{% endif %}</h4>
+            <ul class="jp-ret-windows">
+              {% for w in g.windows %}
+              <li><span class="mono">{{ w.period }}</span> · {{ w.observation }}</li>
+              {% endfor %}
+            </ul>
+            {% if g.method %}<p class="small muted">{{ g.method }}</p>{% endif %}
+            {{ ref_links(g.refs) }}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% if jp.returns_context.protocol %}<p class="small muted jp-meta-note">{{ jp.returns_context.protocol }}</p>{% endif %}
+        {% if jp.returns_context.publication %}<p class="small muted">{{ jp.returns_context.publication }}</p>{% endif %}
+      </div>
+    </section>
+    {% endif %}
+  </section>
+
+  {# ==================== SECTION 05: COLLAPSIBLE EVIDENCE LIBRARY ==================== #}
+  <details class="reader-method jp-evidence-lib" id="section-05">
+    <summary>{{ t('jp.sec05_title') }}</summary>
+    <div class="jp-evidence-body">
+      {% if jp.views_matrix %}
+      <section>
+        <h3>{{ t('jp.views_title') }}</h3>
+        <div class="tablewrap">
+          <table class="jp-table">
+            <thead>
+              <tr>
+                <th>{{ t('jp.col_author') }}</th>
+                <th>{{ t('jp.col_thesis') }}</th>
+                <th>{{ t('jp.col_conditions') }}</th>
+                <th>{{ t('jp.col_counter') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for vw in jp.views_matrix %}
+              <tr id="view-{{ vw.id }}">
+                <td><strong>{{ vw.author }}</strong></td>
+                <td>{{ vw.thesis }}</td>
+                <td>{{ vw.conditions }}</td>
+                <td>{{ vw.counterevidence }}{{ ref_links(vw.refs) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {% endif %}
+
+      <section>
+        <h3>{{ t('jp.evidence_items_title') }}</h3>
+        <div class="jp-ev-list">
+          {% for ev in jp.evidence_items %}
+          <article class="claim jp-ev-item" id="{{ ev.anchor }}">
+            <div class="jp-ev-item-head">
+              <strong>{{ ev.label }}</strong>
+              {% if ev.period %}<span class="tag">{{ ev.period }}</span>{% endif %}
+              {% if ev.value is not none %}<span class="tag mono">{{ ev.value }} {{ ev.unit_label }}</span>{% endif %}
+              {% if ev.chart_id %}<a class="jp-subtle-link" href="#chart-{{ ev.chart_id }}">{{ t('jp.back_to_chart') }} ↑</a>{% endif %}
+            </div>
+            <p class="small">{{ ev.definition }}</p>
+            <div class="prov">
+              <span>{{ ev.publisher }}</span>
+              {% if ev.vintage %}<span>{{ t('jp.vintage_label') }} {{ ev.vintage }}</span>{% endif %}
+              {% if ev.release_date %}<span>{{ t('portal.released') }} {{ ev.release_date }}</span>{% endif %}
+              {% if ev.url %}<a href="{{ ev.url }}" rel="noopener">{{ t('jp.official_source') }} ↗</a>{% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section>
+        <h3>{{ t('jp.downloads_title') }}</h3>
+        <p class="small muted">{{ t('jp.downloads_note') }}</p>
+        <ul class="jp-download-list">
+          {% for dl in jp.downloads %}
+          <li><a href="{{ dl.href }}" download>{{ dl.label }}</a> <span class="mono small muted">{{ dl.filename }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h3>{{ t('jp.sources_title') }}</h3>
+        <div class="tablewrap">
+          <table class="jp-table">
+            <thead><tr><th>{{ t('jp.col_source') }}</th><th>{{ t('jp.col_coverage') }}</th><th>{{ t('jp.col_license') }}</th></tr></thead>
+            <tbody>
+              {% for s in jp.sources %}
+              <tr>
+                <td>
+                  {% if s.url %}<a href="{{ s.url }}" rel="noopener"><strong>{{ s.publisher }}</strong> ↗</a>{% else %}<strong>{{ s.publisher }}</strong>{% endif %}
+                  <span class="mono small muted">({{ s.id }})</span>
+                </td>
+                <td class="small">{{ s.coverage or '—' }}</td>
+                <td class="small">
+                  {% if s.is_link_only %}<span class="tag">{{ t('jp.link_only_tag') }}</span>{% else %}<span class="tag">{{ t('jp.public_snapshot_tag') }}</span>{% endif %}
+                  {% if s.terms %} <a href="{{ s.terms }}" rel="noopener">{{ t('jp.terms_link') }} ↗</a>{% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {% if jp.update_log %}
+      <section>
+        <h3>{{ t('jp.update_log_title') }}</h3>
+        <ul class="audit-list">
+          {% for ul in jp.update_log %}
+          <li><span class="mono">{{ ul.date }}</span> · {% if ul.title %}<strong>{{ ul.title }}</strong> — {% endif %}{{ ul.summary }}{% if ul.status %} <span class="tag">{{ ul.status }}</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+  </details>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset }}japanification.js"></script>
+{% endblock %}
