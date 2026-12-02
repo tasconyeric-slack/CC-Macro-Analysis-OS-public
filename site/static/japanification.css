@@ -147,3 +147,120 @@ svg.jp-svg .jp-band-label { fill: var(--ink-3); font-size: 10px; font-weight: 60
   .jp-exam-strip { grid-template-columns: 1fr; }
   .jp-filter-bar { padding: var(--mr-space-md); }
 }
+
+/* ==================== Track 02 Workbench v2.0 (Data/Model-Driven) ==================== */
+.jp-wb-hero { display: flex; flex-direction: column; gap: var(--mr-space-lg); }
+.jp-wb-verdict { font-weight: 500; }
+
+/* 5-card single-row Hero KPI grid */
+.jp-kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--mr-space-md); margin-top: var(--mr-space-sm); }
+.jp-kpi-card { text-align: left; display: flex; flex-direction: column; gap: 4px; padding: var(--mr-space-md) var(--mr-space-lg); border-radius: var(--mr-radius-md); background: var(--mr-canvas); border: 1px solid var(--mr-hairline); cursor: pointer; transition: border-color .15s ease; }
+.jp-kpi-card:hover, .jp-kpi-card:focus-visible { border-color: var(--ink); outline: none; }
+.jp-kpi-label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.jp-kpi-value { font-size: 24px; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+.jp-kpi--down .jp-kpi-value { color: var(--bad); }
+.jp-kpi--up .jp-kpi-value { color: var(--good); }
+.jp-kpi-meta { font-size: 11px; color: var(--ink-3); line-height: 1.35; }
+.jp-kpi-src { font-size: 11px; color: var(--ink-3); margin-top: auto; padding-top: 4px; border-top: 1px solid var(--mr-hairline-soft); }
+
+/* 4-item Hypothesis Tracker */
+.jp-hyp-strip { padding-top: var(--mr-space-md); border-top: 1px solid var(--mr-hairline-soft); }
+.jp-strip-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--mr-space-md); margin-bottom: var(--mr-space-sm); flex-wrap: wrap; }
+.jp-strip-head h2 { margin: 0; font-size: 15px; }
+.jp-hyp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--mr-space-md); }
+.jp-hyp-card { text-align: left; display: flex; flex-direction: column; gap: var(--mr-space-xs); padding: var(--mr-space-md); border-radius: var(--mr-radius-md); background: var(--mr-canvas); border: 1px solid var(--mr-hairline); cursor: pointer; }
+.jp-hyp-card:hover, .jp-hyp-card:focus-visible { border-color: var(--ink); outline: none; }
+.jp-hyp-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.jp-hyp-title { font-size: 14px; line-height: 1.35; color: var(--ink); }
+
+.jp-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--mr-radius-full); font-size: 11px; font-weight: 700; border: 1px solid currentColor; }
+.jp-badge--counter_evidence { color: var(--good); background: var(--mr-success-pale); border-color: transparent; }
+.jp-badge--insufficient_evidence { color: var(--ink-3); background: var(--surface-2); border-color: var(--mr-stone); }
+.jp-badge--pending_verification, .jp-badge--mixed_evidence { color: var(--warn); background: var(--mr-canvas); }
+
+/* 5-Layer Mechanism Map */
+.jp-legend-inline { display: flex; flex-wrap: wrap; gap: var(--mr-space-sm); align-items: center; }
+.jp-mech-leg { font-size: 12px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+.jp-mech-leg::before { content: ""; width: 18px; height: 0; border-top: 2px solid var(--mr-primary); }
+.jp-mech-leg--potential::before { border-top-style: dashed; border-color: var(--warn); }
+.jp-mech-leg--countered::before { border-top-style: dotted; border-color: var(--good); }
+
+.jp-mech-board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--mr-space-md); }
+.jp-mech-col { padding: var(--mr-space-md); border-radius: var(--mr-radius-md); background: var(--mr-surface-soft); border: 1px solid var(--mr-hairline-soft); display: flex; flex-direction: column; gap: var(--mr-space-sm); }
+.jp-mech-col-head { display: flex; flex-direction: column; gap: 2px; padding-bottom: var(--mr-space-xs); border-bottom: 1px solid var(--mr-hairline-soft); }
+.jp-mech-col-nodes { display: flex; flex-direction: column; gap: var(--mr-space-sm); }
+.jp-node { text-align: left; padding: var(--mr-space-md); border-radius: var(--mr-radius-md); background: var(--mr-canvas); border: 1.5px solid var(--mr-hairline); cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.jp-node--active { border-color: var(--mr-primary); border-style: solid; }
+.jp-node--potential { border-color: var(--warn); border-style: dashed; }
+.jp-node--countered { border-color: var(--good); border-style: dotted; }
+.jp-node:hover, .jp-node:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.jp-node-status { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+.jp-node-title { font-size: 13px; line-height: 1.35; color: var(--ink); }
+
+.jp-edge-strip { display: flex; flex-wrap: wrap; gap: var(--mr-space-xs); margin-top: var(--mr-space-md); }
+.jp-edge-chip { font-size: 12px; padding: 3px 10px; border-radius: var(--mr-radius-full); background: var(--mr-canvas); border: 1px solid var(--mr-hairline); color: var(--ink-2); }
+.jp-edge--active { border-color: var(--mr-primary); color: var(--ink); }
+.jp-edge--potential { border-style: dashed; border-color: var(--warn); }
+.jp-edge--countered { border-style: dotted; border-color: var(--good); }
+
+/* Historical Cycle Explorer */
+.jp-explorer-shell { padding: var(--mr-space-xl); border-radius: var(--mr-radius-lg); background: var(--mr-canvas); border: 1px solid var(--mr-hairline); }
+.jp-cycle-meta-bar { display: flex; flex-wrap: wrap; gap: var(--mr-space-lg); padding: var(--mr-space-sm) var(--mr-space-md); margin: var(--mr-space-md) 0; border-radius: var(--mr-radius-md); background: var(--mr-surface-soft); font-size: 13px; color: var(--ink-2); }
+.jp-cycle-subbar { display: flex; justify-content: space-between; align-items: center; gap: var(--mr-space-md); flex-wrap: wrap; margin-bottom: var(--mr-space-sm); }
+.jp-scope-banner { margin: var(--mr-space-lg) 0 0; padding: var(--mr-space-sm) var(--mr-space-md); border-left: 3px solid var(--mr-primary); background: var(--mr-surface-soft); font-size: 13px; color: var(--ink-2); }
+
+/* Simulator & Sector Balance Sheet */
+.jp-models-grid { gap: var(--mr-space-lg); align-items: start; }
+.jp-sim-controls { display: grid; gap: var(--mr-space-md); margin: var(--mr-space-md) 0; }
+.jp-slider-row { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.jp-slider-row span { display: flex; justify-content: space-between; }
+.jp-slider-row input[type="range"] { width: 100%; accent-color: var(--mr-primary); }
+.jp-sim-outputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mr-space-sm); margin: var(--mr-space-md) 0; }
+.jp-sim-stat { padding: var(--mr-space-sm) var(--mr-space-md); border-radius: var(--mr-radius-md); background: var(--mr-surface-soft); display: flex; flex-direction: column; gap: 2px; }
+.jp-sim-stat strong { font-size: 18px; color: var(--ink); }
+.jp-sim-bars { display: grid; gap: 6px; margin-bottom: var(--mr-space-md); }
+.jp-sim-bar-row { display: grid; grid-template-columns: 2.5em minmax(0, 1fr) 4.5em; gap: 8px; align-items: center; }
+.jp-sim-track { height: 10px; border-radius: var(--mr-radius-full); background: var(--mr-surface-soft); overflow: hidden; }
+.jp-sim-fill { height: 100%; border-radius: var(--mr-radius-full); }
+.jp-sim-fill--base { background: var(--mr-mute); }
+.jp-sim-fill--next { background: var(--mr-primary); transition: width .15s ease; }
+.jp-sim-verdict { padding: var(--mr-space-sm) var(--mr-space-md); border-radius: var(--mr-radius-md); background: var(--mr-surface-soft); color: var(--ink); margin: 0 0 var(--mr-space-sm); }
+
+.jp-gap-pill { display: inline-block; font-size: 12px; color: var(--ink-3); background: var(--surface-2); padding: 2px 8px; border-radius: var(--mr-radius-full); }
+.jp-mini-details { margin-top: 4px; }
+.jp-mini-details summary { cursor: pointer; }
+
+/* Structure & Return Matrix */
+.jp-emp-compact { margin-top: 0; }
+.jp-gap-inline { margin: var(--mr-space-sm) 0 var(--mr-space-xl); }
+.jp-matrix-head { display: flex; justify-content: space-between; align-items: center; gap: var(--mr-space-md); flex-wrap: wrap; margin-bottom: var(--mr-space-md); }
+.jp-matrix-head h3 { margin: 0; }
+.jp-matrix-row { cursor: pointer; }
+.jp-matrix-row:hover td, .jp-matrix-row:focus-visible td { background: var(--mr-surface-soft); }
+
+/* Research Library CTA */
+.jp-lib-links { display: flex; flex-wrap: wrap; gap: var(--mr-space-sm); margin-top: var(--mr-space-md); }
+.jp-lib-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--mr-radius-full); background: var(--mr-surface-soft); border: 1px solid var(--mr-hairline); color: var(--ink); text-decoration: none; font-size: 13px; }
+.jp-lib-chip:hover { border-color: var(--ink); text-decoration: none; }
+
+/* Global Evidence Drawer */
+.jp-drawer-backdrop { position: fixed; inset: 0; background: rgba(17, 17, 17, 0.35); z-index: 90; }
+.jp-evidence-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 94vw); background: var(--mr-canvas); border-left: 1px solid var(--mr-hairline); z-index: 100; display: flex; flex-direction: column; }
+.jp-drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--mr-space-md); padding: var(--mr-space-xl); border-bottom: 1px solid var(--mr-hairline-soft); }
+.jp-drawer-head h2 { margin: 4px 0 0; font-size: 20px; }
+.jp-drawer-body { padding: var(--mr-space-xl); overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: var(--mr-space-md); }
+.jp-drawer-foot { padding: var(--mr-space-lg) var(--mr-space-xl); border-top: 1px solid var(--mr-hairline-soft); background: var(--mr-surface-soft); }
+.jp-dr-kpi { font-size: 32px; font-weight: 700; color: var(--ink); }
+.jp-dr-sec h4 { margin: 0 0 6px; font-size: 13px; color: var(--ink); }
+.jp-dr-sec ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; color: var(--ink-2); }
+.jp-drawer-open { overflow: hidden; }
+
+@media (max-width: 1100px) {
+  .jp-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jp-hyp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jp-mech-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .jp-kpi-grid, .jp-hyp-grid, .jp-mech-board, .jp-sim-outputs { grid-template-columns: 1fr; }
+  .jp-evidence-drawer { top: auto; left: 0; right: 0; width: 100%; height: 82vh; border-left: 0; border-top: 1px solid var(--mr-hairline); border-radius: var(--mr-radius-lg) var(--mr-radius-lg) 0 0; }
+}
