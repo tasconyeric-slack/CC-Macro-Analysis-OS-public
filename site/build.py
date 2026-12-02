@@ -63,7 +63,7 @@ SITE = yaml.safe_load((ROOT / "site/site.yaml").read_text(encoding="utf-8"))
 SITE_URL = SITE["url"].rstrip("/")
 HYP_ORDER = ["H1", "H2", "H3", "H4", "H0"]
 PAGES = ["index", "news", "daily", "data", "policy", "memo", "research", "japanification", "evidence", "updates", "charts", "method"] + [f"data-{c}" for c in CATEGORY_METRICS]
-PRIMARY_PAGES = ["index", "news", "data", "research"]
+PRIMARY_PAGES = ["index", "news", "data", "research", "japanification"]
 REF_LINES = {"%": 0.0}
 
 
@@ -636,7 +636,7 @@ def render_site(model: dict, out: Path) -> dict:
             ctx["meta"] = meta(v, stem)
             ctx["asset"] = "../static/"
             ctx["lang_base"] = {l: f"../{l}/{page_file(stem)}" for l in L.LOCALES}
-            ctx["nav"] = [(page_file(s), v.t(f"nav.{s}"), s == stem or (s == "data" and stem.startswith("data-")) or (s == "research" and stem in ("japanification", "memo"))) for s in PRIMARY_PAGES]
+            ctx["nav"] = [(page_file(s), v.t(f"nav.{s}"), s == stem or (s == "data" and stem.startswith("data-")) or (s == "research" and stem == "memo")) for s in PRIMARY_PAGES]
             ctx["footer_nav"] = [(page_file(s), v.t(f"nav.{s}")) for s in ["memo", "japanification", "daily", "policy", "evidence", "updates", "charts", "method"]]
             html = env.get_template('prices.html' if stem == 'data-prices' else ("data-category.html" if stem.startswith("data-") else page_file(stem))).render(**ctx)
             (out / loc / page_file(stem)).write_text(html, encoding="utf-8")
