@@ -6,9 +6,30 @@
  ],
  "rule_version": "macro-rank-v1",
  "lead_events": [
+  "evt-e0b5527d3b04",
   "evt-a3ca1930152d"
  ],
  "body": [
+  {
+   "event_id": "evt-e0b5527d3b04",
+   "title_zh": "经济学家料美联储4个月内至少加息两次无人预测下周上调50个基点",
+   "summary_zh": "【经济学家料美联储4个月内至少加息两次无人预测下周上调50个基点】一项调查发现，经济学家预计美联储将在四个月内至少再加息两次，因为持续的通胀会迫使决策层试图抑制经济中推高价格的部分需求。几乎所有受访的经济学家都认为，美联储将在12月8日至9日的会议上将利率上调0.25个百分点到4%至4.25%的区间。他们还预计，美国央行将在3月再次加息，之后当年内按兵不动。",
+   "url": "https://finance.eastmoney.com/a/202612053948138356.html",
+   "publisher": "东方财富",
+   "topic": "prices",
+   "publishers": [
+    "东方财富"
+   ],
+   "score": 71,
+   "rank_key": 75.15888308335967,
+   "ai": {
+    "title_en": "Economists expect at least two more Fed rate hikes within four months; none forecast a 50-basis-point increase next week",
+    "why_zh": "调查显示经济学家预计美联储四个月内至少再加息两次，几乎所有人都认为12月会议将加息0.25个百分点至4%至4.25%区间。",
+    "why_en": "The survey says economists expect at least two more Fed hikes within four months, with nearly all seeing a 0.25-point rise to a 4% to 4.25% range at the December meeting.",
+    "model": "deepseek-flash",
+    "prompt_version": "news-ai-prompt/3"
+   }
+  },
   {
    "event_id": "evt-a3ca1930152d",
    "title_zh": "前10月深圳机器人出海同比增13.1倍",
@@ -30,6 +51,26 @@
    }
   }
  ],
- "quick": [],
+ "quick": [
+  {
+   "event_id": "evt-23f5df36ed19",
+   "title_zh": "花旗集团看空2027年的欧洲利率市场",
+   "summary_zh": "【花旗集团看空2027年的欧洲利率市场】花旗集团看空2027年的欧洲利率市场，预计英国国债表现将好于欧洲其他主权债。预计英国央行的降息时间将早于欧洲央行。",
+   "url": "https://finance.eastmoney.com/a/202612053948135864.html",
+   "publisher": "东方财富",
+   "topic": "credit",
+   "publishers": [
+    "东方财富"
+   ],
+   "score": 65,
+   "rank_key": 69.15888308335967,
+   "ai": {
+    "why_zh": "花旗对2027年欧洲利率市场的判断及其对英国国债和英国央行降息时点的预期，涉及全球利率走向。",
+    "why_en": "Citigroup's view on Europe's 2027 rates market, including its expectations for gilts and the timing of Bank of England cuts, bears on global rate direction.",
+    "model": "deepseek-flash",
+    "prompt_version": "news-ai-prompt/3"
+   }
+  }
+ ],
  "final": false
 }
