@@ -1,0 +1,2401 @@
+{
+  "schema_version": 2,
+  "meta": {
+    "case_id": "cn-japanification",
+    "snapshot_date": "2026-12-01",
+    "baseline_date": "2026-11",
+    "scenario_window": "2027–2029",
+    "review_status": "draft",
+    "review_label": {
+      "zh": "研究草案，待 Owner 确认",
+      "en": "Research draft pending owner review"
+    },
+    "title": {
+      "zh": "中国日本化观察",
+      "en": "China Japanification Monitor"
+    },
+    "stage_verdict": {
+      "zh": "中国呈现局部出清、结构分化与选择性求稳。企业总信用仍扩张，地产、地方财政和青年就业入口承压，先进制造增长向利润、工资和消费的传导仍待检验。",
+      "en": "China is seeing localized balance-sheet adjustment, diverging sector outcomes and a selective shift toward stability. Aggregate corporate credit is still expanding. Property, local public finances and entry-level hiring remain under pressure, while the pass-through from advanced manufacturing growth to profits, wages and consumption remains an open question."
+    },
+    "disclaimers": {
+      "no_composite_score": {
+        "zh": "本站不构造主观“日本化综合评分”，三条情景并行跟踪，缺口字段明确留空。",
+        "en": "No subjective composite 'Japanification score' is constructed; scenarios are tracked in parallel and missing data are explicitly left blank."
+      },
+      "simulator": {
+        "zh": "情景实验，非宏观预测。用于演示名义增速与债务增速差对杠杆率的机械影响。",
+        "en": "Scenario experiment, not a forecast. Demonstrates the mechanical effect of nominal growth vs debt growth on leverage."
+      }
+    }
+  },
+  "hero_metrics": [
+    {
+      "id": "re_inv",
+      "label": {
+        "zh": "房地产开发投资",
+        "en": "Property Dev. Investment"
+      },
+      "value": "-21.6%",
+      "raw_value": -21.6,
+      "unit": "percent",
+      "window": {
+        "zh": "截至 2026-10 累计同比",
+        "en": "YTD YoY through 2026-10"
+      },
+      "period": "2026-10",
+      "trend": "down",
+      "source": {
+        "zh": "国家统计局",
+        "en": "NBS"
+      },
+      "evidence_id": "cn-property-investment",
+      "chart_ref": "housing_prices",
+      "library_anchor": "library.html#ev-cn-property-investment",
+      "detail": {
+        "zh": "新建商品房销售面积同期累计同比 -13.7%，地产投资仍处深度出清阶段。",
+        "en": "New commercial housing sales area was -13.7% YTD YoY over the same window; property investment remains in deep adjustment."
+      }
+    },
+    {
+      "id": "land_rev",
+      "label": {
+        "zh": "地方土地出让收入",
+        "en": "Local Land Revenue"
+      },
+      "value": "-25.8%",
+      "raw_value": -25.8,
+      "unit": "percent",
+      "window": {
+        "zh": "截至 2026-10 累计同比",
+        "en": "YTD YoY through 2026-10"
+      },
+      "period": "2026-10",
+      "trend": "down",
+      "source": {
+        "zh": "财政部",
+        "en": "MOF"
+      },
+      "evidence_id": "cn-land-revenue",
+      "chart_ref": "housing_prices",
+      "library_anchor": "library.html#ev-cn-land-revenue",
+      "detail": {
+        "zh": "国有土地使用权出让收入仍大幅低于上年同期，约束地方政府性基金支出与工程结算能力。",
+        "en": "State-owned land-conveyance revenue remains sharply below a year earlier, constraining local government-managed fund outlays and contractor settlements."
+      }
+    },
+    {
+      "id": "gdp_deflator",
+      "label": {
+        "zh": "GDP 平减指数",
+        "en": "GDP Deflator"
+      },
+      "value": "+1.44%",
+      "raw_value": 1.44,
+      "unit": "percent",
+      "window": {
+        "zh": "2026Q3 同比（前季 +1.53%）",
+        "en": "2026Q3 YoY (prev +1.53%)"
+      },
+      "period": "2026Q3",
+      "trend": "neutral",
+      "source": {
+        "zh": "国家统计局推算",
+        "en": "NBS derived"
+      },
+      "evidence_id": "cn-gdp-deflator",
+      "chart_ref": "prices",
+      "library_anchor": "library.html#ev-cn-gdp-deflator",
+      "detail": {
+        "zh": "三季度平减指数维持正值但较二季度回落；2026-10 核心 CPI 同比 0.8%，PPI 同比 5.7%。",
+        "en": "Q3 GDP deflator stayed positive while easing from Q2; 2026-10 core CPI was 0.8% YoY and PPI was 5.7% YoY."
+      }
+    },
+    {
+      "id": "youth_unemp_gap",
+      "label": {
+        "zh": "青年与主要年龄失业率差",
+        "en": "Youth vs Prime Unemp. Gap"
+      },
+      "value": "+13.3 pp",
+      "raw_value": 13.3,
+      "unit": "percentage_points",
+      "window": {
+        "zh": "2026-10（16–24岁 17.2% vs 30–59岁 3.9%）",
+        "en": "2026-10 (16–24 17.2% vs 30–59 3.9%)"
+      },
+      "period": "2026-10",
+      "trend": "down",
+      "source": {
+        "zh": "国家统计局",
+        "en": "NBS"
+      },
+      "evidence_id": "cn-age-unemployment",
+      "chart_ref": "employment",
+      "library_anchor": "library.html#ev-cn-age-unemployment",
+      "detail": {
+        "zh": "不含在校生新口径下，青年失业率仍显著高于 30–59 岁群体；2026 届高校毕业生预计 1270 万人。",
+        "en": "Under the non-student methodology, youth unemployment remains well above the 30–59 bracket; the projected 2026 graduating class is 12.70M."
+      }
+    },
+    {
+      "id": "household_apc",
+      "label": {
+        "zh": "居民平均消费倾向变化",
+        "en": "Household APC YoY Δ"
+      },
+      "value": "-1.06 pp",
+      "raw_value": -1.06,
+      "unit": "percentage_points",
+      "window": {
+        "zh": "2026Q3 65.31% vs 2025Q3 66.37%",
+        "en": "2026Q3 65.31% vs 2025Q3 66.37%"
+      },
+      "period": "2026Q3",
+      "trend": "down",
+      "source": {
+        "zh": "国家统计局",
+        "en": "NBS"
+      },
+      "evidence_id": "cn-household-apc",
+      "chart_ref": "household_consumption",
+      "library_anchor": "library.html#ev-cn-household-apc",
+      "detail": {
+        "zh": "同季累计消费支出占可支配收入比重回落，实际消费增速落后实际收入增速 1.7 个百分点（2026Q1–Q3）。",
+        "en": "Cumulative spending as a share of disposable income fell YoY, with real consumption growth trailing real disposable income by 1.7 pp (2026Q1–Q3)."
+      }
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "h1_corporate_deleveraging",
+      "short_id": "H1",
+      "title": {
+        "zh": "全国企业部门同步缩表",
+        "en": "Nationwide Synchronized Corporate Deleveraging"
+      },
+      "status": "counter_evidence",
+      "status_label": {
+        "zh": "存在反证",
+        "en": "Counterevidence"
+      },
+      "summary": {
+        "zh": "BIS 固定窗中国非金融企业名义信用余额持续扩张，与日本 1997Q4–2002Q4 名义收缩方向相反；但局部与高涉房主体缩表仍待微观核验。",
+        "en": "China's nominal NFC credit expanded in the fixed BIS window, opposite to Japan's 1997Q4–2002Q4 contraction; localized deleveraging still requires firm-level verification."
+      },
+      "evidence_for": [
+        {
+          "zh": "截至 2026-10，房地产开发投资累计同比 -21.6%，高涉房开发商与链条主体显著收缩。",
+          "en": "Property development investment was -21.6% YTD YoY through 2026-10, reflecting acute contraction among property-exposed borrowers."
+        },
+        {
+          "zh": "截至 2026Q1，住户部门信用占 GDP 比重由 2021Q4 的 60.0% 降至 57.5%。",
+          "en": "Household credit-to-GDP declined from 60.0% in 2021Q4 to 57.5% by 2026Q1."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "BIS 固定比较窗（2021Q4–2026Q1）中国非金融企业名义信用增长 +44.74%（占 GDP 由 122.5% 升至 146.6%），而日本 1997Q4–2002Q4 为 -21.34%。",
+          "en": "In the fixed BIS window (2021Q4–2026Q1), China's nominal NFC credit grew +44.74% (122.5% to 146.6% of GDP), versus -21.34% in Japan (1997Q4–2002Q4)."
+        },
+        {
+          "zh": "住户名义信用余额同期仍增 +15.97%，尚未出现总量名义余额连续负增长。",
+          "en": "Nominal household credit stock still grew +15.97% over the same window without aggregate nominal contraction."
+        }
+      ],
+      "falsification_rule": {
+        "zh": "在利率、授信额度和订单景气相近时，两组的主动还款、借款需求及资本开支没有显著分化。",
+        "en": "Voluntary repayment, borrowing demand and capital spending follow similar paths across exposure groups under comparable rates, credit limits and order conditions."
+      },
+      "boundary": {
+        "zh": "信用余额和消费倾向提供总量背景。主动削债须区分低借款需求、被动断贷、资产核销与部门分类变化。",
+        "en": "Credit stocks and household spending ratios provide aggregate context. Identifying voluntary deleveraging requires distinguishing it from forced credit withdrawal, write-offs and changes in sector classification."
+      },
+      "updated_at": "2026-12-01",
+      "evidence_refs": [
+        "cn-corporate-credit",
+        "jp-corporate-credit",
+        "bis-credit",
+        "cn-property-investment"
+      ],
+      "library_anchor": "library.html#prop-collateral-and-voluntary-deleveraging"
+    },
+    {
+      "id": "h2_bank_credit_spillover",
+      "short_id": "H2",
+      "title": {
+        "zh": "银行涉房压力外溢至健康民企授信",
+        "en": "Bank Stress Spills Over to Healthy Private Borrowers"
+      },
+      "status": "insufficient_evidence",
+      "status_label": {
+        "zh": "证据不足",
+        "en": "Insufficient Data"
+      },
+      "summary": {
+        "zh": "行业整体资本与银行家问卷仅提供总量背景，缺乏高敞口区域行去重不良/重组数据及同一健康借款人跨行审批配对证据。",
+        "en": "Industry averages and central bank surveys provide context only; deduplicated regional-bank stress loans and matched same-borrower approvals across lenders remain unavailable."
+      },
+      "evidence_for": [
+        {
+          "zh": "土地出让收入累计同比 -25.8% 与地产投资 -21.6%，持续向涉房与地方平台敞口高的区域机构施压。",
+          "en": "Land revenue (-25.8% YTD YoY) and property investment (-21.6%) continue pressuring regional lenders with high property/LGFV exposure."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "国有大行在信用体系中居主导地位，且央行 2025Q4 银行家问卷贷款审批指数为 53.1%（需求指数 55.5%），尚未显示全行业系统性断贷。",
+          "en": "Large state-owned banks anchor credit supply, and PBOC's 2025Q4 bankers' approval index stood at 53.1% (demand 55.5%), not yet indicating system-wide credit freeze."
+        }
+      ],
+      "falsification_rule": {
+        "zh": "跨行审批和额度走势相近，同时各类企业有效申请普遍下降，支持需求走弱。高敞口行核销、补资后正常授信持续恢复，会削弱外溢持续性的判断。",
+        "en": "Similar approval and credit-limit trends across banks, alongside a broad fall in viable applications, favor a weak-demand explanation. A durable recovery in normal lending after write-offs and recapitalization at exposed banks weakens the case for persistent spillovers."
+      },
+      "boundary": {
+        "zh": "公开行业指标无法替代跨行借款人配对。缺少该微观证据时，信用供给外溢仍待检验。",
+        "en": "Public industry indicators cannot substitute for matched borrower-bank data. Credit-supply spillovers remain unconfirmed without that evidence."
+      },
+      "updated_at": "2026-12-01",
+      "evidence_refs": [
+        "cn-bank-supervision",
+        "pboc-bankers-demand",
+        "pboc-bankers-approval",
+        "boj-credit-crisis"
+      ],
+      "library_anchor": "library.html#prop-bank-stress-and-credit-supply"
+    },
+    {
+      "id": "h3_local_debt_swap_demand",
+      "short_id": "H3",
+      "title": {
+        "zh": "地方化债转化为可持续最终需求",
+        "en": "Local Debt Swaps Generate Sustainable Final Demand"
+      },
+      "status": "pending_verification",
+      "status_label": {
+        "zh": "尚待验证",
+        "en": "Pending"
+      },
+      "summary": {
+        "zh": "地方化债置换缓解到期与利息压力，但转化为新增采购与居民/民企支出仍需按清欠实付、预算执行与地区对照持续核验。",
+        "en": "Debt swaps ease refinancing and interest pressure, but pass-through to new procurement and private spending requires tracking actual arrears settlements and regional execution."
+      },
+      "evidence_for": [
+        {
+          "zh": "中央协调大规模地方债务置换并压降高息隐性债务成本，为地方腾出当期流动性空间。",
+          "en": "Central coordination of local debt swaps lowers high-cost hidden-debt service and frees near-term local liquidity."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "截至 2026-10 地方土地出让收入累计同比仍为 -25.8%，且居民平均消费倾向同比下降 1.06 个百分点。",
+          "en": "Local land revenue remained -25.8% YTD YoY through 2026-10, while household APC declined 1.06 pp YoY."
+        }
+      ],
+      "falsification_rule": {
+        "zh": "消费和私人投资在清欠和资金拨付前已明显回升，或低债务暴露地区同期改善幅度相近，削弱化债形成新增需求的解释。",
+        "en": "An earlier rebound in consumption and private investment before arrears and funds are disbursed, or similar gains in less indebted regions, weakens the case that debt relief generated the new demand."
+      },
+      "boundary": {
+        "zh": "公布的债券规模、实际现金流和最终需求属于不同观测口径。",
+        "en": "Announced bond issuance, actual cash flows and final demand measure different things."
+      },
+      "updated_at": "2026-12-01",
+      "evidence_refs": [
+        "cn-debt-swap",
+        "cn-land-revenue",
+        "cn-household-apc"
+      ],
+      "library_anchor": "library.html#prop-debt-swaps-and-final-demand"
+    },
+    {
+      "id": "h4_manufacturing_overseas_spillover",
+      "short_id": "H4",
+      "title": {
+        "zh": "先进制造与出海反哺国内工资与消费",
+        "en": "Advanced Mfg & Global Expansion Lift Domestic Wages"
+      },
+      "status": "mixed_evidence",
+      "status_label": {
+        "zh": "存在支持与反证",
+        "en": "Mixed Evidence"
+      },
+      "summary": {
+        "zh": "制造业产出与货物贸易顺差构成对冲，但国际收支初次收入仍为逆差，且国内居民消费倾向回落、青年就业承压，盈利向工资消费传导尚未确认。",
+        "en": "Manufacturing output and goods surpluses provide a cushion, yet primary income remains in deficit while household APC fell and youth unemployment stayed elevated."
+      },
+      "evidence_for": [
+        {
+          "zh": "2026Q1–Q3 制造业实际增加值同比增长 5.6%；同期货物贸易顺差 6.00 万亿元。",
+          "en": "Real manufacturing value added grew 5.6% in 2026Q1–Q3, with a goods trade surplus of CNY 6.00T."
+        },
+        {
+          "zh": "2026Q3 GDP 平减指数保持正值（+1.44%），10 月 PPI 同比 5.7%。",
+          "en": "Q3 GDP deflator stayed positive (+1.44%) and October PPI reached 5.7% YoY."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "2026Q1–Q3 初次收入逆差 -0.41 万亿元（对照日本 2025 年初次收入顺差 +41.1 万亿日元）。",
+          "en": "China's 2026Q1–Q3 primary income was CNY -0.41T (vs Japan's 2025 surplus of JPY +41.1T)."
+        },
+        {
+          "zh": "居民平均消费倾向同比 -1.06 pp，16–24 岁与 30–59 岁失业率差 +13.3 pp，且汽车与电气机械盈利与电子分化。",
+          "en": "Household APC fell -1.06 pp YoY, youth-vs-prime unemployment gap stayed +13.3 pp, and auto/electrical profits diverged from electronics."
+        }
+      ],
+      "falsification_rule": {
+        "zh": "国内资本回报与海外投资同步走高，且海外项目持续带动境内采购、研发、工资与资本开支，支持互补升级。",
+        "en": "Rising domestic returns alongside overseas expansion, with overseas projects consistently supporting domestic sourcing, R&D, wages and capital spending, favors a complementary expansion."
+      },
+      "boundary": {
+        "zh": "经常账户及对外投资总量只提供背景。利润应计与母公司实收现金分开核验，海外收入占比无法识别增量回报。",
+        "en": "Balance-of-payments and outward investment totals provide context. Verify accrual income and cash received by the parent separately. The overseas sales share cannot identify incremental returns."
+      },
+      "updated_at": "2026-12-01",
+      "evidence_refs": [
+        "cn-manufacturing-gdp",
+        "cn-manufacturing-profits",
+        "cn-bop",
+        "jp-bop",
+        "cn-household-apc"
+      ],
+      "library_anchor": "library.html#prop-overseas-returns-and-domestic-investment"
+    }
+  ],
+  "mechanism_layers": [
+    {
+      "id": "stock",
+      "order": 1,
+      "label": {
+        "zh": "01 存量层",
+        "en": "01 Stock"
+      },
+      "desc": {
+        "zh": "资产价格与部门负债",
+        "en": "Asset values & balance sheets"
+      }
+    },
+    {
+      "id": "flow",
+      "order": 2,
+      "label": {
+        "zh": "02 流量层",
+        "en": "02 Flow"
+      },
+      "desc": {
+        "zh": "财政收支与银行信用供给",
+        "en": "Fiscal flows & bank credit"
+      }
+    },
+    {
+      "id": "cycle",
+      "order": 3,
+      "label": {
+        "zh": "03 循环层",
+        "en": "03 Cycle"
+      },
+      "desc": {
+        "zh": "物价、平减与名义增长",
+        "en": "Prices, deflator & nominal cycle"
+      }
+    },
+    {
+      "id": "structure",
+      "order": 4,
+      "label": {
+        "zh": "04 结构层",
+        "en": "04 Structure"
+      },
+      "desc": {
+        "zh": "青年就业与家庭预期",
+        "en": "Youth labor & household behavior"
+      }
+    },
+    {
+      "id": "return",
+      "order": 5,
+      "label": {
+        "zh": "05 回报层",
+        "en": "05 Return"
+      },
+      "desc": {
+        "zh": "外需对冲与买方回报",
+        "en": "External hedge & buy-side return"
+      }
+    }
+  ],
+  "mechanism_nodes": [
+    {
+      "id": "property",
+      "layer": "stock",
+      "title": {
+        "zh": "地产资产价格与投资出清",
+        "en": "Property Prices & Investment Adjustment"
+      },
+      "status": "active",
+      "status_label": {
+        "zh": "已发生传导",
+        "en": "Active"
+      },
+      "links_to": [
+        "local_fiscal",
+        "household_bs",
+        "banking"
+      ],
+      "summary": {
+        "zh": "实际房价较 2021Q3 峰值回撤至 74.7（峰值=100），开发投资累计同比 -21.6%，同步压低抵押品估值与地方卖地收入。",
+        "en": "Real house prices fell to 74.7 (2021Q3 peak=100) and dev investment is -21.6% YTD YoY, pressuring collateral and land revenues."
+      },
+      "metric_refs": [
+        "re_inv"
+      ],
+      "evidence_for": [
+        {
+          "zh": "BIS 中国实际房价指数较峰值回撤 25.3%（2026Q2）。",
+          "en": "BIS China real house price index down 25.3% from peak (2026Q2)."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "核心城市二手网签面积同比回升，分层城市出现分化。",
+          "en": "Registered resale area rose YoY in core cities, showing tier divergence."
+        }
+      ],
+      "evidence_ids": [
+        "cn-property-investment",
+        "bis-housing",
+        "cn-city-house-prices"
+      ],
+      "library_anchor": "library.html#mech-bubble-assets-and-leverage"
+    },
+    {
+      "id": "household_bs",
+      "layer": "stock",
+      "title": {
+        "zh": "居民资产负债表与消费倾向",
+        "en": "Household Balance Sheet & APC"
+      },
+      "status": "active",
+      "status_label": {
+        "zh": "已发生传导",
+        "en": "Active"
+      },
+      "links_to": [
+        "nominal_inflation",
+        "labor_structure"
+      ],
+      "summary": {
+        "zh": "住户信用占 GDP 由 60.0% 降至 57.5%，2026Q3 平均消费倾向同比 -1.06 pp，预防性储蓄倾向增强。",
+        "en": "Household credit/GDP eased from 60.0% to 57.5%, and 2026Q3 APC fell -1.06 pp YoY as precautionary saving rose."
+      },
+      "metric_refs": [
+        "household_apc"
+      ],
+      "evidence_for": [
+        {
+          "zh": "2026Q1–Q3 实际消费增速落后实际可支配收入 1.7 个百分点。",
+          "en": "Real consumption trailed real disposable income by 1.7 pp in 2026Q1–Q3."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "住户名义信用余额 2021Q4–2026Q1 仍增长 +16.0%，未现总量负增长。",
+          "en": "Nominal household credit stock still grew +16.0% over 2021Q4–2026Q1."
+        }
+      ],
+      "evidence_ids": [
+        "cn-household-apc",
+        "cn-household-real-growth",
+        "bis-credit"
+      ],
+      "library_anchor": "library.html#ind-sector-credit-and-household-spending"
+    },
+    {
+      "id": "corporate_bs",
+      "layer": "stock",
+      "title": {
+        "zh": "企业部门信用与杠杆分布",
+        "en": "Corporate Credit & Leverage"
+      },
+      "status": "countered",
+      "status_label": {
+        "zh": "被对冲 / 存在反证",
+        "en": "Countered"
+      },
+      "links_to": [
+        "nominal_inflation",
+        "external_policy_hedge"
+      ],
+      "summary": {
+        "zh": "非金融企业名义信用 2021Q4–2026Q1 扩张 +44.7%（占 GDP 升至 146.6%），国企与制造业信贷对冲了地产链收缩。",
+        "en": "NFC nominal credit expanded +44.7% (2021Q4–2026Q1, 146.6% of GDP) as SOE and manufacturing credit offset property contraction."
+      },
+      "metric_refs": [],
+      "evidence_for": [
+        {
+          "zh": "民营涉房与链条企业存在局部削债与应收账期拉长压力。",
+          "en": "Property-linked private firms face localized deleveraging and longer receivables."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "企业总信用未见日本 1997–2002 年（-21.3%）式的全国名义收缩。",
+          "en": "Aggregate NFC credit shows none of Japan's 1997–2002 (-21.3%) nominal contraction."
+        }
+      ],
+      "evidence_ids": [
+        "cn-corporate-credit",
+        "jp-corporate-credit",
+        "bis-credit"
+      ],
+      "library_anchor": "library.html#prop-collateral-and-voluntary-deleveraging"
+    },
+    {
+      "id": "local_fiscal",
+      "layer": "flow",
+      "title": {
+        "zh": "地方土地财政与化债约束",
+        "en": "Local Land Finance & Debt Resolution"
+      },
+      "status": "active",
+      "status_label": {
+        "zh": "已发生传导",
+        "en": "Active"
+      },
+      "links_to": [
+        "banking",
+        "nominal_inflation"
+      ],
+      "summary": {
+        "zh": "地方土地出让收入累计同比 -25.8%，挤压政府性基金支出与工程清欠；中央债务置换缓释到期压力但新增需求传导待验证。",
+        "en": "Local land revenue is -25.8% YTD YoY, squeezing fund budgets and settlements; central swaps ease rollovers while demand impact remains pending."
+      },
+      "metric_refs": [
+        "land_rev"
+      ],
+      "evidence_for": [
+        {
+          "zh": "截至 2026-10 土地收入深度负增长。",
+          "en": "Deep negative land revenue through 2026-10."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "中央具备正利率空间与债务置换统筹能力，与地方分化明显。",
+          "en": "Central fiscal capacity and debt swaps cushion acute local liquidity shocks."
+        }
+      ],
+      "evidence_ids": [
+        "cn-land-revenue",
+        "cn-debt-swap"
+      ],
+      "library_anchor": "library.html#ind-local-fiscal-and-debt-resolution"
+    },
+    {
+      "id": "banking",
+      "layer": "flow",
+      "title": {
+        "zh": "银行资产质量与区域信用供给",
+        "en": "Bank Asset Quality & Credit Supply"
+      },
+      "status": "potential",
+      "status_label": {
+        "zh": "潜在回路 / 待证实",
+        "en": "Potential"
+      },
+      "links_to": [
+        "corporate_bs",
+        "nominal_inflation"
+      ],
+      "summary": {
+        "zh": "国有大行稳住总量供给，但高涉房/平台敞口区域行的关注与重组贷款迁徙、以及对健康民企的新增授信仍缺微观配对数据。",
+        "en": "State banks stabilize aggregate credit, while regional-bank stress migration and relative lending to healthy private firms lack matched micro data."
+      },
+      "metric_refs": [],
+      "evidence_for": [
+        {
+          "zh": "反复展期若延迟损失确认，资本缓冲收窄可能外溢至区域正常借款人。",
+          "en": "Deferred loss recognition could erode regional capital buffers and spill over to sound borrowers."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "2025Q4 银行家贷款审批指数 53.1%，未见全系统信用冻结。",
+          "en": "PBOC 2025Q4 approval index at 53.1% shows no system-wide freeze."
+        }
+      ],
+      "evidence_ids": [
+        "cn-bank-supervision",
+        "pboc-bankers-demand",
+        "pboc-bankers-approval",
+        "boj-credit-crisis"
+      ],
+      "library_anchor": "library.html#mech-banking-and-loss-resolution"
+    },
+    {
+      "id": "nominal_inflation",
+      "layer": "cycle",
+      "title": {
+        "zh": "物价、平减指数与名义循环",
+        "en": "Prices, Deflator & Nominal Cycle"
+      },
+      "status": "potential",
+      "status_label": {
+        "zh": "潜在回路 / 分化",
+        "en": "Potential"
+      },
+      "links_to": [
+        "household_bs",
+        "labor_structure",
+        "external_policy_hedge"
+      ],
+      "summary": {
+        "zh": "2026Q3 GDP 平减指数 +1.44%（较 Q2 回落），10 月核心 CPI 0.8%、PPI 5.7%；上游价格向终端需求与工资传导尚未稳固。",
+        "en": "2026Q3 GDP deflator is +1.44% (easing from Q2), Oct core CPI 0.8%, PPI 5.7%; pass-through to wages remains fragile."
+      },
+      "metric_refs": [
+        "gdp_deflator"
+      ],
+      "evidence_for": [
+        {
+          "zh": "核心 CPI 仍低于 1.5% 温和区间，平减指数单季回落。",
+          "en": "Core CPI remains below 1.5% and the deflator eased sequentially."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "平减指数与 PPI 已转正，与日本 1995–2013 年长期负平减指数不同。",
+          "en": "Both deflator and PPI are positive, unlike Japan's prolonged negative deflator in 1995–2013."
+        }
+      ],
+      "evidence_ids": [
+        "cn-gdp-deflator",
+        "cn-core-cpi",
+        "cn-ppi"
+      ],
+      "library_anchor": "library.html#ind-prices-and-nominal-cycle"
+    },
+    {
+      "id": "labor_structure",
+      "layer": "structure",
+      "title": {
+        "zh": "青年就业入口与求稳社会",
+        "en": "Youth Labor Entry & Risk Aversion"
+      },
+      "status": "active",
+      "status_label": {
+        "zh": "已发生传导",
+        "en": "Active"
+      },
+      "links_to": [
+        "household_bs",
+        "external_policy_hedge"
+      ],
+      "summary": {
+        "zh": "16–24 岁与 30–59 岁失业率差 +13.3 pp，2026 届毕业生预计 1270 万人，国考实考倍率 74.3:1；毕业后 36 个月队列数据仍缺。",
+        "en": "Youth-vs-prime unemployment gap is +13.3 pp, projected 2026 graduates 12.70M, exam ratio 74.3:1; 36-month cohort tracking is missing."
+      },
+      "metric_refs": [
+        "youth_unemp_gap"
+      ],
+      "evidence_for": [
+        {
+          "zh": "就业入口承压与高求稳偏好，可能压低年轻家庭形成与长期消费倾向。",
+          "en": "Entry-level pressure and preference for stability can depress household formation and spending propensity."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "跨城流动、新制造业与平台就业提供替代通道，尚不能直接等同日本冰河期永久伤痕。",
+          "en": "Geographic mobility, advanced manufacturing and platform work offer alternate routes; permanent scarring is unverified."
+        }
+      ],
+      "evidence_ids": [
+        "cn-age-unemployment",
+        "cn-graduates",
+        "cn-national-exam-attended",
+        "jp-cohort-scars"
+      ],
+      "library_anchor": "library.html#lib-employment"
+    },
+    {
+      "id": "external_policy_hedge",
+      "layer": "return",
+      "title": {
+        "zh": "先进制造、外需顺差与政策对冲",
+        "en": "Advanced Mfg, External Surplus & Policy Hedge"
+      },
+      "status": "countered",
+      "status_label": {
+        "zh": "对冲力量",
+        "en": "Countered"
+      },
+      "links_to": [
+        "corporate_bs",
+        "nominal_inflation"
+      ],
+      "summary": {
+        "zh": "制造业增加值 +5.6%、货物顺差 +6.00 万亿元，叠加正政策利率与中央财政空间构成主要缓冲，但初次收入仍逆差（-0.41 万亿元）。",
+        "en": "Manufacturing (+5.6%), goods surplus (CNY +6.00T), positive rates and central policy space cushion domestic drag, though primary income is CNY -0.41T."
+      },
+      "metric_refs": [],
+      "evidence_for": [
+        {
+          "zh": "硬科技、新能源与高质量出海形成独立于地产的盈利与现金流来源。",
+          "en": "Hard tech, clean energy and quality global expansion create earnings independent of property."
+        }
+      ],
+      "evidence_against": [
+        {
+          "zh": "外部关税、原产地约束与国内行业内卷可能压制增量 ROIC 与母公司现金汇回。",
+          "en": "Tariffs, rules of origin and domestic price wars can compress incremental ROIC and cash repatriation."
+        }
+      ],
+      "evidence_ids": [
+        "cn-manufacturing-gdp",
+        "cn-bop",
+        "jp-bop",
+        "cn-monetary-policy-q3"
+      ],
+      "library_anchor": "library.html#mech-technology-and-manufacturing"
+    }
+  ],
+  "mechanism_edges": [
+    {
+      "id": "e1",
+      "source": "property",
+      "target": "local_fiscal",
+      "status": "active",
+      "label": {
+        "zh": "卖地收入缩水",
+        "en": "Land revenue drop"
+      }
+    },
+    {
+      "id": "e2",
+      "source": "property",
+      "target": "household_bs",
+      "status": "active",
+      "label": {
+        "zh": "住房财富与预售预期",
+        "en": "Housing wealth effect"
+      }
+    },
+    {
+      "id": "e3",
+      "source": "property",
+      "target": "banking",
+      "status": "potential",
+      "label": {
+        "zh": "涉房抵押品与不良迁徙",
+        "en": "Collateral & NPL risk"
+      }
+    },
+    {
+      "id": "e4",
+      "source": "local_fiscal",
+      "target": "banking",
+      "status": "potential",
+      "label": {
+        "zh": "区域平台敞口与清欠",
+        "en": "LGFV exposure & arrears"
+      }
+    },
+    {
+      "id": "e5",
+      "source": "banking",
+      "target": "corporate_bs",
+      "status": "potential",
+      "label": {
+        "zh": "区域授信外溢（待证）",
+        "en": "Credit spillover (unverified)"
+      }
+    },
+    {
+      "id": "e6",
+      "source": "household_bs",
+      "target": "nominal_inflation",
+      "status": "active",
+      "label": {
+        "zh": "消费倾向走低压制核心通胀",
+        "en": "Lower APC weighs on core CPI"
+      }
+    },
+    {
+      "id": "e7",
+      "source": "nominal_inflation",
+      "target": "labor_structure",
+      "status": "potential",
+      "label": {
+        "zh": "名义盈利向校招传导",
+        "en": "Nominal profits to hiring"
+      }
+    },
+    {
+      "id": "e8",
+      "source": "labor_structure",
+      "target": "household_bs",
+      "status": "active",
+      "label": {
+        "zh": "求稳偏好与预防性储蓄",
+        "en": "Job security & saving motive"
+      }
+    },
+    {
+      "id": "e9",
+      "source": "external_policy_hedge",
+      "target": "corporate_bs",
+      "status": "countered",
+      "label": {
+        "zh": "制造信贷与外需对冲缩表",
+        "en": "Mfg credit & exports offset"
+      }
+    },
+    {
+      "id": "e10",
+      "source": "external_policy_hedge",
+      "target": "nominal_inflation",
+      "status": "countered",
+      "label": {
+        "zh": "中央化债与结构工具托底",
+        "en": "Central policy floor"
+      }
+    }
+  ],
+  "historical_cycles": [
+    {
+      "id": "corporate_credit",
+      "tab_label": {
+        "zh": "企业信用",
+        "en": "Corporate Credit"
+      },
+      "chart_id": "01-credit",
+      "source_file": "../data/japanification/01-credit.json",
+      "views_supported": [
+        "calendar",
+        "post_peak"
+      ],
+      "sub_metrics": [
+        "nominal",
+        "percent_gdp"
+      ],
+      "cn_window": "2021Q4–2026Q1",
+      "jp_window": "1997Q4–2002Q4",
+      "latest_cn": {
+        "zh": "名义 207.8 万亿元（+44.7%）· 占 GDP 146.6%",
+        "en": "Nominal CNY 207.8T (+44.7%) · 146.6% of GDP"
+      },
+      "latest_jp": {
+        "zh": "名义 585.6 万亿日元（-21.3%）· 占 GDP 110.0%",
+        "en": "Nominal JPY 585.6T (-21.3%) · 110.0% of GDP"
+      },
+      "scope_disclaimer": {
+        "zh": "口径说明：BIS 固定窗长度不同（日本 21 季 vs 中国 18 季）；中国企业总量涵盖国企、民企及部分融资平台，名义存量扩张不排除局部缩表。",
+        "en": "Scope note: Fixed BIS windows differ in length (JP 21q vs CN 18q); China's NFC aggregate includes SOEs, private firms and some LGFVs—aggregate expansion does not rule out localized deleveraging."
+      },
+      "post_peak_note": {
+        "zh": "以各自比较窗起点（日本 1997Q4=100，中国 2021Q4=100）标准化，对比第 0–17 季名义信用轨迹。",
+        "en": "Indexed to each comparison window start (JP 1997Q4=100, CN 2021Q4=100) to compare nominal credit paths over quarters 0–17."
+      },
+      "indexed_series": {
+        "jp": [
+          {
+            "q": 0,
+            "y": 100.0,
+            "period": "1997Q4"
+          },
+          {
+            "q": 1,
+            "y": 98.17,
+            "period": "1998Q1"
+          },
+          {
+            "q": 2,
+            "y": 96.96,
+            "period": "1998Q2"
+          },
+          {
+            "q": 3,
+            "y": 97.17,
+            "period": "1998Q3"
+          },
+          {
+            "q": 4,
+            "y": 93.35,
+            "period": "1998Q4"
+          },
+          {
+            "q": 5,
+            "y": 90.7,
+            "period": "1999Q1"
+          },
+          {
+            "q": 6,
+            "y": 88.91,
+            "period": "1999Q2"
+          },
+          {
+            "q": 7,
+            "y": 88.0,
+            "period": "1999Q3"
+          },
+          {
+            "q": 8,
+            "y": 88.92,
+            "period": "1999Q4"
+          },
+          {
+            "q": 9,
+            "y": 87.25,
+            "period": "2000Q1"
+          },
+          {
+            "q": 10,
+            "y": 85.34,
+            "period": "2000Q2"
+          },
+          {
+            "q": 11,
+            "y": 85.07,
+            "period": "2000Q3"
+          },
+          {
+            "q": 12,
+            "y": 84.71,
+            "period": "2000Q4"
+          },
+          {
+            "q": 13,
+            "y": 84.02,
+            "period": "2001Q1"
+          },
+          {
+            "q": 14,
+            "y": 82.38,
+            "period": "2001Q2"
+          },
+          {
+            "q": 15,
+            "y": 81.72,
+            "period": "2001Q3"
+          },
+          {
+            "q": 16,
+            "y": 81.66,
+            "period": "2001Q4"
+          },
+          {
+            "q": 17,
+            "y": 80.52,
+            "period": "2002Q1"
+          },
+          {
+            "q": 18,
+            "y": 79.51,
+            "period": "2002Q2"
+          },
+          {
+            "q": 19,
+            "y": 77.96,
+            "period": "2002Q3"
+          },
+          {
+            "q": 20,
+            "y": 78.66,
+            "period": "2002Q4"
+          }
+        ],
+        "cn": [
+          {
+            "q": 0,
+            "y": 100.0,
+            "period": "2021Q4"
+          },
+          {
+            "q": 1,
+            "y": 104.59,
+            "period": "2022Q1"
+          },
+          {
+            "q": 2,
+            "y": 106.92,
+            "period": "2022Q2"
+          },
+          {
+            "q": 3,
+            "y": 108.59,
+            "period": "2022Q3"
+          },
+          {
+            "q": 4,
+            "y": 109.29,
+            "period": "2022Q4"
+          },
+          {
+            "q": 5,
+            "y": 115.25,
+            "period": "2023Q1"
+          },
+          {
+            "q": 6,
+            "y": 117.18,
+            "period": "2023Q2"
+          },
+          {
+            "q": 7,
+            "y": 118.74,
+            "period": "2023Q3"
+          },
+          {
+            "q": 8,
+            "y": 119.5,
+            "period": "2023Q4"
+          },
+          {
+            "q": 9,
+            "y": 124.9,
+            "period": "2024Q1"
+          },
+          {
+            "q": 10,
+            "y": 126.68,
+            "period": "2024Q2"
+          },
+          {
+            "q": 11,
+            "y": 128.65,
+            "period": "2024Q3"
+          },
+          {
+            "q": 12,
+            "y": 129.39,
+            "period": "2024Q4"
+          },
+          {
+            "q": 13,
+            "y": 134.42,
+            "period": "2025Q1"
+          },
+          {
+            "q": 14,
+            "y": 136.11,
+            "period": "2025Q2"
+          },
+          {
+            "q": 15,
+            "y": 137.69,
+            "period": "2025Q3"
+          },
+          {
+            "q": 16,
+            "y": 139.35,
+            "period": "2025Q4"
+          },
+          {
+            "q": 17,
+            "y": 144.74,
+            "period": "2026Q1"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "bis-credit",
+        "cn-corporate-credit",
+        "jp-corporate-credit"
+      ]
+    },
+    {
+      "id": "household_credit",
+      "tab_label": {
+        "zh": "居民信用",
+        "en": "Household Credit"
+      },
+      "chart_id": "01-credit",
+      "source_file": "../data/japanification/01-credit.json",
+      "views_supported": [
+        "calendar",
+        "post_peak"
+      ],
+      "sub_metrics": [
+        "nominal",
+        "percent_gdp"
+      ],
+      "cn_window": "2021Q4–2026Q1",
+      "jp_window": "1997Q4–2002Q4",
+      "latest_cn": {
+        "zh": "名义 81.6 万亿元（+16.0%）· 占 GDP 57.5%",
+        "en": "Nominal CNY 81.6T (+16.0%) · 57.5% of GDP"
+      },
+      "latest_jp": {
+        "zh": "名义 353.7 万亿日元（-6.2%）· 占 GDP 66.4%",
+        "en": "Nominal JPY 353.7T (-6.2%) · 66.4% of GDP"
+      },
+      "scope_disclaimer": {
+        "zh": "口径说明：两国住户信用占 GDP 比重在各自窗口内均小幅回落，但中国名义余额仍增；存量变动无法直接区分提前还贷与新增按揭放缓。",
+        "en": "Scope note: Household credit-to-GDP eased in both windows while China's nominal stock still grew; stock changes alone cannot separate early repayments from slower mortgage origination."
+      },
+      "post_peak_note": {
+        "zh": "以各自比较窗起点（日本 1997Q4=100，中国 2021Q4=100）标准化，对比住户名义信用走势。",
+        "en": "Indexed to each comparison window start (JP 1997Q4=100, CN 2021Q4=100) for nominal household credit."
+      },
+      "indexed_series": {
+        "jp": [
+          {
+            "q": 0,
+            "y": 100.0,
+            "period": "1997Q4"
+          },
+          {
+            "q": 1,
+            "y": 98.76,
+            "period": "1998Q1"
+          },
+          {
+            "q": 2,
+            "y": 99.32,
+            "period": "1998Q2"
+          },
+          {
+            "q": 3,
+            "y": 98.92,
+            "period": "1998Q3"
+          },
+          {
+            "q": 4,
+            "y": 99.3,
+            "period": "1998Q4"
+          },
+          {
+            "q": 5,
+            "y": 98.52,
+            "period": "1999Q1"
+          },
+          {
+            "q": 6,
+            "y": 98.56,
+            "period": "1999Q2"
+          },
+          {
+            "q": 7,
+            "y": 99.06,
+            "period": "1999Q3"
+          },
+          {
+            "q": 8,
+            "y": 99.63,
+            "period": "1999Q4"
+          },
+          {
+            "q": 9,
+            "y": 99.96,
+            "period": "2000Q1"
+          },
+          {
+            "q": 10,
+            "y": 99.1,
+            "period": "2000Q2"
+          },
+          {
+            "q": 11,
+            "y": 99.45,
+            "period": "2000Q3"
+          },
+          {
+            "q": 12,
+            "y": 99.21,
+            "period": "2000Q4"
+          },
+          {
+            "q": 13,
+            "y": 97.82,
+            "period": "2001Q1"
+          },
+          {
+            "q": 14,
+            "y": 97.18,
+            "period": "2001Q2"
+          },
+          {
+            "q": 15,
+            "y": 97.34,
+            "period": "2001Q3"
+          },
+          {
+            "q": 16,
+            "y": 96.66,
+            "period": "2001Q4"
+          },
+          {
+            "q": 17,
+            "y": 95.85,
+            "period": "2002Q1"
+          },
+          {
+            "q": 18,
+            "y": 94.92,
+            "period": "2002Q2"
+          },
+          {
+            "q": 19,
+            "y": 94.3,
+            "period": "2002Q3"
+          },
+          {
+            "q": 20,
+            "y": 93.84,
+            "period": "2002Q4"
+          }
+        ],
+        "cn": [
+          {
+            "q": 0,
+            "y": 100.0,
+            "period": "2021Q4"
+          },
+          {
+            "q": 1,
+            "y": 101.8,
+            "period": "2022Q1"
+          },
+          {
+            "q": 2,
+            "y": 103.14,
+            "period": "2022Q2"
+          },
+          {
+            "q": 3,
+            "y": 104.9,
+            "period": "2022Q3"
+          },
+          {
+            "q": 4,
+            "y": 105.49,
+            "period": "2022Q4"
+          },
+          {
+            "q": 5,
+            "y": 107.88,
+            "period": "2023Q1"
+          },
+          {
+            "q": 6,
+            "y": 109.23,
+            "period": "2023Q2"
+          },
+          {
+            "q": 7,
+            "y": 110.65,
+            "period": "2023Q3"
+          },
+          {
+            "q": 8,
+            "y": 111.24,
+            "period": "2023Q4"
+          },
+          {
+            "q": 9,
+            "y": 113.2,
+            "period": "2024Q1"
+          },
+          {
+            "q": 10,
+            "y": 113.34,
+            "period": "2024Q2"
+          },
+          {
+            "q": 11,
+            "y": 113.97,
+            "period": "2024Q3"
+          },
+          {
+            "q": 12,
+            "y": 115.0,
+            "period": "2024Q4"
+          },
+          {
+            "q": 13,
+            "y": 116.52,
+            "period": "2025Q1"
+          },
+          {
+            "q": 14,
+            "y": 116.62,
+            "period": "2025Q2"
+          },
+          {
+            "q": 15,
+            "y": 116.43,
+            "period": "2025Q3"
+          },
+          {
+            "q": 16,
+            "y": 115.52,
+            "period": "2025Q4"
+          },
+          {
+            "q": 17,
+            "y": 115.97,
+            "period": "2026Q1"
+          }
+        ]
+      },
+      "evidence_refs": [
+        "bis-credit",
+        "cn-household-apc"
+      ]
+    },
+    {
+      "id": "housing_prices",
+      "tab_label": {
+        "zh": "房地产价格",
+        "en": "Housing Prices"
+      },
+      "chart_id": "02-housing",
+      "source_file": "../data/japanification/02-housing.json",
+      "views_supported": [
+        "post_peak",
+        "calendar"
+      ],
+      "sub_metrics": [],
+      "cn_window": "2021Q3–2026Q2 (BIS) / 2021–2026-10 (NBS)",
+      "jp_window": "1991Q1–2025Q4 (BIS)",
+      "latest_cn": {
+        "zh": "峰值后第 19 季 = 74.7（峰值=100）· 投资 -21.6%",
+        "en": "Q+19 post-peak = 74.7 (peak=100) · Inv -21.6%"
+      },
+      "latest_jp": {
+        "zh": "峰值后第 19 季 = 83.6 · 2025Q4 = 64.2",
+        "en": "Q+19 post-peak = 83.6 · 2025Q4 = 64.2"
+      },
+      "scope_disclaimer": {
+        "zh": "口径说明：BIS 实际住宅价格按各自局部峰值（日本 1991Q1、中国 2021Q3）标准化为 100；中国日历子图展示国家统计局名义累计同比，二者不混用同一纵轴。",
+        "en": "Scope note: BIS real residential prices are indexed to 100 at local peaks (JP 1991Q1, CN 2021Q3); China's calendar panel shows NBS nominal YTD YoY and does not share the same y-axis."
+      },
+      "post_peak_note": {
+        "zh": "对齐方式：房地产实际价格峰值 = 100，横轴为峰值后第 N 季（直接复用 BIS 实际房价指数）。",
+        "en": "Alignment: Real house price peak = 100, x-axis = quarters since peak (BIS real residential property prices)."
+      },
+      "evidence_refs": [
+        "bis-housing",
+        "cn-property-investment",
+        "cn-land-revenue"
+      ]
+    },
+    {
+      "id": "prices",
+      "tab_label": {
+        "zh": "物价与平减指数",
+        "en": "Prices & Deflator"
+      },
+      "chart_id": "03-prices",
+      "source_file": "../data/japanification/03-prices.json",
+      "views_supported": [
+        "calendar"
+      ],
+      "sub_metrics": [
+        "deflator",
+        "core_cpi",
+        "ppi"
+      ],
+      "cn_window": "2019–2026-10 / 2026Q3",
+      "jp_window": "1985–2025",
+      "latest_cn": {
+        "zh": "平减 +1.44% (2026Q3) · 核心 CPI 0.8% · PPI 5.7%",
+        "en": "Deflator +1.44% (2026Q3) · Core CPI 0.8% · PPI 5.7%"
+      },
+      "latest_jp": {
+        "zh": "平减 +3.4% (2025Q4) · 核心 CPI +2.3% (2025-12) · CGPI +2.5%",
+        "en": "Deflator +3.4% (2025Q4) · Core CPI +2.3% (2025-12) · CGPI +2.5%"
+      },
+      "scope_disclaimer": {
+        "zh": "口径说明：中国核心 CPI 剔除食品与能源，日本总务省核心 CPI 仅剔除生鲜食品；日本 GDP 平减指数在 1995Q1 存在 SNA 基准断点，不强行峰值对齐。",
+        "en": "Scope note: China core CPI excludes food & energy while Japan core CPI excludes fresh food only; Japan's GDP deflator has an SNA benchmark break at 1995Q1—calendar view only."
+      },
+      "post_peak_note": {
+        "zh": "物价同比序列含 SNA 口径断点且中美日核心 CPI 剔除项不同，本维度仅提供各自真实日历窗口对照，不做强行峰值对齐。",
+        "en": "YoY price series contain SNA breaks and differing core-CPI exclusions; calendar-year view only to preserve methodological rigor."
+      },
+      "evidence_refs": [
+        "cn-gdp-deflator",
+        "cn-core-cpi",
+        "cn-ppi"
+      ]
+    },
+    {
+      "id": "household_consumption",
+      "tab_label": {
+        "zh": "居民消费与储蓄",
+        "en": "Household Spending"
+      },
+      "chart_id": "04-households",
+      "source_file": "../data/japanification/04-households.json",
+      "views_supported": [
+        "calendar"
+      ],
+      "sub_metrics": [],
+      "cn_window": "2013–2026Q3 (NBS 住户调查 APC)",
+      "jp_window": "1985–2025 (内阁府 SNA 储蓄率)",
+      "latest_cn": {
+        "zh": "2026Q3 平均消费倾向 65.31%（同比 -1.06 pp）",
+        "en": "2026Q3 APC 65.31% (-1.06 pp YoY)"
+      },
+      "latest_jp": {
+        "zh": "2025 年住户净储蓄率 -0.8%（1994 年为 12.3%）",
+        "en": "2025 household net saving ratio -0.8% (12.3% in 1994)"
+      },
+      "scope_disclaimer": {
+        "zh": "口径说明：中国使用国家统计局住户调查分季累计平均消费倾向（APC），日本使用国民账户（SNA）住户净储蓄率（1994 年存在基准断点），二者口径不同、仅各自独立解读。",
+        "en": "Scope note: China uses NBS household-survey cumulative APC while Japan uses Cabinet Office SNA net saving ratio (1994 benchmark break); definitions differ and must be read separately."
+      },
+      "post_peak_note": {
+        "zh": "住户调查 APC 与 SNA 净储蓄率不属于同一统计口径，仅提供各自真实日历窗口，不作峰值重合叠加。",
+        "en": "Survey APC and SNA saving ratio are non-identical statistical concepts; shown on separate calendar windows only."
+      },
+      "evidence_refs": [
+        "cn-household-apc",
+        "cn-household-real-growth"
+      ]
+    }
+  ],
+  "sector_balance_sheet": {
+    "identity_formula": "(S - I) + (T - G) = CA",
+    "identity_title": {
+      "zh": "五部门收支恒等式与资产负债表看板",
+      "en": "Five-Sector Flow Identity & Balance Sheet Board"
+    },
+    "identity_note": {
+      "zh": "国民账户恒等式表明：私人部门净储蓄 (S−I) 与政府部门净收支 (T−G) 之和必然等于经常账户余额 CA。下表严格填入仓库可核验公开快照，缺口字段统一标注“暂缺（口径待补）”，严禁编造。",
+      "en": "By national-account identity, private net saving (S−I) plus government net lending (T−G) equals the current account (CA). Only verified public repo snapshots are populated; missing cells are explicitly null."
+    },
+    "sectors": [
+      {
+        "id": "households",
+        "name": {
+          "zh": "居民部门",
+          "en": "Households"
+        },
+        "stock": {
+          "label": {
+            "zh": "住户信用余额 / 占 GDP",
+            "en": "Household Credit / % GDP"
+          },
+          "value": "81.6 万亿元 (57.5% GDP)",
+          "raw_value": 57.5,
+          "period": "2026Q1",
+          "source": "BIS",
+          "gap_note": null
+        },
+        "flow": {
+          "label": {
+            "zh": "平均消费倾向 (APC)",
+            "en": "Average Propensity to Consume"
+          },
+          "value": "65.31% (-1.06 pp YoY)",
+          "raw_value": 65.31,
+          "period": "2026Q3",
+          "source": {
+            "zh": "国家统计局",
+            "en": "NBS"
+          },
+          "gap_note": null
+        },
+        "net_lending_si": {
+          "value": null,
+          "gap_note": {
+            "zh": "资金流量表住户净金融投资 (S−I) 高频口径待补",
+            "en": "High-frequency Flow-of-Funds household net lending (S−I) pending"
+          }
+        },
+        "jp_fof_reference": {
+          "zh": "日本央行 Flow of Funds 显示泡沫破裂后居民部门持续保持金融盈余，现金与存款占比长期维持高位，近年才逐步向风险资产迁移。",
+          "en": "BOJ Flow of Funds shows Japanese households maintained persistent financial surpluses with high cash/deposit shares for decades after the bubble."
+        }
+      },
+      {
+        "id": "corporates",
+        "name": {
+          "zh": "非金融企业",
+          "en": "Non-Financial Corporates"
+        },
+        "stock": {
+          "label": {
+            "zh": "企业信用余额 / 占 GDP",
+            "en": "NFC Credit / % GDP"
+          },
+          "value": "207.8 万亿元 (146.6% GDP)",
+          "raw_value": 146.6,
+          "period": "2026Q1",
+          "source": "BIS",
+          "gap_note": null
+        },
+        "flow": {
+          "label": {
+            "zh": "制造业实际增加值 / 地产投资",
+            "en": "Mfg Value Added / Property Inv."
+          },
+          "value": "+5.6% / -21.6%",
+          "raw_value": null,
+          "period": "2026Q3 / 2026-10",
+          "source": {
+            "zh": "国家统计局",
+            "en": "NBS"
+          },
+          "gap_note": null
+        },
+        "net_lending_si": {
+          "value": null,
+          "gap_note": {
+            "zh": "分所有制企业自由现金流净盈余/赤字 (S−I) 口径待补",
+            "en": "Corporate net lending (S−I) split by ownership pending"
+          }
+        },
+        "jp_fof_reference": {
+          "zh": "日本非金融企业在 1998 年后由长期净借款者转为长期净储蓄者（典型资产负债表衰退信号）；中国总量信用尚未出现该拐点。",
+          "en": "Japanese NFCs flipped from structural net borrowers to persistent net savers after 1998 (classic balance-sheet recession signal); China's aggregate credit has not shown that flip."
+        }
+      },
+      {
+        "id": "government",
+        "name": {
+          "zh": "政府部门",
+          "en": "General Government"
+        },
+        "stock": {
+          "label": {
+            "zh": "广义政府债务存量（含隐性）",
+            "en": "Consolidated Gov. Debt Stock"
+          },
+          "value": null,
+          "raw_value": null,
+          "period": null,
+          "source": null,
+          "gap_note": {
+            "zh": "央地合并全口径债务与隐性债务高频余额暂缺（口径待补）",
+            "en": "Consolidated central+local+LGFV high-frequency debt stock pending"
+          }
+        },
+        "flow": {
+          "label": {
+            "zh": "地方土地出让收入累计同比",
+            "en": "Local Land Revenue YTD YoY"
+          },
+          "value": "-25.8%",
+          "raw_value": -25.8,
+          "period": "2026-10",
+          "source": {
+            "zh": "财政部",
+            "en": "MOF"
+          },
+          "gap_note": null
+        },
+        "net_lending_si": {
+          "value": null,
+          "gap_note": {
+            "zh": "一般公共预算+政府性基金合并净赤字 (T−G) 季频口径待补",
+            "en": "Consolidated fiscal balance (T−G) quarterly series pending"
+          }
+        },
+        "jp_fof_reference": {
+          "zh": "日本在企业转为净储蓄者后，由中央政府持续扩大财政赤字 (T−G < 0) 承接总需求缺口，政府债务/GDP 升至 200%+。",
+          "en": "After Japanese firms turned into net savers, persistent central government deficits (T−G < 0) absorbed the demand gap, pushing public debt above 200% of GDP."
+        }
+      },
+      {
+        "id": "financials",
+        "name": {
+          "zh": "金融机构",
+          "en": "Financial Institutions"
+        },
+        "stock": {
+          "label": {
+            "zh": "高敞口区域行去重关注+重组占比",
+            "en": "High-Exposure Regional Bank Stress Ratio"
+          },
+          "value": null,
+          "raw_value": null,
+          "period": null,
+          "source": null,
+          "gap_note": {
+            "zh": "高敞口区域行去重关注/重组贷款及 CET1 样本暂缺（口径待补）",
+            "en": "Deduplicated special-mention/restructured share for regional banks pending"
+          }
+        },
+        "flow": {
+          "label": {
+            "zh": "央行银行家贷款审批 / 需求指数",
+            "en": "PBOC Bankers' Approval / Demand"
+          },
+          "value": "53.1% / 55.5%",
+          "raw_value": 53.1,
+          "period": "2025Q4",
+          "source": {
+            "zh": "中国人民银行",
+            "en": "PBOC"
+          },
+          "gap_note": null
+        },
+        "net_lending_si": {
+          "value": null,
+          "gap_note": {
+            "zh": "跨行同借款人新增授信配对流向暂缺（口径待补）",
+            "en": "Matched same-borrower cross-bank credit flow pending"
+          }
+        },
+        "jp_fof_reference": {
+          "zh": "日本 1997–1998 年银行与证券连锁倒闭后才通过公帑注资与强制核销出清坏账，之前长期存在“僵尸贷款”挤出健康信贷。",
+          "en": "Japan only cleared bad loans via public recapitalization after the 1997–1998 failures; prior forbearance crowded out healthy credit."
+        }
+      },
+      {
+        "id": "rest_of_world",
+        "name": {
+          "zh": "海外部门",
+          "en": "Rest of World"
+        },
+        "stock": {
+          "label": {
+            "zh": "对外净金融资产 (NIIP)",
+            "en": "Net International Investment Position"
+          },
+          "value": null,
+          "raw_value": null,
+          "period": null,
+          "source": null,
+          "gap_note": {
+            "zh": "未纳入当前 Track 02 公开快照序列（口径待补）",
+            "en": "Not yet included in Track 02 public snapshot series"
+          }
+        },
+        "flow": {
+          "label": {
+            "zh": "经常账户 / 货物 / 初次收入",
+            "en": "Current Account / Goods / Primary Income"
+          },
+          "value": "+4.48T / +6.00T / -0.41T CNY",
+          "raw_value": 4.48,
+          "period": "2026Q3 YTD",
+          "source": "SAFE",
+          "gap_note": null
+        },
+        "net_lending_si": {
+          "value": "+4.48 万亿元 (CA)",
+          "gap_note": null
+        },
+        "jp_fof_reference": {
+          "zh": "日本 2025 年经常账户顺差 +31.5 万亿日元主要由初次收入顺差（+41.1 万亿日元）支撑，而中国仍以货物顺差为主、初次收入为逆差。",
+          "en": "Japan's 2025 CA surplus (JPY +31.5T) is driven by primary income (+41.1T), whereas China still relies on goods surpluses with a primary-income deficit."
+        }
+      }
+    ]
+  },
+  "employment_snapshot": {
+    "metrics": [
+      {
+        "id": "youth_16_24",
+        "label": {
+          "zh": "16–24 岁非在校失业率",
+          "en": "16–24 Non-Student Unemp."
+        },
+        "value": "17.2%",
+        "sub": {
+          "zh": "2026-10（30–59岁 3.9%）",
+          "en": "2026-10 (30–59: 3.9%)"
+        }
+      },
+      {
+        "id": "youth_gap",
+        "label": {
+          "zh": "青年与成熟组差值",
+          "en": "Youth vs Prime Gap"
+        },
+        "value": "+13.3 pp",
+        "sub": {
+          "zh": "同月百分点差",
+          "en": "Same-month pp spread"
+        }
+      },
+      {
+        "id": "graduates_2026",
+        "label": {
+          "zh": "2026 届高校毕业生",
+          "en": "2026 Graduates (Proj.)"
+        },
+        "value": {
+          "zh": "1270 万",
+          "en": "12.70M"
+        },
+        "sub": {
+          "zh": "教育部预计规模",
+          "en": "MOE projection"
+        }
+      },
+      {
+        "id": "exam_ratio",
+        "label": {
+          "zh": "2026 国考实考倍率",
+          "en": "2026 Civil-Service Ratio"
+        },
+        "value": "74.3 : 1",
+        "sub": {
+          "zh": "实考人数 / 计划招录名额",
+          "en": "Attendees / planned hires"
+        }
+      }
+    ],
+    "cohort_gap_note": {
+      "zh": "教育部已建立就业跟踪调查，部分高校也公开同届毕业生的单时点数据。本专题仍缺少公开、同口径、可连续比较的 6、12、36 个月同队列合同、社保、实际工资和转岗记录，尤其缺少 36 个月序列。",
+      "en": "The Ministry of Education runs a graduate follow-up survey, and some universities publish single-date outcomes for a graduating class. Comparable public cohort records for contracts, social insurance, real wages and job transitions at 6, 12 and 36 months remain unavailable, especially the 36-month series."
+    },
+    "library_anchor": "library.html#lib-employment"
+  },
+  "industry_matrix": [
+    {
+      "id": "value_retail",
+      "sector": {
+        "zh": "效率型零售",
+        "en": "Value & Efficient Retail"
+      },
+      "scenarios": [
+        "a",
+        "b",
+        "c"
+      ],
+      "driver": {
+        "zh": "小家庭高频复购与性价比消费迁移",
+        "en": "Smaller households, repeat essentials & value migration"
+      },
+      "kpi": {
+        "zh": "同店客流/复购、存货周转天数、CCC、单店现金回报",
+        "en": "Same-store repeat, inventory days, CCC, store FCF"
+      },
+      "risk": {
+        "zh": "补贴驱动的低价内卷、加盟掩盖同店下滑",
+        "en": "Subsidy-driven discounting, franchise masking weak SSSG"
+      },
+      "chain": {
+        "demand": {
+          "zh": "单人户与小家庭推动小份鲜食、基础款、便利饮品与悦己消费的高频复购。",
+          "en": "Single-person and smaller households drive frequent purchases of small portions, basics and affordable treats."
+        },
+        "value_creation": {
+          "zh": "通过自有品牌研发（SPA）、直采规模与仓店履约密度压降全链路成本。",
+          "en": "In-house product development, direct sourcing and local fulfillment density compress end-to-end costs."
+        },
+        "profit_capture": {
+          "zh": "依靠自主定价权或品类交叉补贴守住履约后毛利，而非短期补贴换量。",
+          "en": "Independent pricing and category mix protect contribution margins after fulfillment costs."
+        },
+        "shareholder_return": {
+          "zh": "核验扣除维持性资本开支后的单店自由现金流、成熟店回收期与分红/回购纪律。",
+          "en": "Verify store-level FCF after maintenance capex, mature-store payback and capital allocation."
+        }
+      },
+      "jp_cases": {
+        "benchmarks": {
+          "zh": "优衣库用自有商品开发和生产管理做基础款，宜得利用直采和自营物流做家居，堂吉诃德把多品类折扣与购物体验结合。对照日本官方家庭规模数据，检验小家庭是否改变购买频次和包装需求。",
+          "en": "Uniqlo illustrates in-house product development and production management for basics. Nitori illustrates direct sourcing and logistics, and Don Quijote combines an assortment of discounted goods with a distinctive store experience. Japan's official household-size data provide context for testing changes in shopping frequency and pack sizes."
+        },
+        "counterexamples": {
+          "zh": "大荣在扩张后接受产业再生支持，可与传统百货一起对照，检验规模、库存和固定成本对现金回收的影响。",
+          "en": "Daiei received industrial revitalization support after expanding. Compare its case with traditional department stores to examine how scale, inventory and fixed costs affect cash recovery."
+        }
+      },
+      "cn_mapping": {
+        "zh": "按单人户、小家庭和商圈拆分需求，检验小份鲜食、便利饮品、悦己 IP 和二手循环。即时零售和平台比价使仓店密度、履约成本和无补贴复购格外重要。",
+        "en": "Segment demand by single-person households, smaller families and catchment area. Test small portions, convenience beverages, licensed merchandise and resale. With on-demand delivery and easy price comparison, examine local fulfillment density, delivery costs and unsubsidized repeat purchases."
+      },
+      "financial_red_flags": {
+        "zh": "拆分同店客流、客单价与复购，核对存货周转天数、现金转换周期（CCC）、毛利扣履约后的贡献、成熟店回收期和经营现金流对利润的兑现。加盟开店掩盖同店下滑、积压和延付供应商都应单独检查。",
+        "en": "Separate store traffic, basket size and repeat purchases. Track inventory days, the cash conversion cycle (CCC), contribution after fulfillment, mature-store payback and operating cash conversion. Check whether franchised openings mask weaker same-store results, inventory buildup or slower supplier payments."
+      },
+      "reconsider_if": {
+        "zh": "低价获客在补贴退出后持续拉低复购或单店现金回报，或者新增门店和配送投入在成熟后仍无法回本时，撤回效率改善判断。",
+        "en": "Withdraw the efficiency thesis if low-price acquisition keeps weakening repeat purchases or store cash returns after subsidies end, or if new stores and fulfillment investment still fail to pay back once mature."
+      },
+      "evidence_refs": [
+        "cn-household-apc",
+        "jp-household-size",
+        "uniqlo-history",
+        "nitori-history",
+        "donki-business-model",
+        "daiei-restructuring"
+      ],
+      "library_anchor": "library.html#theme-consumer-retail"
+    },
+    {
+      "id": "silver_economy",
+      "sector": {
+        "zh": "银发经济与医疗支付",
+        "en": "Silver Economy & Healthcare"
+      },
+      "scenarios": [
+        "a",
+        "b",
+        "c"
+      ],
+      "driver": {
+        "zh": "老龄化刚需加速，但回报取决于支付方结构",
+        "en": "Aging demand growth, gated by payer structure"
+      },
+      "kpi": {
+        "zh": "支付方集中度、DSO 应收账期、海外授权首付款/里程碑",
+        "en": "Payer mix, DSO, global licensing upfronts/milestones"
+      },
+      "risk": {
+        "zh": "重资产养老缺明确支付方、单一医保压价与回款拖欠",
+        "en": "Capex-heavy care without payers, single-payer price cuts"
+      },
+      "chain": {
+        "demand": {
+          "zh": "总人口下降与老龄化抬升医疗耗材、创新药、自费诊疗与专业照护刚需。",
+          "en": "Population aging increases structural demand for innovative drugs, devices, self-pay care and services."
+        },
+        "value_creation": {
+          "zh": "区分全球可授权的临床研发壁垒与高密度可复制的本地照护履约能力。",
+          "en": "Separate globally licensable clinical IP from repeatable, high-density local care delivery."
+        },
+        "profit_capture": {
+          "zh": "拆分医保、财政、居民自费与海外授权四类支付方，剔除一次性款项后看真实收缴率。",
+          "en": "Separate public insurance, fiscal, self-pay and overseas licensing payers; verify recurring collections."
+        },
+        "shareholder_return": {
+          "zh": "跟踪研发资本化纪律、应收减值与扣除维持性开支后的可持续自由现金流。",
+          "en": "Track R&D discipline, receivables impairments and sustainable FCF after maintenance capex."
+        }
+      },
+      "jp_cases": {
+        "benchmarks": {
+          "zh": "第一三共通过跨境共同开发商业化协议获取首付款、里程碑与全球分成。",
+          "en": "Daiichi Sankyo's cross-border development/commercialization agreement separating upfronts, milestones and profit share."
+        },
+        "counterexamples": {
+          "zh": "日本介护经营调查提供了按服务划分的收支差率。把单一公共支付的照护服务、仿制药与低密度线路纳入对照，测试低收费与高固定成本如何压缩回报。",
+          "en": "Japan's long-term care survey reports provider margins by service type. Include care and generic drugs reliant on one public payer, as well as low-density rail lines, to test how low tariffs and high fixed costs can compress returns."
+        }
+      },
+      "cn_mapping": {
+        "zh": "创新药及器械海外授权与销售、自费医疗及高确定性支付方的专科服务。",
+        "en": "Global licensing/sales of innovative drugs & devices, self-pay healthcare and clear-payer specialty services."
+      },
+      "financial_red_flags": {
+        "zh": "核对支付方集中度、应收账款周转天数（DSO）、逾期和减值、维护复购、经营回款及维持性资本开支后的 FCF。对 REITs 和公用事业，区分实收现金、可分派现金和再融资需求。",
+        "en": "Check payer concentration, days sales outstanding (DSO), arrears, impairments, repeat maintenance work, cash collections and FCF after maintenance capex. For REITs and utilities, separate cash received, distributable cash and refinancing needs."
+      },
+      "reconsider_if": {
+        "zh": "支付方或收费安排仍无法确认、应收积压持续加速，或客流和收缴率无法覆盖维持性支出时，撤回需求兑现判断。",
+        "en": "Withdraw the demand-to-cash thesis if payment responsibility or tariffs remain unclear, receivables keep accumulating faster, or traffic and collections fail to cover maintenance spending."
+      },
+      "evidence_refs": [
+        "daiichi-sankyo-collaboration",
+        "jp-care-payor",
+        "cn-annual-2025"
+      ],
+      "library_anchor": "library.html#theme-silver-economy-local-services"
+    },
+    {
+      "id": "existing_housing_services",
+      "sector": {
+        "zh": "存量住房与都市圈服务",
+        "en": "Existing Housing & Metro Services"
+      },
+      "scenarios": [
+        "a",
+        "b",
+        "c"
+      ],
+      "driver": {
+        "zh": "住宅由增量开发转向存量修缮与核心都市圈集聚",
+        "en": "Shift from new builds to repairs & dense metro networks"
+      },
+      "kpi": {
+        "zh": "房龄结构、维修资金可用性、物业收缴率、单点客流密度",
+        "en": "Building age cohorts, repair funds, collection rates, density"
+      },
+      "risk": {
+        "zh": "人口流出地区空置率上升、低密度网络固定成本拖累",
+        "en": "Vacancies in shrinking regions, low-density fixed costs"
+      },
+      "chain": {
+        "demand": {
+          "zh": "集中交付住宅进入老龄化维护周期，人口向核心都市圈集聚支撑本地高频服务。",
+          "en": "Large housing cohorts enter maintenance cycles while metro agglomeration supports local services."
+        },
+        "value_creation": {
+          "zh": "依托高客流/高用户密度摊薄单点服务与管网维护成本。",
+          "en": "High customer and passenger density lowers unit service and network maintenance costs."
+        },
+        "profit_capture": {
+          "zh": "重点核验物业与修缮收缴率、核心公用事业/交运调价机制与客流稳定性。",
+          "en": "Verify collection rates, tariff mechanisms and traffic stability across core metro utilities/transit."
+        },
+        "shareholder_return": {
+          "zh": "对 REITs 与公用事业严格区分实收现金、可分派现金、维持性资本开支与再融资需求。",
+          "en": "For REITs and utilities, separate cash received, distributable cash, maintenance capex and refinancing."
+        }
+      },
+      "jp_cases": {
+        "benchmarks": {
+          "zh": "JR 东海依托高密度东海道新干线实现高客流与稳定票款现金流，区别于低密度地方线路。",
+          "en": "JR Central's high-density Tokaido Shinkansen generates durable fare cash flow vs low-density regional lines."
+        },
+        "counterexamples": {
+          "zh": "日本低密度地方铁路与非核心城市商业地产在人口流出下长期承压。",
+          "en": "Low-density regional rail and non-core commercial property suffered persistent margin compression."
+        }
+      },
+      "cn_mapping": {
+        "zh": "核心都市圈存量住宅翻新修缮、高密度社区服务、优质公用事业与核心 REITs。",
+        "en": "Core-metro existing-home repairs, dense neighborhood services, quality utilities and core REITs."
+      },
+      "financial_red_flags": {
+        "zh": "核对收缴率、应收账龄、维修基金支取效率、维持性资本开支与再融资缺口。",
+        "en": "Check collection rates, receivables aging, repair-fund access, maintenance capex and refinancing needs."
+      },
+      "reconsider_if": {
+        "zh": "支付方或收费安排仍无法确认、应收积压持续加速，或客流和收缴率无法覆盖维持性支出时，撤回需求兑现判断。",
+        "en": "Withdraw the demand-to-cash thesis if payment responsibility or tariffs remain unclear, receivables keep accumulating faster, or traffic and collections fail to cover maintenance spending."
+      },
+      "evidence_refs": [
+        "cn-land-revenue",
+        "jr-central-transport",
+        "cn-annual-2025"
+      ],
+      "library_anchor": "library.html#theme-silver-economy-local-services"
+    },
+    {
+      "id": "advanced_manufacturing",
+      "sector": {
+        "zh": "先进制造与上游替代",
+        "en": "Advanced Mfg & Upstream Tech"
+      },
+      "scenarios": [
+        "a",
+        "c"
+      ],
+      "driver": {
+        "zh": "半导体材料/设备、算力基建、自动化与供给出清",
+        "en": "Semis materials/equipment, AI infra, automation & supply exit"
+      },
+      "kpi": {
+        "zh": "跨客户量产复购、产能利用率、扣补贴增量 ROIC、软件付费留存",
+        "en": "Multi-customer repeat, utilization, ex-subsidy ROIC, paid retention"
+      },
+      "risk": {
+        "zh": "无业绩验证的主题映射、重资产折旧减值与同质化价格战",
+        "en": "Unverified theme multiples, heavy-asset impairment & price wars"
+      },
+      "chain": {
+        "demand": {
+          "zh": "国产替代、AI 算力应用与制造业自动化拉动上游精密材料、设备与核心部件需求。",
+          "en": "Import substitution, AI computing and factory automation drive demand for upstream materials, tools and parts."
+        },
+        "value_creation": {
+          "zh": "依据藤本隆宏产品架构，识别封闭擦合型工艺壁垒与开放模块化生态/成本优势。",
+          "en": "Apply Fujimoto's architecture lens: closed-integral process barriers vs open-modular scale advantages."
+        },
+        "profit_capture": {
+          "zh": "硬件看多客户量产验证与产能利用率，软件看 ARR 付费合同、续费留存与推理后毛利。",
+          "en": "Hardware: multi-customer qualification & utilization; software: paid ARR, renewals & post-inference margins."
+        },
+        "shareholder_return": {
+          "zh": "用扣补贴后增量 ROIC 与 WACC 利差检验扩产纪律，防范周期顶峰盲目资本开支。",
+          "en": "Judge capex discipline via ex-subsidy incremental ROIC vs WACC to avoid peak-cycle overbuilding."
+        }
+      },
+      "jp_cases": {
+        "benchmarks": {
+          "zh": "信越化学的半导体材料、东京电子的工艺设备与联合验证、基恩士的工厂自动化提供了三个可比较的研究样本。",
+          "en": "Shin-Etsu Chemical's semiconductor materials, Tokyo Electron's process equipment and joint validation, and Keyence's factory automation provide three cases to examine."
+        },
+        "counterexamples": {
+          "zh": "夏普液晶业务的历史财报可用来检验重资产的折旧、减值与周期风险。复盘日本科网泡沫时，把主题估值扩张与可见订单和盈利变化分开。",
+          "en": "Sharp's historical LCD disclosures offer a case for examining depreciation, impairments and cyclical exposure in capital-intensive businesses. When reviewing Japan's dot-com period, separate theme-driven multiple expansion from visible orders and earnings changes."
+        }
+      },
+      "cn_mapping": {
+        "zh": "跟踪半导体材料、设备与精密部件，算力设备及应用，机器人自动化与新能源供给出清后的经营改善。A 看需求扩散后扩产的回报，C 看局部技术升级与国内资本回报的分化。",
+        "en": "Follow semiconductor materials, equipment and precision parts, computing infrastructure and applications, robotics and automation, and operating improvements after excess capacity exits new-energy industries. Under A, test expansion returns as demand broadens. Under C, assess where technical progress coexists with weak domestic capital returns."
+      },
+      "financial_red_flags": {
+        "zh": "对硬件核验多客户量产、复购、产能利用率、存货、折旧及扣补贴后增量 ROIC。对应用核验年度经常性收入（ARR）的付费合同、续费留存、推理后毛利和回款。",
+        "en": "For hardware, verify production with multiple customers, repeat orders, capacity utilization, inventory, depreciation and incremental ROIC excluding subsidies. For apps, verify paid contracts underpinning annual recurring revenue (ARR), renewal retention, gross margin after inference costs and cash collection."
+      },
+      "reconsider_if": {
+        "zh": "认证长期停留在试样或单一客户，技术换代削弱工艺壁垒，或利用率、付费留存与增量 ROIC 无法支持新增资本开支时，撤回增长判断。",
+        "en": "Withdraw the growth thesis if qualification stalls at samples or with one customer, technology shifts erode process barriers, or utilization, paid retention and incremental ROIC fail to support new capital spending."
+      },
+      "evidence_refs": [
+        "cn-manufacturing-gdp",
+        "shin-etsu-materials",
+        "tokyo-electron-rd",
+        "sharp-fy2012"
+      ],
+      "library_anchor": "library.html#theme-hard-tech-manufacturing"
+    },
+    {
+      "id": "global_champions",
+      "sector": {
+        "zh": "全球化企业（高质量出海）",
+        "en": "Global Champions"
+      },
+      "scenarios": [
+        "a",
+        "c"
+      ],
+      "driver": {
+        "zh": "以海外高回报市场对冲国内需求偏弱并反哺研发",
+        "en": "Higher overseas returns offsetting domestic drag"
+      },
+      "kpi": {
+        "zh": "境内外同口径增量 ROIC、固定汇率利润、母公司实收现金",
+        "en": "Like-for-like foreign vs domestic ROIC, constant-FX profit, parent cash"
+      },
+      "risk": {
+        "zh": "高杠杆海外圈地、浅层转口受关税冲击、利润滞留海外难汇回",
+        "en": "Leveraged expansion, tariff/origin shocks, trapped overseas cash"
+      },
+      "chain": {
+        "demand": {
+          "zh": "先验证本币终端销量、当地客户复购与设备后市场运维需求，而非一次性出口铺货。",
+          "en": "Verify local-currency end-market sales, repeat orders and aftermarket services first."
+        },
+        "value_creation": {
+          "zh": "构建本地销售服务网络与适配品牌，将关税、原产地合规、物流与汇兑摩擦全成本入账。",
+          "en": "Build local service networks and brands while loading full tariff, origin, logistics and FX friction costs."
+        },
+        "profit_capture": {
+          "zh": "同口径对比境内外增量 ROIC，并检验是否带动国内核心采购、研发与高附加值就业。",
+          "en": "Compare foreign vs domestic incremental ROIC on equal terms and check domestic R&D/procurement links."
+        },
+        "shareholder_return": {
+          "zh": "桥接母公司实收分红/许可费与合并 FCF，防范应计利润高但母公司无现金回流。",
+          "en": "Reconcile parent cash dividends/royalties to consolidated FCF to avoid trapped earnings."
+        }
+      },
+      "jp_cases": {
+        "benchmarks": {
+          "zh": "龟甲万先建立海外销售体系，再投资本地生产。小松的设备后市场和丰田的本地生产可用于比较售后网络和供应链组织。",
+          "en": "Kikkoman established overseas sales before investing in local production. Use Komatsu's equipment aftermarket and Toyota's local production as cases for comparing service networks and supply-chain organization."
+        },
+        "counterexamples": {
+          "zh": "八佰伴的企业重整是跨境扩张的反例。复盘时把开店速度、资本承诺和现金回收放在同一张表。",
+          "en": "Yaohan's corporate reorganization provides a counterexample in overseas expansion. Review openings, capital commitments and cash payback together."
+        }
+      },
+      "cn_mapping": {
+        "zh": "比较工程设备配件和本地运维、适配当地消费者的品牌与渠道，以及可轻资产交付的数字服务。A 跟踪国内需求与海外订单能否互相支撑，C 检验海外扩张是否反哺国内。",
+        "en": "Compare industrial equipment with parts and local servicing, brands and channels adapted to local customers, and digital services that can scale with limited physical assets. Under A, test whether domestic demand and foreign orders reinforce one another. Under C, test whether overseas expansion benefits home operations."
+      },
+      "financial_red_flags": {
+        "zh": "按固定汇率拆分利润和折算效应，检查渠道应收、存货、担保与承诺资本开支。母公司实收现金单列，集团内分红和许可费在合并层面抵销。国际收支图仅作宏观背景，企业层用分部与母公司数据验证。",
+        "en": "Separate operating profit at constant FX from translation. Check distributor receivables, inventory, guarantees and committed capex. Show parent cash receipts separately and eliminate intragroup dividends and royalties on consolidation. Balance-of-payments data provide macro context. Use segment and parent accounts for company-level tests."
+      },
+      "reconsider_if": {
+        "zh": "若海外扩张靠杠杆、转口或低价挤量，风险调整后的资本回报不覆盖资金成本，或国内采购与研发被替代且母公司欠缺回款，撤回互补升级判断。",
+        "en": "Withdraw the complementary-upgrading thesis if expansion depends on leverage, shallow transshipment or discount-driven volumes, if risk-adjusted returns fall below capital costs, or if domestic sourcing and R&D are displaced while parent collections remain weak."
+      },
+      "evidence_refs": [
+        "cn-bop",
+        "jp-bop",
+        "kikkoman-overseas",
+        "yaohan-reorganization"
+      ],
+      "library_anchor": "library.html#theme-quality-globalization"
+    },
+    {
+      "id": "high_fcf_governance",
+      "sector": {
+        "zh": "高现金流企业与治理重塑",
+        "en": "High-FCF & Governance Reform"
+      },
+      "scenarios": [
+        "a",
+        "b",
+        "c"
+      ],
+      "driver": {
+        "zh": "低利率环境重估可持续现金返还与股东治理改善",
+        "en": "Low-rate re-rating of distributable cash & governance"
+      },
+      "kpi": {
+        "zh": "维护后 FCF/分红覆盖 ≥1.2x、注销式回购净股本变动、银行 CET1",
+        "en": "Post-maint FCF/dividend ≥1.2x, cancelled buybacks, bank CET1"
+      },
+      "risk": {
+        "zh": "借债分红或周期峰值高股息、寿险利差损与久期错配",
+        "en": "Debt-funded/peak dividends, life-insurer negative spreads"
+      },
+      "chain": {
+        "demand": {
+          "zh": "低利率与低名义增速环境下，确定性现金流与股东回报纪律成为稀缺资产。",
+          "en": "In a low-rate, low-nominal-growth regime, reliable cash distributions become scarce."
+        },
+        "value_creation": {
+          "zh": "聚焦水电、核电、通信、核心交运、低成本资源及资产质量透明的大行。",
+          "en": "Focus on hydro, nuclear, telecoms, core transport, low-cost resources and transparent major banks."
+        },
+        "profit_capture": {
+          "zh": "非金融按去周期中枢估算维护后 FCF；银行险企单独检验信用成本、久期缺口与资本缓冲。",
+          "en": "Nonfinancials: normalized post-maintenance FCF; financials: credit cost, duration gap and CET1/solvency."
+        },
+        "shareholder_return": {
+          "zh": "追踪治理从披露到执行，严格区分回购授权、实际成交、注销与净股本减少。",
+          "en": "Track governance from plan to execution—separate buyback authorization, execution and cancellation."
+        }
+      },
+      "jp_cases": {
+        "benchmarks": {
+          "zh": "对照 MSCI 日本高股息与母指数的不同窗口，并以综合商社检验经常性现金流与返还纪律。东京证券交易所的资本成本与股价倡议覆盖 Prime 和 Standard 市场，适合比较披露计划与后续兑现。",
+          "en": "Compare the MSCI Japan High Dividend Yield Index with its parent across different windows and use trading houses to examine recurring cash flow and capital returns. The Tokyo Stock Exchange's capital cost and share price request covers its Prime and Standard markets, allowing a comparison of disclosed plans with subsequent execution."
+        },
+        "counterexamples": {
+          "zh": "日本坏账出清前的银行和发生利差损的寿险是两组反例。负债成本、信用损失和资产久期要与利率情景一并检验。",
+          "en": "Japanese banks before bad-loan resolution and life insurers with negative investment spreads provide two sets of counterexamples. Test funding costs, credit losses and asset duration alongside interest-rate scenarios."
+        }
+      },
+      "cn_mapping": {
+        "zh": "在水电、核电、通信、核心交运和低成本资源研究可持续返还，在资产质量透明的大行研究可分配资本。成长端跟踪已验证的硬科技与高资本回报的出海业务。",
+        "en": "Examine sustainable distributions in hydro, nuclear, communications, core transport and low-cost resources, and distributable capital at major banks with transparent asset quality. On the growth side, track verified hard technology and overseas businesses with strong capital returns."
+      },
+      "financial_red_flags": {
+        "zh": "非金融看维护后 FCF 覆盖、分红融资来源和注销后的股本变化。银行看关注、重组和逾期贷款、信用成本、核心一级资本（CET1）与 NII/EVE。险企看资产收益与保单负债成本、久期缺口、退保和偿付约束。",
+        "en": "For nonfinancials, check post-maintenance FCF coverage, the funding source for payouts and net share count after cancellation. For banks, track special-mention, restructured and overdue loans, credit costs, Common Equity Tier 1 (CET1) capital and NII/EVE. For insurers, check asset yield against policy liability costs, the duration gap, surrenders and solvency constraints."
+      },
+      "reconsider_if": {
+        "zh": "现金分红长期依靠借债、处置资产或周期峰值，回购净额被稀释抵销，或者信用成本、利差损与资本约束削弱可分配现金时，撤回相应资产的治理或防御判断。",
+        "en": "Withdraw the governance or defensive thesis if dividends keep relying on debt, disposals or peak-cycle profits, if dilution offsets buybacks, or if credit costs, negative spreads and capital constraints erode distributable cash."
+      },
+      "evidence_refs": [
+        "msci-dividend-returns",
+        "tse-capital-cost",
+        "jp-financial-failures",
+        "basel-irrbb"
+      ],
+      "library_anchor": "library.html#theme-low-rate-barbell"
+    }
+  ],
+  "simulator_defaults": {
+    "g_real": {
+      "default": 4.0,
+      "min": -2.0,
+      "max": 8.0,
+      "step": 0.1,
+      "label": {
+        "zh": "实际 GDP 增速 (g_real)",
+        "en": "Real GDP Growth (g_real)"
+      }
+    },
+    "pi": {
+      "default": -1.0,
+      "min": -4.0,
+      "max": 5.0,
+      "step": 0.1,
+      "label": {
+        "zh": "GDP 平减指数 (π)",
+        "en": "GDP Deflator (π)"
+      }
+    },
+    "g_debt": {
+      "default": 6.0,
+      "min": -2.0,
+      "max": 15.0,
+      "step": 0.1,
+      "label": {
+        "zh": "名义债务增速 (g_debt)",
+        "en": "Nominal Debt Growth (g_debt)"
+      }
+    },
+    "initial_debt_to_gdp": 100.0,
+    "reference_observed": {
+      "cn_deflator_2026q3": 1.44,
+      "note": {
+        "zh": "参考：中国 2026Q3 观测 GDP 平减指数为 +1.44%（较 2026Q2 的 +1.53% 小幅回落）。",
+        "en": "Reference: China's observed 2026Q3 GDP deflator was +1.44% (vs +1.53% in 2026Q2)."
+      }
+    }
+  },
+  "library_index": {
+    "sections": [
+      {
+        "id": "lib-scenarios",
+        "title": {
+          "zh": "三大情景（2027–2029）",
+          "en": "Three Scenarios (2027–2029)"
+        },
+        "count": 3,
+        "href": "library.html#lib-scenarios"
+      },
+      {
+        "id": "lib-pillars",
+        "title": {
+          "zh": "五支柱动态改判规则",
+          "en": "Five-Pillar Revision Rules"
+        },
+        "count": 5,
+        "href": "library.html#lib-pillars"
+      },
+      {
+        "id": "lib-indicators",
+        "title": {
+          "zh": "十大季度监测明细表",
+          "en": "Ten Quarterly Indicators"
+        },
+        "count": 10,
+        "href": "library.html#lib-indicators"
+      },
+      {
+        "id": "lib-mechanisms",
+        "title": {
+          "zh": "四维八项机制对照与命题",
+          "en": "Mechanisms & Propositions"
+        },
+        "count": 8,
+        "href": "library.html#lib-mechanisms"
+      },
+      {
+        "id": "lib-buyside",
+        "title": {
+          "zh": "买方估值锚、排雷与历史回报",
+          "en": "Buy-Side Anchors, Red Flags & Returns"
+        },
+        "count": 6,
+        "href": "library.html#lib-buyside"
+      },
+      {
+        "id": "lib-monographs",
+        "title": {
+          "zh": "7 篇日本化深度研究专题索引",
+          "en": "7 Deep-Dive Research Monographs"
+        },
+        "count": 7,
+        "href": "library.html#lib-monographs"
+      },
+      {
+        "id": "lib-evidence",
+        "title": {
+          "zh": "外部观点矩阵与 76 条证据库",
+          "en": "Views Matrix & 76 Evidence Items"
+        },
+        "count": 76,
+        "href": "library.html#lib-evidence"
+      }
+    ],
+    "monographs": [
+      {
+        "id": "m01",
+        "num": "01",
+        "title": {
+          "zh": "战后增长、泡沫形成与政策演变",
+          "en": "Postwar Growth, Bubble Formation & Policy Evolution"
+        },
+        "summary": {
+          "zh": "梳理日本高速增长期、广场协议后的货币宽松与资产泡沫，以及泡沫破裂后的财政货币政策应对节奏。",
+          "en": "Traces Japan's high-growth era, post-Plaza Accord easing, asset bubble formation, and subsequent monetary/fiscal policy shifts."
+        },
+        "related_anchors": [
+          "library.html#mech-development-and-urbanization",
+          "library.html#mech-policy-space-and-capital-account"
+        ]
+      },
+      {
+        "id": "m02",
+        "num": "02",
+        "title": {
+          "zh": "资产负债表衰退、银行坏账与财政托底",
+          "en": "Balance-Sheet Recession, Bank Bad Loans & Fiscal Backstop"
+        },
+        "summary": {
+          "zh": "检验企业名义信用收缩、主银行坏账确认滞后与 1997–1998 金融危机，对比中国国企信贷与区域行敞口。",
+          "en": "Examines corporate nominal deleveraging, lagged bad-loan recognition, and the 1997–1998 banking crisis versus China's credit structure."
+        },
+        "related_anchors": [
+          "library.html#mech-bubble-assets-and-leverage",
+          "library.html#mech-banking-and-loss-resolution"
+        ]
+      },
+      {
+        "id": "m03",
+        "num": "03",
+        "title": {
+          "zh": "就业冰河期世代、家庭形成与社会保障",
+          "en": "Employment Ice Age, Household Formation & Social Safety Net"
+        },
+        "summary": {
+          "zh": "从数量、初职质量与长期流动三层分析日本毕业队列伤痕与公务员报考周期，对照中国青年就业入口与数据缺口。",
+          "en": "Analyzes Japan's graduate cohort scarring and civil-service cycles across quantity, quality and mobility versus China's youth labor entry."
+        },
+        "related_anchors": [
+          "library.html#lib-employment",
+          "library.html#mech-youth-employment-and-mobility"
+        ]
+      },
+      {
+        "id": "m04",
+        "num": "04",
+        "title": {
+          "zh": "低增长时代的消费、零售与本地服务",
+          "en": "Consumption, Retail & Local Services in a Low-Growth Era"
+        },
+        "summary": {
+          "zh": "拆解小家庭化与消费倾向变化下的效率型零售标杆（优衣库、宜得利、堂吉诃德）与反例（大荣），延伸至银发与存量居住服务。",
+          "en": "Deconstructs efficient-retail benchmarks (Uniqlo, Nitori, Don Quijote) and counterexamples (Daiei), plus aging and existing-housing services."
+        },
+        "related_anchors": [
+          "library.html#theme-consumer-retail",
+          "library.html#theme-silver-economy-local-services"
+        ]
+      },
+      {
+        "id": "m05",
+        "num": "05",
+        "title": {
+          "zh": "制造业技术换代、全球分工与企业出海",
+          "en": "Manufacturing Upgrading, Global Division of Labor & Overseas Expansion"
+        },
+        "summary": {
+          "zh": "用藤本隆宏产品架构分析信越化学、东京电子与基恩士，并以龟甲万、小松与八佰伴对比高质量出海与国际收支初次收入转型。",
+          "en": "Applies Fujimoto's product architecture to Shin-Etsu, TEL and Keyence, and contrasts Kikkoman/Komatsu with Yaohan on overseas cash returns."
+        },
+        "related_anchors": [
+          "library.html#theme-hard-tech-manufacturing",
+          "library.html#theme-quality-globalization"
+        ]
+      },
+      {
+        "id": "m06",
+        "num": "06",
+        "title": {
+          "zh": "日股、金融业与历史投资机会",
+          "en": "Japanese Equities, Financials & Historical Investment Opportunities"
+        },
+        "summary": {
+          "zh": "复盘日经 225 与 MSCI 日本高股息在不同起点与含息口径下的表现，总结东京证交所治理改革、防幸存者偏差协议与银行险企估值锚。",
+          "en": "Reviews Nikkei 225 and MSCI Japan High Dividend returns across entry dates and dividend treatments, TSE governance reform, and financial valuation anchors."
+        },
+        "related_anchors": [
+          "library.html#theme-low-rate-barbell",
+          "library.html#lib-buyside"
+        ]
+      },
+      {
+        "id": "m07",
+        "num": "07",
+        "title": {
+          "zh": "日本经验对中国的参照条件与 2027–2029 情景",
+          "en": "Reference Conditions for China & 2027–2029 Scenarios"
+        },
+        "summary": {
+          "zh": "汇总五缓冲两约束、三大情景触发/确认/撤回门槛、十大季度监测指标与五支柱动态改判规则。",
+          "en": "Synthesizes the five buffers, two constraints, three 2027–2029 scenarios, ten quarterly indicators, and five-pillar revision rules."
+        },
+        "related_anchors": [
+          "library.html#lib-scenarios",
+          "library.html#lib-pillars",
+          "library.html#lib-indicators"
+        ]
+      }
+    ]
+  }
+}
