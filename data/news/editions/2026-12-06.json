@@ -7,6 +7,7 @@
  "rule_version": "macro-rank-v1",
  "lead_events": [
   "evt-d49e7f5afffd",
+  "evt-b8b9f7965a37",
   "evt-1ae1aea4e652",
   "evt-f527619836e0"
  ],
@@ -26,6 +27,26 @@
    "ai": {
     "title_en": "Large-denomination certificates of deposit \"hard to transfer\", small and medium banks \"ride the trend\" with new offerings",
     "why_zh": "央行报告显示大额存单发行额从2021年11.3万亿元增至2025年30.1万亿元，占存款余额10.8%，其流转不畅问题值得关注。",
+    "model": "deepseek-flash",
+    "prompt_version": "news-ai-prompt/3"
+   }
+  },
+  {
+   "event_id": "evt-b8b9f7965a37",
+   "title_zh": "突尼斯外汇储备降至仅够覆盖86天进口额",
+   "summary_zh": "【突尼斯外汇储备降至仅够覆盖86天进口额】突尼斯央行周六发布的数据显示，该国外汇储备已降至仅能支付86天进口额的水平，创下多年来的新低；与此同时，该国贸易逆差也创下了历史纪录。突尼斯目前净外汇资产为228亿第纳尔（约合74.8亿美元）；而一年前为246亿第纳尔（约合80.7亿美元），当时可覆盖104天的进口额。分析人士指出，外汇储备降至不足以支付90天进口额的水平，对突尼斯偿还债务以及为基本食品和能源进口提供资金的能力构成了威胁。202",
+   "url": "https://finance.sina.cn/7x24/2026-12-05/detail-inkcaxqi4539425.d.html",
+   "publisher": "新浪财经",
+   "topic": "credit",
+   "publishers": [
+    "新浪财经"
+   ],
+   "score": 70,
+   "rank_key": 74.15888308335967,
+   "ai": {
+    "title_en": "Tunisia's foreign exchange reserves fall to cover only 86 days of imports",
+    "why_zh": "突尼斯外汇储备降至仅够支付86天进口额，低于90天水平，这对其偿债能力及基本食品和能源进口资金构成威胁。",
+    "why_en": "Tunisia's reserves now cover only 86 days of imports, below 90 days, which analysts say threatens its ability to repay debt and fund imports of basic food and energy.",
     "model": "deepseek-flash",
     "prompt_version": "news-ai-prompt/3"
    }
