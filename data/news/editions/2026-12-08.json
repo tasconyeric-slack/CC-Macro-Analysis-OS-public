@@ -7,6 +7,7 @@
  "rule_version": "macro-rank-v1",
  "lead_events": [
   "evt-6a628667a141",
+  "release-fx_reserves-2026-11",
   "evt-02977489db37"
  ],
  "body": [
@@ -25,6 +26,26 @@
    "rank_key": 74.59167373200866,
    "ai": {
     "why_zh": "北京今冬首场大范围降雪下，平安产险北京分公司车险报案量激增，反映极端天气对保险赔付的影响。",
+    "model": "deepseek-flash",
+    "prompt_version": "news-ai-prompt/3"
+   }
+  },
+  {
+   "event_id": "release-fx_reserves-2026-11",
+   "title_zh": "国家外汇管理局公布2026年11月末外汇储备规模数据",
+   "summary_zh": "国家外汇管理局公布2026年11月末外汇储备规模数据",
+   "url": "https://www.safe.gov.cn/safe/2026/1207/28214.html",
+   "publisher": "国家外汇管理局",
+   "topic": "trade",
+   "publishers": [
+    "中国新闻网"
+   ],
+   "score": 70,
+   "rank_key": 74.15888308335967,
+   "ai": {
+    "title_en": "SAFE releases end-November 2026 foreign exchange reserve data",
+    "why_zh": "外汇储备规模数据是观察中国跨境资金流动与外部金融稳健状况的重要官方指标。",
+    "why_en": "Foreign exchange reserve data are a key official gauge of China's cross-border capital flows and external financial resilience.",
     "model": "deepseek-flash",
     "prompt_version": "news-ai-prompt/3"
    }
