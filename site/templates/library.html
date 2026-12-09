@@ -12,11 +12,11 @@
 
   <header class="jp-hero jp-hero--compact">
     <div class="jp-hero-meta">
-      <span class="jp-eyebrow-pill">04 / Research Framework & Data</span>
+      <span class="jp-eyebrow-pill">04 / Research Framework & Method</span>
       <span class="tag">{{ ('数据截至 ' if loc == 'zh' else 'Data through ') ~ jp.as_of }}</span>
     </div>
-    <h1>{{ '研究框架、核心议题与开放数据中心' if loc == 'zh' else 'Research Framework, Thematic Map & Open Data' }}</h1>
-    <p class="jp-verdict">{{ '本专题围绕四大核心维度展开研究：先解剖日本冰河时期的宏观机制，再通过 Event Time 对照中国当前所处阶段，并向下延伸至代际就业与结构性产业机会。下方汇总各维度核心结论与对应交互图表入口。' if loc == 'zh' else 'Organized around four analytical pillars: Japan’s macro mechanics, China–Japan Event-Time comparison, youth & automation dynamics, and structural industry alpha—with direct links to every interactive dataset.' }}</p>
+    <h1>{{ '研究框架、方法论与官方统计信源' if loc == 'zh' else 'Research Framework, Methodology & Official Sources' }}</h1>
+    <p class="jp-verdict">{{ '本专题围绕四大核心维度展开研究：先解剖日本失落十年的宏观机制与资产负债表演化，再通过 Event Time 对照中国当前所处阶段，并延伸至代际就业与结构性产业机会。下方汇总研究框架、理论交锋边界、Event Time 锚点方法与官方统计信源。' if loc == 'zh' else 'Organized around four analytical pillars: Japan’s Lost Decades mechanics, China–Japan Event-Time comparison, youth & automation dynamics, and structural industry alpha—paired with Event-Time anchor methodology and official statistical sources.' }}</p>
   </header>
 
   {# ==================== 4 UNNUMBERED THEMATIC PILLARS ==================== #}
@@ -81,30 +81,57 @@
     </div>
   </section>
 
-  {# ==================== OPEN DATA & OFFICIAL SOURCES ==================== #}
+  {# ==================== METHODOLOGY APPENDIX, EVENT-TIME ANCHORS & OFFICIAL SOURCES ==================== #}
   <section class="jp-section" id="lib-data">
     <div class="jp-sec-head">
       <div>
-        <div class="jp-eyebrow">{{ '数据与信源' if loc == 'zh' else 'Data & Sources' }}</div>
-        <h2>{{ '核心图表数据包与官方统计信源' if loc == 'zh' else 'Chart Datasets & Official Statistical Sources' }}</h2>
+        <div class="jp-eyebrow">{{ '方法附录与信源' if loc == 'zh' else 'Methodology & Sources' }}</div>
+        <h2>{{ '方法附录、事件时间锚点与统计信源' if loc == 'zh' else 'Methodology Appendix, Event-Time Anchors & Sources' }}</h2>
       </div>
     </div>
 
     <div class="grid2 jp-data-grid">
       <section class="card jp-dl-card">
-        <h3>{{ 'JSON 数据包下载' if loc == 'zh' else 'Download Chart JSONs' }}</h3>
-        <ul class="jp-dl-list">
-          <li>
-            <a href="{{ jp.v3_bundle_href }}" download><strong>{{ '全量 Track 02 结构化数据包' if loc == 'zh' else 'Complete Track 02 Bundle' }}</strong></a>
-            <span class="mono small muted">v3_bundle.json</span>
-          </li>
-          {% for ch in jp.charts %}
-          <li>
-            <a href="{{ ch.download_json }}" download>{{ ch.code }} · {{ ch.title }}</a>
-            <span class="mono small muted">{{ ch.id }}.json</span>
-          </li>
-          {% endfor %}
-        </ul>
+        <h3>{{ 'Event Time 锚点设定、口径版本与敏感性规则' if loc == 'zh' else 'Event-Time Anchors, Vintage Rules & Sensitivity' }}</h3>
+        <div class="tablewrap">
+          <table class="jp-table">
+            <thead>
+              <tr>
+                <th>{{ '对比维度' if loc == 'zh' else 'Dimension' }}</th>
+                <th>{{ '日本 T=0 锚点' if loc == 'zh' else 'Japan T=0' }}</th>
+                <th>{{ '中国 T=0 锚点' if loc == 'zh' else 'China T=0' }}</th>
+                <th>{{ '口径规则与敏感性' if loc == 'zh' else 'Vintage & Sensitivity' }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>{{ '价格与平减指数' if loc == 'zh' else 'Prices & Deflator' }}</strong></td>
+                <td class="mono small">1991Q1</td>
+                <td class="mono small">2021Q2</td>
+                <td class="small">{{ '名义/实际隐含平减指数；锚点平移 ±2Q 不改变连负与 2026 回正判断。' if loc == 'zh' else 'Implied nominal/real deflator; ±2Q shift preserves negative run & 2026 turn.' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '住宅资产价格' if loc == 'zh' else 'Real Housing' }}</strong></td>
+                <td class="mono small">1991Q1</td>
+                <td class="mono small">2021Q3</td>
+                <td class="small">{{ 'CPI 平减实际指数；70 城新房/二手与市场挂牌口径差异约 ±3–5pp。' if loc == 'zh' else 'CPI-deflated real index; NBS 70-city vs. secondary listings differ by ±3–5pp.' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '部门信用与杠杆' if loc == 'zh' else 'Credit & Leverage' }}</strong></td>
+                <td class="mono small">1991Q1</td>
+                <td class="mono small">2021Q2</td>
+                <td class="small">{{ 'BIS / NIFD / PBOC 分部门存量比 GDP；企业与住户分开追踪，不混算总量。' if loc == 'zh' else 'BIS / NIFD / PBOC sector debt-to-GDP; corporate & household tracked separately.' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '青年就业与队列' if loc == 'zh' else 'Youth & Cohorts' }}</strong></td>
+                <td class="mono small">1993 / 1997</td>
+                <td class="mono small">2022-04</td>
+                <td class="small">{{ '2023-08 统计局停发旧口径后切换为“非在校 16–24 岁”，图内显式断带绝不混拼。' if loc == 'zh' else '2023-08 NBS break explicitly banded; excludes enrolled students thereafter without splicing.' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted jp-method-note">{{ '版本与再分发纪律：所有序列遵循时点可见（point-in-time）原则，逐图支持单视图 CSV 导出与信源抽屉溯源，不提供批量原始包下载。' if loc == 'zh' else 'Vintage discipline: all series respect point-in-time availability with per-chart CSV inspection and source-drawer lineage; bulk JSON bundle downloads are not exposed.' }}</p>
       </section>
 
       <section class="card jp-dl-card">

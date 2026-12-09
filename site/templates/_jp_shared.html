@@ -16,17 +16,17 @@
   </a>
   <a class="jp-subnav-link{% if active == 'library' %} is-active{% endif %}" href="library.html"{% if active == 'library' %} aria-current="page"{% endif %}>
     <span class="jp-subnav-num">04</span>
-    <span>{{ 'Framework · 研究框架与数据' if loc == 'zh' else 'Framework & Data' }}</span>
+    <span>{{ 'Framework · 研究框架与方法' if loc == 'zh' else 'Framework & Method' }}</span>
   </a>
 </nav>
 {%- endmacro %}
 
-{% macro jp_chart_card(ch) -%}
+{% macro jp_chart_card(ch, fig_label=None) -%}
 <section class="card jp-chart-card" id="{{ ch.anchor }}" data-jp-chart="{{ ch.id }}" data-default-view="{{ ch.default_view }}">
   <div class="jp-chart-head">
     <div class="jp-chart-titles">
       <div class="jp-chart-kicker">
-        <span class="jp-code-badge">{{ ch.code }}</span>
+        <span class="jp-code-badge">{{ fig_label or ch.display_num or ch.code }}</span>
         <span class="jp-chart-q">{{ ch.question }}</span>
       </div>
       <h3>{{ ch.title }}</h3>
@@ -34,7 +34,6 @@
     <div class="jp-chart-tools">
       <button type="button" class="jp-tool-btn" data-chart-expand="{{ ch.id }}">{{ '放大' if loc == 'zh' else 'Expand' }}</button>
       <button type="button" class="jp-tool-btn" data-chart-csv="{{ ch.id }}">CSV</button>
-      <a class="jp-tool-btn" href="{{ ch.download_json }}" download>JSON</a>
     </div>
   </div>
 
@@ -44,7 +43,8 @@
     <div class="mr-chips jp-view-tabs" role="tablist">
       {% for vm in ch.views_meta %}
       <button type="button" class="mr-chip jp-view-btn" role="tab"
-              aria-pressed="{{ 'true' if vm.is_default else 'false' }}"
+              aria-selected="{{ 'true' if vm.is_default else 'false' }}"
+              tabindex="{{ '0' if vm.is_default else '-1' }}"
               data-view-id="{{ vm.id }}">{{ vm.label }}</button>
       {% endfor %}
     </div>
@@ -69,7 +69,10 @@
       <span>{{ ch.commentary.observation }}</span>
     </div>
     <div class="jp-note-col">
-      <span class="jp-note-k">{{ '经济机制' if loc == 'zh' else 'Mechanism' }}</span>
+      <div class="jp-note-head">
+        <span class="jp-note-k">{{ '经济机制' if loc == 'zh' else 'Mechanism' }}</span>
+        <span class="jp-signoff-inline">{{ '分析师判断 · Owner 已签署' if loc == 'zh' else 'Analyst View · Signed' }}</span>
+      </div>
       <span>{{ ch.commentary.mechanism }}</span>
     </div>
   </div>

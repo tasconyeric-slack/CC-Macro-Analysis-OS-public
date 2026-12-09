@@ -57,7 +57,7 @@
     </div>
     <nav class="footer-col" aria-label="{{ t('footer.col_site') }}"><h2>{{ t('footer.col_site') }}</h2><ul>{% for f, label, on in nav %}<li><a href="{{ f }}"{% if on %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}</ul></nav>
     <nav class="footer-col footer-links" aria-label="{{ t('footer.col_research') }}"><h2>{{ t('footer.col_research') }}</h2><ul>{% for f, label in footer_nav %}<li><a href="{{ f }}">{{ label }}</a></li>{% endfor %}</ul></nav>
-    <div class="footer-col"><h2>{{ t('footer.col_sources') }}</h2><p>{{ t('footer.boundary') }}</p></div>
+    <div class="footer-col"><h2>{{ t('footer.col_sources') }}</h2><p>{{ footer_boundary if footer_boundary is defined else t('footer.boundary') }}</p></div>
   </div>
   <p class="footer-base">{{ t('footer.built_html', built=built_at|when, commit=commit or t('footer.uncommitted')) }}</p>
 </div></footer>
