@@ -110,6 +110,8 @@ def parse(text, dataset, vintage, release_date, source_url):
         raise ValueError("no supported observations")
     result = []
     for period, values in sorted(observations.items()):
+        if dataset == "employment" and "2023-07" <= period < AGE_BREAK:
+            raise ValueError(f"{period}: age-group unemployment publication was suspended")
         expected = HOUSEHOLD if freq == "Q" else ((OLD_AGE,) if period < AGE_BREAK else NEW_AGE)
         if values.keys() != set(expected):
             raise ValueError(f"{period}: expected exactly {', '.join(expected)}")

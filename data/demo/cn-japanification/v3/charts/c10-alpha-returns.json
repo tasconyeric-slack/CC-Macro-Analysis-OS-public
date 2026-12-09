@@ -1,0 +1,240 @@
+{
+  "id": "c10-alpha-returns",
+  "group": 10,
+  "code": "C10",
+  "anchor": "chart-c10-alpha",
+  "title": {
+    "zh": "价值捕获实证：能源链现金流分化与行业薪酬",
+    "en": "Value Capture: Cash Flows & Industry Pay"
+  },
+  "question": {
+    "zh": "低增长时代，新增产出的价值最终被股东、消费者还是哪些行业捕获？",
+    "en": "In low growth, who captures value—shareholders, consumers, or specific sectors?"
+  },
+  "takeaway": {
+    "zh": "中国占据全球 70–80% 电池与光伏产能，但 2025 年宁德时代简化自由现金流为 +908.8 亿元，隆基为 −15.4 亿元。",
+    "en": "Despite China's 70–80% global battery and solar capacity share, the 2025 free cash flow proxies diverged (CATL +RMB 90.9B vs. LONGi −RMB 1.5B)."
+  },
+  "default_view": "cashflow_exp",
+  "views": [
+    {
+      "id": "cashflow_exp",
+      "label": {
+        "zh": "能源链现金流对照（宁德 vs 隆基）",
+        "en": "Cash-Flow Split (CATL vs LONGi)"
+      },
+      "chart_type": "grouped_bar",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "公司与年份（亿元人民币）",
+        "en": "Company & Year (RMB 100M)"
+      },
+      "y_unit": {
+        "zh": "亿元",
+        "en": "RMB 100M"
+      },
+      "ref_lines": [
+        {
+          "y": 0,
+          "label": "0"
+        }
+      ],
+      "series": [
+        {
+          "id": "ocf",
+          "country": "CN",
+          "style": "cn-primary",
+          "name": {
+            "zh": "经营活动现金流",
+            "en": "Operating Cash Flow"
+          },
+          "points": [
+            {
+              "x": "宁德时代 2025",
+              "x_en": "CATL 2025",
+              "y": 1332.2
+            },
+            {
+              "x": "宁德时代 2024",
+              "x_en": "CATL 2024",
+              "y": 969.9
+            },
+            {
+              "x": "隆基绿能 2025",
+              "x_en": "LONGi 2025",
+              "y": 43.6
+            },
+            {
+              "x": "隆基绿能 2024",
+              "x_en": "LONGi 2024",
+              "y": -47.2
+            }
+          ]
+        },
+        {
+          "id": "fcf",
+          "country": "CN",
+          "style": "accent-warn",
+          "name": {
+            "zh": "简化自由现金流 (OCF − Capex)",
+            "en": "FCF Proxy (OCF − Capex)"
+          },
+          "points": [
+            {
+              "x": "宁德时代 2025",
+              "x_en": "CATL 2025",
+              "y": 908.8
+            },
+            {
+              "x": "宁德时代 2024",
+              "x_en": "CATL 2024",
+              "y": 658.1
+            },
+            {
+              "x": "隆基绿能 2025",
+              "x_en": "LONGi 2025",
+              "y": -15.3
+            },
+            {
+              "x": "隆基绿能 2024",
+              "x_en": "LONGi 2024",
+              "y": -127.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "career_wages",
+      "label": {
+        "zh": "中国 2025 行业薪资相对均值",
+        "en": "China 2025 Relative Industry Pay"
+      },
+      "chart_type": "hbar",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "非私营平均年薪 / 全国均值（1.0x = 12.94 万元）",
+        "en": "Ratio to National Mean (1.0x = RMB 129.4k)"
+      },
+      "y_unit": "x",
+      "ref_lines": [
+        {
+          "y": 1.0,
+          "label": "1.0x"
+        }
+      ],
+      "series": [
+        {
+          "id": "w_rel",
+          "country": "CN",
+          "style": "cn-primary",
+          "name": {
+            "zh": "行业相对工资倍数 (2025)",
+            "en": "Relative Wage Multiple (2025)"
+          },
+          "points": [
+            {
+              "x": "信息传输、软件和信息技术服务业",
+              "y": 1.92
+            },
+            {
+              "x": "金融业",
+              "y": 1.63
+            },
+            {
+              "x": "科学研究和技术服务业",
+              "y": 1.41
+            },
+            {
+              "x": "电力、热力、燃气及水生产和供应业",
+              "y": 1.24
+            },
+            {
+              "x": "卫生和社会工作",
+              "y": 1.13
+            },
+            {
+              "x": "采矿业",
+              "y": 1.11
+            },
+            {
+              "x": "农、林、牧、渔业",
+              "y": 0.57
+            },
+            {
+              "x": "水利、环境和公共设施管理业",
+              "y": 0.54
+            },
+            {
+              "x": "居民服务、修理和其他服务业",
+              "y": 0.54
+            },
+            {
+              "x": "住宿和餐饮业",
+              "y": 0.48
+            }
+          ],
+          "points_en": [
+            {
+              "x": "IT & Software",
+              "y": 1.92
+            },
+            {
+              "x": "Finance",
+              "y": 1.63
+            },
+            {
+              "x": "Scientific R&D",
+              "y": 1.41
+            },
+            {
+              "x": "Utilities",
+              "y": 1.24
+            },
+            {
+              "x": "Healthcare & Social",
+              "y": 1.13
+            },
+            {
+              "x": "Mining",
+              "y": 1.11
+            },
+            {
+              "x": "Agriculture",
+              "y": 0.57
+            },
+            {
+              "x": "Water & Env Mgmt",
+              "y": 0.54
+            },
+            {
+              "x": "Household Services",
+              "y": 0.54
+            },
+            {
+              "x": "Hotels & Catering",
+              "y": 0.48
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "commentary": {
+    "observation": {
+      "zh": "信息软件与金融非私营年薪达全国均值 1.92 倍与 1.63 倍，但 38 城招聘均值（10,058 元）显著高于典型中位报价（8,000 元）。",
+      "en": "IT and finance pay 1.92x and 1.63x the urban mean, while 38-city recruiting averages (RMB 10,058) exceed the median (RMB 8,000)."
+    },
+    "mechanism": {
+      "zh": "低增长时代能够持续产生自由现金流的资产，具备三类收款权之一：客户高验证切换成本、海外本地化续费或软件边际低成本复用。",
+      "en": "Durable FCF franchises share one of three moats: high buyer validation costs, localized overseas recurring demand, or low-marginal-cost software leverage."
+    }
+  },
+  "sources": [
+    "CATL & LONGi Filings",
+    "NBS 2025 Wage Survey"
+  ],
+  "evidence_ids": [
+    "ev_catl_longi"
+  ]
+}

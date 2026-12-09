@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% from "_jp_shared.html" import jp_subnav, jp_chart_card, jp_drawer_and_modal with context %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ asset }}japanification.css">
+{% endblock %}
+
+{% block body %}
+{% set mon = jp.monitor %}
+<article class="jp-page" id="jp-app" data-bundle-url="{{ jp.v3_bundle_href }}" data-locale="{{ loc }}">
+  {{ jp_subnav('research') }}
+
+  <header class="jp-hero jp-hero--compact">
+    <div class="jp-hero-meta">
+      <span class="jp-eyebrow-pill">02 / Deep Research</span>
+      <span class="tag">{{ ('数据截至 ' if loc == 'zh' else 'Data through ') ~ jp.as_of }}</span>
+    </div>
+    <h1>{{ '深度实证：日本冰河期解剖、中日宏观对照与青年就业' if loc == 'zh' else 'Deep Research: Japan Macro Anatomy, CN–JP Cycle & Youth Labor' }}</h1>
+    <p class="jp-verdict">{{ '以硬数据图表为核心，先解剖日本冰河时期的成因与两段演化，再以 Event Time 对照中国资产负债表与名义体感，最后检验“失落的一代”与自动化变量。' if loc == 'zh' else 'Data-first empirical evidence: starting with Japan’s post-bubble macro mechanics, aligning China’s balance sheet and deflator in Event Time, and concluding with youth labor and automation.' }}</p>
+    <div class="mr-chips jp-jump-chips">
+      <a class="mr-chip" href="#res-japan">{{ '01 · 日本冰河期宏观解剖' if loc == 'zh' else '01 · Japan Macro Anatomy' }}</a>
+      <a class="mr-chip" href="#res-cn-jp">{{ '02 · 中日资产负债表与通缩对照' if loc == 'zh' else '02 · CN–JP Balance Sheet & Prices' }}</a>
+      <a class="mr-chip" href="#chart-05-employment">{{ '03 · 中国是否存在“失落的一代”？' if loc == 'zh' else '03 · Youth Employment & Automation' }}</a>
+    </div>
+  </header>
+
+  {# ==================== CHAPTER 1: JAPAN MACRO ANATOMY ==================== #}
+  <section class="jp-section" id="res-japan">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '核心一 · 日本历史机制' if loc == 'zh' else 'Part 1 · Japan Historical Mechanics' }}</div>
+        <h2>{{ '日本冰河时期是怎么形成的？（资金循环两段论与制造业量价背离）' if loc == 'zh' else 'Why Japan Stagnated: Two-Phase Flow of Funds & Manufacturing Paradox' }}</h2>
+      </div>
+    </div>
+
+    <div class="grid3 jp-stat-strip">
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '增速换挡（广场协议前）' if loc == 'zh' else 'Pre-Plaza Step-Down' }}</span>
+        <strong class="mono">9.22% → 3.38%</strong>
+        <p class="small muted">{{ '1955–73 高速追赶结束后，低息与脱媒催生泡沫' if loc == 'zh' else 'Catch-up slowed in 1973–80 before bubble-era easy money' }}</p>
+      </article>
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '银行坏账出清（延迟 12 年）' if loc == 'zh' else 'Delayed Bank Cleanup' }}</span>
+        <strong class="mono">8.4% → 2.9%</strong>
+        <p class="small muted">{{ '1991 见顶后拖延至 2002–05 竹中改革才强制核销' if loc == 'zh' else 'NPLs lingered until forced 2002–05 Takenaka write-offs' }}</p>
+      </article>
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '制造业折旧挤出（1994–2024）' if loc == 'zh' else 'Mfg Depreciation Squeeze' }}</span>
+        <strong class="mono">25.6% → 35.0%</strong>
+        <p class="small muted">{{ '固定资本折旧吞噬名义增加值，压制工资池' if loc == 'zh' else 'Capital depreciation absorbed 35% of nominal VA' }}</p>
+      </article>
+    </div>
+
+    <div class="jp-stack">
+      {{ jp_chart_card(jp.charts_by_id['c04-flow-of-funds']) }}
+      {{ jp_chart_card(jp.charts_by_id['c05-profit-wages']) }}
+    </div>
+  </section>
+
+  {# ==================== CHAPTER 2: CN-JP MACRO COMPARISON ==================== #}
+  <section class="jp-section" id="res-cn-jp">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '核心二 · 中日同图对照' if loc == 'zh' else 'Part 2 · CN–JP Event-Time Comparison' }}</div>
+        <h2>{{ '比照日本来看中国：平减指数、房价、部门信用与消费倾向' if loc == 'zh' else 'China vs. Historical Japan: Deflator, Housing, Credit & Consumption' }}</h2>
+      </div>
+    </div>
+    <div class="jp-stack">
+      {{ jp_chart_card(jp.charts_by_id['c01-gdp-deflator']) }}
+      {{ jp_chart_card(jp.charts_by_id['c02-housing']) }}
+      {{ jp_chart_card(jp.charts_by_id['c03-credit']) }}
+      {{ jp_chart_card(jp.charts_by_id['c06-households']) }}
+    </div>
+  </section>
+
+  {# ==================== CHAPTER 3: YOUTH EMPLOYMENT & AUTOMATION (SECONDARY) ==================== #}
+  <section class="jp-section" id="res-employment">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '延伸专题 · 代际与技术变量' if loc == 'zh' else 'Part 3 · Youth Labor & Automation' }}</div>
+        <h2>{{ '中国是否存在“失落的一代”？——2016–2026 青年入口与双轨自动化实证' if loc == 'zh' else 'Is a “Lost Generation” Forming? 2016–2026 Evidence & Dual Automation' }}</h2>
+        <p class="muted">{{ '结论：中国自 2022 年 4 月起已进入青年就业入口持续承压期（2023 加深），叠加工厂机器人占全球 59% 与白领 AI 渗透；但因不存在日本式终身雇佣刚性锁死，是否演变为终身代际伤痕仍取决于宏观复苏与行业流动。' if loc == 'zh' else 'Finding: Youth entry pressure began in April 2022 and deepened in 2023 alongside 59% of global robotics and rapid AI use—yet higher labor mobility avoids Japan’s rigid lifetime-employment lock-in.' }}</p>
+      </div>
+    </div>
+
+    <div class="grid3 jp-stat-strip">
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '主断点检验（BIC）' if loc == 'zh' else 'Primary Break (BIC)' }}</span>
+        <strong class="mono">2022-04</strong>
+        <p class="small muted">{{ '青年–成熟组失业差主断点在 2022 春，2023 加深' if loc == 'zh' else 'Youth–mature gap shifted in spring 2022, deepened in 2023' }}</p>
+      </article>
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '2026 届供给 · 2027 国考' if loc == 'zh' else 'Supply & Civil Service' }}</span>
+        <strong class="mono">{{ '1,270 万 · 75.8x' if loc == 'zh' else '12.7M · 75.8x' }}</strong>
+        <p class="small muted">{{ '2027 国考实考 270.4 万（同比 −4.5%），名额减 6.4% 推高倍率' if loc == 'zh' else '2027 exam takers −4.5% YoY; −6.4% fewer slots lifted ratio' }}</p>
+      </article>
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '中国工业机器人年安装（2025）' if loc == 'zh' else 'China Industrial Robots (2025)' }}</span>
+        <strong class="mono">{{ '35.4 万台 (59%)' if loc == 'zh' else '354k (59% Global)' }}</strong>
+        <p class="small muted">{{ '同期日本仅 3.62 万台（−19%），中国白蓝领同步替代' if loc == 'zh' else 'Japan installed 36.2k (−19%); China automates factory & office together' }}</p>
+      </article>
+    </div>
+
+    <div class="jp-stack">
+      {{ jp_chart_card(jp.charts_by_id['c07-youth-unemployment']) }}
+      {{ jp_chart_card(jp.charts_by_id['c08-cohorts-ai']) }}
+    </div>
+  </section>
+
+  {{ jp_drawer_and_modal() }}
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset }}japanification.js"></script>
+{% endblock %}

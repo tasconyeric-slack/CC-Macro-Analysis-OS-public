@@ -1,20 +1,175 @@
-"""Rebuild and verify the six chart payloads and the Section 04 return anchors."""
+"""Verify the public Track 02 V3 bundle and its ten chart downloads."""
 
 import argparse
 import json
-from math import prod
+import re
+from math import isfinite, prod
 from pathlib import Path
+from urllib.parse import unquote
 
 import yaml
 
 from build_track02_data import APC, AS_OF, DATA, JP, ROOT, build, read_csv
 
 PRIVATE_RETURNS = ROOT / ".local_workspace/track02_sources/returns_inputs.json"
+V3_DIR = DATA / "v3"
+CHART_IDS = (
+    "c01-gdp-deflator", "c02-housing", "c03-credit", "c04-flow-of-funds",
+    "c05-profit-wages", "c06-households", "c07-youth-unemployment",
+    "c08-cohorts-ai", "c09-industry-growth", "c10-alpha-returns",
+)
+QUARTER = re.compile(r"(\d{4})-?Q([1-4])")
+MONTH = re.compile(r"(\d{4})-(0[1-9]|1[0-2])")
+LOCAL_PATH = re.compile(
+    r"\.local_workspace|returns_inputs\.json|file:/{1,3}|"
+    r"(?<!\w)[a-z]:[/\\]|\\\\|(?<![\w/])/(?:[\w.-]+/)+[\w.-]+",
+    re.IGNORECASE,
+)
 
 
 def check(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def finite_number(value):
+    return type(value) in (int, float) and isfinite(value)
+
+
+def verify_public_values(value, location):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            verify_public_values(key, location)
+            verify_public_values(child, f"{location}/{key}")
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            verify_public_values(child, f"{location}/{index}")
+    elif type(value) in (int, float):
+        check(finite_number(value), f"{location}: non-finite number")
+    elif isinstance(value, str):
+        check(not LOCAL_PATH.search(unquote(value)), f"{location}: local path")
+
+
+def views(chart):
+    return {view["id"]: view for view in chart["views"]}
+
+
+def verify_employment(chart):
+    chart_views = views(chart)
+    monthly = chart_views["cn_monthly"]
+    boundaries = {
+        "old_1624": "2023-06", "old_2559": "2023-06",
+        "new_1624": "2023-12", "new_2529": "2023-12", "new_3059": "2023-12",
+    }
+    check({s["id"] for s in monthly["series"]} == boundaries.keys(), "C07: missing or merged age series")
+    check(monthly["x_mode"] == "numeric" and monthly["chart_type"] == "line", "C07: monthly axis")
+    gap = monthly["gap_band"]
+    check(gap["x1"] == 2023.5 and gap["x2"] == 2023.9167, "C07: gap band shifted")
+    for series in monthly["series"]:
+        series_id = series["id"]
+        months = []
+        for point in series["points"]:
+            match = MONTH.fullmatch(point.get("cal", ""))
+            check(match is not None, f"C07/{series_id}: invalid month")
+            year, month = map(int, match.groups())
+            check(point["x"] == round(year + (month - 1) / 12, 4), f"C07/{series_id}: month offset")
+            check(0 <= point["y"] <= 100, f"C07/{series_id}: invalid rate")
+            months.append(point["cal"])
+        check(months == sorted(set(months)), f"C07/{series_id}: duplicate or unordered months")
+        endpoint = months[-1] if series_id.startswith("old_") else months[0]
+        check(endpoint == boundaries[series_id], f"C07/{series_id}: July–November 2023 gap or methodology splice")
+
+    annual = {s["id"]: s["points"] for s in chart_views["event_time_dual"]["series"]}
+    check(max(p["cal"] for p in annual["cn_gap_o"]) == "2023"
+          and min(p["cal"] for p in annual["cn_gap_n"]) == "2024",
+          "C07: June age gaps must use separate methodology segments")
+
+
+def quarter_number(period):
+    match = QUARTER.fullmatch(period)
+    check(match is not None, "invalid Event Time quarter")
+    year, quarter = map(int, match.groups())
+    return year * 4 + quarter
+
+
+def verify_event_time(charts):
+    annual = {
+        ("c01-gdp-deflator", "event_time"): {"cn_defl": 2021, "jp91_defl": 1991, "jp97_defl": 1997},
+        ("c06-households", "event_apc"): {"cn_apc_e": 2021, "jp_apc_e": 1991},
+        ("c07-youth-unemployment", "event_time_dual"): {"cn_gap_o": 2022, "cn_gap_n": 2022, "jp_vac": 1993},
+    }
+    quarterly = {
+        ("c02-housing", "event_real"): ("cn_hp_r", "jp_hp_r"),
+        ("c02-housing", "event_nominal"): ("cn_hp_n", "jp_hp_n"),
+        ("c03-credit", "event_index"): ("cn_nfc", "cn_hh", "jp_nfc", "jp_hh"),
+        ("c03-credit", "event_gdp"): ("cn_nfc_g", "jp_nfc_g", "cn_hh_g", "jp_hh_g"),
+    }
+    for (chart_id, view_id), anchors in (annual | quarterly).items():
+        label = f"{chart_id}/{view_id}"
+        view = views(charts[chart_id])[view_id]
+        check(view["x_mode"] == "numeric" and any(line["x"] == 0 for line in view["v_lines"]),
+              f"{label}: missing Event Time origin")
+        check({s["id"] for s in view["series"]} == set(anchors), f"{label}: Event Time series changed")
+        for series in view["series"]:
+            series_id = series["id"]
+            offsets = []
+            for point in series["points"]:
+                period = point["cal"]
+                if isinstance(anchors, tuple):
+                    anchor = "2021Q3" if series_id.startswith("cn_") else "1991Q1"
+                    expected = quarter_number(period) - quarter_number(anchor)
+                else:
+                    check(re.fullmatch(r"\d{4}(?:Q[1-4](?:-Q[1-4])?)?", period), f"{label}: invalid calendar year")
+                    expected = int(period[:4]) - anchors[series_id]
+                check(point["x"] == expected, f"{label}/{series_id}: {period} must be T{expected:+d}")
+                if expected == 0 and view_id in {"event_real", "event_nominal", "event_index"}:
+                    check(point["y"] == 100, f"{label}/{series_id}: T0 must equal 100")
+                offsets.append(expected)
+            check(offsets == sorted(set(offsets)), f"{label}/{series_id}: unordered or repeated offsets")
+            check(series_id == "cn_gap_n" or 0 in offsets, f"{label}/{series_id}: missing T0")
+
+
+def verify_v3_bundle(bundle):
+    verify_public_values(bundle, "v3_bundle")
+    charts = bundle["charts"]
+    check(tuple(chart["id"] for chart in charts) == CHART_IDS, "expected ten V3 chart groups in order")
+    for chart in charts:
+        label = chart["id"]
+        chart_views = views(chart)
+        check(len(chart_views) == len(chart["views"]) and chart["default_view"] in chart_views,
+              f"{label}: duplicate views or missing default")
+        for view_id, view in chart_views.items():
+            series = view["series"]
+            location = f"{label}/{view_id}"
+            check(series and len({s["id"] for s in series}) == len(series), f"{location}: empty or duplicate series")
+            for item in series:
+                point_sets = [item["points"]]
+                if "points_en" in item:
+                    point_sets.append(item["points_en"])
+                for points in point_sets:
+                    check(points, f"{location}/{item['id']}: empty points")
+                    for point in points:
+                        x = point["x"]
+                        check(finite_number(point["y"]), f"{location}/{item['id']}: invalid y")
+                        valid_x = finite_number(x) if view["x_mode"] == "numeric" else isinstance(x, str) and x.strip()
+                        check(valid_x, f"{location}/{item['id']}: invalid x")
+    by_id = {chart["id"]: chart for chart in charts}
+    check("jp_it_roll" not in views(by_id["c10-alpha-returns"]), "C10: MSCI series is link-only")
+    verify_employment(by_id["c07-youth-unemployment"])
+    verify_event_time(by_id)
+
+
+def verify_v3(directory):
+    bundle = json.loads((directory / "v3_bundle.json").read_text(encoding="utf-8"))
+    verify_v3_bundle(bundle)
+    downloads = {path.stem: path for path in (directory / "charts").glob("*.json")}
+    check(downloads.keys() == set(CHART_IDS), "V3 chart download inventory differs")
+    for chart in bundle["charts"]:
+        chart_id = chart["id"]
+        download = json.loads(downloads[chart_id].read_text(encoding="utf-8"))
+        verify_public_values(download, chart_id)
+        check(download == chart, f"{chart_id}: download differs from bundle")
+    print("PASS 10 V3 chart groups and downloads: finite values, youth gap, Event Time and public paths")
 
 
 def near(label, actual, expected, places=2, suffix="%"):
@@ -149,19 +304,22 @@ def verify_returns(data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--charts", type=Path, default=DATA / "charts")
-    parser.add_argument("--as-of", default=AS_OF)
-    parser.add_argument("--returns-input", type=Path, default=PRIVATE_RETURNS)
+    parser.add_argument("--v3-dir", type=Path, default=V3_DIR)
+    parser.add_argument("--legacy", action="store_true", help="also verify the legacy six chart downloads")
+    parser.add_argument("--charts", type=Path, help="legacy six-chart directory")
+    parser.add_argument("--as-of", help="legacy as-of date")
+    parser.add_argument("--returns-input", type=Path, help="local licensed return data")
     parser.add_argument("--require-returns", action="store_true")
     args = parser.parse_args()
     try:
-        verify_sources()
-        verify_charts(build(args.as_of), args.charts)
-        if args.require_returns or args.returns_input.exists():
-            verify_returns(json.loads(args.returns_input.read_text(encoding="utf-8")))
-        else:
-            print("SKIP Section 04 return anchors: supply local licensed inputs with --returns-input")
-    except (OSError, ValueError, KeyError) as error:
+        verify_v3(args.v3_dir)
+        if args.legacy or args.charts or args.as_of:
+            verify_sources()
+            verify_charts(build(args.as_of or AS_OF), args.charts or DATA / "charts")
+        if args.require_returns or args.returns_input:
+            returns_input = args.returns_input or PRIVATE_RETURNS
+            verify_returns(json.loads(returns_input.read_text(encoding="utf-8")))
+    except (OSError, ValueError, KeyError, TypeError, IndexError, OverflowError) as error:
         parser.exit(1, f"FAIL {error}\n")
 
 

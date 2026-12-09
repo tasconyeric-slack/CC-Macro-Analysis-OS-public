@@ -1,0 +1,411 @@
+{
+  "id": "c09-industry-growth",
+  "group": 9,
+  "code": "C09",
+  "anchor": "chart-c09-industry",
+  "title": {
+    "zh": "中日产业分化：中国产出–就业四象限与日本制造七业",
+    "en": "Industry Divergence: China 4-Quadrants & Japan Manufacturing"
+  },
+  "question": {
+    "zh": "低增长期哪些产业能跑赢宏观？新动能能否替代地产的就业与产值？",
+    "en": "Which sectors outperform in low growth, and can new engines replace property jobs?"
+  },
+  "takeaway": {
+    "zh": "2018–2023 中国制造业实际产出增 +27.5% 而法人就业仅 +0.1%（IT 业双增 +98.5%/+50.2%）；日本 1994–2019 仅化工、设备与运输设备实现名义增加值正增长。",
+    "en": "China mfg real VA grew +27.5% (2018–2023) with +0.1% corporate jobs while IT surged +98.5%/+50.2%. In Japan (1994–2019), only chemicals, machinery, and transport equipment grew nominal VA."
+  },
+  "default_view": "cn_quadrants",
+  "views": [
+    {
+      "id": "cn_quadrants",
+      "label": {
+        "zh": "中国产出–就业四象限（2018–2023）",
+        "en": "China Output–Jobs 4-Quadrants"
+      },
+      "chart_type": "scatter",
+      "x_mode": "numeric",
+      "x_label": {
+        "zh": "2018–2023 实际增加值累计变化 (%)",
+        "en": "2018–2023 Cumulative Real VA (%)"
+      },
+      "y_unit": {
+        "zh": "就业变化 (%)",
+        "en": "Employment (%)"
+      },
+      "ref_lines": [
+        {
+          "y": 0,
+          "label": "0%"
+        }
+      ],
+      "v_lines": [
+        {
+          "x": 0,
+          "label": "0%"
+        }
+      ],
+      "series": [
+        {
+          "id": "q_na",
+          "country": "CN",
+          "style": "cn-primary",
+          "name": {
+            "zh": "中国国民账户主要行业",
+            "en": "China Major Sectors"
+          },
+          "points": [
+            {
+              "x": 29.27,
+              "y": 10.31,
+              "label": "交通运输、仓储和邮政业",
+              "label_en": "Transport & Logistics",
+              "quad": "A"
+            },
+            {
+              "x": 18.32,
+              "y": 26.5,
+              "label": "住宿和餐饮业",
+              "label_en": "Accommodation & Catering",
+              "quad": "A"
+            },
+            {
+              "x": 98.54,
+              "y": 50.18,
+              "label": "信息传输、软件和信息技术服务业",
+              "label_en": "IT & Software",
+              "quad": "A"
+            },
+            {
+              "x": 27.55,
+              "y": 0.1,
+              "label": "制造业",
+              "label_en": "Manufacturing",
+              "quad": "A"
+            },
+            {
+              "x": 26.09,
+              "y": -11.91,
+              "label": "建筑业",
+              "label_en": "Construction",
+              "quad": "B"
+            },
+            {
+              "x": 4.44,
+              "y": 13.76,
+              "label": "房地产业",
+              "label_en": "Real Estate",
+              "quad": "A"
+            },
+            {
+              "x": 24.42,
+              "y": 32.86,
+              "label": "批发和零售业",
+              "label_en": "Wholesale & Retail",
+              "quad": "A"
+            },
+            {
+              "x": 23.55,
+              "y": 70.59,
+              "label": "租赁和商务服务业",
+              "label_en": "Leasing & Business Services",
+              "quad": "A"
+            },
+            {
+              "x": 35.57,
+              "y": -31.84,
+              "label": "金融业",
+              "label_en": "Finance",
+              "quad": "B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jp_mfg_7",
+      "label": {
+        "zh": "日本 1994–2019 制造七业名义与就业",
+        "en": "Japan Mfg 7 Subsectors (1994–2019)"
+      },
+      "chart_type": "grouped_bar",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "日本制造业细分行业",
+        "en": "Japan Manufacturing Subsector"
+      },
+      "y_unit": "%",
+      "ref_lines": [
+        {
+          "y": 0,
+          "label": "0%"
+        }
+      ],
+      "series": [
+        {
+          "id": "jp7_nom",
+          "country": "JP",
+          "style": "cn-primary",
+          "name": {
+            "zh": "名义增加值累计 (%)",
+            "en": "Nominal VA (%)"
+          },
+          "points": [
+            {
+              "x": "纺织品",
+              "x_en": "Textiles",
+              "y": -69.0
+            },
+            {
+              "x": "信息及通信设备",
+              "x_en": "ICT Equipment",
+              "y": -61.3
+            },
+            {
+              "x": "电气机械",
+              "x_en": "Electrical Machinery",
+              "y": -22.1
+            },
+            {
+              "x": "电子零部件与器件",
+              "x_en": "Electronic Components",
+              "y": -3.0
+            },
+            {
+              "x": "化工",
+              "x_en": "Chemicals",
+              "y": 10.4
+            },
+            {
+              "x": "通用、生产及业务用设备",
+              "x_en": "General & Prod Machinery",
+              "y": 29.7
+            },
+            {
+              "x": "运输设备",
+              "x_en": "Transport Equipment",
+              "y": 30.0
+            }
+          ]
+        },
+        {
+          "id": "jp7_emp",
+          "country": "JP",
+          "style": "accent-warn",
+          "name": {
+            "zh": "就业人数累计 (%)",
+            "en": "Employment (%)"
+          },
+          "points": [
+            {
+              "x": "纺织品",
+              "x_en": "Textiles",
+              "y": -70.01
+            },
+            {
+              "x": "信息及通信设备",
+              "x_en": "ICT Equipment",
+              "y": -71.16
+            },
+            {
+              "x": "电气机械",
+              "x_en": "Electrical Machinery",
+              "y": -39.58
+            },
+            {
+              "x": "电子零部件与器件",
+              "x_en": "Electronic Components",
+              "y": -42.97
+            },
+            {
+              "x": "化工",
+              "x_en": "Chemicals",
+              "y": 4.03
+            },
+            {
+              "x": "通用、生产及业务用设备",
+              "x_en": "General & Prod Machinery",
+              "y": -4.6
+            },
+            {
+              "x": "运输设备",
+              "x_en": "Transport Equipment",
+              "y": 2.29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cn_engines",
+      "label": {
+        "zh": "中国新旧动能占 GDP 比重",
+        "en": "China Property vs New Engines (% GDP)"
+      },
+      "chart_type": "line",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "中国年份（2015–2026Q1–Q3）",
+        "en": "China Period (2015–2026Q1–Q3)"
+      },
+      "y_unit": "% GDP",
+      "series": [
+        {
+          "id": "new_eng",
+          "country": "CN",
+          "style": "cn-primary",
+          "name": {
+            "zh": "制造业 + 信息软件占 GDP (%)",
+            "en": "Mfg + IT Share of GDP (%)"
+          },
+          "points": [
+            {
+              "x": "2015",
+              "y": 31.94
+            },
+            {
+              "x": "2019",
+              "y": 30.01
+            },
+            {
+              "x": "2020",
+              "y": 29.36
+            },
+            {
+              "x": "2021",
+              "y": 30.48
+            },
+            {
+              "x": "2022",
+              "y": 31.03
+            },
+            {
+              "x": "2023",
+              "y": 29.81
+            },
+            {
+              "x": "2024",
+              "y": 29.55
+            },
+            {
+              "x": "2025",
+              "y": 29.77
+            },
+            {
+              "x": "2026Q1-Q3",
+              "y": 31.2
+            }
+          ]
+        },
+        {
+          "id": "old_eng",
+          "country": "CN",
+          "style": "accent-warn",
+          "name": {
+            "zh": "房地产 + 建筑业占 GDP (%)",
+            "en": "Real Estate + Construction (% GDP)"
+          },
+          "points": [
+            {
+              "x": "2015",
+              "y": 12.79
+            },
+            {
+              "x": "2019",
+              "y": 13.97
+            },
+            {
+              "x": "2020",
+              "y": 14.26
+            },
+            {
+              "x": "2021",
+              "y": 13.43
+            },
+            {
+              "x": "2022",
+              "y": 12.74
+            },
+            {
+              "x": "2023",
+              "y": 12.32
+            },
+            {
+              "x": "2024",
+              "y": 12.95
+            },
+            {
+              "x": "2025",
+              "y": 12.09
+            },
+            {
+              "x": "2026Q1-Q3",
+              "y": 11.06
+            }
+          ]
+        },
+        {
+          "id": "ht_ind",
+          "country": "CN",
+          "style": "jp-primary",
+          "name": {
+            "zh": "高技术制造占规上工业比重 (%)",
+            "en": "High-Tech Share of Industry (%)"
+          },
+          "points": [
+            {
+              "x": "2015",
+              "y": 11.8
+            },
+            {
+              "x": "2019",
+              "y": 14.4
+            },
+            {
+              "x": "2020",
+              "y": 15.1
+            },
+            {
+              "x": "2021",
+              "y": 15.1
+            },
+            {
+              "x": "2022",
+              "y": 15.5
+            },
+            {
+              "x": "2023",
+              "y": 15.7
+            },
+            {
+              "x": "2024",
+              "y": 16.3
+            },
+            {
+              "x": "2025",
+              "y": 17.1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "commentary": {
+    "observation": {
+      "zh": "制造业+信息软件占 GDP 已达 31.2%（远超地产+建筑的 11.1%），但信息软件用工（553 万）仅约建筑业（1,682 万）的三分之一。",
+      "en": "Mfg + IT reached 31.2% of GDP (vs. 11.1% for property + construction), yet IT employment (5.53M) is only one-third of construction (16.82M)."
+    },
+    "mechanism": {
+      "zh": "产出能否留存为名义利润与股东回报，取决于客户工艺验证壁垒与定价权，而非单纯产能扩张。",
+      "en": "Whether output converts to nominal profits depends on validation switching costs and pricing power, not raw volume."
+    }
+  },
+  "sources": [
+    "NBS Economic Census (2018/2023)",
+    "NBS National Accounts",
+    "ESRI SNA"
+  ],
+  "evidence_ids": [
+    "ev_catl_longi"
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "id": "c06-households",
+  "group": 6,
+  "code": "C06",
+  "anchor": "chart-c06-households",
+  "title": {
+    "zh": "居民消费倾向（中日 Event Time）与住户防御性缩表",
+    "en": "Household Propensity to Consume (CN–JP Event Time) & Savings Defense"
+  },
+  "question": {
+    "zh": "居民需求疲弱的根源是什么？为什么中国消费倾向远低于日本同期？",
+    "en": "Why is household consumption weak, and why does China's APC sit below historical Japan?"
+  },
+  "takeaway": {
+    "zh": "中国居民平均消费倾向由 2019 年 70.15% 滑落至 2026Q1–Q3 的 65.31%，同期住户贷款转负（−1.46 万亿）、收入中位数/均值比降至 82.9%。",
+    "en": "China's household APC dropped from 70.15% (2019) to 65.31% (Q1–Q3 2026) alongside net household loan paydown (−RMB 1.46T) and a declining median-to-mean income ratio (82.9%)."
+  },
+  "default_view": "event_apc",
+  "views": [
+    {
+      "id": "event_apc",
+      "label": {
+        "zh": "Event Time 中日消费倾向 (APC %)",
+        "en": "Event Time CN–JP APC (%)"
+      },
+      "chart_type": "line",
+      "x_mode": "numeric",
+      "x_label": {
+        "zh": "距地产拐点年数（T=0：中 2021 / 日 1991）",
+        "en": "Years from property turn (T=0: CN 2021 / JP 1991)"
+      },
+      "y_unit": "%",
+      "v_lines": [
+        {
+          "x": 0,
+          "label": "T=0"
+        }
+      ],
+      "series": [
+        {
+          "id": "cn_apc_e",
+          "country": "CN",
+          "style": "cn-primary",
+          "name": {
+            "zh": "中国居民平均消费倾向 APC (T0=2021)",
+            "en": "China Household APC (T0=2021)"
+          },
+          "points": [
+            {
+              "x": -5,
+              "y": 71.83,
+              "cal": "2016"
+            },
+            {
+              "x": -4,
+              "y": 70.54,
+              "cal": "2017"
+            },
+            {
+              "x": -3,
+              "y": 70.33,
+              "cal": "2018"
+            },
+            {
+              "x": -2,
+              "y": 70.15,
+              "cal": "2019"
+            },
+            {
+              "x": -1,
+              "y": 65.89,
+              "cal": "2020"
+            },
+            {
+              "x": 0,
+              "y": 68.61,
+              "cal": "2021"
+            },
+            {
+              "x": 1,
+              "y": 66.53,
+              "cal": "2022"
+            },
+            {
+              "x": 2,
+              "y": 68.33,
+              "cal": "2023"
+            },
+            {
+              "x": 3,
+              "y": 68.32,
+              "cal": "2024"
+            },
+            {
+              "x": 4,
+              "y": 67.95,
+              "cal": "2025"
+            },
+            {
+              "x": 5,
+              "y": 65.31,
+              "cal": "2026Q1-Q3"
+            }
+          ]
+        },
+        {
+          "id": "jp_apc_e",
+          "country": "JP",
+          "style": "jp-primary",
+          "name": {
+            "zh": "日本住户消费/可支配收入 APC (T0=1991)",
+            "en": "Japan Household APC (T0=1991)"
+          },
+          "points": [
+            {
+              "x": -5,
+              "y": 85.56,
+              "cal": "1986"
+            },
+            {
+              "x": -4,
+              "y": 87.38,
+              "cal": "1987"
+            },
+            {
+              "x": -3,
+              "y": 86.93,
+              "cal": "1988"
+            },
+            {
+              "x": -2,
+              "y": 87.16,
+              "cal": "1989"
+            },
+            {
+              "x": -1,
+              "y": 87.76,
+              "cal": "1990"
+            },
+            {
+              "x": 0,
+              "y": 86.1,
+              "cal": "1991"
+            },
+            {
+              "x": 1,
+              "y": 86.44,
+              "cal": "1992"
+            },
+            {
+              "x": 2,
+              "y": 86.91,
+              "cal": "1993"
+            },
+            {
+              "x": 3,
+              "y": 88.78,
+              "cal": "1994"
+            },
+            {
+              "x": 4,
+              "y": 89.88,
+              "cal": "1995"
+            },
+            {
+              "x": 5,
+              "y": 91.79,
+              "cal": "1996"
+            },
+            {
+              "x": 6,
+              "y": 91.13,
+              "cal": "1997"
+            },
+            {
+              "x": 7,
+              "y": 89.81,
+              "cal": "1998"
+            },
+            {
+              "x": 8,
+              "y": 91.16,
+              "cal": "1999"
+            },
+            {
+              "x": 9,
+              "y": 92.6,
+              "cal": "2000"
+            },
+            {
+              "x": 10,
+              "y": 96.54,
+              "cal": "2001"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cn_dep_loan",
+      "label": {
+        "zh": "中国住户存款高增 vs 贷款缩表",
+        "en": "China Household Deposits vs Loans"
+      },
+      "chart_type": "bar_line",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "中国年份（2015–2026_10M）",
+        "en": "China Period (2015–2026_10M)"
+      },
+      "y_unit": {
+        "zh": "万亿元",
+        "en": "CNY tn"
+      },
+      "ref_lines": [
+        {
+          "y": 0,
+          "label": "0"
+        }
+      ],
+      "series": [
+        {
+          "id": "hh_dep",
+          "country": "CN",
+          "style": "cn-primary",
+          "kind": "bar",
+          "name": {
+            "zh": "住户存款增量（万亿）",
+            "en": "Household Deposit Flow (CNY tn)"
+          },
+          "points": [
+            {
+              "x": "2019",
+              "y": 9.7
+            },
+            {
+              "x": "2020",
+              "y": 11.3
+            },
+            {
+              "x": "2021",
+              "y": 9.9
+            },
+            {
+              "x": "2022",
+              "y": 17.84
+            },
+            {
+              "x": "2023",
+              "y": 16.67
+            },
+            {
+              "x": "2024",
+              "y": 14.26
+            },
+            {
+              "x": "2025",
+              "y": 14.64
+            },
+            {
+              "x": "2026_10M",
+              "y": 8.47
+            }
+          ]
+        },
+        {
+          "id": "hh_loan",
+          "country": "CN",
+          "style": "accent-warn",
+          "kind": "bar",
+          "name": {
+            "zh": "住户贷款增量（万亿）",
+            "en": "Household Loan Flow (CNY tn)"
+          },
+          "points": [
+            {
+              "x": "2019",
+              "y": 7.43
+            },
+            {
+              "x": "2020",
+              "y": 7.87
+            },
+            {
+              "x": "2021",
+              "y": 7.92
+            },
+            {
+              "x": "2022",
+              "y": 3.83
+            },
+            {
+              "x": "2023",
+              "y": 4.33
+            },
+            {
+              "x": "2024",
+              "y": 2.72
+            },
+            {
+              "x": "2025",
+              "y": 0.44
+            },
+            {
+              "x": "2026_10M",
+              "y": -1.46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cn_median_gap",
+      "label": {
+        "zh": "中国收入中位数/平均数比值",
+        "en": "China Median-to-Mean Income Ratio"
+      },
+      "chart_type": "line",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "中国年份（2013–2026Q1–Q3）",
+        "en": "China Period (2013–2026Q1–Q3)"
+      },
+      "y_unit": "%",
+      "series": [
+        {
+          "id": "med_ratio",
+          "country": "CN",
+          "style": "cn-primary",
+          "name": {
+            "zh": "居民可支配收入中位数 / 平均数 (%)",
+            "en": "Median / Mean Income (%)"
+          },
+          "points": [
+            {
+              "x": "2013",
+              "y": 85.4
+            },
+            {
+              "x": "2014",
+              "y": 87.1
+            },
+            {
+              "x": "2015",
+              "y": 87.8
+            },
+            {
+              "x": "2016",
+              "y": 87.7
+            },
+            {
+              "x": "2017",
+              "y": 86.3
+            },
+            {
+              "x": "2018",
+              "y": 86.2
+            },
+            {
+              "x": "2019",
+              "y": 86.3
+            },
+            {
+              "x": "2020",
+              "y": 85.6
+            },
+            {
+              "x": "2021",
+              "y": 85.3
+            },
+            {
+              "x": "2022",
+              "y": 85.1
+            },
+            {
+              "x": "2023",
+              "y": 84.2
+            },
+            {
+              "x": "2024",
+              "y": 84.0
+            },
+            {
+              "x": "2025",
+              "y": 83.5
+            },
+            {
+              "x": "2026Q1-Q3",
+              "y": 82.9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "commentary": {
+    "observation": {
+      "zh": "中国资金流量表劳动报酬占 GDP（53.1%）高于日本（49.1%），消费率偏低主因是高预防性储蓄与收入分布离散。",
+      "en": "China's labor share of GDP (53.1%) exceeds Japan's (49.1%); low consumption stems from high precautionary saving and widening income dispersion."
+    },
+    "mechanism": {
+      "zh": "住房资产占家庭总资产约 47% 且按揭具追索权，房价下行叠加预期审慎直接锁住了居民消费倾向。",
+      "en": "Housing makes up ~47% of household assets with recourse mortgages; falling home values directly suppress consumption propensity."
+    }
+  },
+  "sources": [
+    "NBS Household Survey",
+    "PBOC",
+    "ESRI SNA"
+  ],
+  "evidence_ids": [
+    "ev_hh_apc_2026"
+  ]
+}
