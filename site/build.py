@@ -563,6 +563,7 @@ def context(model: dict, v: View, stem: str, env_md: Environment) -> dict:
     ctx["research_editions"] = [research_context(e, v) for e in model.get("research_editions", [])]
     if stem in (*TRACK02_PAGES, "research"):
         ctx["jp"] = japanification_context(model.get("japanification") or {}, loc)
+    ctx["footer_boundary"] = v.t("footer.boundary_track02") if stem in TRACK02_PAGES else v.t("footer.boundary")
     ctx["memo"], ctx["memo_refs"] = memo_html(model, v, env_md) if stem == "memo" else (None, [])
     return ctx
 

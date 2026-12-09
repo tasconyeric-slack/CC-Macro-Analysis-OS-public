@@ -7,79 +7,393 @@
 
 {% block body %}
 {% set mon = jp.monitor %}
+{% set rp = jp.research_page if jp.research_page is defined and jp.research_page else {} %}
+{% set signoff = jp.signoff if jp.signoff is defined and jp.signoff else {} %}
+{% set fig = namespace(n=0) %}
+{% macro next_fig() -%}
+  {%- set fig.n = fig.n + 1 -%}
+  {{ ('图 ' ~ fig.n) if loc == 'zh' else ('Fig. ' ~ fig.n) }}
+{%- endmacro %}
+
 <article class="jp-page" id="jp-app" data-bundle-url="{{ jp.v3_bundle_href }}" data-locale="{{ loc }}">
   {{ jp_subnav('research') }}
 
+  {# ==================== READING PROGRESS & STICKY TOC ==================== #}
+  <div class="jp-progress-wrap" aria-hidden="true">
+    <div class="jp-progress-bar" data-jp-progress></div>
+  </div>
+
+  <nav class="jp-toc" data-jp-toc aria-label="{{ '研究章节导航' if loc == 'zh' else 'Research section navigation' }}">
+    <a class="jp-toc-link is-active" href="#sec-scorecard">{{ '总览记分卡' if loc == 'zh' else 'Scorecard' }}</a>
+    <a class="jp-toc-link" href="#res-japan">{{ '01 日本解剖' if loc == 'zh' else '01 Japan Anatomy' }}</a>
+    <a class="jp-toc-link" href="#res-cn-jp">{{ '02 中日对照' if loc == 'zh' else '02 CN–JP Cycle' }}</a>
+    <a class="jp-toc-link" href="#sec-divergence">{{ '03 结构差异' if loc == 'zh' else '03 Divergence' }}</a>
+    <a class="jp-toc-link" href="#res-employment">{{ '04 青年与自动化' if loc == 'zh' else '04 Youth & AI' }}</a>
+  </nav>
+
+  {# ==================== COMPACT BLUF HERO ==================== #}
   <header class="jp-hero jp-hero--compact">
     <div class="jp-hero-meta">
       <span class="jp-eyebrow-pill">02 / Deep Research</span>
       <span class="tag">{{ ('数据截至 ' if loc == 'zh' else 'Data through ') ~ jp.as_of }}</span>
+      <span class="jp-signoff-pill">{{ signoff.badge if signoff.badge is defined and signoff.badge else ('分析师观点 · Owner 已签署 · 2026-12' if loc == 'zh' else 'Analyst View · Signed by Owner · 2026-12') }}</span>
     </div>
-    <h1>{{ '深度实证：日本冰河期解剖、中日宏观对照与青年就业' if loc == 'zh' else 'Deep Research: Japan Macro Anatomy, CN–JP Cycle & Youth Labor' }}</h1>
-    <p class="jp-verdict">{{ '以硬数据图表为核心，先解剖日本冰河时期的成因与两段演化，再以 Event Time 对照中国资产负债表与名义体感，最后检验“失落的一代”与自动化变量。' if loc == 'zh' else 'Data-first empirical evidence: starting with Japan’s post-bubble macro mechanics, aligning China’s balance sheet and deflator in Event Time, and concluding with youth labor and automation.' }}</p>
+    <h1>{{ '深度实证 · 日本失落十年解剖、中日宏观对照与青年就业' if loc == 'zh' else 'Deep Research · Japan\'s Lost Decades, CN–JP Macro Cycle & Youth Labor' }}</h1>
+    <p class="jp-verdict">{{ rp.bluf if rp.bluf is defined and rp.bluf else ('核心结论：中国未重演 1998–2005 年日本式银行业崩溃与全域企业缩表，而是呈现“结构性资产负债表再平衡”——住宅资产调整更陡（T+19Q 实际房价 −25.3%）、住户率先净缩表，但国有大行、中央财政与高端制造托住总量底盘。2026Q1–Q3 GDP 平减指数连负三年后回正至 +0.88%，研究焦点在于价格转向能否传导至内需与就业修复。' if loc == 'zh' else 'Bottom line: China has avoided a 1998–2005 Japan-style banking collapse and broad corporate deleveraging, entering sectoral balance-sheet rebalancing—real housing fell steeper (−25.3% at T+19Q) and households shifted to net paydown, while state banks, sovereign balance sheets, and advanced manufacturing hold the floor. With the 2026Q1–Q3 GDP deflator turning positive (+0.88%) after three negative years, the test is whether price reflation broadens to domestic demand and labor.') }}</p>
     <div class="mr-chips jp-jump-chips">
-      <a class="mr-chip" href="#res-japan">{{ '01 · 日本冰河期宏观解剖' if loc == 'zh' else '01 · Japan Macro Anatomy' }}</a>
-      <a class="mr-chip" href="#res-cn-jp">{{ '02 · 中日资产负债表与通缩对照' if loc == 'zh' else '02 · CN–JP Balance Sheet & Prices' }}</a>
-      <a class="mr-chip" href="#chart-05-employment">{{ '03 · 中国是否存在“失落的一代”？' if loc == 'zh' else '03 · Youth Employment & Automation' }}</a>
+      <a class="mr-chip" href="#sec-scorecard">{{ '0A · 七维相似记分卡' if loc == 'zh' else '0A · 7-Dim Scorecard' }}</a>
+      <a class="mr-chip" href="#sec-thesis-bridge">{{ '0B · 名义增长主命题' if loc == 'zh' else '0B · Thesis Bridge' }}</a>
+      <a class="mr-chip" href="#res-japan">{{ '01 · 日本失落十年解剖' if loc == 'zh' else '01 · Japan Anatomy' }}</a>
+      <a class="mr-chip" href="#res-cn-jp">{{ '02 · 中日宏观对照' if loc == 'zh' else '02 · CN–JP Comparison' }}</a>
+      <a class="mr-chip" href="#sec-divergence">{{ '03 · 结构分水岭与锚点' if loc == 'zh' else '03 · Structural Divergence' }}</a>
+      <a class="mr-chip" href="#res-employment">{{ '04 · 青年就业与自动化' if loc == 'zh' else '04 · Youth & Automation' }}</a>
     </div>
   </header>
 
-  {# ==================== CHAPTER 1: JAPAN MACRO ANATOMY ==================== #}
+  {# ==================== SECTION 0A: 7-DIMENSION SIMILARITY SCORECARD ==================== #}
+  <section class="jp-section" id="sec-scorecard" aria-labelledby="scorecard-h2">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ 'Section 0A · 七维定量诊断' if loc == 'zh' else 'Section 0A · Quantitative Diagnostic' }}</div>
+        <h2 id="scorecard-h2">{{ '中日“日本化”七维相似记分卡（Event Time 对齐）' if loc == 'zh' else 'Seven-Dimension Japanification Similarity Scorecard' }}</h2>
+        <p class="muted">{{ '逐维拆解机制相似性与结构差异，避免把“局部似日本”简化为单一标签。' if loc == 'zh' else 'Dimension-by-dimension diagnostic separating structural parallels from institutional divergences.' }}</p>
+      </div>
+    </div>
+
+    <div class="card jp-scorecard-card">
+      <div class="tablewrap">
+        <table class="jp-table">
+          <thead>
+            <tr>
+              <th>{{ '维度' if loc == 'zh' else 'Dimension' }}</th>
+              <th>{{ '日本 T+N' if loc == 'zh' else 'Japan T+N' }}</th>
+              <th>{{ '中国 T+N' if loc == 'zh' else 'China T+N' }}</th>
+              <th>{{ '相似判定' if loc == 'zh' else 'Similarity' }}</th>
+              <th>{{ '把握度' if loc == 'zh' else 'Confidence' }}</th>
+              <th>{{ '图号' if loc == 'zh' else 'Chart' }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if rp.scorecard is defined and rp.scorecard %}
+              {% for row in rp.scorecard %}
+              <tr>
+                <td><strong>{{ row.dim }}</strong></td>
+                <td class="small muted">{{ row.jp }}</td>
+                <td class="small">{{ row.cn }}</td>
+                <td><span class="jp-pill jp-pill--{{ row.tone | default('warn') }}">{{ row.verdict }}</span></td>
+                <td class="small mono">{{ row.confidence }}</td>
+                <td class="small mono">{{ row.chart_ref }}</td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td><strong>{{ '1. 价格与通缩' if loc == 'zh' else '1. Prices & Deflation' }}</strong></td>
+                <td class="small muted">{{ 'T+19Q +0.6%；1995 转负后长期滞留通缩区间' if loc == 'zh' else 'T+19Q +0.6%; turned negative in 1995 and locked in' }}</td>
+                <td class="small">{{ 'T+21Q (2026Q1–Q3) 回正至 +0.88%，结束连负三年' if loc == 'zh' else 'T+21Q (2026Q1–Q3) +0.88% after 3 negative years' }}</td>
+                <td><span class="jp-pill jp-pill--warn">{{ '阶段分叉 · 待验证持续性' if loc == 'zh' else 'Diverging · Persistence Open' }}</span></td>
+                <td class="small">{{ '中（需 26Q4–27Q1 确认）' if loc == 'zh' else 'Medium (26Q4–27Q1 key)' }}</td>
+                <td class="small mono">{{ '图 3' if loc == 'zh' else 'Fig. 3' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '2. 住宅资产价格' if loc == 'zh' else '2. Real Housing' }}</strong></td>
+                <td class="small muted">{{ '1991 峰后 T+19Q 实际房价 −16.4%（终值约 −46%）' if loc == 'zh' else 'Post-1991 T+19Q −16.4% (trough ~−46%)' }}</td>
+                <td class="small">{{ '2021 峰后 T+19Q 实际房价 −25.3%（前置出清更陡）' if loc == 'zh' else 'Post-2021 T+19Q −25.3% (steeper front-loading)' }}</td>
+                <td><span class="jp-pill jp-pill--stress">{{ '形态相似 · 跌速更陡' if loc == 'zh' else 'Parallel · Steeper Path' }}</span></td>
+                <td class="small">{{ '高（NBS / BIS 核验）' if loc == 'zh' else 'High (NBS / BIS)' }}</td>
+                <td class="small mono">{{ '图 4' if loc == 'zh' else 'Fig. 4' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '3. 部门信用与银行体系' if loc == 'zh' else '3. Credit & Banking' }}</strong></td>
+                <td class="small muted">{{ 'T+19Q 企业信用 +13.2%；1997 大行破产后连缩 8 年' if loc == 'zh' else 'T+19Q NFC +13.2%; 8Y paydown after 1997 crisis' }}</td>
+                <td class="small">{{ 'T+19Q 企业信用 +45.0%；2026 1–10M 住户贷款 −1.46 万亿' if loc == 'zh' else 'T+19Q NFC +45.0%; 2026 1–10M HH loans −1.46T' }}</td>
+                <td><span class="jp-pill jp-pill--good">{{ '核心分叉 · 住户缩表企业扩表' if loc == 'zh' else 'Split · HH Pays Down, NFC Grows' }}</span></td>
+                <td class="small">{{ '高（PBOC / NIFD）' if loc == 'zh' else 'High (PBOC / NIFD)' }}</td>
+                <td class="small mono">{{ '图 5' if loc == 'zh' else 'Fig. 5' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '4. 居民消费倾向与储蓄' if loc == 'zh' else '4. Household APC & Saving' }}</strong></td>
+                <td class="small muted">{{ '1991–2000 居民 APC 由 74% 附近稳步抬升，消化冲击' if loc == 'zh' else '1991–2000 APC rose steadily near 74%, buffering demand' }}</td>
+                <td class="small">{{ '2019 70.15% → 2025 65.31%，预防性储蓄高企' if loc == 'zh' else '2019 70.15% → 2025 65.31%; high precautionary saving' }}</td>
+                <td><span class="jp-pill jp-pill--stress">{{ '方向相反 · 消费更弱' if loc == 'zh' else 'Inverted · Softer APC' }}</span></td>
+                <td class="small">{{ '高（NBS 住户调查）' if loc == 'zh' else 'High (NBS Survey)' }}</td>
+                <td class="small mono">{{ '图 6' if loc == 'zh' else 'Fig. 6' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '5. 利率与偿债负担' if loc == 'zh' else '5. Rates & Debt Service' }}</strong></td>
+                <td class="small muted">{{ '1995 ODR 降至 0.5%，但通缩抬高实际借贷成本' if loc == 'zh' else '1995 ODR hit 0.5%, yet deflation kept real rates high' }}</td>
+                <td class="small">{{ '政策利率温和下行 + 6 万亿化债缓释尾部息负，银行净息差 1.41%' if loc == 'zh' else 'Gradual easing + 6T swap eases tail DSR; NIM at 1.41%' }}</td>
+                <td><span class="jp-pill jp-pill--warn">{{ '局部相似 · 息差承压' if loc == 'zh' else 'Partial · NIM Constrained' }}</span></td>
+                <td class="small">{{ '中（PBOC / BIS DSR）' if loc == 'zh' else 'Medium (PBOC / BIS)' }}</td>
+                <td class="small mono">{{ '图 7 / 摘要' if loc == 'zh' else 'Fig. 7 / Note' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '6. 人口结构与老龄化' if loc == 'zh' else '6. Demographics & Aging' }}</strong></td>
+                <td class="small muted">{{ '1995 劳动年龄人口见顶；1990 年 65+ 占比 12.0%' if loc == 'zh' else 'Working-age peak 1995; 1990 age 65+ share 12.0%' }}</td>
+                <td class="small">{{ '2015 劳动年龄人口见顶；2025 年 65+ 占比已达 15.9%' if loc == 'zh' else 'Working-age peak 2015; 2025 age 65+ share 15.9%' }}</td>
+                <td><span class="jp-pill jp-pill--stress">{{ '未富先老 · 约束更紧' if loc == 'zh' else 'Tighter Aging Constraint' }}</span></td>
+                <td class="small">{{ '高（UN / NBS）' if loc == 'zh' else 'High (UN / NBS)' }}</td>
+                <td class="small mono">{{ '第 3 章' if loc == 'zh' else 'Ch. 3' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '7. 青年就业与政策反应' if loc == 'zh' else '7. Youth Labor & Policy' }}</strong></td>
+                <td class="small muted">{{ '1993–2004 就业冰河期；终身雇佣制锁死跨代流转' if loc == 'zh' else '1993–2004 ice age; lifetime employment locked scars' }}</td>
+                <td class="small">{{ '2022-04 结构断点，16–24 岁 16.8%–17.2%，叠加工业机器人 59%' if loc == 'zh' else '2022-04 break, youth 16.8%–17.2% alongside 59% robotics' }}</td>
+                <td><span class="jp-pill jp-pill--warn">{{ '入口相似 · 流动无刚性锁死' if loc == 'zh' else 'Entry Similar · Higher Mobility' }}</span></td>
+                <td class="small">{{ '中（缺 36M 追踪队列）' if loc == 'zh' else 'Medium (36M cohort gap)' }}</td>
+                <td class="small mono">{{ '第 4 章' if loc == 'zh' else 'Ch. 4' }}</td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {# ==================== SECTION 0B: THESIS BRIDGE ==================== #}
+  <section class="jp-section" id="sec-thesis-bridge" aria-labelledby="bridge-h2">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ 'Section 0B · 与 CC Macro 主命题桥接' if loc == 'zh' else 'Section 0B · Main Thesis Bridge' }}</div>
+        <h2 id="bridge-h2">{{ '2026Q1–Q3 GDP 平减指数回正（+0.88%）与预注册假设映射' if loc == 'zh' else '2026Q1–Q3 Deflator Turn (+0.88%) & Preregistered Hypothesis Map' }}</h2>
+      </div>
+    </div>
+
+    <div class="card jp-bridge-card">
+      <div class="jp-bridge-top">
+        <div>
+          <span class="jp-code-badge">2026Q1–Q3 · +0.88%</span>
+          <h3>{{ rp.thesis_bridge.headline if rp.thesis_bridge is defined and rp.thesis_bridge.headline is defined else ('名义增长拐点正在经历“价格先行、内需待证”的关键检验窗口' if loc == 'zh' else 'Nominal Inflection Enters the “Prices First, Demand Unconfirmed” Test Window') }}</h3>
+          <p class="muted">{{ rp.thesis_bridge.summary if rp.thesis_bridge is defined and rp.thesis_bridge.summary is defined else ('在连续三年负值之后，中国 2026Q1–Q3 隐含 GDP 平减指数转正至 +0.88%。这一变化把 Track 02 的长期结构对照直接接入 CC Macro 的预注册假设 H0–H3：关键不再是“价格是否动了”，而是价格回升能否被广泛内需与居民收入确认。' if loc == 'zh' else 'After three consecutive negative years, China’s implied GDP deflator turned positive at +0.88% in 2026Q1–Q3. This bridges Track 02’s historical comparison directly into CC Macro’s preregistered hypotheses H0–H3: the test is whether price reflation broadens into domestic demand and household income.') }}</p>
+        </div>
+      </div>
+
+      <div class="jp-hyp-grid">
+        <div class="jp-hyp-card">
+          <span class="jp-note-k">H1 · {{ '价格转向' if loc == 'zh' else 'Price Inflection' }}</span>
+          <p class="small">{{ '2026Q1–Q3 平减指数 +0.88%、CPI +0.9%、PPI 降幅收窄，支持价格端走出最深通缩区间。' if loc == 'zh' else '2026Q1–Q3 deflator +0.88%, CPI +0.9%, and narrowing PPI declines support an initial exit from deflation.' }}</p>
+        </div>
+        <div class="jp-hyp-card">
+          <span class="jp-note-k">H2 · {{ '内需确认' if loc == 'zh' else 'Domestic Demand' }}</span>
+          <p class="small">{{ '居民 APC 仍处于 65.31% 低位且住户部门净偿债 −1.46 万亿，内生消费与地产修复尚未形成广泛确认。' if loc == 'zh' else 'Household APC remains low at 65.31% with −1.46T household loans; broad organic demand confirmation is still absent.' }}</p>
+        </div>
+        <div class="jp-hyp-card">
+          <span class="jp-note-k">H3 · {{ '政策脉冲' if loc == 'zh' else 'Policy Impulse' }}</span>
+          <p class="small">{{ '6 万亿隐债置换与财政扩张托住了企业与政府信用，但银行 1.41% 净息差限制信用向消费终端传导。' if loc == 'zh' else '6T local-debt swap and fiscal expansion stabilize credit, though 1.41% bank NIM limits pass-through to households.' }}</p>
+        </div>
+        <div class="jp-hyp-card jp-hyp-card--h0">
+          <span class="jp-note-k">H0 · {{ '供给主导反方' if loc == 'zh' else 'Supply-Side Counter' }}</span>
+          <p class="small">{{ '若平减回正仅反映上游控产与外部成本传导，缺少消费端与就业收入接力，名义脉冲可能再度回落。' if loc == 'zh' else 'If the deflator rebound reflects upstream supply cuts or commodity pass-through without demand follow-through, reflation risks stalling.' }}</p>
+        </div>
+      </div>
+
+      <div class="jp-falsify-box">
+        <strong>{{ '预注册终局确认 / 证伪门槛：' if loc == 'zh' else 'Preregistered Confirmation / Falsification Threshold: ' }}</strong>
+        <span>{{ '2026Q4 与 2027Q1 GDP 平减指数连续维持 ≥ 0%，且内需维度检验至少通过 3/6 项（核心通胀、社零、新订单与地产收敛），方可确认可持续拐点；若平减再度转负且内需失速，则触发反方证伪路径。' if loc == 'zh' else 'Requires 2026Q4 and 2027Q1 GDP deflator ≥ 0% alongside ≥ 3/6 domestic demand tests passing; a return to negative deflator prints without demand breadth falsifies the sustainable-turn thesis.' }}</span>
+      </div>
+
+      <div class="jp-bridge-actions">
+        <a class="mr-btn mr-btn--primary" href="evidence.html">{{ '查看命题与检验明细' if loc == 'zh' else 'Open Thesis & Evidence' }} ›</a>
+        <a class="mr-btn" href="memo.html">{{ '阅读深度分析备忘录' if loc == 'zh' else 'Read Deep-Dive Memo' }} ›</a>
+      </div>
+    </div>
+  </section>
+
+  {# ==================== CHAPTER 1: JAPAN LOST DECADES ANATOMY ==================== #}
   <section class="jp-section" id="res-japan">
     <div class="jp-sec-head">
       <div>
-        <div class="jp-eyebrow">{{ '核心一 · 日本历史机制' if loc == 'zh' else 'Part 1 · Japan Historical Mechanics' }}</div>
-        <h2>{{ '日本冰河时期是怎么形成的？（资金循环两段论与制造业量价背离）' if loc == 'zh' else 'Why Japan Stagnated: Two-Phase Flow of Funds & Manufacturing Paradox' }}</h2>
+        <div class="jp-eyebrow">{{ '核心一 · 日本历史机制' if loc == 'zh' else 'Chapter 1 · Japan Historical Mechanics' }}</div>
+        <h2>{{ '一、日本失落十年的宏观解剖（纯日本历史机制）' if loc == 'zh' else '1. Macro Anatomy of Japan’s Lost Decades' }}</h2>
+        <p class="muted">{{ '还原 1973 增速换挡、1985 泡沫锻造、1991–2005 不良率延迟出清与制造业折旧挤压工资的完整因果链。' if loc == 'zh' else 'Tracing the 1973 growth step-down, 1985 bubble build-up, 1991–2005 delayed NPL cleanup, and manufacturing depreciation squeeze.' }}</p>
       </div>
     </div>
 
     <div class="grid3 jp-stat-strip">
       <article class="card jp-mini-card">
-        <span class="jp-kpi-label">{{ '增速换挡（广场协议前）' if loc == 'zh' else 'Pre-Plaza Step-Down' }}</span>
+        <span class="jp-kpi-label">{{ '1955–73 → 1973–80 追赶增速下台阶' if loc == 'zh' else '1955–73 → 1973–80 Growth Step-Down' }}</span>
         <strong class="mono">9.22% → 3.38%</strong>
-        <p class="small muted">{{ '1955–73 高速追赶结束后，低息与脱媒催生泡沫' if loc == 'zh' else 'Catch-up slowed in 1973–80 before bubble-era easy money' }}</p>
+        <p class="small muted">{{ '高速追赶结束后，1985 广场协议叠加 2.5% 低息与金融脱媒催生资产泡沫' if loc == 'zh' else 'After catch-up slowed, post-1985 Plaza easing (2.5%) and disintermediation fueled the bubble' }}</p>
       </article>
       <article class="card jp-mini-card">
-        <span class="jp-kpi-label">{{ '银行坏账出清（延迟 12 年）' if loc == 'zh' else 'Delayed Bank Cleanup' }}</span>
+        <span class="jp-kpi-label">{{ '1991 → 2002 → 2005 银行不良率出清' if loc == 'zh' else '1991 → 2002 → 2005 Bank NPL Cleanup' }}</span>
         <strong class="mono">8.4% → 2.9%</strong>
-        <p class="small muted">{{ '1991 见顶后拖延至 2002–05 竹中改革才强制核销' if loc == 'zh' else 'NPLs lingered until forced 2002–05 Takenaka write-offs' }}</p>
+        <p class="small muted">{{ '资产价格 1991 见顶后拖延核销，不良率 2002 年 3 月见顶 8.4%，2005 年竹中计划压降至 2.9%' if loc == 'zh' else 'Property peaked in 1991, NPLs peaked at 8.4% in Mar 2002, then Takenaka reforms cut them to 2.9% by 2005' }}</p>
       </article>
       <article class="card jp-mini-card">
-        <span class="jp-kpi-label">{{ '制造业折旧挤出（1994–2024）' if loc == 'zh' else 'Mfg Depreciation Squeeze' }}</span>
+        <span class="jp-kpi-label">{{ '1994 → 2024 制造业折旧挤出' if loc == 'zh' else '1994 → 2024 Mfg Depreciation Squeeze' }}</span>
         <strong class="mono">25.6% → 35.0%</strong>
-        <p class="small muted">{{ '固定资本折旧吞噬名义增加值，压制工资池' if loc == 'zh' else 'Capital depreciation absorbed 35% of nominal VA' }}</p>
+        <p class="small muted">{{ '固定资本折旧持续吞噬制造业名义增加值，压制本土员工工资池' if loc == 'zh' else 'Fixed-capital depreciation absorbed 35.0% of nominal value added, compressing domestic wage pools' }}</p>
       </article>
     </div>
 
     <div class="jp-stack">
-      {{ jp_chart_card(jp.charts_by_id['c04-flow-of-funds']) }}
-      {{ jp_chart_card(jp.charts_by_id['c05-profit-wages']) }}
+      {{ jp_chart_card(jp.charts_by_id['c04-flow-of-funds'], fig_label=next_fig()) }}
+      {{ jp_chart_card(jp.charts_by_id['c05-profit-wages'], fig_label=next_fig()) }}
     </div>
+
+    <aside class="jp-counter-box" aria-label="{{ '第一章反方论证' if loc == 'zh' else 'Chapter 1 Steelman Counter-case' }}">
+      <div class="jp-counter-head">
+        <span class="jp-pill jp-pill--warn">{{ 'Steelman 反方视角' if loc == 'zh' else 'Steelman Counter-Case' }}</span>
+        <strong>{{ '日本是否以“国内名义停滞”换取了跨国资本重估？' if loc == 'zh' else 'Did Japan Trade Domestic Nominal Stagnation for Global Return on Capital?' }}</strong>
+      </div>
+      <p class="small">{{ '最强的反驳认为，1995 年后日本并未发生社会失序，制造业凭借海外 FDI 与初次所得顺差（+41 万亿日元）实现了全球盈利韧性，低名义通胀与稳定就业保护了存量居民购买力。但这一路径高度依赖 1995–2019 全球化扩张红利，且依然以长达十余年的青年正式岗位收缩为代价。' if loc == 'zh' else 'The strongest counter-case argues Japan avoided social instability while globalizing corporate earnings (+41T JPY primary income surplus), preserving incumbent living standards. Yet that path leaned heavily on 1995–2019 global demand expansion and still imposed a decade-long squeeze on youth regular employment.' }}</p>
+    </aside>
   </section>
 
   {# ==================== CHAPTER 2: CN-JP MACRO COMPARISON ==================== #}
   <section class="jp-section" id="res-cn-jp">
     <div class="jp-sec-head">
       <div>
-        <div class="jp-eyebrow">{{ '核心二 · 中日同图对照' if loc == 'zh' else 'Part 2 · CN–JP Event-Time Comparison' }}</div>
-        <h2>{{ '比照日本来看中国：平减指数、房价、部门信用与消费倾向' if loc == 'zh' else 'China vs. Historical Japan: Deflator, Housing, Credit & Consumption' }}</h2>
+        <div class="jp-eyebrow">{{ '核心二 · 中日同图对照' if loc == 'zh' else 'Chapter 2 · CN–JP Event-Time Comparison' }}</div>
+        <h2>{{ '二、中日宏观对照：价格、房价、信用、消费与利率' if loc == 'zh' else '2. China vs. Historical Japan: Prices, Housing, Credit, Consumption & Rates' }}</h2>
+        <p class="muted">{{ '将中国 2021 周期高点与日本 1991 泡沫高点对齐至 T=0，检验四条核心宏观序列与利率偿债约束。' if loc == 'zh' else 'Aligning China’s 2021 cycle peak and Japan’s 1991 peak at T=0 across prices, housing, credit, household APC, and rates.' }}</p>
       </div>
     </div>
+
     <div class="jp-stack">
-      {{ jp_chart_card(jp.charts_by_id['c01-gdp-deflator']) }}
-      {{ jp_chart_card(jp.charts_by_id['c02-housing']) }}
-      {{ jp_chart_card(jp.charts_by_id['c03-credit']) }}
-      {{ jp_chart_card(jp.charts_by_id['c06-households']) }}
+      {{ jp_chart_card(jp.charts_by_id['c01-gdp-deflator'], fig_label=next_fig()) }}
+      {{ jp_chart_card(jp.charts_by_id['c02-housing'], fig_label=next_fig()) }}
+      {{ jp_chart_card(jp.charts_by_id['c03-credit'], fig_label=next_fig()) }}
+      {{ jp_chart_card(jp.charts_by_id['c06-households'], fig_label=next_fig()) }}
+      {% if jp.charts_by_id.get('c11-rates-dsr') %}
+      {{ jp_chart_card(jp.charts_by_id['c11-rates-dsr'], fig_label=next_fig()) }}
+      {% endif %}
     </div>
+
+    <aside class="jp-counter-box" aria-label="{{ '第二章反方论证' if loc == 'zh' else 'Chapter 2 Steelman Counter-case' }}">
+      <div class="jp-counter-head">
+        <span class="jp-pill jp-pill--warn">{{ 'Steelman 反方视角 · 慢版日本式拖延' if loc == 'zh' else 'Steelman Counter-Case · Slow Forbearance' }}</span>
+        <strong>{{ '6 万亿隐债置换与 1.41% 银行净息差是否构成“温柔拖延”？' if loc == 'zh' else 'Do the 6T Debt Swap & 1.41% Bank NIM Resemble Japan’s 1991–96 Forbearance?' }}</strong>
+      </div>
+      <p class="small">{{ '悲观反方认为，中国虽避免了 1997 年日本式同业挤兑，却可能走上“慢版日本式拖延（forbearance）”路径：通过 6 万亿地方隐债置换与贷款展期平滑违约冲击，代偿机制是商业银行净息差压低至 1.41% 附近、削弱内生资本补充与居民资产收益率。若住户净偿债趋势不改，平减指数 +0.88% 可能只是政策脉冲而非自发通胀周期的起点。' if loc == 'zh' else 'A rigorous counter-case holds that avoiding a 1997-style banking panic comes via slow forbearance: 6T local-debt swaps and loan rollovers smooth defaults while compressing bank NIM toward 1.41%, weakening internal capital generation. Until household net debt paydown reverses, the +0.88% deflator print could prove policy-pulsed rather than self-sustaining.' }}</p>
+    </aside>
   </section>
 
-  {# ==================== CHAPTER 3: YOUTH EMPLOYMENT & AUTOMATION (SECONDARY) ==================== #}
+  {# ==================== CHAPTER 3: STRUCTURAL DIVERGENCE & ANCHORS ==================== #}
+  <section class="jp-section" id="sec-divergence">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '核心三 · 制度与结构约束' if loc == 'zh' else 'Chapter 3 · Structural Divergence & Anchors' }}</div>
+        <h2>{{ '三、关键结构分水岭：银行、汇率、人口约束与锚点检验' if loc == 'zh' else '3. Key Structural Divides: Banks, FX, Demographics & Anchor Tests' }}</h2>
+        <p class="muted">{{ '解释为何同样的地产调整斜率并未引爆同样的金融危机，以及更紧的人口与汇率约束如何塑造不同的政策反应函数。' if loc == 'zh' else 'Why steeper property deflation did not trigger a Japanese banking panic, and how demographics and FX constraints reshape the policy reaction function.' }}</p>
+      </div>
+    </div>
+
+    <div class="grid3 jp-stat-strip">
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '分水岭 A · 银行体系与出清机制' if loc == 'zh' else 'Divide A · Banking & Cleanup' }}</span>
+        <strong class="mono">{{ '国有大行护城河' if loc == 'zh' else 'State-Bank Floor' }}</strong>
+        <p class="small muted">{{ '主权信用兜底阻断 1997 日本式流动性挤兑；但 1.41% 净息差约束让利与资本内生积累。' if loc == 'zh' else 'Sovereign backing blocks 1997-style interbank runs, though 1.41% NIM limits organic capital buffers.' }}</p>
+      </article>
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '分水岭 B · 汇率与资本账户约束' if loc == 'zh' else 'Divide B · FX & Capital Account' }}</span>
+        <strong class="mono">{{ '主动管理汇率' if loc == 'zh' else 'Managed FX Regime' }}</strong>
+        <p class="small muted">{{ '资本账户管理避免广场协议式急剧升值挤垮出口，但中美利差与关税仍掣肘降息幅度。' if loc == 'zh' else 'Capital-account management avoids Plaza-style forced appreciation, while rate spreads and tariffs cap easing.' }}</p>
+      </article>
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '分水岭 C · 货币财政反应速度' if loc == 'zh' else 'Divide C · Policy Reaction Speed' }}</span>
+        <strong class="mono">{{ '前置化债与贴息' if loc == 'zh' else 'Earlier Fiscal Action' }}</strong>
+        <p class="small muted">{{ '2024–2026 在 T+12Q–T+20Q 即推进化债与两新补贴；日本则拖延至 1998–2002 年才全面注资与 QE。' if loc == 'zh' else 'China launched debt swaps and fiscal subsidies by T+12Q–20Q; Japan delayed full recapitalization and QE until 1998–2002.' }}</p>
+      </article>
+    </div>
+
+    {% if jp.charts_by_id.get('c12-demographics') %}
+    <div class="jp-stack">
+      {{ jp_chart_card(jp.charts_by_id['c12-demographics'], fig_label=next_fig()) }}
+    </div>
+    {% else %}
+    <div class="grid2 jp-data-grid jp-demo-strip">
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '日本人口周期锚点（先富后老）' if loc == 'zh' else 'Japan Demographic Anchor' }}</span>
+        <strong class="mono">{{ '1995 劳力见顶 · 1990 65+ 12.0%' if loc == 'zh' else '1995 WA Peak · 1990 65+ 12.0%' }}</strong>
+        <p class="small muted">{{ '1990 年泡沫见顶时日本 65 岁以上人口占比仅 12.0%，劳动年龄人口直至 1995 年才达峰，且人均 GDP 已处于全球高收入前沿。' if loc == 'zh' else 'At its 1990 peak Japan’s 65+ share was only 12.0%, working-age population peaked in 1995, and per-capita income was already near the frontier.' }}</p>
+      </article>
+      <article class="card jp-mini-card">
+        <span class="jp-kpi-label">{{ '中国人口周期锚点（未富先老约束）' if loc == 'zh' else 'China Demographic Anchor' }}</span>
+        <strong class="mono">{{ '2015 劳力见顶 · 2025 65+ 15.9%' if loc == 'zh' else '2015 WA Peak · 2025 65+ 15.9%' }}</strong>
+        <p class="small muted">{{ '中国劳动年龄人口于 2015 年见顶，2025 年 65 岁以上占比已达 15.9%——在地产见顶同阶段面临更深老龄化与更强的养老防风险储蓄压力。' if loc == 'zh' else 'China’s working-age population peaked in 2015 and the 65+ share reached 15.9% in 2025—creating tighter aging and precautionary-saving headwinds at T+19Q.' }}</p>
+      </article>
+    </div>
+    {% endif %}
+
+    <div class="card jp-table-card" id="sec-anchors">
+      <div class="jp-table-head-bar">
+        <h3>{{ 'Event Time 锚点设定与平移敏感性检验' if loc == 'zh' else 'Event-Time Anchor Specification & Sensitivity Checks' }}</h3>
+        <a class="jp-sec-link" href="library.html#lib-data">{{ '查看完整方法附录' if loc == 'zh' else 'Full Methodology Appendix' }} →</a>
+      </div>
+      <div class="tablewrap">
+        <table class="jp-table">
+          <thead>
+            <tr>
+              <th>{{ '指标域' if loc == 'zh' else 'Domain' }}</th>
+              <th>{{ '日本 T=0' if loc == 'zh' else 'Japan T=0' }}</th>
+              <th>{{ '中国 T=0' if loc == 'zh' else 'China T=0' }}</th>
+              <th>{{ '锚点 ±2Q 平移敏感性' if loc == 'zh' else '±2Q Shift Sensitivity' }}</th>
+              <th>{{ '结构判断稳健性' if loc == 'zh' else 'Conclusion Robustness' }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if rp.anchors is defined and rp.anchors %}
+              {% for a in rp.anchors %}
+              <tr>
+                <td><strong>{{ a.domain }}</strong></td>
+                <td class="mono small">{{ a.jp_t0 }}</td>
+                <td class="mono small">{{ a.cn_t0 }}</td>
+                <td class="small">{{ a.sensitivity }}</td>
+                <td class="small muted">{{ a.robustness }}</td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td><strong>{{ 'GDP 平减指数' if loc == 'zh' else 'GDP Deflator' }}</strong></td>
+                <td class="mono small">1991Q1</td>
+                <td class="mono small">2021Q2</td>
+                <td class="small">{{ '平移至 2021Q1 或 2021Q4，中国仍于 T+8Q–T+19Q 呈连续负值、2026Q1–Q3 转正。' if loc == 'zh' else 'Shifting to 2021Q1/Q4 preserves the negative streak and the 2026Q1–Q3 positive turn.' }}</td>
+                <td class="small muted">{{ '结论稳健：价格先行，待内需确认。' if loc == 'zh' else 'Robust: price-first turn, demand pending.' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '实际住宅价格' if loc == 'zh' else 'Real Housing' }}</strong></td>
+                <td class="mono small">1991Q1</td>
+                <td class="mono small">2021Q3</td>
+                <td class="small">{{ '按 2021Q2 或 2021Q4 锚定，T+19Q 跌幅仍在 −23% 至 −26% 区间，始终深于日本 −16.4%。' if loc == 'zh' else 'Anchoring at 2021Q2/Q4 keeps T+19Q at −23% to −26%, steeper than Japan’s −16.4%.' }}</td>
+                <td class="small muted">{{ '结论稳健：中国调整更前置。' if loc == 'zh' else 'Robust: steeper front-loaded adjustment.' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '部门信用（企业/住户）' if loc == 'zh' else 'Sectoral Credit' }}</strong></td>
+                <td class="mono small">1991Q1</td>
+                <td class="mono small">2021Q2</td>
+                <td class="small">{{ '无论以社融存量或 BIS 私有非金融信用测算，企业均维持正扩张而住户 2025–26 净回落。' if loc == 'zh' else 'Both TSF and BIS series show corporate expansion alongside 2025–26 household paydown.' }}</td>
+                <td class="small muted">{{ '结论稳健：部门方向分化。' if loc == 'zh' else 'Robust: diverging sector directions.' }}</td>
+              </tr>
+              <tr>
+                <td><strong>{{ '青年失业断点' if loc == 'zh' else 'Youth Unemployment' }}</strong></td>
+                <td class="mono small">1993 / 1997</td>
+                <td class="mono small">2022-04</td>
+                <td class="small">{{ '2023-08 统计口径切换（剔除在校生）显式断开不拼接，仅检验口径内趋势。' if loc == 'zh' else '2023-08 definition break is kept un-spliced; trends are evaluated within each regime.' }}</td>
+                <td class="small muted">{{ '结论稳健：2024–26 温和上行。' if loc == 'zh' else 'Robust: gradual upward drift in 2024–26.' }}</td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="jp-counter-box" aria-label="{{ '第三章反方论证' if loc == 'zh' else 'Chapter 3 Steelman Counter-case' }}">
+      <div class="jp-counter-head">
+        <span class="jp-pill jp-pill--warn">{{ 'Steelman 反方视角' if loc == 'zh' else 'Steelman Counter-Case' }}</span>
+        <strong>{{ '金融稳定是否以延缓低效产能出清为代价？' if loc == 'zh' else 'Does State-Backed Stability Delay Capacity Exit and Compress Returns?' }}</strong>
+      </div>
+      <p class="small">{{ '行政化托底与资本账户管理在阻断急性危机的同时，也可能延缓僵尸与低效产能退出，迫使制造业持续以价换量；加之人口老龄化约束更紧，若全要素生产率与劳动报酬份额不能同步抬升，中国名义增速中枢仍面临长期下移压力。' if loc == 'zh' else 'State-backed financial stability prevents acute panics but can slow capacity exit, keeping manufacturing trapped in volume-for-price competition. Combined with tighter aging headwinds, nominal trend growth could drift lower unless TFP and household income shares rise.' }}</p>
+    </aside>
+  </section>
+
+  {# ==================== CHAPTER 4: YOUTH EMPLOYMENT & AUTOMATION ==================== #}
   <section class="jp-section" id="res-employment">
     <div class="jp-sec-head">
       <div>
-        <div class="jp-eyebrow">{{ '延伸专题 · 代际与技术变量' if loc == 'zh' else 'Part 3 · Youth Labor & Automation' }}</div>
-        <h2>{{ '中国是否存在“失落的一代”？——2016–2026 青年入口与双轨自动化实证' if loc == 'zh' else 'Is a “Lost Generation” Forming? 2016–2026 Evidence & Dual Automation' }}</h2>
-        <p class="muted">{{ '结论：中国自 2022 年 4 月起已进入青年就业入口持续承压期（2023 加深），叠加工厂机器人占全球 59% 与白领 AI 渗透；但因不存在日本式终身雇佣刚性锁死，是否演变为终身代际伤痕仍取决于宏观复苏与行业流动。' if loc == 'zh' else 'Finding: Youth entry pressure began in April 2022 and deepened in 2023 alongside 59% of global robotics and rapid AI use—yet higher labor mobility avoids Japan’s rigid lifetime-employment lock-in.' }}</p>
+        <div class="jp-eyebrow">{{ '延伸专题 · 代际与技术变量' if loc == 'zh' else 'Chapter 4 · Youth Labor & Automation' }}</div>
+        <h2>{{ '四、延伸专题：青年就业冰河期与双轨自动化' if loc == 'zh' else '4. Youth Employment Ice Age & Dual-Track Automation' }}</h2>
+        <p class="muted">{{ '实证识别出中国青年就业市场自 2022 年 4 月起出现结构断点（BIC 检验），16–24 岁非在校失业率年均值由 2024 年 15.79% 走高至 2025 年 16.64%、2026 年 16.81%，并叠加全球 59% 的工业机器人装机与白领 AI 渗透；但由于不存在日本式终身雇佣刚性锁死，是否演变为终身代际伤痕仍取决于宏观名义修复与岗位流动。' if loc == 'zh' else 'Empirical break tests identify a structural shift in youth entry starting April 2022, with the 16–24 non-student rate edging from 15.79% (2024) to 16.64% (2025) and 16.81% (2026) alongside 59% of global robot installations and white-collar AI adoption—yet higher mobility avoids Japan’s lifetime-employment lock-in.' }}</p>
       </div>
     </div>
 
@@ -87,23 +401,45 @@
       <article class="card jp-mini-card">
         <span class="jp-kpi-label">{{ '主断点检验（BIC）' if loc == 'zh' else 'Primary Break (BIC)' }}</span>
         <strong class="mono">2022-04</strong>
-        <p class="small muted">{{ '青年–成熟组失业差主断点在 2022 春，2023 加深' if loc == 'zh' else 'Youth–mature gap shifted in spring 2022, deepened in 2023' }}</p>
+        <p class="small muted">{{ '青年（16–24）与成熟组（30–59）失业率差主断点位于 2022 年 4 月，2023 年进一步走阔' if loc == 'zh' else 'Youth–mature unemployment gap broke in April 2022 and widened through 2023' }}</p>
       </article>
       <article class="card jp-mini-card">
-        <span class="jp-kpi-label">{{ '2026 届供给 · 2027 国考' if loc == 'zh' else 'Supply & Civil Service' }}</span>
-        <strong class="mono">{{ '1,270 万 · 75.8x' if loc == 'zh' else '12.7M · 75.8x' }}</strong>
-        <p class="small muted">{{ '2027 国考实考 270.4 万（同比 −4.5%），名额减 6.4% 推高倍率' if loc == 'zh' else '2027 exam takers −4.5% YoY; −6.4% fewer slots lifted ratio' }}</p>
+        <span class="jp-kpi-label">{{ '2026 届高校毕业生供给' if loc == 'zh' else '2026 Graduate Supply' }}</span>
+        <strong class="mono">{{ '1,270 万人' if loc == 'zh' else '12.7M' }}</strong>
+        <p class="small muted">{{ '2026 届毕业生达 1,270 万创历史新高（2027 届国考实考 270.4 万，招录比 75.8x）' if loc == 'zh' else 'Record 12.7M 2026 graduates (2027 national civil-service ratio reached 75.8x on 2.70M takers)' }}</p>
       </article>
       <article class="card jp-mini-card">
-        <span class="jp-kpi-label">{{ '中国工业机器人年安装（2025）' if loc == 'zh' else 'China Industrial Robots (2025)' }}</span>
-        <strong class="mono">{{ '35.4 万台 (59%)' if loc == 'zh' else '354k (59% Global)' }}</strong>
-        <p class="small muted">{{ '同期日本仅 3.62 万台（−19%），中国白蓝领同步替代' if loc == 'zh' else 'Japan installed 36.2k (−19%); China automates factory & office together' }}</p>
+        <span class="jp-kpi-label">{{ '2025 工业机器人密度与装机' if loc == 'zh' else '2025 Robot Density & Installs' }}</span>
+        <strong class="mono">{{ '470 台/万人 · 35.4 万台' if loc == 'zh' else '470/10k · 354k' }}</strong>
+        <p class="small muted">{{ '中国制造业机器人密度达 470 台/万人，2025 年装机 35.4 万台占全球 59%（日本 3.62 万台）' if loc == 'zh' else 'China density reached 470 per 10k workers with 354k installs (59% global vs. Japan 36.2k)' }}</p>
       </article>
     </div>
 
     <div class="jp-stack">
-      {{ jp_chart_card(jp.charts_by_id['c07-youth-unemployment']) }}
-      {{ jp_chart_card(jp.charts_by_id['c08-cohorts-ai']) }}
+      {{ jp_chart_card(jp.charts_by_id['c07-youth-unemployment'], fig_label=next_fig()) }}
+      {{ jp_chart_card(jp.charts_by_id['c08-cohorts-ai'], fig_label=next_fig()) }}
+    </div>
+
+    <aside class="jp-counter-box" aria-label="{{ '第四章反方论证' if loc == 'zh' else 'Chapter 4 Steelman Counter-case' }}">
+      <div class="jp-counter-head">
+        <span class="jp-pill jp-pill--warn">{{ 'Steelman 反方视角' if loc == 'zh' else 'Steelman Counter-Case' }}</span>
+        <strong>{{ '灵活流动能否真正免疫“起薪与技能折旧伤痕”？' if loc == 'zh' else 'Can Labor Mobility Fully Prevent Entry-Wage and Skill-Depreciation Scarring?' }}</strong>
+      </div>
+      <p class="small">{{ '即便不存在日本新卒一括采用的终身锁死，若高学历毕业生在毕业前 36 个月长期滞留零工或非正规岗位，仍可能通过技能折旧与雇主信号机制造成持久的起薪折价。由于中国目前缺乏 6/12/36 个月公开连续追踪队列数据，该风险仍列为待证观察项，不能轻言完全免疫。' if loc == 'zh' else 'Even without Japan’s rigid shinsotsu hiring lock-in, prolonged underemployment in the first 36 months can still depress lifetime earnings via skill atrophy and signaling penalties. Because continuous 6/12/36-month public cohort tracking is unavailable, scarring risk remains open rather than ruled out.' }}</p>
+    </aside>
+  </section>
+
+  {# ==================== PORTFOLIO CITATION BAR ==================== #}
+  <section class="jp-cite-bar" id="sec-citation" aria-label="{{ '研究署名与引用' if loc == 'zh' else 'Attribution and Citation' }}">
+    <div class="jp-cite-meta">
+      <div class="jp-eyebrow">{{ '署名、版本与引用' if loc == 'zh' else 'Attribution & Citation' }}</div>
+      <p class="small"><strong>CC Macro Analysis OS</strong> · {{ '分析师观点 · Owner 已签署' if loc == 'zh' else 'Analyst View · Owner Signed' }} · {{ ('数据截至 ' if loc == 'zh' else 'Data as of ') ~ jp.as_of }}</p>
+      <p class="mono small muted" id="jp-cite-text">{{ ('CC Macro (2026). 深度实证：日本失落十年解剖、中日宏观对照与青年就业. https://ccmacro.byliyz.com/zh/japanification-research.html (数据截至 ' ~ jp.as_of ~ ')') if loc == 'zh' else ('CC Macro (2026). Deep Research: Japan\'s Lost Decades, CN–JP Macro Cycle & Youth Labor. https://ccmacro.byliyz.com/en/japanification-research.html (As of ' ~ jp.as_of ~ ')') }}</p>
+    </div>
+    <div class="jp-cite-actions">
+      <button type="button" class="mr-btn" data-jp-copy-cite>{{ '复制引用' if loc == 'zh' else 'Copy Citation' }}</button>
+      <button type="button" class="mr-btn" onclick="window.print()">{{ '打印 / 导出 PDF' if loc == 'zh' else 'Print / PDF' }}</button>
+      <a class="mr-btn mr-btn--tertiary" href="library.html#lib-data">{{ '方法附录与信源' if loc == 'zh' else 'Methodology & Sources' }} ›</a>
     </div>
   </section>
 
