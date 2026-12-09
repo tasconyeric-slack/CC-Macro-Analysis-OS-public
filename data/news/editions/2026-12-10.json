@@ -6,27 +6,29 @@
  ],
  "rule_version": "macro-rank-v1",
  "lead_events": [
-  "release-cpi-2026-11",
+  "release-ppi-2026-11",
   "evt-04b1d5778b0e",
   "evt-2858b94712b4"
  ],
  "body": [
   {
-   "event_id": "release-cpi-2026-11",
-   "title_zh": "国家统计局城市司首席统计师董莉娟解读2026年11月份CPI和PPI数据",
-   "summary_zh": "国家统计局城市司首席统计师董莉娟解读2026年11月份CPI和PPI数据",
-   "url": "https://www.stats.gov.cn/sj/sjjd/202612/t20261209_1966047.html",
+   "event_id": "release-ppi-2026-11",
+   "title_zh": "2026年11月份工业生产者出厂价格同比上涨5.3% 环比下降0.3%",
+   "summary_zh": "2026年11月份，全国工业生产者出厂价格同比上涨5.3%，环比下降0.3%。工业生产者购进价格同比上涨8.4%，环比上涨0.4%。1—11月平均，工业生产者出厂价格比上年同期上涨2.9%，工业生产者购进价格上涨4.4%。一、工业生产者价格同比变动情况 11月份，工业生产者出厂价格中，生产资料价格同比上涨6.8%，影...",
+   "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
    "publisher": "国家统计局",
    "topic": "prices",
    "publishers": [
     "中国新闻网",
+    "国家统计局",
     "第一财经"
    ],
-   "score": 75,
-   "rank_key": 81.59167373200866,
+   "score": 76,
+   "rank_key": 87.31776616671934,
    "ai": {
-    "why_zh": "国家统计局首席统计师解读11月CPI和PPI，为观察中国通胀走势提供官方口径。",
-    "why_en": "The NBS chief statistician's reading of November CPI and PPI offers the official account of China's inflation trend.",
+    "title_en": "In November 2026, industrial producer ex-factory prices rose 5.3% year on year and fell 0.3% month on month",
+    "why_zh": "工业生产者出厂价格是观察中国工业品供需与通胀走势的重要指标。",
+    "why_en": "Industrial producer ex-factory prices are a key gauge of supply-demand conditions and inflation in Chinese industrial goods.",
     "model": "deepseek-flash",
     "prompt_version": "news-ai-prompt/3"
    }
@@ -72,6 +74,24 @@
   }
  ],
  "quick": [
+  {
+   "event_id": "evt-2bb05b6dd54b",
+   "title_zh": "比利时央行预计该国第四季度经济环比增长放缓至0.2%",
+   "summary_zh": "【比利时央行预计该国第四季度经济环比增长放缓至0.2%】当地时间12月9日，比利时央行发布数据显示，受消费者和企业信心疲软等因素影响，预计比利时今年第四季度国内生产总值（GDP）环比增长将放缓至0.2%，低于第三季度的0.3%。比利时央行预计，由于能源价格上涨抑制居民购买力，第四季度家庭消费支出增幅将有所放缓。",
+   "url": "https://finance.eastmoney.com/a/202612093951499436.html",
+   "publisher": "东方财富",
+   "topic": "credit",
+   "publishers": [
+    "东方财富"
+   ],
+   "score": 69,
+   "rank_key": 73.15888308335967,
+   "ai": {
+    "title_en": "Belgium's central bank expects the country's fourth-quarter economic growth to slow to 0.2% quarter on quarter",
+    "model": "deepseek-flash",
+    "prompt_version": "news-ai-prompt/3"
+   }
+  },
   {
    "event_id": "evt-59e844fb03b4",
    "title_zh": "国家发展改革委、国家能源局、市场监管总局联合印发《售电公司管理办法》",
