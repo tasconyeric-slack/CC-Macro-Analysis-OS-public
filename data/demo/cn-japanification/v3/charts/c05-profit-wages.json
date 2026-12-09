@@ -4,16 +4,16 @@
   "code": "C05",
   "anchor": "chart-c05-profit",
   "title": {
-    "zh": "日本制造业量价背离与中国工业利润率挤压",
-    "en": "Japan Manufacturing Paradox & China Industrial Margins"
+    "zh": "日本制造业的实际产出、就业与利润",
+    "en": "Japan Manufacturing Output, Employment & Profits"
   },
   "question": {
     "zh": "为什么实物产出增长不一定转化为企业利润率与劳动者报酬？",
     "en": "Why does real output growth fail to lift margins and total wages?"
   },
   "takeaway": {
-    "zh": "日本制造业 1994–2024 实际产出增长 +31%、人均 +83%，但折旧吞噬名义增加值飙升至 35.0%、就业萎缩 −28%；中国规上工业利润率 2021–2025 由 6.81% 压缩至 5.31%（2026 修复至 5.69%）。",
-    "en": "Japan manufacturing real VA rose +31% (1994–2024) yet depreciation took 35.0% of nominal VA and jobs fell −28%. China's industrial profit margin compressed from 6.81% to 5.31% before edging up to 5.69% in 2026."
+    "zh": "日本制造业 1994–2024 年实际增加值增长 31%，人均实际增加值增长 83%，同期就业减少 28%、雇员报酬总额减少 9%。",
+    "en": "In 1994–2024, Japanese manufacturing real value added grew 31% and real value added per worker grew 83%, while employment fell 28% and total employee compensation fell 9%."
   },
   "default_view": "jp_mfg_paradox",
   "views": [
@@ -33,7 +33,10 @@
       "ref_lines": [
         {
           "y": 100,
-          "label": "1994 = 100"
+          "label": {
+            "zh": "1994 = 100",
+            "en": "1994 = 100"
+          }
         }
       ],
       "series": [
@@ -712,159 +715,224 @@
             }
           ]
         }
-      ]
-    },
-    {
-      "id": "cn_margin",
-      "label": {
-        "zh": "中国规上工业利润率与利润增速",
-        "en": "China Industrial Margins & Profit YoY"
-      },
-      "chart_type": "bar_line",
-      "x_mode": "category",
-      "x_label": {
-        "zh": "中国年份（2011–2026_10M）",
-        "en": "China Period (2011–2026_10M)"
-      },
-      "y_unit": "%",
-      "ref_lines": [
-        {
-          "y": 0,
-          "label": "0%"
-        }
       ],
-      "series": [
+      "categories": [
         {
-          "id": "cn_p_yoy",
-          "country": "CN",
-          "style": "jp-primary",
-          "kind": "bar",
-          "name": {
-            "zh": "工业利润总额同比 (%)",
-            "en": "Industrial Profit YoY (%)"
-          },
-          "points": [
-            {
-              "x": "2016",
-              "y": 8.5
-            },
-            {
-              "x": "2017",
-              "y": 21.0
-            },
-            {
-              "x": "2018",
-              "y": 10.3
-            },
-            {
-              "x": "2019",
-              "y": -3.3
-            },
-            {
-              "x": "2020",
-              "y": 4.1
-            },
-            {
-              "x": "2021",
-              "y": 34.3
-            },
-            {
-              "x": "2022",
-              "y": -4.0
-            },
-            {
-              "x": "2023",
-              "y": -2.3
-            },
-            {
-              "x": "2024",
-              "y": -3.3
-            },
-            {
-              "x": "2025",
-              "y": 0.6
-            },
-            {
-              "x": "2026M1-M10",
-              "y": 16.0
-            }
-          ]
+          "id": "1994",
+          "label": {
+            "zh": "1994",
+            "en": "1994"
+          }
         },
         {
-          "id": "cn_pm",
-          "country": "CN",
-          "style": "cn-primary",
-          "kind": "line",
-          "name": {
-            "zh": "营业收入利润率 (%)",
-            "en": "Profit Margin (%)"
-          },
-          "points": [
-            {
-              "x": "2011",
-              "y": 6.04
-            },
-            {
-              "x": "2012",
-              "y": 6.07
-            },
-            {
-              "x": "2013",
-              "y": 6.11
-            },
-            {
-              "x": "2014",
-              "y": 5.91
-            },
-            {
-              "x": "2015",
-              "y": 5.76
-            },
-            {
-              "x": "2016",
-              "y": 5.97
-            },
-            {
-              "x": "2017",
-              "y": 6.46
-            },
-            {
-              "x": "2018",
-              "y": 6.49
-            },
-            {
-              "x": "2019",
-              "y": 5.86
-            },
-            {
-              "x": "2020",
-              "y": 6.08
-            },
-            {
-              "x": "2021",
-              "y": 6.81
-            },
-            {
-              "x": "2022",
-              "y": 6.09
-            },
-            {
-              "x": "2023",
-              "y": 5.76
-            },
-            {
-              "x": "2024",
-              "y": 5.39
-            },
-            {
-              "x": "2025",
-              "y": 5.31
-            },
-            {
-              "x": "2026M1-M10",
-              "y": 5.69
-            }
-          ]
+          "id": "1995",
+          "label": {
+            "zh": "1995",
+            "en": "1995"
+          }
+        },
+        {
+          "id": "1996",
+          "label": {
+            "zh": "1996",
+            "en": "1996"
+          }
+        },
+        {
+          "id": "1997",
+          "label": {
+            "zh": "1997",
+            "en": "1997"
+          }
+        },
+        {
+          "id": "1998",
+          "label": {
+            "zh": "1998",
+            "en": "1998"
+          }
+        },
+        {
+          "id": "1999",
+          "label": {
+            "zh": "1999",
+            "en": "1999"
+          }
+        },
+        {
+          "id": "2000",
+          "label": {
+            "zh": "2000",
+            "en": "2000"
+          }
+        },
+        {
+          "id": "2001",
+          "label": {
+            "zh": "2001",
+            "en": "2001"
+          }
+        },
+        {
+          "id": "2002",
+          "label": {
+            "zh": "2002",
+            "en": "2002"
+          }
+        },
+        {
+          "id": "2003",
+          "label": {
+            "zh": "2003",
+            "en": "2003"
+          }
+        },
+        {
+          "id": "2004",
+          "label": {
+            "zh": "2004",
+            "en": "2004"
+          }
+        },
+        {
+          "id": "2005",
+          "label": {
+            "zh": "2005",
+            "en": "2005"
+          }
+        },
+        {
+          "id": "2006",
+          "label": {
+            "zh": "2006",
+            "en": "2006"
+          }
+        },
+        {
+          "id": "2007",
+          "label": {
+            "zh": "2007",
+            "en": "2007"
+          }
+        },
+        {
+          "id": "2008",
+          "label": {
+            "zh": "2008",
+            "en": "2008"
+          }
+        },
+        {
+          "id": "2009",
+          "label": {
+            "zh": "2009",
+            "en": "2009"
+          }
+        },
+        {
+          "id": "2010",
+          "label": {
+            "zh": "2010",
+            "en": "2010"
+          }
+        },
+        {
+          "id": "2011",
+          "label": {
+            "zh": "2011",
+            "en": "2011"
+          }
+        },
+        {
+          "id": "2012",
+          "label": {
+            "zh": "2012",
+            "en": "2012"
+          }
+        },
+        {
+          "id": "2013",
+          "label": {
+            "zh": "2013",
+            "en": "2013"
+          }
+        },
+        {
+          "id": "2014",
+          "label": {
+            "zh": "2014",
+            "en": "2014"
+          }
+        },
+        {
+          "id": "2015",
+          "label": {
+            "zh": "2015",
+            "en": "2015"
+          }
+        },
+        {
+          "id": "2016",
+          "label": {
+            "zh": "2016",
+            "en": "2016"
+          }
+        },
+        {
+          "id": "2017",
+          "label": {
+            "zh": "2017",
+            "en": "2017"
+          }
+        },
+        {
+          "id": "2018",
+          "label": {
+            "zh": "2018",
+            "en": "2018"
+          }
+        },
+        {
+          "id": "2019",
+          "label": {
+            "zh": "2019",
+            "en": "2019"
+          }
+        },
+        {
+          "id": "2020",
+          "label": {
+            "zh": "2020",
+            "en": "2020"
+          }
+        },
+        {
+          "id": "2021",
+          "label": {
+            "zh": "2021",
+            "en": "2021"
+          }
+        },
+        {
+          "id": "2022",
+          "label": {
+            "zh": "2022",
+            "en": "2022"
+          }
+        },
+        {
+          "id": "2023",
+          "label": {
+            "zh": "2023",
+            "en": "2023"
+          }
+        },
+        {
+          "id": "2024",
+          "label": {
+            "zh": "2024",
+            "en": "2024"
+          }
         }
       ]
     },
@@ -968,13 +1036,71 @@
             }
           ]
         }
+      ],
+      "categories": [
+        {
+          "id": "FY2015",
+          "label": {
+            "zh": "FY2015",
+            "en": "FY2015"
+          }
+        },
+        {
+          "id": "FY2019",
+          "label": {
+            "zh": "FY2019",
+            "en": "FY2019"
+          }
+        },
+        {
+          "id": "FY2020",
+          "label": {
+            "zh": "FY2020",
+            "en": "FY2020"
+          }
+        },
+        {
+          "id": "FY2021",
+          "label": {
+            "zh": "FY2021",
+            "en": "FY2021"
+          }
+        },
+        {
+          "id": "FY2022",
+          "label": {
+            "zh": "FY2022",
+            "en": "FY2022"
+          }
+        },
+        {
+          "id": "FY2023",
+          "label": {
+            "zh": "FY2023",
+            "en": "FY2023"
+          }
+        },
+        {
+          "id": "FY2024",
+          "label": {
+            "zh": "FY2024",
+            "en": "FY2024"
+          }
+        },
+        {
+          "id": "FY2025",
+          "label": {
+            "zh": "FY2025",
+            "en": "FY2025"
+          }
+        }
       ]
     }
   ],
   "commentary": {
     "observation": {
-      "zh": "2026 前 10 月高技术制造推动中国工业利润 +16.0%，但汽车等内卷环节利润 −26.0%；日本 FY25 经常利润创新高而劳动分配率跌至 63.0%。",
-      "en": "High-tech mfg lifted China profits +16.0% in 1–10M 2026 while autos fell −26.0%; Japan FY25 ordinary profits hit record highs while labor share hit 63.0%."
+      "zh": "日本 2025 财年法人经常利润创新高，劳动分配率降至 63.0%。",
+      "en": "Japan’s ordinary corporate profits reached a record in FY2025, while the corporate labor share fell to 63.0%."
     },
     "mechanism": {
       "zh": "缺乏终端定价权的重资产扩产会同时触发价格下跌与折旧上升，双向压薄利润与工资传导。",
@@ -982,7 +1108,6 @@
     }
   },
   "sources": [
-    "NBS Industrial & Wage Stats",
     "MOF Japan",
     "ESRI SNA"
   ],

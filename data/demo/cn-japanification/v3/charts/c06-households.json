@@ -8,32 +8,44 @@
     "en": "Household Propensity to Consume (CN–JP Event Time) & Savings Defense"
   },
   "question": {
-    "zh": "居民需求疲弱的根源是什么？为什么中国消费倾向远低于日本同期？",
-    "en": "Why is household consumption weak, and why does China's APC sit below historical Japan?"
+    "zh": "房价见顶后，两国各自的居民消费倾向如何变化？",
+    "en": "How did each country’s household propensity to consume change after housing peaked?"
   },
   "takeaway": {
-    "zh": "中国居民平均消费倾向由 2019 年 70.15% 滑落至 2026Q1–Q3 的 65.31%，同期住户贷款转负（−1.46 万亿）、收入中位数/均值比降至 82.9%。",
-    "en": "China's household APC dropped from 70.15% (2019) to 65.31% (Q1–Q3 2026) alongside net household loan paydown (−RMB 1.46T) and a declining median-to-mean income ratio (82.9%)."
+    "zh": "按前三季度累计值比较，中国居民消费倾向从 2019 年的 67.58% 降至 2026 年的 65.31%。两国绝对水平不可比。",
+    "en": "China’s household APC was 67.58% in Q1–Q3 2019 and 65.31% in Q1–Q3 2026. Absolute levels are incomparable across the two countries."
   },
   "default_view": "event_apc",
   "views": [
     {
       "id": "event_apc",
       "label": {
-        "zh": "Event Time 中日消费倾向 (APC %)",
-        "en": "Event Time CN–JP APC (%)"
+        "zh": "中日消费倾向相对 T0 变化（Δpp）",
+        "en": "CN–JP APC Change from T0 (Δpp)"
       },
       "chart_type": "line",
       "x_mode": "numeric",
       "x_label": {
-        "zh": "距地产拐点年数（T=0：中 2021 / 日 1991）",
-        "en": "Years from property turn (T=0: CN 2021 / JP 1991)"
+        "zh": "距锚点年数（中 2021 / 日 1991，各年均为前三季度）",
+        "en": "Years from anchor (CN 2021 / JP 1991, Q1–Q3 of each year)"
       },
-      "y_unit": "%",
+      "y_unit": "pp",
       "v_lines": [
         {
           "x": 0,
-          "label": "T=0"
+          "label": {
+            "zh": "T=0",
+            "en": "T=0"
+          }
+        }
+      ],
+      "ref_lines": [
+        {
+          "y": 0,
+          "label": {
+            "zh": "0 pp",
+            "en": "0 pp"
+          }
         }
       ],
       "series": [
@@ -42,64 +54,75 @@
           "country": "CN",
           "style": "cn-primary",
           "name": {
-            "zh": "中国居民平均消费倾向 APC (T0=2021)",
-            "en": "China Household APC (T0=2021)"
+            "zh": "中国 APC 较 2021 年同期",
+            "en": "China APC vs Q1–Q3 2021"
           },
           "points": [
             {
               "x": -5,
-              "y": 71.83,
-              "cal": "2016"
+              "y": 3.29,
+              "is_ytd": true,
+              "cal": "2016Q3"
             },
             {
               "x": -4,
-              "y": 70.54,
-              "cal": "2017"
+              "y": 2.28,
+              "is_ytd": true,
+              "cal": "2017Q3"
             },
             {
               "x": -3,
-              "y": 70.33,
-              "cal": "2018"
+              "y": 2.12,
+              "is_ytd": true,
+              "cal": "2018Q3"
             },
             {
               "x": -2,
-              "y": 70.15,
-              "cal": "2019"
+              "y": 1.81,
+              "is_ytd": true,
+              "cal": "2019Q3"
             },
             {
               "x": -1,
-              "y": 65.89,
-              "cal": "2020"
+              "y": -3.02,
+              "is_ytd": true,
+              "cal": "2020Q3"
             },
             {
               "x": 0,
-              "y": 68.61,
-              "cal": "2021"
+              "y": 0.0,
+              "is_ytd": true,
+              "cal": "2021Q3"
             },
             {
               "x": 1,
-              "y": 66.53,
-              "cal": "2022"
+              "y": -1.11,
+              "is_ytd": true,
+              "cal": "2022Q3"
             },
             {
               "x": 2,
-              "y": 68.33,
-              "cal": "2023"
+              "y": 0.66,
+              "is_ytd": true,
+              "cal": "2023Q3"
             },
             {
               "x": 3,
-              "y": 68.32,
-              "cal": "2024"
+              "y": 0.91,
+              "is_ytd": true,
+              "cal": "2024Q3"
             },
             {
               "x": 4,
-              "y": 67.95,
-              "cal": "2025"
+              "y": 0.6,
+              "is_ytd": true,
+              "cal": "2025Q3"
             },
             {
               "x": 5,
-              "y": 65.31,
-              "cal": "2026Q1-Q3"
+              "y": -0.46,
+              "is_ytd": true,
+              "cal": "2026Q3"
             }
           ]
         },
@@ -108,91 +131,525 @@
           "country": "JP",
           "style": "jp-primary",
           "name": {
-            "zh": "日本住户消费/可支配收入 APC (T0=1991)",
-            "en": "Japan Household APC (T0=1991)"
+            "zh": "日本 APC 较 1991 年同期",
+            "en": "Japan APC vs Q1–Q3 1991"
           },
           "points": [
             {
               "x": -5,
-              "y": 85.56,
-              "cal": "1986"
+              "y": -1.56,
+              "is_ytd": true,
+              "cal": "1986Q3"
             },
             {
               "x": -4,
-              "y": 87.38,
-              "cal": "1987"
+              "y": 0.24,
+              "is_ytd": true,
+              "cal": "1987Q3"
             },
             {
               "x": -3,
-              "y": 86.93,
-              "cal": "1988"
+              "y": 0.0,
+              "is_ytd": true,
+              "cal": "1988Q3"
             },
             {
               "x": -2,
-              "y": 87.16,
-              "cal": "1989"
+              "y": 0.06,
+              "is_ytd": true,
+              "cal": "1989Q3"
             },
             {
               "x": -1,
-              "y": 87.76,
-              "cal": "1990"
+              "y": 2.47,
+              "is_ytd": true,
+              "cal": "1990Q3"
             },
             {
               "x": 0,
-              "y": 86.1,
-              "cal": "1991"
+              "y": 0.0,
+              "is_ytd": true,
+              "cal": "1991Q3"
             },
             {
               "x": 1,
-              "y": 86.44,
-              "cal": "1992"
+              "y": 0.8,
+              "is_ytd": true,
+              "cal": "1992Q3"
             },
             {
               "x": 2,
-              "y": 86.91,
-              "cal": "1993"
+              "y": 0.19,
+              "is_ytd": true,
+              "cal": "1993Q3"
             },
             {
               "x": 3,
-              "y": 88.78,
-              "cal": "1994"
+              "y": 1.66,
+              "is_ytd": true,
+              "cal": "1994Q3"
             },
             {
               "x": 4,
-              "y": 89.88,
-              "cal": "1995"
+              "y": 1.89,
+              "is_ytd": true,
+              "cal": "1995Q3"
             },
             {
               "x": 5,
-              "y": 91.79,
-              "cal": "1996"
+              "y": 4.96,
+              "is_ytd": true,
+              "cal": "1996Q3"
             },
             {
               "x": 6,
-              "y": 91.13,
-              "cal": "1997"
+              "y": 5.08,
+              "is_ytd": true,
+              "cal": "1997Q3"
             },
             {
               "x": 7,
-              "y": 89.81,
-              "cal": "1998"
+              "y": 3.38,
+              "is_ytd": true,
+              "cal": "1998Q3"
             },
             {
               "x": 8,
-              "y": 91.16,
-              "cal": "1999"
+              "y": 4.8,
+              "is_ytd": true,
+              "cal": "1999Q3"
             },
             {
               "x": 9,
-              "y": 92.6,
-              "cal": "2000"
+              "y": 6.04,
+              "is_ytd": true,
+              "cal": "2000Q3"
             },
             {
               "x": 10,
-              "y": 96.54,
-              "cal": "2001"
+              "y": 9.85,
+              "is_ytd": true,
+              "cal": "2001Q3"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "cn_apc_q3",
+      "label": {
+        "zh": "中国 APC（历年前三季度）",
+        "en": "China APC (Q1–Q3 of Each Year)"
+      },
+      "chart_type": "line",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "前三季度累计期末",
+        "en": "Q1–Q3 cumulative period end"
+      },
+      "y_unit": "%",
+      "series": [
+        {
+          "id": "cn_apc",
+          "country": "CN",
+          "style": "cn-primary",
+          "name": {
+            "zh": "累计人均支出 / 可支配收入",
+            "en": "Cumulative per capita spending / disposable income"
+          },
+          "points": [
+            {
+              "x": "2013Q3",
+              "y": 69.9,
+              "is_ytd": true
+            },
+            {
+              "x": "2014Q3",
+              "y": 69.41,
+              "is_ytd": true
+            },
+            {
+              "x": "2015Q3",
+              "y": 68.96,
+              "is_ytd": true
+            },
+            {
+              "x": "2016Q3",
+              "y": 69.06,
+              "is_ytd": true
+            },
+            {
+              "x": "2017Q3",
+              "y": 68.05,
+              "is_ytd": true
+            },
+            {
+              "x": "2018Q3",
+              "y": 67.89,
+              "is_ytd": true
+            },
+            {
+              "x": "2019Q3",
+              "y": 67.58,
+              "is_ytd": true
+            },
+            {
+              "x": "2020Q3",
+              "y": 62.75,
+              "is_ytd": true
+            },
+            {
+              "x": "2021Q3",
+              "y": 65.77,
+              "is_ytd": true
+            },
+            {
+              "x": "2022Q3",
+              "y": 64.66,
+              "is_ytd": true
+            },
+            {
+              "x": "2023Q3",
+              "y": 66.43,
+              "is_ytd": true
+            },
+            {
+              "x": "2024Q3",
+              "y": 66.68,
+              "is_ytd": true
+            },
+            {
+              "x": "2025Q3",
+              "y": 66.37,
+              "is_ytd": true
+            },
+            {
+              "x": "2026Q3",
+              "y": 65.31,
+              "is_ytd": true
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "2013Q3",
+          "label": {
+            "zh": "2013Q3",
+            "en": "2013Q3"
+          }
+        },
+        {
+          "id": "2014Q3",
+          "label": {
+            "zh": "2014Q3",
+            "en": "2014Q3"
+          }
+        },
+        {
+          "id": "2015Q3",
+          "label": {
+            "zh": "2015Q3",
+            "en": "2015Q3"
+          }
+        },
+        {
+          "id": "2016Q3",
+          "label": {
+            "zh": "2016Q3",
+            "en": "2016Q3"
+          }
+        },
+        {
+          "id": "2017Q3",
+          "label": {
+            "zh": "2017Q3",
+            "en": "2017Q3"
+          }
+        },
+        {
+          "id": "2018Q3",
+          "label": {
+            "zh": "2018Q3",
+            "en": "2018Q3"
+          }
+        },
+        {
+          "id": "2019Q3",
+          "label": {
+            "zh": "2019Q3",
+            "en": "2019Q3"
+          }
+        },
+        {
+          "id": "2020Q3",
+          "label": {
+            "zh": "2020Q3",
+            "en": "2020Q3"
+          }
+        },
+        {
+          "id": "2021Q3",
+          "label": {
+            "zh": "2021Q3",
+            "en": "2021Q3"
+          }
+        },
+        {
+          "id": "2022Q3",
+          "label": {
+            "zh": "2022Q3",
+            "en": "2022Q3"
+          }
+        },
+        {
+          "id": "2023Q3",
+          "label": {
+            "zh": "2023Q3",
+            "en": "2023Q3"
+          }
+        },
+        {
+          "id": "2024Q3",
+          "label": {
+            "zh": "2024Q3",
+            "en": "2024Q3"
+          }
+        },
+        {
+          "id": "2025Q3",
+          "label": {
+            "zh": "2025Q3",
+            "en": "2025Q3"
+          }
+        },
+        {
+          "id": "2026Q3",
+          "label": {
+            "zh": "2026Q3",
+            "en": "2026Q3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jp_apc_q3",
+      "label": {
+        "zh": "日本 APC（历年前三季度）",
+        "en": "Japan APC (Q1–Q3 of Each Year)"
+      },
+      "chart_type": "line",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "前三季度累计期末",
+        "en": "Q1–Q3 cumulative period end"
+      },
+      "y_unit": "%",
+      "series": [
+        {
+          "id": "jp_apc",
+          "country": "JP",
+          "style": "jp-primary",
+          "name": {
+            "zh": "住户最终消费 / 净可支配收入",
+            "en": "Household final consumption / net disposable income"
+          },
+          "points": [
+            {
+              "x": "1986Q3",
+              "y": 89.6,
+              "is_ytd": true
+            },
+            {
+              "x": "1987Q3",
+              "y": 91.4,
+              "is_ytd": true
+            },
+            {
+              "x": "1988Q3",
+              "y": 91.16,
+              "is_ytd": true
+            },
+            {
+              "x": "1989Q3",
+              "y": 91.22,
+              "is_ytd": true
+            },
+            {
+              "x": "1990Q3",
+              "y": 93.63,
+              "is_ytd": true
+            },
+            {
+              "x": "1991Q3",
+              "y": 91.16,
+              "is_ytd": true
+            },
+            {
+              "x": "1992Q3",
+              "y": 91.96,
+              "is_ytd": true
+            },
+            {
+              "x": "1993Q3",
+              "y": 91.35,
+              "is_ytd": true
+            },
+            {
+              "x": "1994Q3",
+              "y": 92.82,
+              "is_ytd": true
+            },
+            {
+              "x": "1995Q3",
+              "y": 93.05,
+              "is_ytd": true
+            },
+            {
+              "x": "1996Q3",
+              "y": 96.12,
+              "is_ytd": true
+            },
+            {
+              "x": "1997Q3",
+              "y": 96.24,
+              "is_ytd": true
+            },
+            {
+              "x": "1998Q3",
+              "y": 94.54,
+              "is_ytd": true
+            },
+            {
+              "x": "1999Q3",
+              "y": 95.96,
+              "is_ytd": true
+            },
+            {
+              "x": "2000Q3",
+              "y": 97.2,
+              "is_ytd": true
+            },
+            {
+              "x": "2001Q3",
+              "y": 101.01,
+              "is_ytd": true
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "1986Q3",
+          "label": {
+            "zh": "1986Q3",
+            "en": "1986Q3"
+          }
+        },
+        {
+          "id": "1987Q3",
+          "label": {
+            "zh": "1987Q3",
+            "en": "1987Q3"
+          }
+        },
+        {
+          "id": "1988Q3",
+          "label": {
+            "zh": "1988Q3",
+            "en": "1988Q3"
+          }
+        },
+        {
+          "id": "1989Q3",
+          "label": {
+            "zh": "1989Q3",
+            "en": "1989Q3"
+          }
+        },
+        {
+          "id": "1990Q3",
+          "label": {
+            "zh": "1990Q3",
+            "en": "1990Q3"
+          }
+        },
+        {
+          "id": "1991Q3",
+          "label": {
+            "zh": "1991Q3",
+            "en": "1991Q3"
+          }
+        },
+        {
+          "id": "1992Q3",
+          "label": {
+            "zh": "1992Q3",
+            "en": "1992Q3"
+          }
+        },
+        {
+          "id": "1993Q3",
+          "label": {
+            "zh": "1993Q3",
+            "en": "1993Q3"
+          }
+        },
+        {
+          "id": "1994Q3",
+          "label": {
+            "zh": "1994Q3",
+            "en": "1994Q3"
+          }
+        },
+        {
+          "id": "1995Q3",
+          "label": {
+            "zh": "1995Q3",
+            "en": "1995Q3"
+          }
+        },
+        {
+          "id": "1996Q3",
+          "label": {
+            "zh": "1996Q3",
+            "en": "1996Q3"
+          }
+        },
+        {
+          "id": "1997Q3",
+          "label": {
+            "zh": "1997Q3",
+            "en": "1997Q3"
+          }
+        },
+        {
+          "id": "1998Q3",
+          "label": {
+            "zh": "1998Q3",
+            "en": "1998Q3"
+          }
+        },
+        {
+          "id": "1999Q3",
+          "label": {
+            "zh": "1999Q3",
+            "en": "1999Q3"
+          }
+        },
+        {
+          "id": "2000Q3",
+          "label": {
+            "zh": "2000Q3",
+            "en": "2000Q3"
+          }
+        },
+        {
+          "id": "2001Q3",
+          "label": {
+            "zh": "2001Q3",
+            "en": "2001Q3"
+          }
         }
       ]
     },
@@ -215,7 +672,10 @@
       "ref_lines": [
         {
           "y": 0,
-          "label": "0"
+          "label": {
+            "zh": "0",
+            "en": "0"
+          }
         }
       ],
       "series": [
@@ -307,6 +767,64 @@
             }
           ]
         }
+      ],
+      "categories": [
+        {
+          "id": "2019",
+          "label": {
+            "zh": "2019",
+            "en": "2019"
+          }
+        },
+        {
+          "id": "2020",
+          "label": {
+            "zh": "2020",
+            "en": "2020"
+          }
+        },
+        {
+          "id": "2021",
+          "label": {
+            "zh": "2021",
+            "en": "2021"
+          }
+        },
+        {
+          "id": "2022",
+          "label": {
+            "zh": "2022",
+            "en": "2022"
+          }
+        },
+        {
+          "id": "2023",
+          "label": {
+            "zh": "2023",
+            "en": "2023"
+          }
+        },
+        {
+          "id": "2024",
+          "label": {
+            "zh": "2024",
+            "en": "2024"
+          }
+        },
+        {
+          "id": "2025",
+          "label": {
+            "zh": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "id": "2026_10M",
+          "label": {
+            "zh": "2026_10M",
+            "en": "2026_10M"
+          }
+        }
       ]
     },
     {
@@ -390,17 +908,117 @@
             }
           ]
         }
+      ],
+      "categories": [
+        {
+          "id": "2013",
+          "label": {
+            "zh": "2013",
+            "en": "2013"
+          }
+        },
+        {
+          "id": "2014",
+          "label": {
+            "zh": "2014",
+            "en": "2014"
+          }
+        },
+        {
+          "id": "2015",
+          "label": {
+            "zh": "2015",
+            "en": "2015"
+          }
+        },
+        {
+          "id": "2016",
+          "label": {
+            "zh": "2016",
+            "en": "2016"
+          }
+        },
+        {
+          "id": "2017",
+          "label": {
+            "zh": "2017",
+            "en": "2017"
+          }
+        },
+        {
+          "id": "2018",
+          "label": {
+            "zh": "2018",
+            "en": "2018"
+          }
+        },
+        {
+          "id": "2019",
+          "label": {
+            "zh": "2019",
+            "en": "2019"
+          }
+        },
+        {
+          "id": "2020",
+          "label": {
+            "zh": "2020",
+            "en": "2020"
+          }
+        },
+        {
+          "id": "2021",
+          "label": {
+            "zh": "2021",
+            "en": "2021"
+          }
+        },
+        {
+          "id": "2022",
+          "label": {
+            "zh": "2022",
+            "en": "2022"
+          }
+        },
+        {
+          "id": "2023",
+          "label": {
+            "zh": "2023",
+            "en": "2023"
+          }
+        },
+        {
+          "id": "2024",
+          "label": {
+            "zh": "2024",
+            "en": "2024"
+          }
+        },
+        {
+          "id": "2025",
+          "label": {
+            "zh": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "id": "2026Q1-Q3",
+          "label": {
+            "zh": "2026Q1-Q3",
+            "en": "2026Q1-Q3"
+          }
+        }
       ]
     }
   ],
   "commentary": {
     "observation": {
-      "zh": "中国资金流量表劳动报酬占 GDP（53.1%）高于日本（49.1%），消费率偏低主因是高预防性储蓄与收入分布离散。",
-      "en": "China's labor share of GDP (53.1%) exceeds Japan's (49.1%); low consumption stems from high precautionary saving and widening income dispersion."
+      "zh": "中国采用国家统计局住户调查，日本采用内阁府住户部门国民账户。两种口径的 APC 绝对水平不可比，同图仅比较各自相对 T0 的百分点变化。",
+      "en": "China uses its NBS household survey and Japan uses Cabinet Office household national accounts. Their absolute APC levels are incomparable. The shared chart shows percentage-point changes from each country’s T0."
     },
     "mechanism": {
-      "zh": "住房资产占家庭总资产约 47% 且按揭具追索权，房价下行叠加预期审慎直接锁住了居民消费倾向。",
-      "en": "Housing makes up ~47% of household assets with recourse mortgages; falling home values directly suppress consumption propensity."
+      "zh": "住房财富缩水和收入预期转弱可能提高预防性储蓄。消费倾向、贷款流量和收入分布需要结合观察。",
+      "en": "Weaker housing wealth and income expectations may raise precautionary savings. Read APC alongside loan flows and income distribution."
     }
   },
   "sources": [

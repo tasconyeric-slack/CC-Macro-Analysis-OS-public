@@ -4,16 +4,16 @@
   "code": "C04",
   "anchor": "chart-c04-fof",
   "title": {
-    "zh": "日本资金循环两段论 vs 中国财政发债与存款沉淀",
-    "en": "Japan Two-Phase Flow of Funds vs. China Fiscal Pass-Through"
+    "zh": "日本企业还债、再借贷与出海",
+    "en": "Japan’s Corporate Paydown, Renewed Borrowing & Outward FDI"
   },
   "question": {
-    "zh": "私人部门是否出现储蓄过剩？政府加杠杆为何未能完全转化为终端消费？",
-    "en": "Is private saving piling up, and why does fiscal issuance lag in reaching final demand?"
+    "zh": "日本企业何时净还贷？为何资金盈余也能与净借款并存？",
+    "en": "When did Japanese firms repay loans, and how could net lending coexist with net borrowing?"
   },
   "takeaway": {
-    "zh": "日本企业盈余分两段：1997–2005 是主动还债缩表，2011 后是边借贷边出海 FDI；中国 2026 前 10 月政府发债放量，但财政存款沉淀激增 +3.03 万亿元。",
-    "en": "Japan's corporate surplus had two regimes: 1997–2005 debt paydown vs. post-2011 outward FDI. In China, heavy 2026 bond issuance coincided with +RMB 3.03T in fiscal deposit accumulation."
+    "zh": "日本私人非金融企业在 1997–2005 财年阶段净还贷，2006–2007 财年恢复净借贷，2008–2010 财年阶段再次净还贷。2011 财年后净借贷与对外直接投资并存。",
+    "en": "Japan’s private nonfinancial firms repaid loans on net in FY1997–2005 and FY2008–2010, with renewed borrowing in FY2006–2007. Net borrowing and outward FDI coexisted from FY2011."
   },
   "default_view": "jp_fof",
   "views": [
@@ -26,17 +26,28 @@
       "chart_type": "bar_line",
       "x_mode": "category",
       "x_label": {
-        "zh": "日本财年阶段（1988–2024，红框为 1997–2005 负借贷缩表期）",
-        "en": "Japan Fiscal Phase (1988–2024)"
+        "zh": "日本财年阶段（1988–2024）",
+        "en": "Japan Fiscal Year Groups (1988–2024)"
       },
       "y_unit": {
         "zh": "万亿日元",
         "en": "JPY tn"
       },
+      "gap_band": {
+        "x1": "1997-1999 FY",
+        "x2": "2002-2005 FY",
+        "label": {
+          "zh": "持续净还贷",
+          "en": "Sustained net loan repayment"
+        }
+      },
       "ref_lines": [
         {
           "y": 0,
-          "label": "0"
+          "label": {
+            "zh": "0",
+            "en": "0"
+          }
         }
       ],
       "series": [
@@ -150,8 +161,8 @@
           "style": "cn-primary",
           "kind": "line",
           "name": {
-            "zh": "企业净借贷（1997–2005 持续为负）",
-            "en": "Corporate Net Borrowing"
+            "zh": "企业贷款净借入（负值为净还贷）",
+            "en": "Corporate Net Loan Borrowing (negative = net repayment)"
           },
           "points": [
             {
@@ -196,155 +207,95 @@
             }
           ]
         }
-      ]
-    },
-    {
-      "id": "cn_fiscal_hoard",
-      "label": {
-        "zh": "中国财政发债 vs 私人社融与存款沉淀",
-        "en": "China Fiscal Issuance vs Private TSF"
-      },
-      "chart_type": "bar_line",
-      "x_mode": "category",
-      "x_label": {
-        "zh": "中国年份（2019–2026）",
-        "en": "China Period (2019–2026)"
-      },
-      "y_unit": {
-        "zh": "万亿元",
-        "en": "CNY tn"
-      },
-      "ref_lines": [
-        {
-          "y": 0,
-          "label": "0"
-        }
       ],
-      "series": [
+      "categories": [
         {
-          "id": "cn_gov_tsf",
-          "country": "CN",
-          "style": "cn-primary",
-          "kind": "bar",
-          "name": {
-            "zh": "政府债券净融资",
-            "en": "Gov Bond Net Financing"
-          },
-          "points": [
-            {
-              "x": "2019",
-              "y": 4.72
-            },
-            {
-              "x": "2020",
-              "y": 8.34
-            },
-            {
-              "x": "2021",
-              "y": 7.02
-            },
-            {
-              "x": "2022",
-              "y": 7.12
-            },
-            {
-              "x": "2023",
-              "y": 9.6
-            },
-            {
-              "x": "2024",
-              "y": 11.3
-            },
-            {
-              "x": "2025",
-              "y": 13.84
-            },
-            {
-              "x": "2026_10M_Q3",
-              "y": 11.49
-            }
-          ]
+          "id": "1988-1990 FY",
+          "label": {
+            "zh": "1988-1990 FY",
+            "en": "1988-1990 FY"
+          }
         },
         {
-          "id": "cn_priv_tsf",
-          "country": "CN",
-          "style": "jp-primary",
-          "kind": "bar",
-          "name": {
-            "zh": "非政府部门社融增量",
-            "en": "Private / Non-Gov TSF Flow"
-          },
-          "points": [
-            {
-              "x": "2019",
-              "y": 20.86
-            },
-            {
-              "x": "2020",
-              "y": 26.52
-            },
-            {
-              "x": "2021",
-              "y": 24.33
-            },
-            {
-              "x": "2022",
-              "y": 24.89
-            },
-            {
-              "x": "2023",
-              "y": 25.98
-            },
-            {
-              "x": "2024",
-              "y": 20.96
-            },
-            {
-              "x": "2025",
-              "y": 21.76
-            },
-            {
-              "x": "2026_10M_Q3",
-              "y": 17.12
-            }
-          ]
+          "id": "1991-1996 FY",
+          "label": {
+            "zh": "1991-1996 FY",
+            "en": "1991-1996 FY"
+          }
         },
         {
-          "id": "cn_fisc_dep",
-          "country": "CN",
-          "style": "accent-warn",
-          "kind": "line",
-          "name": {
-            "zh": "财政性存款净变动",
-            "en": "Fiscal Deposits Change"
-          },
-          "points": [
-            {
-              "x": "2026_10M_Q3",
-              "y": 3.03
-            }
-          ]
+          "id": "1997-1999 FY",
+          "label": {
+            "zh": "1997-1999 FY",
+            "en": "1997-1999 FY"
+          }
+        },
+        {
+          "id": "2000-2001 FY",
+          "label": {
+            "zh": "2000-2001 FY",
+            "en": "2000-2001 FY"
+          }
+        },
+        {
+          "id": "2002-2005 FY",
+          "label": {
+            "zh": "2002-2005 FY",
+            "en": "2002-2005 FY"
+          }
+        },
+        {
+          "id": "2006-2007 FY",
+          "label": {
+            "zh": "2006-2007 FY",
+            "en": "2006-2007 FY"
+          }
+        },
+        {
+          "id": "2008-2010 FY",
+          "label": {
+            "zh": "2008-2010 FY",
+            "en": "2008-2010 FY"
+          }
+        },
+        {
+          "id": "2011-2019 FY",
+          "label": {
+            "zh": "2011-2019 FY",
+            "en": "2011-2019 FY"
+          }
+        },
+        {
+          "id": "2020-2022 FY",
+          "label": {
+            "zh": "2020-2022 FY",
+            "en": "2020-2022 FY"
+          }
+        },
+        {
+          "id": "2023-2024 FY",
+          "label": {
+            "zh": "2023-2024 FY",
+            "en": "2023-2024 FY"
+          }
         }
       ]
     }
   ],
   "commentary": {
     "observation": {
-      "zh": "6 万亿隐债置换完成 98.3%（平均降息 >2.5 pp）有效拆除了城投违约引信，但 2026 前 10 月财政存款沉淀 +3.03 万亿。",
-      "en": "98.3% completion of the RMB 6T hidden-debt swap defused default risk, yet fiscal deposits rose +RMB 3.03T in 1–10M 2026."
+      "zh": "2008–2010 财年阶段企业贷款净借入为 −5.46 万亿日元，资金余额仍为盈余。",
+      "en": "Corporate net loan borrowing was −JPY 5.46T in FY2008–2010 while the sector maintained a financial surplus."
     },
     "mechanism": {
-      "zh": "债务置换优化久期与利息支出，并不直接等同于新增居民消费；资金向终端消费穿透不足会抬高经常账户顺差（4.18% GDP）。",
-      "en": "Debt swaps lower interest burdens without directly creating consumption; weak domestic pass-through widens the current account surplus (4.18% of GDP)."
+      "zh": "资金盈余反映净金融投资，贷款净借入只衡量贷款融资。两者可同时为正，须结合企业资金用途判断。",
+      "en": "The financial surplus reflects net financial investment, while net loan borrowing captures one funding channel. Both can be positive, so the use of funds matters."
     }
   },
   "sources": [
-    "Bank of Japan Flow of Funds",
-    "PBOC",
-    "MOF",
-    "SAFE"
+    "Bank of Japan Flow of Funds"
   ],
   "evidence_ids": [
-    "ev_fiscal_pass_through"
+    "ev_jp_flow_of_funds"
   ]
 }

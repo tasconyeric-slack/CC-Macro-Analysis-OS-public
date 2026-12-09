@@ -12,8 +12,8 @@
     "en": "Has China entered a Japanese-style youth employment ice age, and when did it begin?"
   },
   "takeaway": {
-    "zh": "BIC 断点检验证实 2022 年 4 月为主断点、2023 年为加深期；新口径 16–24 岁（不含在校生）1–10 月均率 15.79%→16.81%，25–29 岁 6.68%→7.28%。",
-    "en": "Break tests place the primary shift in April 2022 with deepening in 2023; post-2023 non-student 1–10M averages rose from 15.79% to 16.81% (16–24) and 6.68% to 7.28% (25–29)."
+    "zh": "含线性趋势的 BIC 检验识别出 2022 年 4 月为主要断点，2023 年压力加深。2024、2025、2026 年 1–10 月不含在校生的失业率均值小幅上升，16–24 岁为 15.79% → 16.64% → 16.81%，25–29 岁为 6.68% → 7.07% → 7.28%。",
+    "en": "BIC models with a linear trend identify April 2022 as the main break, with further pressure in 2023. January–October averages excluding students edged up across 2024, 2025 and 2026. Ages 16–24: 15.79% → 16.64% → 16.81%. Ages 25–29: 6.68% → 7.07% → 7.28%."
   },
   "default_view": "event_time_dual",
   "views": [
@@ -122,8 +122,8 @@
           "axis": "right",
           "style": "jp-primary",
           "name": {
-            "zh": "日本大卒民间求人倍率（右轴，越低越紧）",
-            "en": "Japan Grad Job-Opening Ratio (R, lower=tighter)"
+            "zh": "日本大卒民间求人倍率（右轴，越低越难就业）",
+            "en": "Japan Graduate Vacancy Ratio (right, lower = harder to find a job)"
           },
           "points": [
             {
@@ -1499,6 +1499,97 @@
       ]
     },
     {
+      "id": "cn_jan_oct",
+      "label": {
+        "zh": "中国青年失业率（同年 1–10 月均值）",
+        "en": "China Youth Unemployment (January–October Means)"
+      },
+      "chart_type": "line",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "自然年（各年 1–10 月）",
+        "en": "Calendar year (January–October each year)"
+      },
+      "y_unit": "%",
+      "series": [
+        {
+          "id": "avg_1624",
+          "country": "CN",
+          "style": "cn-primary",
+          "name": {
+            "zh": "16–24 岁不含在校生",
+            "en": "Ages 16–24 excluding students"
+          },
+          "points": [
+            {
+              "x": "2024",
+              "y": 15.79,
+              "is_ytd": true
+            },
+            {
+              "x": "2025",
+              "y": 16.64,
+              "is_ytd": true
+            },
+            {
+              "x": "2026",
+              "y": 16.81,
+              "is_ytd": true
+            }
+          ]
+        },
+        {
+          "id": "avg_2529",
+          "country": "CN",
+          "style": "cn-secondary",
+          "name": {
+            "zh": "25–29 岁不含在校生",
+            "en": "Ages 25–29 excluding students"
+          },
+          "points": [
+            {
+              "x": "2024",
+              "y": 6.68,
+              "is_ytd": true
+            },
+            {
+              "x": "2025",
+              "y": 7.07,
+              "is_ytd": true
+            },
+            {
+              "x": "2026",
+              "y": 7.28,
+              "is_ytd": true
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "2024",
+          "label": {
+            "zh": "2024",
+            "en": "2024"
+          }
+        },
+        {
+          "id": "2025",
+          "label": {
+            "zh": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "id": "2026",
+          "label": {
+            "zh": "2026",
+            "en": "2026"
+          }
+        }
+      ]
+    },
+    {
       "id": "supply_cier",
       "label": {
         "zh": "高校毕业规模 vs 招聘景气 CIER",
@@ -1611,6 +1702,85 @@
               "y": 1.35
             }
           ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "2016",
+          "label": {
+            "zh": "2016",
+            "en": "2016"
+          }
+        },
+        {
+          "id": "2017",
+          "label": {
+            "zh": "2017",
+            "en": "2017"
+          }
+        },
+        {
+          "id": "2018",
+          "label": {
+            "zh": "2018",
+            "en": "2018"
+          }
+        },
+        {
+          "id": "2019",
+          "label": {
+            "zh": "2019",
+            "en": "2019"
+          }
+        },
+        {
+          "id": "2020",
+          "label": {
+            "zh": "2020",
+            "en": "2020"
+          }
+        },
+        {
+          "id": "2021",
+          "label": {
+            "zh": "2021",
+            "en": "2021"
+          }
+        },
+        {
+          "id": "2022",
+          "label": {
+            "zh": "2022",
+            "en": "2022"
+          }
+        },
+        {
+          "id": "2023",
+          "label": {
+            "zh": "2023",
+            "en": "2023"
+          }
+        },
+        {
+          "id": "2024",
+          "label": {
+            "zh": "2024",
+            "en": "2024"
+          }
+        },
+        {
+          "id": "2025",
+          "label": {
+            "zh": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "id": "2026",
+          "label": {
+            "zh": "2026",
+            "en": "2026"
+          }
         }
       ]
     },
@@ -1755,6 +1925,92 @@
             }
           ]
         }
+      ],
+      "categories": [
+        {
+          "id": "2016",
+          "label": {
+            "zh": "2016",
+            "en": "2016"
+          }
+        },
+        {
+          "id": "2017",
+          "label": {
+            "zh": "2017",
+            "en": "2017"
+          }
+        },
+        {
+          "id": "2018",
+          "label": {
+            "zh": "2018",
+            "en": "2018"
+          }
+        },
+        {
+          "id": "2019",
+          "label": {
+            "zh": "2019",
+            "en": "2019"
+          }
+        },
+        {
+          "id": "2020",
+          "label": {
+            "zh": "2020",
+            "en": "2020"
+          }
+        },
+        {
+          "id": "2021",
+          "label": {
+            "zh": "2021",
+            "en": "2021"
+          }
+        },
+        {
+          "id": "2022",
+          "label": {
+            "zh": "2022",
+            "en": "2022"
+          }
+        },
+        {
+          "id": "2023",
+          "label": {
+            "zh": "2023",
+            "en": "2023"
+          }
+        },
+        {
+          "id": "2024",
+          "label": {
+            "zh": "2024",
+            "en": "2024"
+          }
+        },
+        {
+          "id": "2025",
+          "label": {
+            "zh": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "id": "2026",
+          "label": {
+            "zh": "2026",
+            "en": "2026"
+          }
+        },
+        {
+          "id": "2027",
+          "label": {
+            "zh": "2027",
+            "en": "2027"
+          }
+        }
       ]
     }
   ],
@@ -1766,6 +2022,14 @@
     "mechanism": {
       "zh": "中国青年入口承压已成事实，但因不存在日本式“终身雇佣+新卒一括采用”铁板锁死，是否演化为终身代际伤痕取决于未来宏观复苏与跨行流动。",
       "en": "Entry-level pressure is clear, yet without Japan's rigid lifetime-employment lock-in, whether this causes lifelong scarring remains an open empirical question."
+    },
+    "robustness": {
+      "zh": "旧口径 16–24 岁失业率及其与 25–59 岁的差，在样本分别截止 2022-12、2023-06 时，含线性趋势模型均识别出 2022-04（相对无阶跃模型的 ΔBIC 为 -26.9 至 -20.0）。去掉趋势项，候选月份变为 2020-02、2021-10、2021-11、2021-12。结果反映模型下的时点识别，因果机制与长期队列伤痕仍需验证。",
+      "en": "For both the old 16–24 rate and its gap against ages 25–59, sample endpoints in December 2022 and June 2023 identify April 2022 with a linear trend (ΔBIC versus the no-step model: -26.9 to -20.0). Without a trend, selected months shift to 2020-02, 2021-10, 2021-11, 2021-12. The break dates a statistical shift. Causal mechanisms and long-term scarring remain open."
+    },
+    "june_comparison": {
+      "zh": "中国统一选用 6 月，以控制毕业季季节性，并保留 2023 年停发前最后一个旧口径读数。旧口径以 25–59 岁为参照，新口径以 30–59 岁为参照。日本用 Recruit Works 每届大卒求人倍率，双轴展示各自方向。",
+      "en": "June holds graduation-season timing fixed and retains the last pre-suspension release in 2023. The comparison group shifts from ages 25–59 to 30–59 under the new definition. Japan uses Recruit Works’ vacancy ratio by graduating cohort, with a separate axis."
     }
   },
   "sources": [
