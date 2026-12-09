@@ -2,9 +2,9 @@
   "schema_version": "track02-v3.2",
   "as_of": "2026-12-09",
   "signoff": {
-    "status": "approved",
-    "signed_by": "Owner",
-    "signed_at": "2026-12-09",
+    "status": "pending",
+    "signed_by": null,
+    "signed_at": null,
     "scope": {
       "zh": "Track 02 外部数据使用与研究专题合规",
       "en": "Track 02 external data use and research compliance"
@@ -15578,8 +15578,8 @@
           "chart_type": "line",
           "x_mode": "category",
           "x_label": {
-            "zh": "年末最后交易日，2026 为 9 月末",
-            "en": "Last trading day of the year, September-end for 2026"
+            "zh": "年末水平，2026 为 9 月末；日期表示期末",
+            "en": "Year-end levels, September-end for 2026; dates denote period-end"
           },
           "y_unit": "%",
           "series": [
@@ -15588,8 +15588,8 @@
               "country": "CN",
               "style": "cn-primary",
               "name": {
-                "zh": "中国（中债曲线）",
-                "en": "China (ChinaBond curve)"
+                "zh": "中国（央行市场报告）",
+                "en": "China (PBOC market reports)"
               },
               "points": [
                 {
@@ -16060,9 +16060,8 @@
       },
       "sources": [
         "BIS WS_DSR (2026-12-07)",
-        "ChinaBond",
+        "PBOC financial market reports",
         "Japan Ministry of Finance",
-        "PBOC",
         "NBS"
       ],
       "evidence_ids": [
@@ -18141,10 +18140,10 @@
           },
           {
             "label": {
-              "zh": "利率与偿债率数据",
-              "en": "Rates and Debt Service Data"
+              "zh": "利率与偿债率",
+              "en": "Rates and Debt Service"
             },
-            "href": "../data/japanification/v3/charts/c11-rates-dsr.json"
+            "href": "japanification-research.html#chart-c11-rates-dsr"
           }
         ]
       },
@@ -18194,10 +18193,10 @@
           },
           {
             "label": {
-              "zh": "劳动年龄人口与老龄化数据",
-              "en": "Working-Age Population and Aging Data"
+              "zh": "劳动年龄人口与老龄化",
+              "en": "Working-Age Population and Aging"
             },
-            "href": "../data/japanification/v3/charts/c12-demographics.json"
+            "href": "japanification-research.html#chart-c12-demographics"
           }
         ]
       },
@@ -18633,8 +18632,8 @@
           "en": "Q2 2026 debt service: China 19.0%, Japan 15.6%"
         },
         "definition": {
-          "zh": "BIS 私人非金融部门偿债率为本息还款占收入。10 年期国债收益率取中债和日本财务省最后交易日。",
-          "en": "BIS private nonfinancial DSR measures principal plus interest as a share of income. Ten-year sovereign yields use ChinaBond and Japan MOF closing observations on the last trading day."
+          "zh": "BIS 私人非金融部门偿债率为本息还款占收入。中国收益率为公开金融市场报告中的期末水平，日本收益率来自财务省；日期表示期末。",
+          "en": "BIS private nonfinancial DSR measures principal plus interest as a share of income. China yields are period-end levels reported in public financial market reports; Japan yields are from MOF. Dates denote period-end."
         },
         "sources": [
           {
@@ -18642,8 +18641,8 @@
             "url": "https://data.bis.org/topics/DSR"
           },
           {
-            "name": "ChinaBond",
-            "url": "https://yield.chinabond.com.cn/cbweb-czb-web/czb/showHistory?locale=en_US"
+            "name": "PBOC 2025 financial market report",
+            "url": "https://cif.mofcom.gov.cn/cif/html/upload/20260313161404781_2025%E5%B9%B4%E9%87%91%E8%9E%8D%E5%B8%82%E5%9C%BA%E8%BF%90%E8%A1%8C%E6%83%85%E5%86%B51.pdf"
           },
           {
             "name": "Japan MOF",

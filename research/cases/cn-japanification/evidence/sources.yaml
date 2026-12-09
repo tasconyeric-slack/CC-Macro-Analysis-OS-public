@@ -1,6 +1,25 @@
 as_of: '2026-12-01'
 edited_by: CC Macro
 sources:
+  IMF_WEO_2026_10:
+    publisher: International Monetary Fund
+    url: https://data.imf.org/en/datasets/WEO
+    terms: https://www.imf.org/en/About/copyright-and-terms
+    redistribution: attributed_statistics_noncommercial
+    vintage: '2026-10'
+    local_extract: data/demo/cn-japanification/v3/sources/jp-gdp-weo-oct2026.csv
+    series: Japan NGDP, NGDP_RPCH and NGDP_D
+    transformation: Annual NGDP_D growth is calculated from adjacent index levels; 2026 is an IMF estimate, not a realised observation.
+    attribution_note: Source IMF WEO October 2026; calculations by CC Macro. IMF data terms apply to downstream reuse; commercial reuse requires permission.
+  WORLD_BANK_WDI_POPULATION:
+    publisher: World Bank, World Development Indicators
+    url: https://databank.worldbank.org/source/world-development-indicators
+    terms: https://data.worldbank.org/summary-terms-of-use
+    license: CC BY 4.0
+    local_extract: data/demo/cn-japanification/v3/sources/population-wdi.csv
+    series: SP.POP.1564.TO.ZS, SP.POP.1564.TO, SP.POP.65UP.TO.ZS for China and Japan
+    coverage: 1990–2024
+    attribution_note: World Bank WDI based on UN World Population Prospects; CC Macro selects and presents series. National census figures have different reference dates and are not spliced into these curves.
   BIS:
     publisher: Bank for International Settlements
     url: https://data.bis.org/bulkdownload

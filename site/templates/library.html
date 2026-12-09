@@ -108,13 +108,13 @@
                 <td><strong>{{ '价格与平减指数' if loc == 'zh' else 'Prices & Deflator' }}</strong></td>
                 <td class="mono small">1991Q1</td>
                 <td class="mono small">2021Q2</td>
-                <td class="small">{{ '名义/实际隐含平减指数；锚点平移 ±2Q 不改变连负与 2026 回正判断。' if loc == 'zh' else 'Implied nominal/real deflator; ±2Q shift preserves negative run & 2026 turn.' }}</td>
+                <td class="small">{{ '名义/实际隐含平减指数；锚点平移的敏感性尚待检验。' if loc == 'zh' else 'Implied nominal/real deflator; sensitivity to anchor shifts remains to be tested.' }}</td>
               </tr>
               <tr>
                 <td><strong>{{ '住宅资产价格' if loc == 'zh' else 'Real Housing' }}</strong></td>
                 <td class="mono small">1991Q1</td>
                 <td class="mono small">2021Q3</td>
-                <td class="small">{{ 'CPI 平减实际指数；70 城新房/二手与市场挂牌口径差异约 ±3–5pp。' if loc == 'zh' else 'CPI-deflated real index; NBS 70-city vs. secondary listings differ by ±3–5pp.' }}</td>
+                <td class="small">{{ 'CPI 平减实际指数；70 城与市场挂牌数据的覆盖范围和口径不同。' if loc == 'zh' else 'CPI-deflated real index; NBS 70-city and listing data differ in coverage and methodology.' }}</td>
               </tr>
               <tr>
                 <td><strong>{{ '部门信用与杠杆' if loc == 'zh' else 'Credit & Leverage' }}</strong></td>

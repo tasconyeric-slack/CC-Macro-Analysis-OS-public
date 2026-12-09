@@ -53,6 +53,10 @@ def test_track02_four_layers_exist_and_link_cleanly(built):
         assert 'id="res-japan"' in res
         assert 'id="res-cn-jp"' in res
         assert 'id="chart-05-employment"' in res
+        assert ('关键证据锚点' if loc == 'zh' else 'Key Evidence Anchors') in res
+        assert ('中日 GDP 平减指数与名义/实际增速' if loc == 'zh' else 'CN–JP GDP Deflator &amp; Real/Nominal Growth') in res
+        assert ('H4 · 外部需求' if loc == 'zh' else 'H4 · External Demand') in res
+        assert '2027Q1 GDP deflator ≥ 0%' not in res
         for cid in ("c01-gdp-deflator", "c02-housing", "c03-credit", "c04-flow-of-funds",
                     "c05-profit-wages", "c06-households", "c07-youth-unemployment", "c08-cohorts-ai"):
             assert f'data-jp-chart="{cid}"' in res, f"{loc}: missing chart {cid}"
@@ -69,7 +73,8 @@ def test_track02_four_layers_exist_and_link_cleanly(built):
         assert 'id="report-01"' not in lib
         assert 'id="report-13"' not in lib
         for chart_id in ("c11-rates-dsr", "c12-demographics"):
-            assert f'href="../data/japanification/v3/charts/{chart_id}.json"' in lib
+            assert f'href="japanification-research.html#chart-{chart_id}"' in lib
+        assert '../data/japanification/v3/charts/' not in lib
 
 
 def test_track02_v3_datasets_integrity_and_no_private_leaks(built):
@@ -85,7 +90,7 @@ def test_track02_v3_datasets_integrity_and_no_private_leaks(built):
     assert bundle_path.is_file()
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
     assert bundle["schema_version"] == "track02-v3.2"
-    assert bundle["signoff"]["status"] == "approved"
+    assert bundle["signoff"]["status"] == "pending"
     assert len(bundle["library"]["pillars"]) == 4
     assert len(bundle["charts"]) == 12
     page = bundle["research_page"]

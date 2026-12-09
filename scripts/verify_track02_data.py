@@ -301,8 +301,8 @@ def verify_view(view, location):
 def verify_research_page(bundle, charts):
     check(bundle["schema_version"] == "track02-v3.2", "expected Track 02 v3.2 schema")
     signoff = bundle["signoff"]
-    check(signoff["status"] == "approved" and signoff["signed_by"] == "Owner"
-          and re.fullmatch(r"\d{4}-\d{2}-\d{2}", signoff["signed_at"]), "missing Owner data/compliance approval")
+    check(signoff["status"] == "pending" and signoff["signed_by"] is None
+          and signoff["signed_at"] is None, "unverified Owner approval")
     bilingual(signoff["scope"], "signoff scope")
     evidence = bundle["library"]["evidence_cards"]
     for key, card in evidence.items():

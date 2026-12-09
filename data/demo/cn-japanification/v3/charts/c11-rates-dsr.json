@@ -1716,8 +1716,8 @@
       "chart_type": "line",
       "x_mode": "category",
       "x_label": {
-        "zh": "年末最后交易日，2026 为 9 月末",
-        "en": "Last trading day of the year, September-end for 2026"
+        "zh": "年末水平，2026 为 9 月末；日期表示期末",
+        "en": "Year-end levels, September-end for 2026; dates denote period-end"
       },
       "y_unit": "%",
       "series": [
@@ -1726,8 +1726,8 @@
           "country": "CN",
           "style": "cn-primary",
           "name": {
-            "zh": "中国（中债曲线）",
-            "en": "China (ChinaBond curve)"
+            "zh": "中国（央行市场报告）",
+            "en": "China (PBOC market reports)"
           },
           "points": [
             {
@@ -2198,9 +2198,8 @@
   },
   "sources": [
     "BIS WS_DSR (2026-12-07)",
-    "ChinaBond",
+    "PBOC financial market reports",
     "Japan Ministry of Finance",
-    "PBOC",
     "NBS"
   ],
   "evidence_ids": [

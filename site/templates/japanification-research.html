@@ -36,7 +36,7 @@
     <div class="jp-hero-meta">
       <span class="jp-eyebrow-pill">02 / Deep Research</span>
       <span class="tag">{{ ('数据截至 ' if loc == 'zh' else 'Data through ') ~ jp.as_of }}</span>
-      <span class="jp-signoff-pill">{{ signoff.badge if signoff.badge is defined and signoff.badge else ('分析师观点 · Owner 已签署 · 2026-12' if loc == 'zh' else 'Analyst View · Signed by Owner · 2026-12') }}</span>
+      <span class="jp-signoff-pill">{{ '研究草稿 · 待分析师确认' if loc == 'zh' else 'Research draft · Analyst review pending' }}</span>
     </div>
     <h1>{{ '深度实证 · 日本失落十年解剖、中日宏观对照与青年就业' if loc == 'zh' else 'Deep Research · Japan\'s Lost Decades, CN–JP Macro Cycle & Youth Labor' }}</h1>
     <p class="jp-verdict">{{ rp.bluf if rp.bluf is defined and rp.bluf else ('核心结论：中国未重演 1998–2005 年日本式银行业崩溃与全域企业缩表，而是呈现“结构性资产负债表再平衡”——住宅资产调整更陡（T+19Q 实际房价 −25.3%）、住户率先净缩表，但国有大行、中央财政与高端制造托住总量底盘。2026Q1–Q3 GDP 平减指数连负三年后回正至 +0.88%，研究焦点在于价格转向能否传导至内需与就业修复。' if loc == 'zh' else 'Bottom line: China has avoided a 1998–2005 Japan-style banking collapse and broad corporate deleveraging, entering sectoral balance-sheet rebalancing—real housing fell steeper (−25.3% at T+19Q) and households shifted to net paydown, while state banks, sovereign balance sheets, and advanced manufacturing hold the floor. With the 2026Q1–Q3 GDP deflator turning positive (+0.88%) after three negative years, the test is whether price reflation broadens to domestic demand and labor.') }}</p>
@@ -69,8 +69,6 @@
               <th>{{ '日本 T+N' if loc == 'zh' else 'Japan T+N' }}</th>
               <th>{{ '中国 T+N' if loc == 'zh' else 'China T+N' }}</th>
               <th>{{ '相似判定' if loc == 'zh' else 'Similarity' }}</th>
-              <th>{{ '把握度' if loc == 'zh' else 'Confidence' }}</th>
-              <th>{{ '图号' if loc == 'zh' else 'Chart' }}</th>
             </tr>
           </thead>
           <tbody>
@@ -81,8 +79,6 @@
                 <td class="small muted">{{ row.jp }}</td>
                 <td class="small">{{ row.cn }}</td>
                 <td><span class="jp-pill jp-pill--{{ row.tone | default('warn') }}">{{ row.verdict }}</span></td>
-                <td class="small mono">{{ row.confidence }}</td>
-                <td class="small mono">{{ row.chart_ref }}</td>
               </tr>
               {% endfor %}
             {% else %}
@@ -168,27 +164,17 @@
       </div>
 
       <div class="jp-hyp-grid">
+        {% for hypothesis in rp.thesis_bridge %}
         <div class="jp-hyp-card">
-          <span class="jp-note-k">H1 · {{ '价格转向' if loc == 'zh' else 'Price Inflection' }}</span>
-          <p class="small">{{ '2026Q1–Q3 平减指数 +0.88%、CPI +0.9%、PPI 降幅收窄，支持价格端走出最深通缩区间。' if loc == 'zh' else '2026Q1–Q3 deflator +0.88%, CPI +0.9%, and narrowing PPI declines support an initial exit from deflation.' }}</p>
+          <span class="jp-note-k">{{ hypothesis.id }} · {{ hypothesis.label }}</span>
+          <p class="small">{{ hypothesis.assessment }}</p>
         </div>
-        <div class="jp-hyp-card">
-          <span class="jp-note-k">H2 · {{ '内需确认' if loc == 'zh' else 'Domestic Demand' }}</span>
-          <p class="small">{{ '居民 APC 仍处于 65.31% 低位且住户部门净偿债 −1.46 万亿，内生消费与地产修复尚未形成广泛确认。' if loc == 'zh' else 'Household APC remains low at 65.31% with −1.46T household loans; broad organic demand confirmation is still absent.' }}</p>
-        </div>
-        <div class="jp-hyp-card">
-          <span class="jp-note-k">H3 · {{ '政策脉冲' if loc == 'zh' else 'Policy Impulse' }}</span>
-          <p class="small">{{ '6 万亿隐债置换与财政扩张托住了企业与政府信用，但银行 1.41% 净息差限制信用向消费终端传导。' if loc == 'zh' else '6T local-debt swap and fiscal expansion stabilize credit, though 1.41% bank NIM limits pass-through to households.' }}</p>
-        </div>
-        <div class="jp-hyp-card jp-hyp-card--h0">
-          <span class="jp-note-k">H0 · {{ '供给主导反方' if loc == 'zh' else 'Supply-Side Counter' }}</span>
-          <p class="small">{{ '若平减回正仅反映上游控产与外部成本传导，缺少消费端与就业收入接力，名义脉冲可能再度回落。' if loc == 'zh' else 'If the deflator rebound reflects upstream supply cuts or commodity pass-through without demand follow-through, reflation risks stalling.' }}</p>
-        </div>
+        {% endfor %}
       </div>
 
       <div class="jp-falsify-box">
-        <strong>{{ '预注册终局确认 / 证伪门槛：' if loc == 'zh' else 'Preregistered Confirmation / Falsification Threshold: ' }}</strong>
-        <span>{{ '2026Q4 与 2027Q1 GDP 平减指数连续维持 ≥ 0%，且内需维度检验至少通过 3/6 项（核心通胀、社零、新订单与地产收敛），方可确认可持续拐点；若平减再度转负且内需失速，则触发反方证伪路径。' if loc == 'zh' else 'Requires 2026Q4 and 2027Q1 GDP deflator ≥ 0% alongside ≥ 3/6 domestic demand tests passing; a return to negative deflator prints without demand breadth falsifies the sustainable-turn thesis.' }}</span>
+        <strong>{{ '预注册终点规则：' if loc == 'zh' else 'Preregistered terminal rule: ' }}</strong>
+        <span>{{ '在 2027 年一季度 GDP 发布时，确认要求平减指数在 2026 年四季度和 2027 年一季度连续非负，且六项内需检验至少三项通过。详见证据页的完整规则与当前结果。' if loc == 'zh' else 'At the 2027 Q1 GDP release, confirmation requires a nonnegative GDP deflator in both 2026 Q4 and 2027 Q1 and at least three of six domestic-demand tests passing. See the evidence page for the complete rules and current results.' }}</span>
       </div>
 
       <div class="jp-bridge-actions">
@@ -318,61 +304,16 @@
 
     <div class="card jp-table-card" id="sec-anchors">
       <div class="jp-table-head-bar">
-        <h3>{{ 'Event Time 锚点设定与平移敏感性检验' if loc == 'zh' else 'Event-Time Anchor Specification & Sensitivity Checks' }}</h3>
-        <a class="jp-sec-link" href="library.html#lib-data">{{ '查看完整方法附录' if loc == 'zh' else 'Full Methodology Appendix' }} →</a>
+        <h3>{{ '关键证据锚点' if loc == 'zh' else 'Key Evidence Anchors' }}</h3>
+        <a class="jp-sec-link" href="library.html#lib-data">{{ '查看方法附录' if loc == 'zh' else 'Methodology Appendix' }} →</a>
       </div>
       <div class="tablewrap">
         <table class="jp-table">
-          <thead>
-            <tr>
-              <th>{{ '指标域' if loc == 'zh' else 'Domain' }}</th>
-              <th>{{ '日本 T=0' if loc == 'zh' else 'Japan T=0' }}</th>
-              <th>{{ '中国 T=0' if loc == 'zh' else 'China T=0' }}</th>
-              <th>{{ '锚点 ±2Q 平移敏感性' if loc == 'zh' else '±2Q Shift Sensitivity' }}</th>
-              <th>{{ '结构判断稳健性' if loc == 'zh' else 'Conclusion Robustness' }}</th>
-            </tr>
-          </thead>
+          <thead><tr><th>{{ '指标' if loc == 'zh' else 'Indicator' }}</th><th>{{ '时期' if loc == 'zh' else 'Period' }}</th><th>{{ '数值' if loc == 'zh' else 'Value' }}</th></tr></thead>
           <tbody>
-            {% if rp.anchors is defined and rp.anchors %}
-              {% for a in rp.anchors %}
-              <tr>
-                <td><strong>{{ a.domain }}</strong></td>
-                <td class="mono small">{{ a.jp_t0 }}</td>
-                <td class="mono small">{{ a.cn_t0 }}</td>
-                <td class="small">{{ a.sensitivity }}</td>
-                <td class="small muted">{{ a.robustness }}</td>
-              </tr>
-              {% endfor %}
-            {% else %}
-              <tr>
-                <td><strong>{{ 'GDP 平减指数' if loc == 'zh' else 'GDP Deflator' }}</strong></td>
-                <td class="mono small">1991Q1</td>
-                <td class="mono small">2021Q2</td>
-                <td class="small">{{ '平移至 2021Q1 或 2021Q4，中国仍于 T+8Q–T+19Q 呈连续负值、2026Q1–Q3 转正。' if loc == 'zh' else 'Shifting to 2021Q1/Q4 preserves the negative streak and the 2026Q1–Q3 positive turn.' }}</td>
-                <td class="small muted">{{ '结论稳健：价格先行，待内需确认。' if loc == 'zh' else 'Robust: price-first turn, demand pending.' }}</td>
-              </tr>
-              <tr>
-                <td><strong>{{ '实际住宅价格' if loc == 'zh' else 'Real Housing' }}</strong></td>
-                <td class="mono small">1991Q1</td>
-                <td class="mono small">2021Q3</td>
-                <td class="small">{{ '按 2021Q2 或 2021Q4 锚定，T+19Q 跌幅仍在 −23% 至 −26% 区间，始终深于日本 −16.4%。' if loc == 'zh' else 'Anchoring at 2021Q2/Q4 keeps T+19Q at −23% to −26%, steeper than Japan’s −16.4%.' }}</td>
-                <td class="small muted">{{ '结论稳健：中国调整更前置。' if loc == 'zh' else 'Robust: steeper front-loaded adjustment.' }}</td>
-              </tr>
-              <tr>
-                <td><strong>{{ '部门信用（企业/住户）' if loc == 'zh' else 'Sectoral Credit' }}</strong></td>
-                <td class="mono small">1991Q1</td>
-                <td class="mono small">2021Q2</td>
-                <td class="small">{{ '无论以社融存量或 BIS 私有非金融信用测算，企业均维持正扩张而住户 2025–26 净回落。' if loc == 'zh' else 'Both TSF and BIS series show corporate expansion alongside 2025–26 household paydown.' }}</td>
-                <td class="small muted">{{ '结论稳健：部门方向分化。' if loc == 'zh' else 'Robust: diverging sector directions.' }}</td>
-              </tr>
-              <tr>
-                <td><strong>{{ '青年失业断点' if loc == 'zh' else 'Youth Unemployment' }}</strong></td>
-                <td class="mono small">1993 / 1997</td>
-                <td class="mono small">2022-04</td>
-                <td class="small">{{ '2023-08 统计口径切换（剔除在校生）显式断开不拼接，仅检验口径内趋势。' if loc == 'zh' else '2023-08 definition break is kept un-spliced; trends are evaluated within each regime.' }}</td>
-                <td class="small muted">{{ '结论稳健：2024–26 温和上行。' if loc == 'zh' else 'Robust: gradual upward drift in 2024–26.' }}</td>
-              </tr>
-            {% endif %}
+            {% for a in rp.anchor_table %}
+            <tr><td><strong>{{ a.label }}</strong></td><td class="mono small">{{ a.period }}</td><td class="small">{{ a.value }}</td></tr>
+            {% endfor %}
           </tbody>
         </table>
       </div>
@@ -433,7 +374,7 @@
   <section class="jp-cite-bar" id="sec-citation" aria-label="{{ '研究署名与引用' if loc == 'zh' else 'Attribution and Citation' }}">
     <div class="jp-cite-meta">
       <div class="jp-eyebrow">{{ '署名、版本与引用' if loc == 'zh' else 'Attribution & Citation' }}</div>
-      <p class="small"><strong>CC Macro Analysis OS</strong> · {{ '分析师观点 · Owner 已签署' if loc == 'zh' else 'Analyst View · Owner Signed' }} · {{ ('数据截至 ' if loc == 'zh' else 'Data as of ') ~ jp.as_of }}</p>
+      <p class="small"><strong>CC Macro Analysis OS</strong> · {{ '研究草稿 · 待分析师确认' if loc == 'zh' else 'Research draft · Analyst review pending' }} · {{ ('数据截至 ' if loc == 'zh' else 'Data as of ') ~ jp.as_of }}</p>
       <p class="mono small muted" id="jp-cite-text">{{ ('CC Macro (2026). 深度实证：日本失落十年解剖、中日宏观对照与青年就业. https://ccmacro.byliyz.com/zh/japanification-research.html (数据截至 ' ~ jp.as_of ~ ')') if loc == 'zh' else ('CC Macro (2026). Deep Research: Japan\'s Lost Decades, CN–JP Macro Cycle & Youth Labor. https://ccmacro.byliyz.com/en/japanification-research.html (As of ' ~ jp.as_of ~ ')') }}</p>
     </div>
     <div class="jp-cite-actions">

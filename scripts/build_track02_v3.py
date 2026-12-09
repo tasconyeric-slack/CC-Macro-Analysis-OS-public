@@ -6,8 +6,8 @@ tracked public JSON payloads into `data/demo/cn-japanification/v3/`:
   - `v3_bundle.json`                        (consolidated macro-first site model)
 
 The checked-in `sources/` extracts pin IMF WEO October 2026, ESRI's historical
-household accounts, BIS WS_DSR December 2026, last-trading-day ChinaBond and Japan
-MOF 10-year yields, and WDI's November 2026 population indicators based on UN WPP.
+household accounts, BIS WS_DSR December 2026, period-end Chinese public reports and Japan
+MOF 10-year yields, and WDI population indicators based on UN WPP.
 
 With --refresh, extend the published bundle from the BIS and NBS snapshots
 written by the existing importers. That mode uses only repository data.
@@ -1083,11 +1083,11 @@ def build_c11_rates_dsr(gdp):
                                           _pts([r for r in dsr if r["country"] == country], "period", "value"))
                            for country, label in (("CN", _bi("中国", "China")), ("JP", _bi("日本", "Japan")))]),
             calendar_view("sovereign_10y", _bi("中日 10 年期国债收益率", "China and Japan 10-Year Sovereign Yields"),
-                          _bi("年末最后交易日，2026 为 9 月末", "Last trading day of the year, September-end for 2026"), "%",
+                          _bi("年末水平，2026 为 9 月末；日期表示期末", "Year-end levels, September-end for 2026; dates denote period-end"), "%",
                           [country_series(f"{country.lower()}_10y", country, label,
                                           _pts(yields, "period", f"{country.lower()}_yield",
                                                cal_key=f"{country.lower()}_date", digits=3))
-                           for country, label in (("CN", _bi("中国（中债曲线）", "China (ChinaBond curve)")),
+                           for country, label in (("CN", _bi("中国（央行市场报告）", "China (PBOC market reports)")),
                                                   ("JP", _bi("日本（财务省）", "Japan (Ministry of Finance)")))]),
             calendar_view("cn_growth_and_loan_rates", _bi("中国名义 GDP 增速与新发贷款利率", "China Nominal GDP Growth and New Lending Rates"),
                           _bi("GDP 年度或前三季度同比。贷款利率取对应期末", "Calendar year or Q1–Q3 GDP growth. Lending rates at period end"), "%",
@@ -1100,7 +1100,7 @@ def build_c11_rates_dsr(gdp):
             "mechanism": _bi("国债曲线反映市场定价，新发贷款报价只覆盖新增借款。实际偿债压力还取决于存量债务的利率重定价与收入变化。",
                              "Sovereign curves reflect market pricing and new lending rates apply to new borrowing. Debt service also depends on when existing debt reprices and how incomes change."),
         },
-        "sources": ["BIS WS_DSR (2026-12-07)", "ChinaBond", "Japan Ministry of Finance", "PBOC", "NBS"],
+        "sources": ["BIS WS_DSR (2026-12-07)", "PBOC financial market reports", "Japan Ministry of Finance", "NBS"],
         "evidence_ids": ["ev_rates_dsr"],
     }
 
@@ -1293,7 +1293,7 @@ def build_library_thematic(households, employment) -> dict[str, Any]:
                 {"label": _bi("C02 · 中日房价周期同图", "C02 · Housing Event Time"), "href": "japanification-research.html#chart-c02-housing"},
                 {"label": _bi("C03 · 部门信用与三元分化", "C03 · Sectoral Credit"), "href": "japanification-research.html#chart-c03-credit"},
                 {"label": _bi("C06 · 居民消费倾向对照", "C06 · Household APC"), "href": "japanification-research.html#chart-c06-households"},
-                {"label": _bi("利率与偿债率数据", "Rates and Debt Service Data"), "href": "../data/japanification/v3/charts/c11-rates-dsr.json"},
+                {"label": _bi("利率与偿债率", "Rates and Debt Service"), "href": "japanification-research.html#chart-c11-rates-dsr"},
             ],
         },
         {
@@ -1306,7 +1306,7 @@ def build_library_thematic(households, employment) -> dict[str, Any]:
             "links": [
                 {"label": _bi("C07 · 中日青年就业与国考", "C07 · Youth & Civil Service"), "href": "japanification-research.html#chart-05-employment"},
                 {"label": _bi("C08 · 实际起薪与自动化对照", "C08 · Real Pay & Robotics"), "href": "japanification-research.html#chart-c08-cohorts"},
-                {"label": _bi("劳动年龄人口与老龄化数据", "Working-Age Population and Aging Data"), "href": "../data/japanification/v3/charts/c12-demographics.json"},
+                {"label": _bi("劳动年龄人口与老龄化", "Working-Age Population and Aging"), "href": "japanification-research.html#chart-c12-demographics"},
             ],
         },
         {
@@ -1395,8 +1395,8 @@ def build_library_thematic(households, employment) -> dict[str, Any]:
         "ev_rates_dsr": evidence(
             _bi("私人偿债率与主权收益率", "Private Debt Service and Sovereign Yields"),
             "1999–2026", _bi("2026Q2 偿债率：中国 19.0%、日本 15.6%", "Q2 2026 debt service: China 19.0%, Japan 15.6%"),
-            _bi("BIS 私人非金融部门偿债率为本息还款占收入。10 年期国债收益率取中债和日本财务省最后交易日。", "BIS private nonfinancial DSR measures principal plus interest as a share of income. Ten-year sovereign yields use ChinaBond and Japan MOF closing observations on the last trading day."),
-            [("BIS WS_DSR", BIS_DSR), ("ChinaBond", CGB), ("Japan MOF", JGB)],
+            _bi("BIS 私人非金融部门偿债率为本息还款占收入。中国收益率为公开金融市场报告中的期末水平，日本收益率来自财务省；日期表示期末。", "BIS private nonfinancial DSR measures principal plus interest as a share of income. China yields are period-end levels reported in public financial market reports; Japan yields are from MOF. Dates denote period-end."),
+            [("BIS WS_DSR", BIS_DSR), ("PBOC 2025 financial market report", "https://cif.mofcom.gov.cn/cif/html/upload/20260313161404781_2025%E5%B9%B4%E9%87%91%E8%9E%8D%E5%B8%82%E5%9C%BA%E8%BF%90%E8%A1%8C%E6%83%85%E5%86%B51.pdf"), ("Japan MOF", JGB)],
         ),
         "ev_demographics": evidence(
             _bi("劳动年龄人口与 65 岁及以上占比", "Working-Age Population and Age 65+ Share"),
@@ -1541,7 +1541,7 @@ def build_all() -> dict[str, Any]:
         "schema_version": "track02-v3.2",
         "as_of": BASELINE_DATE,
         "signoff": {
-            "status": "approved", "signed_by": "Owner", "signed_at": BASELINE_DATE,
+            "status": "pending", "signed_by": None, "signed_at": None,
             "scope": _bi("Track 02 外部数据使用与研究专题合规", "Track 02 external data use and research compliance"),
         },
         "research_page": build_research_page(monitor, library["evidence_cards"]),
