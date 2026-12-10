@@ -22,7 +22,7 @@
   <p class="small">{{ t('review.flips')|labelb }}{% for f in r.flips %}<span class="mono">{{ f.test }}</span> {{ f['from'] }}→{{ f.to }}{% if not loop.last %} · {% endif %}{% else %}{{ t('review.none') }}{% endfor %}</p>
   <p class="small">{{ t('review.competing')|labelb }}<span class="mono">{{ r.competing.hypothesis }}</span> {{ r.competing.claim }}{% if r.competing.discriminating_tests %} ({% for x in r.competing.discriminating_tests %}<span class="mono">{{ x.test }}</span>{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}</p>
   <p class="small">{{ t('review.watch')|labelb }}{% for w in r.watch %}{{ w.release_at|when }}: {% for x in w.tests %}<span class="mono">{{ x }}</span>{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
-  {% if r.inputs %}<p class="small">{{ t('review.inputs')|labelb }}{% for i in r.inputs %}<a href="{{ i.source_url }}">{{ i.title }}</a> ({{ i.publisher }}){% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  {% if r.inputs %}<p class="small">{{ t('review.inputs')|labelb }}{% for i in r.inputs %}<a href="{{ i.source_url }}" data-source-title>{{ i.title }}</a> ({{ i.publisher }}){% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
   <p class="small muted">{{ t('review.legend') }}</p>
 </section>
 {% endif %}
