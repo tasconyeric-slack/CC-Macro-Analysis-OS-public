@@ -23,6 +23,7 @@ from charts import nice_ticks
 ROOT = Path(__file__).resolve().parents[1]
 CASE_DIR = ROOT / "research/cases/cn-japanification"
 CHARTS_DIR = ROOT / "data/demo/cn-japanification/charts"
+V2_DATA_PATH = ROOT / "data/demo/cn-japanification/japanification_v2.json"
 
 CHART_FILES = (
     ("01-credit", "01-credit.json"),
@@ -1034,6 +1035,17 @@ def _default_chart_title(cid: str, loc: str) -> str:
     return (zh if loc == "zh" else en).get(cid, cid)
 
 
+def _localize_v2(obj: Any, loc: str) -> Any:
+    """Recursively resolve bilingual {zh, en} leaf dicts for template SSR."""
+    if isinstance(obj, dict):
+        if set(obj.keys()) == {"zh", "en"} and all(isinstance(v, (str, type(None))) for v in obj.values()):
+            return pick_text(obj, loc)
+        return {k: _localize_v2(v, loc) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_localize_v2(x, loc) for x in obj]
+    return obj
+
+
 # ------------------------------------------------------------------ public API
 def build_japanification_model() -> dict:
     """Load all Track 02 static public YAML and JSON artifacts once (language-neutral)."""
@@ -1043,6 +1055,7 @@ def build_japanification_model() -> dict:
     buy_side = _load_yaml(CASE_DIR / "content/buy_side.yaml")
     evidence = _load_yaml(CASE_DIR / "content/evidence.yaml")
     charts_raw = {cid: _load_json(CHARTS_DIR / fname) for cid, fname in CHART_FILES}
+    v2_raw = _load_json(V2_DATA_PATH)
     return {
         "case": case,
         "sources": sources,
@@ -1050,11 +1063,12 @@ def build_japanification_model() -> dict:
         "buy_side": buy_side,
         "evidence": evidence,
         "charts_raw": charts_raw,
+        "v2_raw": v2_raw,
     }
 
 
 def write_japanification_assets(out: Path) -> list[dict]:
-    """Copy redistributable public chart snapshots into site/dist/data/japanification/.
+    """Copy redistributable public chart snapshots and japanification_v2.json into site/dist/data/japanification/.
 
     Never copies link_only sources (e.g. Nikkei, MSCI). Returns manifest metadata.
     """
@@ -1066,6 +1080,9 @@ def write_japanification_assets(out: Path) -> list[dict]:
         if src.exists():
             shutil.copy2(src, target / fname)
             written.append({"id": cid, "filename": fname, "href": f"../data/japanification/{fname}"})
+    if V2_DATA_PATH.exists():
+        shutil.copy2(V2_DATA_PATH, target / "japanification_v2.json")
+        written.append({"id": "v2", "filename": "japanification_v2.json", "href": "../data/japanification/japanification_v2.json"})
     return written
 
 
@@ -1481,4 +1498,6 @@ def japanification_context(jp_model: dict, loc: str) -> dict:
         "update_log": update_log,
         "sources": sources_list,
         "downloads": downloads,
+        "v2": _localize_v2(jp_model.get("v2_raw") or {}, loc),
+        "v2_json_href": "../data/japanification/japanification_v2.json",
     }
