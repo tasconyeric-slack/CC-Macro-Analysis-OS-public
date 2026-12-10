@@ -207,3 +207,9 @@ def test_switch_script_carries_the_fragment_and_remembers_only_an_explicit_choic
     assert "toLowerCase" in js                                          # #h2 finds #H2
     root = (ROOT / "site/templates/root.html").read_text(encoding="utf-8")
     assert "location.search + location.hash" in root
+
+
+def test_svg_title_is_not_the_document_title():
+    from htmlutil import Page
+    page = Page("<html><head><title>Document</title></head><body><svg><title>Chart</title></svg></body></html>")
+    assert page.title == "Document"

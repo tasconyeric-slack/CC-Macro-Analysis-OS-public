@@ -31,7 +31,7 @@ class Page(HTMLParser):
             self.ids.append(a["id"])
         if tag == "html":
             self.lang = a.get("lang")
-        if tag == "title":
+        if tag == "title" and "head" in self._stack:
             self._in_title = True
         if tag == "meta":
             self.meta.append(a)
