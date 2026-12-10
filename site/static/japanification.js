@@ -133,6 +133,8 @@
     if (m) return m[1] + "Q" + m[2] + "–Q" + m[3];
     m = RE_Y_LATEST.exec(s);
     if (m) return curLoc === "zh" ? (m[1] + " 最新") : (m[1] + " Latest");
+    var category = (view.categories || []).find(function (c) { return c.id === s; });
+    if (category) return pick(category.label);
     return s;
   }
 
@@ -214,8 +216,8 @@
 
   function resolveCategories(view) {
     var rawCats = [];
-    var ptByCat = {};
-    var tByCat = {};
+    var ptByCat = Object.create(null);
+    var tByCat = Object.create(null);
     (view.series || []).forEach(function (s) {
       (s.points || []).forEach(function (pt) {
         var raw = String(pt.x);
@@ -232,7 +234,7 @@
     var cats;
     var timeOrdered;
     if (Array.isArray(view.categories) && view.categories.length > 0) {
-      cats = view.categories.map(function (c) { return String(c); });
+      cats = view.categories.map(function (c) { return typeof c === "object" ? String(c.id) : String(c); });
       timeOrdered = cats.every(function (c) { return tByCat[c] != null || parsePeriodSortKey(c) != null; });
     } else {
       timeOrdered = rawCats.length > 0 && rawCats.every(function (c) {
@@ -247,7 +249,7 @@
         });
       }
     }
-    var catIdx = {};
+    var catIdx = Object.create(null);
     cats.forEach(function (c, i) { catIdx[c] = i; });
     return { cats: cats, catIdx: catIdx, ptByCat: ptByCat, timeOrdered: timeOrdered };
   }
@@ -261,9 +263,6 @@
       var yVal = yOk ? Number(pt.y) : null;
       if (xMode === "category") {
         var idx = catIdx[rawX] != null ? catIdx[rawX] : -1;
-        if (idx === -1 && pt.x_en != null && catIdx[String(pt.x_en)] != null) {
-          idx = catIdx[String(pt.x_en)];
-        }
         var valid = idx >= 0 && yOk;
         var sortPos = idx >= 0 ? idx : (lastPos + 0.5);
         if (idx >= 0) lastPos = idx;
@@ -283,6 +282,22 @@
       });
     }
     return items;
+  }
+
+  function numericTickLabel(t, lo, hi) {
+    if (lo >= 1900) {
+      var month = Math.round(t * 12);
+      var year = Math.floor(month / 12);
+      return month % 12 === 0 ? String(year) : year + "-" + String(month % 12 + 1).padStart(2, "0");
+    }
+    return lo < 0 && hi < 100 ? (t === 0 ? "T=0" : "T" + (t > 0 ? "+" : "") + fmtVal(t)) : fmtVal(t).replace(/,/g, "");
+  }
+
+  function categoryTickIndexes(count, limit) {
+    var size = Math.min(count, limit);
+    return Array.from({length: size}, function (_, i) {
+      return size === 1 ? 0 : Math.round(i * (count - 1) / (size - 1));
+    });
   }
 
   function svgOpen(view, width, height) {
@@ -437,7 +452,7 @@
       var xt = niceTicks(xlo, xhi, maxXTicks);
       xt.ticks.forEach(function (t) {
         if (t >= xlo - 0.01 && t <= xhi + 0.01) {
-          var lbl = (xlo < 0 && xhi < 100) ? (t === 0 ? "T=0" : ("T" + (t > 0 ? "+" : "") + Math.round(t))) : String(Math.round(t));
+          var lbl = numericTickLabel(t, xlo, xhi);
           xTicks.push([sx(t), lbl]);
         }
       });
@@ -447,14 +462,9 @@
       if (!cats.length) return { html: "", meta: null };
       var n = Math.max(cats.length - 1, 1);
       sx = function (v) { return padL + (catInfo.catIdx[String(v)] / n) * pw; };
-      var step = Math.max(1, Math.floor(cats.length / maxXTicks));
-      for (var i = 0; i < cats.length; i += step) {
+      categoryTickIndexes(cats.length, maxXTicks).forEach(function (i) {
         xTicks.push([sx(cats[i]), formatAxisTick(cats[i], view, catInfo.ptByCat[cats[i]])]);
-      }
-      if (cats.length && (cats.length - 1) % step !== 0) {
-        var lastC = cats[cats.length - 1];
-        xTicks.push([sx(lastC), formatAxisTick(lastC, view, catInfo.ptByCat[lastC])]);
-      }
+      });
     }
 
     var p = svgOpen(view, width, height);
@@ -551,7 +561,7 @@
       sx = function (v) { return padL + (Number(v) - xlo) / Math.max(xhi - xlo, 1e-6) * pw; };
       niceTicks(xlo, xhi, maxXTicks).ticks.forEach(function (t) {
         if (t >= xlo - 0.01 && t <= xhi + 0.01) {
-          var lbl = (xlo < 0 && xhi < 100) ? (t === 0 ? "T=0" : ("T" + (t > 0 ? "+" : "") + Math.round(t))) : String(Math.round(t));
+          var lbl = numericTickLabel(t, xlo, xhi);
           xTicks.push([sx(t), lbl]);
         }
       });
@@ -561,14 +571,9 @@
       if (!cats.length) return { html: "", meta: null };
       var n = Math.max(cats.length - 1, 1);
       sx = function (v) { return padL + (catInfo.catIdx[String(v)] / n) * pw; };
-      var step = Math.max(1, Math.floor(cats.length / maxXTicks));
-      for (var i = 0; i < cats.length; i += step) {
+      categoryTickIndexes(cats.length, maxXTicks).forEach(function (i) {
         xTicks.push([sx(cats[i]), formatAxisTick(cats[i], view, catInfo.ptByCat[cats[i]])]);
-      }
-      if (cats.length && (cats.length - 1) % step !== 0) {
-        var lastC = cats[cats.length - 1];
-        xTicks.push([sx(lastC), formatAxisTick(lastC, view, catInfo.ptByCat[lastC])]);
-      }
+      });
     }
 
     var p = svgOpen(view, width, height);
@@ -660,7 +665,7 @@
       sx = function (v) { return padL + (Number(v) - xlo) / Math.max(xhi - xlo, 1e-6) * pw; };
       niceTicks(xlo, xhi, maxXTicks).ticks.forEach(function (t) {
         if (t >= xlo - 0.01 && t <= xhi + 0.01) {
-          var lbl = (xlo < 0 && xhi < 100) ? (t === 0 ? "T=0" : ("T" + (t > 0 ? "+" : "") + Math.round(t))) : String(Math.round(t));
+          var lbl = numericTickLabel(t, xlo, xhi);
           xTicks.push([sx(t), lbl]);
         }
       });
@@ -670,14 +675,9 @@
       if (!cats.length) return { html: "", meta: null };
       var n = Math.max(cats.length - 1, 1);
       sx = function (v) { return padL + (catInfo.catIdx[String(v)] / n) * pw; };
-      var step = Math.max(1, Math.floor(cats.length / maxXTicks));
-      for (var i = 0; i < cats.length; i += step) {
+      categoryTickIndexes(cats.length, maxXTicks).forEach(function (i) {
         xTicks.push([sx(cats[i]), formatAxisTick(cats[i], view, catInfo.ptByCat[cats[i]])]);
-      }
-      if (cats.length && (cats.length - 1) % step !== 0) {
-        var lastC = cats[cats.length - 1];
-        xTicks.push([sx(lastC), formatAxisTick(lastC, view, catInfo.ptByCat[lastC])]);
-      }
+      });
     }
 
     var p = svgOpen(view, width, height);
@@ -782,9 +782,9 @@
         label: { zh: "1997–2005 主动缩表期", en: "1997–2005 Deleveraging" }
       };
     }
-    if (gb && gb.x1_cat && gb.x2_cat) {
-      var i1 = catIdx[String(gb.x1_cat)] != null ? catIdx[String(gb.x1_cat)] : -1;
-      var i2 = catIdx[String(gb.x2_cat)] != null ? catIdx[String(gb.x2_cat)] : -1;
+    if (gb) {
+      var i1 = catIdx[gb.x1_cat || gb.x1] ?? -1;
+      var i2 = catIdx[gb.x2_cat || gb.x2] ?? -1;
       if (i1 >= 0 && i2 >= 0) {
         var loI = Math.min(i1, i2), hiI = Math.max(i1, i2);
         var gx1 = padL + loI * slotW, gx2 = padL + (hiI + 1) * slotW;
@@ -862,14 +862,16 @@
     });
 
     var maxXTicks = isMob ? 4 : 8;
-    var step = Math.max(1, Math.floor(cats.length / maxXTicks));
-    var maxLblLen = isMob ? 9 : 13;
-    cats.forEach(function (c, ci) {
-      if (ci % step === 0 || ci === cats.length - 1) {
-        var lbl = formatAxisTick(c, view, catInfo.ptByCat[c]);
-        if (lbl.length > maxLblLen) lbl = lbl.slice(0, maxLblLen - 1) + "…";
-        p.push('<text class="jp-axis-txt" x="' + (padL + (ci + 0.5) * slotW).toFixed(1) + '" y="' + (padT + ph + 18).toFixed(1) + '" text-anchor="middle">' + esc(lbl) + "</text>");
+    var maxLblLen = Math.max(3, Math.min(isMob ? 9 : 13, Math.floor((slotW - 6) / (LOC === "zh" ? 11 : 7))));
+    categoryTickIndexes(cats.length, maxXTicks).forEach(function (ci) {
+      var c = cats[ci];
+      var fullLabel = formatAxisTick(c, view, catInfo.ptByCat[c]);
+      var lbl = fullLabel;
+      if (lbl.length > maxLblLen) {
+        var year = / (20\d{2})$/.exec(lbl);
+        lbl = year && maxLblLen >= 5 ? lbl.slice(0, maxLblLen - 3) + " " + year[1].slice(2) : lbl.slice(0, maxLblLen - 1) + "…";
       }
+      p.push('<text class="jp-axis-txt" x="' + (padL + (ci + 0.5) * slotW).toFixed(1) + '" y="' + (padT + ph + 18).toFixed(1) + '" text-anchor="middle"><title>' + esc(fullLabel) + '</title>' + esc(lbl) + "</text>");
     });
     if (yUnit && yUnit !== "%" && yUnit !== "x") {
       p.push('<text class="jp-unit-txt" x="' + padL + '" y="16">' + esc(yUnit) + "</text>");
@@ -908,7 +910,7 @@
       var bw = Math.max((val / vmax) * pw, 2.5);
       var fullLbl = String(pt.x);
       var lbl = fullLbl.length > maxLblLen ? (fullLbl.slice(0, maxLblLen - 1) + "…") : fullLbl;
-      var cls = (fullLbl.indexOf("中国") >= 0 || fullLbl.indexOf("CN") >= 0 || fullLbl.indexOf("China") >= 0 || i === 0) ? "jp-s-cn1" : "jp-s-jp1";
+      var cls = /^(日本|Japan)\b|^日本/.test(fullLbl) ? "jp-s-jp1" : (STYLE_MAP[s.style] || "jp-s-cn1");
       var valTxt = fmtVal(val, unitSfx);
       p.push('<g class="jp-hbar-row">');
       p.push('<text class="jp-axis-txt" x="' + (padL - 10) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="end">' + esc(lbl) + "</text>");

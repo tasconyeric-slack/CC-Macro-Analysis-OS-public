@@ -1960,8 +1960,8 @@
       "chart_type": "line",
       "x_mode": "category",
       "x_label": {
-        "zh": "GDP 年度或前三季度同比。贷款利率取对应期末",
-        "en": "Calendar year or Q1–Q3 GDP growth. Lending rates at period end"
+        "zh": "GDP 为年度或前三季度同比；新发贷款利率自 2019 年起，取对应期末月份",
+        "en": "Full-year or Q1–Q3 GDP growth; new lending rates begin in 2019 and refer to the final month of each period"
       },
       "y_unit": "%",
       "series": [
@@ -2035,6 +2035,21 @@
           },
           "points": [
             {
+              "x": "2019",
+              "y": 5.12,
+              "cal": "2019-12"
+            },
+            {
+              "x": "2020",
+              "y": 4.61,
+              "cal": "2020-12"
+            },
+            {
+              "x": "2021",
+              "y": 4.57,
+              "cal": "2021-12"
+            },
+            {
               "x": "2022",
               "y": 3.97,
               "cal": "2022-12"
@@ -2070,6 +2085,21 @@
             "en": "New mortgage rate"
           },
           "points": [
+            {
+              "x": "2019",
+              "y": 5.62,
+              "cal": "2019-12"
+            },
+            {
+              "x": "2020",
+              "y": 5.34,
+              "cal": "2020-12"
+            },
+            {
+              "x": "2021",
+              "y": 5.63,
+              "cal": "2021-12"
+            },
             {
               "x": "2022",
               "y": 4.26,

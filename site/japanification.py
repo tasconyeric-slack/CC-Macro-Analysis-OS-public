@@ -172,6 +172,9 @@ def _fmt_period_label(raw: Any, view: dict[str, Any], pt: dict[str, Any] | None,
     if m:
         y = m.group(1)
         return f"{y} 最新" if loc == "zh" else f"{y} Latest"
+    for category in view.get("categories", []):
+        if isinstance(category, dict) and str(category["id"]) == s:
+            return pick_text(category["label"], loc)
     return s
 
 
@@ -260,7 +263,7 @@ def _resolve_categories(view: dict[str, Any]) -> tuple[list[str], dict[str, int]
 
     explicit = view.get("categories")
     if isinstance(explicit, list) and len(explicit) > 0:
-        cats = [str(c) for c in explicit]
+        cats = [str(c["id"] if isinstance(c, dict) else c) for c in explicit]
         time_ordered = all((c in t_by_cat or _period_sort_key(c) is not None) for c in cats)
     else:
         time_ordered = len(raw_cats) > 0 and all(
@@ -295,8 +298,6 @@ def _prepare_series_points(
 
         if x_mode == "category":
             idx = cat_idx.get(raw_x, -1)
-            if idx == -1 and pt.get("x_en") is not None:
-                idx = cat_idx.get(str(pt["x_en"]), -1)
             valid = idx >= 0 and y_ok
             sort_pos = float(idx) if idx >= 0 else (last_pos + 0.5)
             if idx >= 0:
@@ -523,9 +524,9 @@ def _svg_line(view: dict[str, Any], chart_id: str, loc: str, *, width: int, heig
             (
                 sx(t),
                 (
-                    f"T{int(t):+d}"
+                    f"T{t:+g}"
                     if xlo < 0 and xhi < 100 and t != 0
-                    else ("T=0" if xlo < 0 and xhi < 100 and t == 0 else str(int(round(t))))
+                    else ("T=0" if xlo < 0 and xhi < 100 and t == 0 else f"{t:g}")
                 ),
             )
             for t in xticks
@@ -641,7 +642,7 @@ def _svg_dual_line(view: dict[str, Any], chart_id: str, loc: str, *, width: int,
 
         _, _, xticks = _nice_range(xlo, xhi, 7)
         x_tick_pairs = [
-            (sx(t), (f"T{int(t):+d}" if xlo < 0 and xhi < 100 and t != 0 else ("T=0" if xlo < 0 and xhi < 100 and t == 0 else str(int(round(t))))))
+            (sx(t), (f"T{t:+g}" if xlo < 0 and xhi < 100 and t != 0 else ("T=0" if xlo < 0 and xhi < 100 and t == 0 else f"{t:g}")))
             for t in xticks
             if xlo - 0.01 <= t <= xhi + 0.01
         ]
@@ -741,7 +742,7 @@ def _svg_stacked_dual(view: dict[str, Any], chart_id: str, loc: str, *, width: i
 
         _, _, xticks = _nice_range(xlo, xhi, 7)
         x_tick_pairs = [
-            (sx(t), (f"T{int(t):+d}" if xlo < 0 and xhi < 100 and t != 0 else ("T=0" if xlo < 0 and xhi < 100 and t == 0 else str(int(round(t))))))
+            (sx(t), (f"T{t:+g}" if xlo < 0 and xhi < 100 and t != 0 else ("T=0" if xlo < 0 and xhi < 100 and t == 0 else f"{t:g}")))
             for t in xticks
             if xlo - 0.01 <= t <= xhi + 0.01
         ]
@@ -851,9 +852,9 @@ def _svg_bar_line(view: dict[str, Any], chart_id: str, loc: str, *, width: int, 
             "x2_cat": "2002-2005 FY",
             "label": {"zh": "1997–2005 主动缩表期", "en": "1997–2005 Deleveraging"},
         }
-    if gb and gb.get("x1_cat") and gb.get("x2_cat"):
-        i1 = cat_idx.get(str(gb["x1_cat"]), -1)
-        i2 = cat_idx.get(str(gb["x2_cat"]), -1)
+    if gb:
+        i1 = cat_idx.get(str(gb.get("x1_cat", gb.get("x1"))), -1)
+        i2 = cat_idx.get(str(gb.get("x2_cat", gb.get("x2"))), -1)
         if i1 >= 0 and i2 >= 0:
             lo_i, hi_i = min(i1, i2), max(i1, i2)
             gx1 = pad_l + lo_i * slot_w
@@ -965,7 +966,7 @@ def _svg_hbar(view: dict[str, Any], chart_id: str, loc: str, *, width: int, heig
         bw = max((val / vmax) * pw, 2.5)
         full_lbl = str(p["x"])
         lbl = full_lbl if len(full_lbl) <= 22 else full_lbl[:21] + "…"
-        cls = "jp-s-cn1" if ("中国" in full_lbl or "CN" in full_lbl or "China" in full_lbl or i == 0) else "jp-s-jp1"
+        cls = "jp-s-jp1" if full_lbl.startswith(("日本", "Japan")) else STYLE_CLASS.get(s.get("style"), "jp-s-cn1")
         parts.append('<g class="jp-hbar-row">')
         parts.append(f'<text class="jp-axis-txt" x="{pad_l - 10}" y="{cy + 4:.1f}" text-anchor="end">{escape(lbl)}</text>')
         parts.append(f'<rect class="jp-bar {cls}" x="{pad_l}" y="{cy - 8:.1f}" width="{bw:.1f}" height="16" rx="4"/>')

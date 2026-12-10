@@ -295,18 +295,45 @@ def build_c02_housing() -> dict[str, Any]:
 
 
 def build_c03_credit() -> dict[str, Any]:
-    r_ev = _read_csv(D08 / "fig01_event_time_credit_and_housing.csv")
+    bis_credit = _read_csv(SOURCES / "bis-credit-2026-12.csv")
     r_tsf = _read_csv(D08 / "fig02a_cn_credit_stock_vs_net_flow.csv")
-    r_bis = _read_csv(D08 / "fig03a_bis_sectoral_credit_to_gdp.csv")
     r_div = _read_csv(D08 / "fig06_corporate_ownership_sector_divergence.csv")
     r_cn = _read_csv(D08 / "fig09_fiscal_expansion_vs_private_credit.csv")
+    state_fai = _read_csv(SOURCES / "nbs-state-fai.csv")
+    fiscal_deposits = _read_csv(SOURCES / "pboc-fiscal-deposits.csv")
+    fiscal_points = [{"x": r["period"], "y": float(r["change_cny_100m"]) / 10_000} for r in fiscal_deposits]
     for row in r_cn:
         if row["period"] == "2026_10M_Q3":
             row["period"] = "2026M1-M10"
 
-    cn_ev = [r for r in r_ev if r.get("anchor_series") == "CN_prop_peak_2021Q3"]
-    jp_ev = [r for r in r_ev if r.get("anchor_series") == "JP_prop_peak_1991Q1" and -16 <= int(r["event_quarter_t"]) <= 44]
-    bis_yr = [r for r in r_bis if r.get("quarter", "").endswith("-Q4") or r.get("quarter") == "2026-Q1"]
+    def event_credit(country, anchor, last_quarter):
+        rows = [r for r in bis_credit if r["country"] == country]
+        base = next(r for r in rows if r["calendar_quarter"] == anchor)
+        anchor_q = quarter_number(anchor)
+        result = []
+        for row in rows:
+            t = quarter_number(row["calendar_quarter"]) - anchor_q
+            if not -16 <= t <= last_quarter:
+                continue
+            point = {**row, "event_quarter_t": t}
+            for sector in ("nfc", "hh"):
+                key = f"{sector}_credit_billion"
+                point[f"{sector}_credit_idx_t0_100"] = 100 * float(row[key]) / float(base[key])
+            result.append(point)
+        return result
+
+    cn_ev = event_credit("CN", "2021-Q3", 19)
+    jp_ev = event_credit("JP", "1991-Q1", 44)
+    calendar = {}
+    for row in bis_credit:
+        quarter = row["calendar_quarter"]
+        if quarter.endswith("-Q4") or quarter == "2026-Q2":
+            point = calendar.setdefault(quarter, {"quarter": quarter})
+            country = row["country"].lower()
+            for sector in ("nfc", "gov"):
+                point[f"{country}_{sector}_pct_gdp"] = row[f"{sector}_credit_pct_gdp"]
+    bis_yr = [calendar[period] for period in sorted(calendar)]
+    nfc_growth = cn_ev[-1]["nfc_credit_idx_t0_100"] - 100
 
     return {
         "id": "c03-credit",
@@ -316,8 +343,8 @@ def build_c03_credit() -> dict[str, Any]:
         "title": _bi("部门信用与杠杆分化：中日 Event Time 同图对照", "Sectoral Credit & Leverage: CN–JP Event Time"),
         "question": _bi("哪些部门在缩表，哪些在扩表？为什么中国未发生 1997 日本式金融冻结？", "Which sectors are deleveraging, and why has China avoided a 1997-style credit freeze?"),
         "takeaway": _bi(
-            "截至 2026Q1，中国企业名义信用余额较房价峰值季度（2021Q3）扩张 45.0%。2026 年前 10 个月，住户贷款净减少 1.46 万亿元，政府债占社融增量 40.2%，财政性存款净增 3.03 万亿元。",
-            "By Q1 2026, China’s nominal corporate credit stock had grown 45.0% from the housing-price peak quarter (Q3 2021). In January–October 2026, household loans fell by CNY 1.46T, government bonds made up 40.2% of TSF flows, and fiscal deposits rose CNY 3.03T."
+            f"截至 2026Q2，中国企业名义信用余额较房价峰值季度（2021Q3）扩张 {nfc_growth:.1f}%。2026 年前 10 个月，住户贷款净减少 1.46 万亿元，政府债占社融增量 40.2%，财政性存款净增 3.03 万亿元。",
+            f"By Q2 2026, China’s nominal corporate credit stock had grown {nfc_growth:.1f}% from the housing-price peak quarter (Q3 2021). In January–October 2026, household loans fell by CNY 1.46T, government bonds made up 40.2% of TSF flows, and fiscal deposits rose CNY 3.03T."
         ),
         "default_view": "event_gdp",
         "views": [
@@ -357,7 +384,7 @@ def build_c03_credit() -> dict[str, Any]:
                 "label": _bi("中国社融结构替代（政府 vs 住户）", "China TSF Shift (Gov vs HH)"),
                 "chart_type": "line",
                 "x_mode": "category",
-                "x_label": _bi("中国年份（2015–2026_10M）", "China Period (2015–2026_10M)"),
+                "x_label": _bi("2015–2025 年度；2026 年 1–10 月", "2015–2025 full years; January–October 2026"),
                 "y_unit": "%",
                 "ref_lines": [{"y": 0, "label": "0%"}],
                 "series": [
@@ -370,11 +397,11 @@ def build_c03_credit() -> dict[str, Any]:
                 "label": _bi("中国企业三元分化（国企/民企/地产）", "China Corporate 3-Way Split"),
                 "chart_type": "line",
                 "x_mode": "category",
-                "x_label": _bi("中国年份（2018–2026_10M）", "China Period (2018–2026_10M)"),
+                "x_label": _bi("2018–2025 全年同比；2026 年 1–10 月同比", "2018–2025 full-year growth; January–October 2026 growth"),
                 "y_unit": "%",
                 "ref_lines": [{"y": 0, "label": "0%"}],
                 "series": [
-                    {"id": "soe_fai", "country": "CN", "style": "cn-primary", "name": _bi("国有控股投资同比", "State-Controlled FAI YoY"), "points": _pts(r_div, "period", "state_controlled_fai_yoy_pct_proxy")},
+                    {"id": "soe_fai", "country": "CN", "style": "cn-primary", "name": _bi("国有控股投资同比", "State-Controlled FAI YoY"), "points": _pts(state_fai, "period", "value")},
                     {"id": "priv_fai", "country": "CN", "style": "accent-warn", "name": _bi("民间固定资产投资同比", "Private FAI YoY"), "points": _pts(r_div, "period", "private_fai_yoy_pct_proxy")},
                     {"id": "prop_fai", "country": "CN", "style": "jp-primary", "name": _bi("房地产开发投资同比", "Property Dev Investment YoY"), "points": _pts(r_div, "period", "prop_dev_inv_yoy_pct")},
                 ],
@@ -384,13 +411,13 @@ def build_c03_credit() -> dict[str, Any]:
                 "label": _bi("中国财政发债 vs 私人社融与存款沉淀", "China Fiscal Issuance vs Private TSF"),
                 "chart_type": "bar_line",
                 "x_mode": "category",
-                "x_label": _bi("中国年份（2019–2026）", "China Period (2019–2026)"),
+                "x_label": _bi("2019–2025 年度净增量；2026 年为 1–10 月累计", "2019–2025 annual net flows; January–October 2026 cumulative flows"),
                 "y_unit": _bi("万亿元", "CNY tn"),
                 "ref_lines": [{"y": 0, "label": "0"}],
                 "series": [
                     {"id": "cn_gov_tsf", "country": "CN", "style": "cn-primary", "kind": "bar", "name": _bi("政府债券净融资", "Gov Bond Net Financing"), "points": _pts(r_cn, "period", "tsf_gov_bond_net_flow_trillion_rmb")},
                     {"id": "cn_priv_tsf", "country": "CN", "style": "jp-primary", "kind": "bar", "name": _bi("非政府部门社融增量", "Private / Non-Gov TSF Flow"), "points": _pts(r_cn, "period", "tsf_private_non_gov_flow_trillion_rmb")},
-                    {"id": "cn_fisc_dep", "country": "CN", "style": "accent-warn", "kind": "line", "name": _bi("财政性存款净变动", "Fiscal Deposits Change"), "points": _pts(r_cn, "period", "pboc_fiscal_deposits_increment_trillion_rmb")},
+                    {"id": "cn_fisc_dep", "country": "CN", "style": "accent-warn", "kind": "line", "name": _bi("财政性存款净变动", "Fiscal Deposits Change"), "points": fiscal_points},
                 ],
             },
             {
@@ -398,7 +425,7 @@ def build_c03_credit() -> dict[str, Any]:
                 "label": _bi("中日长周期杠杆率（自然年）", "CN–JP Long-Run Calendar (% GDP)"),
                 "chart_type": "line",
                 "x_mode": "category",
-                "x_label": _bi("自然年（1985–2026）", "Calendar Year (1985–2026)"),
+                "x_label": _bi("历年四季度；2026 年为二季度", "Fourth quarters; second quarter for 2026"),
                 "y_unit": "% GDP",
                 "series": [
                     {"id": "cn_nfc_c", "country": "CN", "style": "cn-primary", "name": _bi("中国企业信用 / GDP", "China NFC / GDP"), "points": _pts(bis_yr, "quarter", "cn_nfc_pct_gdp")},
@@ -688,7 +715,7 @@ def build_c07_youth_unemployment() -> dict[str, Any]:
                     {"id": "old_1624", "country": "CN", "style": "cn-primary", "name": _bi("16–24 岁（旧口径至 2023-06）", "Ages 16–24 (Old def)"), "points": _m_pts(old_rows, "old_16_24")},
                     {"id": "new_1624", "country": "CN", "style": "accent-warn", "name": _bi("16–24 岁不含在校生（新口径）", "Ages 16–24 excl. students"), "points": _m_pts(new_rows, "new_16_24")},
                     {"id": "new_2529", "country": "CN", "style": "jp-primary", "name": _bi("25–29 岁不含在校生", "Ages 25–29 excl. students"), "points": _m_pts(new_rows, "new_25_29")},
-                    {"id": "old_2559", "country": "CN", "style": "jp-secondary", "name": _bi("25–59 岁（旧口径）", "Ages 25–59 (Old def)"), "points": _m_pts(old_rows, "old_25_59")},
+                    {"id": "old_2559", "country": "CN", "style": "cn-secondary", "name": _bi("25–59 岁（旧口径）", "Ages 25–59 (Old def)"), "points": _m_pts(old_rows, "old_25_59")},
                     {"id": "new_3059", "country": "CN", "style": "jp-secondary", "name": _bi("30–59 岁（新口径）", "Ages 30–59 (New def)"), "points": _m_pts(new_rows, "new_30_59")},
                 ],
             },
@@ -709,7 +736,7 @@ def build_c07_youth_unemployment() -> dict[str, Any]:
                 "label": _bi("高校毕业规模 vs 招聘景气 CIER", "Graduate Supply vs CIER"),
                 "chart_type": "dual_line",
                 "x_mode": "category",
-                "x_label": _bi("毕业年份（2016–2026）", "Graduation Year (2016–2026)"),
+                "x_label": _bi("毕业年份（2016–2026）；同口径全国二季度 CIER 样本截至 2022 年", "Graduation year (2016–2026); comparable national Q2 CIER coverage ends in 2022"),
                 "y_unit": _bi("百万人", "Millions"),
                 "y2_unit": "CIER",
                 "series": [
@@ -1059,10 +1086,11 @@ def build_c11_rates_dsr(gdp):
     observed = {(row["country"], row["period"]): float(row["value"]) for row in dsr}
     check(all(observed[key] == value for key, value in checkpoints.items()), "C11: inconsistent BIS DSR checkpoints")
     growth_points = [p.copy() for p in series_points(gdp, "cn_calendar", "cn_nom") if int(p["x"][:4]) >= 2015]
+    loan_rates = _read_csv(SOURCES / "pboc-loan-rates-2019-2021.csv") + cn
     loans = {**country_series("cn_mortgage_rate", "CN", _bi("新发房贷利率", "New mortgage rate"),
-                              _pts(cn, "period", "cn_new_mortgage_rate_pct")), "style": "accent-warn"}
+                              _pts(loan_rates, "period", "cn_new_mortgage_rate_pct")), "style": "accent-warn"}
     corp = {**country_series("cn_corp_rate", "CN", _bi("新发企业贷款利率", "New corporate loan rate"),
-                             _pts(cn, "period", "cn_new_corp_loan_rate_pct")), "style": "cn-secondary"}
+                             _pts(loan_rates, "period", "cn_new_corp_loan_rate_pct")), "style": "cn-secondary"}
     for series in (loans, corp):
         for point in series["points"]:
             year = point["x"][:4]
@@ -1090,7 +1118,7 @@ def build_c11_rates_dsr(gdp):
                            for country, label in (("CN", _bi("中国（央行市场报告）", "China (PBOC market reports)")),
                                                   ("JP", _bi("日本（财务省）", "Japan (Ministry of Finance)")))]),
             calendar_view("cn_growth_and_loan_rates", _bi("中国名义 GDP 增速与新发贷款利率", "China Nominal GDP Growth and New Lending Rates"),
-                          _bi("GDP 年度或前三季度同比。贷款利率取对应期末", "Calendar year or Q1–Q3 GDP growth. Lending rates at period end"), "%",
+                          _bi("GDP 为年度或前三季度同比；新发贷款利率自 2019 年起，取对应期末月份", "Full-year or Q1–Q3 GDP growth; new lending rates begin in 2019 and refer to the final month of each period"), "%",
                           [country_series("cn_nominal_growth", "CN", _bi("名义 GDP 同比", "Nominal GDP growth"), growth_points),
                            corp, loans]),
         ],

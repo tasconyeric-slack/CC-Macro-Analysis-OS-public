@@ -1,5 +1,6 @@
 """Track 02 v3.2 public datasets, data contracts and site integration."""
 import csv
+import importlib.util
 import json
 import re
 import subprocess
@@ -18,6 +19,28 @@ TRACK02_PAGES = (
 )
 VERIFY_V3 = [sys.executable, "-X", "utf8", str(ROOT / "scripts/verify_track02_data.py"), "--v3-dir"]
 DATA = ROOT / "data/demo/cn-japanification"
+
+
+def test_track02_all_views_render_real_marks_and_category_ids():
+    spec = importlib.util.spec_from_file_location("track02_site_charts", ROOT / "site/japanification.py")
+    charts = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(ROOT / "site"))
+    try:
+        spec.loader.exec_module(charts)
+    finally:
+        sys.path.pop(0)
+    bundle = json.loads((DATA / "v3/v3_bundle.json").read_text(encoding="utf-8"))
+    marks = re.compile(r'class="(?:jp-line|jp-bar|jp-dot)\b')
+    for chart in bundle["charts"]:
+        for view in chart["views"]:
+            for loc in LOCALES:
+                svg = str(charts._render_view_svg(view, chart["id"], loc))
+                context = (chart["id"], view["id"], loc)
+                assert marks.search(svg), context
+                assert not re.search(r"\[object Object\]|\{'id':|(?:NaN|Infinity)", svg), context
+            if view["x_mode"] == "category":
+                categories, _, _, _ = charts._resolve_categories(view)
+                assert categories == [item["id"] for item in view["categories"]]
 
 
 def test_track02_four_layers_exist_and_link_cleanly(built):

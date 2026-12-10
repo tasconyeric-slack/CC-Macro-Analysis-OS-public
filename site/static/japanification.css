@@ -356,6 +356,7 @@
 }
 .jp-chart-controls { margin-bottom: var(--mr-space-md); }
 .jp-view-tabs { display: flex; flex-wrap: wrap; gap: var(--mr-space-xs); margin: 0; overflow-x: visible; padding: 0; }
+.jp-view-tabs .jp-view-btn { max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere; }
 .jp-view-tabs .mr-chip[aria-selected="true"]:not([aria-pressed="false"]),
 .jp-view-tabs .mr-chip[aria-pressed="true"],
 .jp-explorer-nav .mr-chip[aria-selected="true"]:not([aria-pressed="false"]),
@@ -385,19 +386,22 @@
   transition: opacity 120ms ease, border-color 120ms ease;
 }
 .jp-legend-pill[aria-pressed="false"] { opacity: 0.38; text-decoration: line-through; }
+.jp-s-cn1 { --jp-series-color: var(--mr-charcoal); }
+.jp-s-cn2 { --jp-series-color: var(--mr-charcoal); --jp-series-dash: 2 4; }
+.jp-s-jp1 { --jp-series-color: var(--mr-mute); --jp-series-dash: 8 4; }
+.jp-s-jp2 { --jp-series-color: var(--mr-mute); --jp-series-dash: 8 4 2 4; }
+.jp-s-warn { --jp-series-color: var(--warn); }
+
 .jp-legend-pill::before {
   content: "";
   display: inline-block;
-  width: 14px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--mr-charcoal);
+  width: var(--mr-space-xl);
+  height: 2px;
+  background: var(--jp-series-color, var(--mr-charcoal));
 }
-.jp-legend-pill.jp-s-cn1::before { background: var(--mr-charcoal); }
-.jp-legend-pill.jp-s-cn2::before { background: transparent; border-top: 2px dashed var(--mr-mute); height: 0; }
-.jp-legend-pill.jp-s-jp1::before { background: var(--mr-focus-outer); }
-.jp-legend-pill.jp-s-jp2::before { background: transparent; border-top: 2px dashed var(--mr-focus-outer); opacity: 0.78; height: 0; }
-.jp-legend-pill.jp-s-warn::before { background: var(--warn); }
+.jp-legend-pill.jp-s-cn2::before { background: repeating-linear-gradient(90deg, var(--jp-series-color) 0 2px, transparent 2px 6px); }
+.jp-legend-pill.jp-s-jp1::before { background: repeating-linear-gradient(90deg, var(--jp-series-color) 0 8px, transparent 8px 12px); }
+.jp-legend-pill.jp-s-jp2::before { background: repeating-linear-gradient(90deg, var(--jp-series-color) 0 8px, transparent 8px 12px, var(--jp-series-color) 12px 14px, transparent 14px 18px); }
 
 /* SVG Chart Styling */
 .jp-svg-stage {
@@ -416,7 +420,7 @@
 .jp-gap-band { fill: var(--mr-secondary-bg); opacity: 0.65; }
 .jp-cross { stroke: var(--mr-ink); stroke-width: 1; stroke-dasharray: 2 3; pointer-events: none; }
 .jp-axis-txt { fill: var(--mr-mute); font: 500 11px/1 var(--mono); }
-.jp-axis-r { fill: var(--mr-focus-outer); }
+.jp-axis-r { fill: var(--mr-mute); }
 .jp-unit-txt { fill: var(--mr-mute); font: 600 11px/1 var(--mr-font); }
 .jp-anno-txt { fill: var(--mr-mute); font: 600 10.5px/1 var(--mr-font); }
 .jp-val-txt { fill: var(--mr-ink); font: 600 11px/1 var(--mono); }
@@ -425,32 +429,22 @@
 .jp-quad-tag { fill: var(--mr-mute); font: 700 11px/1 var(--mr-font); }
 .jp-scatter-lbl { fill: var(--mr-ink); font: 600 11px/1 var(--mr-font); }
 
-.jp-line { fill: none; stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round; }
-.jp-line.jp-s-cn1 { stroke: var(--mr-charcoal); stroke-width: 2.6; }
-.jp-line.jp-s-cn2 { stroke: var(--mr-mute); stroke-dasharray: 5 4; stroke-width: 2; }
-.jp-line.jp-s-jp1 { stroke: var(--mr-focus-outer); stroke-width: 2.2; }
-.jp-line.jp-s-jp2 { stroke: var(--mr-focus-outer); stroke-dasharray: 4 3; stroke-width: 1.9; opacity: 0.78; }
-.jp-line.jp-s-warn { stroke: var(--warn); stroke-width: 2.3; }
+.jp-line {
+  fill: none;
+  stroke: var(--jp-series-color, var(--mr-charcoal));
+  stroke-width: 2.2;
+  stroke-dasharray: var(--jp-series-dash, none);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .jp-line-ytd { stroke-dasharray: 4 3; }
-
-.jp-dot.jp-s-cn1 { fill: var(--mr-charcoal); }
-.jp-dot.jp-s-cn2 { fill: var(--mr-mute); }
-.jp-dot.jp-s-jp1 { fill: var(--mr-focus-outer); }
-.jp-dot.jp-s-jp2 { fill: var(--mr-focus-outer); opacity: 0.78; }
-.jp-dot.jp-s-warn { fill: var(--warn); }
-
-.jp-dot-ytd { fill: var(--mr-canvas); stroke-width: 2.2; }
-.jp-dot-ytd.jp-s-cn1 { stroke: var(--mr-charcoal); }
-.jp-dot-ytd.jp-s-cn2 { stroke: var(--mr-mute); }
-.jp-dot-ytd.jp-s-jp1 { stroke: var(--mr-focus-outer); }
-.jp-dot-ytd.jp-s-jp2 { stroke: var(--mr-focus-outer); opacity: 0.78; }
-.jp-dot-ytd.jp-s-warn { stroke: var(--warn); }
-
-.jp-bar.jp-s-cn1 { fill: var(--mr-charcoal); }
-.jp-bar.jp-s-jp1 { fill: var(--mr-focus-outer); opacity: 0.86; }
-.jp-bar.jp-s-jp2 { fill: var(--mr-focus-outer); opacity: 0.65; }
-.jp-bar.jp-s-warn { fill: var(--warn); opacity: 0.88; }
-.jp-bar.jp-s-cn2 { fill: var(--mr-mute); }
+.jp-dot, .jp-bar { fill: var(--jp-series-color, var(--mr-charcoal)); }
+.jp-dot-ytd {
+  fill: var(--mr-canvas);
+  stroke: var(--jp-series-color, var(--mr-charcoal));
+  stroke-width: 2;
+}
+.jp-bar.jp-s-cn2, .jp-bar.jp-s-jp2 { fill: var(--mr-canvas); stroke: var(--jp-series-color); stroke-width: 1.5; }
 
 .jp-axis-caption {
   margin: 8px 0 0;
