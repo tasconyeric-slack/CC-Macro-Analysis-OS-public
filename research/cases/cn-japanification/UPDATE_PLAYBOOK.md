@@ -24,7 +24,7 @@
 先将当期 BIS CSV/ZIP 与 NBS CSV 按上表导入仓库快照，再运行以下命令。刷新可在只有公开 checkout 的环境运行，源文件缺期保持缺失。
 
 ```powershell
-# 更新 10 组 V3 图表和合并包
+# 更新 12 组 V3 图表和合并包
 py -3.14 -X utf8 scripts/build_track02_v3.py --refresh --as-of YYYY-MM-DD
 py -3.14 -X utf8 scripts/verify_track02_data.py
 
