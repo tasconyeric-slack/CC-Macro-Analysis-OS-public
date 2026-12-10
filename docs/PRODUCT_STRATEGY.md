@@ -23,6 +23,7 @@
 | 发布节奏 | 后台数据/新闻/政策/事件采集继续按既有频率运行；**Macro Weekly 每周、Macro Monthly 每月**形成研究摘要/报告；重大宏观变化可形成经分析师签署的 event-driven Thesis Update；不强制 Daily 公开研究稿 |
 | 本阶段 P0 | 真实数据刷新稳定；**#52 genuine release → evidence → bounded analyst draft → explicit sign-off → research update**；用真实证据生成 Weekly/Monthly 初稿并完成研究优先型前台 MVP。必要时一个 release 的 thesis decision 可为“未变化” |
 | 继续授权的基础设施 | 已有官方数据、新闻（包括现有多源新闻及可选 DeepSeek 增强）、政策、事件、去重、分类、source provenance、关联 H0–H4 持续优化，重点是**将信息输入转化成有研究价值的证据与候选问题**，而不是首页热度排行。沿用现有 Python/Jinja2、静态 JSON、GitHub Actions、Masonry Red；继续 #37 独立 gate，不将其设为报告 MVP 前置条件 |
+| Track 02 补充数据源 | Owner 授权在中日专题使用 IMF WEO 日本国民账户年度序列与世界银行 WDI 中日人口年龄结构序列；记录版本、来源、转换和使用条款，并区分估计值与实际值。 |
 | 研究报告权限 | 允许 Agent 自动生成源数据可追溯的 factual summary / draft / charts；**只有真实 Owner/分析师实际确认后**才可保存 signed judgment、改变主观 thesis/probability/conviction 并作为正式研究报告发布。无批准时仅可标示 draft/pending，不得冒充已批准 |
 | 明确暂缓 | **#11 FinLens / Institutional Views / broker reports / forecasts/consensus 全部暂缓**；目前无可靠且允许使用的数据/portal，不建 radar API、前台入口、空图表或虚假机构观点 |
 | 仍然冻结 | 不改历史预注册、amendment、mechanical_delta；不伪造数值、新闻、事件、历史 analyst judgment；Wind/授权私有数据不进公开站；不建新数据库、向量库、复杂 Agent 系统 |

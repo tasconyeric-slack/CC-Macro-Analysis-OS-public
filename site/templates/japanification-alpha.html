@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "_jp_shared.html" import jp_subnav, jp_chart_card, jp_drawer_and_modal with context %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ asset }}japanification.css">
+{% endblock %}
+
+{% block body %}
+{% set al = jp.alpha %}
+<article class="jp-page" id="jp-app" data-bundle-url="{{ jp.v3_bundle_href }}" data-locale="{{ loc }}">
+  {{ jp_subnav('alpha') }}
+
+  <header class="jp-hero jp-hero--compact">
+    <div class="jp-hero-meta">
+      <span class="jp-eyebrow-pill">03 / Structural Alpha</span>
+      <span class="tag">{{ ('数据截至 ' if loc == 'zh' else 'Data through ') ~ jp.as_of }}</span>
+    </div>
+    <h1>{{ al.headline }}</h1>
+    <p class="jp-verdict">{{ al.core_question }}</p>
+
+    <div class="grid3 jp-alpha-pillars">
+      {% for p in al.three_alphas %}
+      <article class="card jp-mini-card">
+        <div class="jp-ext-top">
+          <span class="jp-code-badge">{{ p.tag }}</span>
+          <span class="mono small jp-txt-ink"><strong>{{ p.metric }}</strong></span>
+        </div>
+        <h3>{{ p.title }}</h3>
+        <p class="small muted">{{ p.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </header>
+
+  {# ==================== 1. INDUSTRY ALPHA ==================== #}
+  <section class="jp-section" id="alpha-industry">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">01 / Industry Alpha</div>
+        <h2>{{ '中日产业增长与价值捕获实证' if loc == 'zh' else 'Industry Growth & Value-Capture Evidence' }}</h2>
+      </div>
+    </div>
+
+    {{ jp_chart_card(jp.charts_by_id['c09-industry-growth']) }}
+
+    <section class="jp-subsection">
+      <h3>{{ '日本低增长三十年：赢家与失败者财务锚点对照' if loc == 'zh' else 'Japan’s Three Decades: Winner vs. Loser Financial Anchors' }}</h3>
+      <div class="grid3 jp-case-grid">
+        {% for c in al.jp_case_pairs %}
+        <article class="card jp-case-card">
+          <div class="jp-case-vs">
+            <strong class="jp-case-win">{{ c.winner }}</strong>
+            <span class="muted">vs</span>
+            <span class="muted">{{ c.loser }}</span>
+          </div>
+          <div class="jp-phase-metric mono">{{ c.anchor }}</div>
+          <p class="small">{{ c.mech }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </section>
+
+  {# ==================== 2. INVESTMENT ALPHA ==================== #}
+  <section class="jp-section" id="alpha-investment">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">02 / Investment Alpha</div>
+        <h2>{{ '现金流分化与六大历史教训' if loc == 'zh' else 'Cash-Flow Divergence & Six Historical Traps' }}</h2>
+      </div>
+    </div>
+
+    {{ jp_chart_card(jp.charts_by_id['c10-alpha-returns']) }}
+
+    <section class="jp-subsection">
+      <h3>{{ '六大“伪日本映射”历史教训' if loc == 'zh' else 'Six False-Analogy Traps from Japan’s History' }}</h3>
+      <div class="grid3 jp-rf-grid">
+        {% for rf in al.red_flags %}
+        <article class="card jp-rf-card" id="{{ rf.id }}">
+          <h4>{{ rf.title }}</h4>
+          <p class="small muted">{{ rf.detail }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </section>
+
+  {{ jp_drawer_and_modal() }}
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset }}japanification.js"></script>
+{% endblock %}

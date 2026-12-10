@@ -1,58 +1,56 @@
-"""Track 02 — China Japanification Monitor offline loader and SVG chart renderers.
+"""Track 02 v3 — China Japanification Monitor & Structural Alpha loader and SVG engine.
 
-Reads only tracked public artifacts:
-  - research/cases/cn-japanification/{case.yaml, evidence/sources.yaml, content/*.yaml}
-  - data/demo/cn-japanification/charts/01-credit.json .. 06-bop.json
-
-Follows Masonry Red design tokens and the existing site/static/charts.js tooltip contract.
+Reads tracked public artifacts from `data/demo/cn-japanification/v3/v3_bundle.json`
+and renders publication-grade Masonry Red server-side SVGs (progressively enhanced
+client-side by `site/static/japanification.js`).
 """
 from __future__ import annotations
 
+import copy
 import json
 import math
+import re
 import shutil
 from html import escape
 from pathlib import Path
 from typing import Any
 
-import yaml
 from markupsafe import Markup
 
 from charts import nice_ticks
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE_DIR = ROOT / "research/cases/cn-japanification"
-CHARTS_DIR = ROOT / "data/demo/cn-japanification/charts"
+V3_DIR = ROOT / "data/demo/cn-japanification/v3"
+V3_BUNDLE = V3_DIR / "v3_bundle.json"
+LEGACY_CHARTS_DIR = ROOT / "data/demo/cn-japanification/charts"
 
-CHART_FILES = (
-    ("01-credit", "01-credit.json"),
-    ("02-housing", "02-housing.json"),
-    ("03-prices", "03-prices.json"),
-    ("04-households", "04-households.json"),
-    ("05-employment", "05-employment.json"),
-    ("06-bop", "06-bop.json"),
-)
-
-STATUS_META = {
-    "green": {"tone": "good", "symbol": "●", "zh": "改善", "en": "Improving"},
-    "red": {"tone": "bad", "symbol": "▲", "zh": "恶化", "en": "Deteriorating"},
-    "yellow": {"tone": "warn", "symbol": "◆", "zh": "分化 / 混合", "en": "Mixed"},
-    "gray": {"tone": "muted", "symbol": "○", "zh": "缺项 / 过期", "en": "Missing / stale"},
+STYLE_CLASS = {
+    "cn-primary": "jp-s-cn1",
+    "cn-secondary": "jp-s-cn2",
+    "jp-primary": "jp-s-jp1",
+    "jp-secondary": "jp-s-jp2",
+    "accent-warn": "jp-s-warn",
 }
 
-SERIES_CLASSES = ("jp-s0", "jp-s1", "jp-s2", "jp-s3", "jp-s4")
+C03_SHORT_TABS = {
+    "event_index": {"zh": "信用指数", "en": "Index"},
+    "event_gdp": {"zh": "占 GDP (%)", "en": "% GDP"},
+    "cn_tsf_shift": {"zh": "社融替代", "en": "TSF Shift"},
+    "cn_corp_k": {"zh": "国企/民企", "en": "Corp Split"},
+    "calendar_bis": {"zh": "长周期", "en": "Long-Run"},
+}
 
-
-def _load_yaml(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-
-
-def _load_json(path: Path) -> dict:
-    if not path.exists():
-        return {}
-    return json.loads(path.read_text(encoding="utf-8"))
+_RE_YYYY = re.compile(r"^(\d{4})$")
+_RE_YQ = re.compile(r"^(\d{4})[-_]?Q([1-4])$", re.IGNORECASE)
+_RE_YQQ = re.compile(r"^(\d{4})[-_]?Q([1-4])[-_]Q([1-4])$", re.IGNORECASE)
+_RE_Y_MQ = re.compile(r"^(\d{4})_(\d{1,2})M_Q([1-4])$", re.IGNORECASE)
+_RE_Y_M = re.compile(r"^(\d{4})_(\d{1,2})M$", re.IGNORECASE)
+_RE_Y_MM = re.compile(r"^(\d{4})M(\d{1,2})[-_]M(\d{1,2})$", re.IGNORECASE)
+_RE_Y_LATEST = re.compile(r"^(\d{4})_latest$", re.IGNORECASE)
+_RE_YM = re.compile(r"^(\d{4})[-./](0?[1-9]|1[0-2])$")
+_RE_FY = re.compile(r"^FY(\d{4})$", re.IGNORECASE)
+_RE_FY_SPAN = re.compile(r"^(\d{4})[-–](\d{4})\s*FY$", re.IGNORECASE)
+_RE_YTD = re.compile(r"(Q1[-_]Q3|_10M|_latest|M1[-_]M\d{1,2})", re.IGNORECASE)
 
 
 def pick_text(val: Any, loc: str) -> str:
@@ -61,1424 +59,1070 @@ def pick_text(val: Any, loc: str) -> str:
     if isinstance(val, dict):
         if loc in val and val[loc] is not None:
             return str(val[loc])
-        for fallback in ("en", "zh"):
-            if fallback in val and val[fallback] is not None:
-                return str(val[fallback])
+        for fb in ("zh", "en"):
+            if fb in val and val[fb] is not None:
+                return str(val[fb])
         return ""
     return str(val)
 
 
-def _pick_list(val: Any, loc: str) -> list[str]:
-    if not val:
-        return []
-    if isinstance(val, dict) and (loc in val or "en" in val or "zh" in val):
-        raw = val.get(loc) or val.get("en") or val.get("zh") or []
-        return [str(x) for x in raw] if isinstance(raw, list) else [str(raw)]
-    if isinstance(val, list):
-        return [pick_text(x, loc) for x in val if pick_text(x, loc)]
-    return [str(val)]
+def _localize(obj: Any, loc: str) -> Any:
+    if isinstance(obj, dict):
+        if set(obj.keys()) <= {"zh", "en"} and ("zh" in obj or "en" in obj):
+            return pick_text(obj, loc)
+        return {k: _localize(v, loc) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_localize(x, loc) for x in obj]
+    return obj
 
 
-def _period_num(period: str) -> float:
-    p = str(period).strip()
-    if "Q" in p:
-        y, q = p.split("Q", 1)
-        return int(y) + (int(q) - 1) * 0.25
-    if "-" in p:
-        parts = p.split("-")
-        return int(parts[0]) + (int(parts[1]) - 1) / 12.0
-    if "H" in p:
-        y, h = p.split("H", 1)
-        return int(y) + (int(h) - 1) * 0.5
-    return float(p)
+def _normalize_c07(obj: Any) -> Any:
+    """Normalize c07-youth-unemployment wording without modifying source data."""
+    if isinstance(obj, str):
+        return (
+            obj.replace("越低越紧", "越低越难就业")
+            .replace("lower=tighter", "lower=harder to find jobs")
+        )
+    if isinstance(obj, dict):
+        return {k: _normalize_c07(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_normalize_c07(x) for x in obj]
+    return obj
 
 
-def _fmt_num(v: float | None, unit: str = "", digits: int = 1) -> str:
-    if v is None or (isinstance(v, float) and math.isnan(v)):
-        return "—"
-    if unit in ("percent", "%"):
-        return f"{v:.{digits}f}%"
-    if unit == "percent_gdp":
-        return f"{v:.{digits}f}%"
-    if unit == "percentage_points":
-        return f"{v:+.{digits}f} pp"
-    if unit == "JPY_trillion":
-        return f"{v:,.1f}"
-    if unit == "CNY_trillion":
-        return f"{v:,.1f}"
+def _is_finite_num(v: Any) -> bool:
+    if v is None or isinstance(v, bool):
+        return False
+    try:
+        return math.isfinite(float(v))
+    except (TypeError, ValueError):
+        return False
+
+
+def _period_sort_key(k: Any) -> float | None:
+    """Return a chronological float key for period strings, or None for non-period labels."""
+    if k is None:
+        return None
+    s = str(k).strip()
+    if not s:
+        return None
+    m = _RE_YYYY.match(s)
+    if m:
+        return float(int(m.group(1)))
+    m = _RE_YQ.match(s)
+    if m:
+        return int(m.group(1)) + (int(m.group(2)) - 1) * 0.25
+    m = _RE_YQQ.match(s)
+    if m:
+        y, q2 = int(m.group(1)), int(m.group(3))
+        return y + (0.70 if q2 == 3 else min(0.90, q2 * 0.23))
+    m = _RE_Y_MQ.match(s)
+    if m:
+        y, mo, q = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        return y + (0.82 if (mo == 10 and q == 3) else min(0.92, mo / 12.0 - 0.01))
+    m = _RE_Y_M.match(s)
+    if m:
+        y, mo = int(m.group(1)), int(m.group(2))
+        return y + (0.83 if mo == 10 else min(0.94, mo / 12.0))
+    m = _RE_Y_MM.match(s)
+    if m:
+        y, mo2 = int(m.group(1)), int(m.group(3))
+        return y + (0.83 if mo2 == 10 else min(0.94, mo2 / 12.0))
+    m = _RE_Y_LATEST.match(s)
+    if m:
+        return int(m.group(1)) + 0.95
+    m = _RE_YM.match(s)
+    if m:
+        return int(m.group(1)) + (int(m.group(2)) - 1) / 12.0
+    m = _RE_FY.match(s)
+    if m:
+        return float(int(m.group(1)))
+    m = _RE_FY_SPAN.match(s)
+    if m:
+        return float(int(m.group(1)))
+    return None
+
+
+def _fmt_period_label(raw: Any, view: dict[str, Any], pt: dict[str, Any] | None, loc: str) -> str:
+    """Resolve human-readable period/category label for tooltips and axes."""
+    s = str(raw) if raw is not None else ""
+    if pt and pt.get("label"):
+        return pick_text(pt["label"], loc)
+    cat_labels = view.get("category_labels") or {}
+    if s in cat_labels and cat_labels[s] is not None:
+        return pick_text(cat_labels[s], loc)
+    if loc == "en" and pt and pt.get("x_en"):
+        return str(pt["x_en"])
+    m = _RE_Y_MQ.match(s)
+    if m and int(m.group(2)) == 10 and int(m.group(3)) == 3:
+        y = m.group(1)
+        return f"{y} 前三季/10月" if loc == "zh" else f"{y} YTD"
+    m = _RE_Y_M.match(s)
+    if m and int(m.group(2)) == 10:
+        y = m.group(1)
+        return f"{y} 前 10 月" if loc == "zh" else f"1–10M {y}"
+    m = _RE_Y_MM.match(s)
+    if m and int(m.group(2)) == 1 and int(m.group(3)) == 10:
+        y = m.group(1)
+        return f"{y} 前 10 月" if loc == "zh" else f"1–10M {y}"
+    m = _RE_YQQ.match(s)
+    if m:
+        return f"{m.group(1)}Q{m.group(2)}–Q{m.group(3)}"
+    m = _RE_Y_LATEST.match(s)
+    if m:
+        y = m.group(1)
+        return f"{y} 最新" if loc == "zh" else f"{y} Latest"
+    for category in view.get("categories", []):
+        if isinstance(category, dict) and str(category["id"]) == s:
+            return pick_text(category["label"], loc)
+    return s
+
+
+def _fmt_axis_tick(raw: Any, view: dict[str, Any], pt: dict[str, Any] | None, loc: str) -> str:
+    s = str(raw) if raw is not None else ""
+    m = _RE_FY_SPAN.match(s)
+    if m:
+        return f"{m.group(1)[2:]}–{m.group(2)[2:]}"
+    return _fmt_period_label(raw, view, pt, loc)
+
+
+def _is_ytd_point(pt: dict[str, Any] | None, raw_x: Any) -> bool:
+    if pt and pt.get("is_ytd") is True:
+        return True
+    cal = str((pt or {}).get("cal") or "")
+    rx = str(raw_x or "")
+    return bool(_RE_YTD.search(cal) or _RE_YTD.search(rx))
+
+
+def _fmt_val(v: float, unit: str = "") -> str:
+    if abs(v) < 1e-9:
+        v = 0.0
     if abs(v) >= 1000:
-        return f"{v:,.0f}"
-    return f"{v:.{digits}f}"
+        s = f"{v:,.0f}"
+    elif abs(v) >= 100:
+        s = f"{v:.1f}".rstrip("0").rstrip(".")
+    else:
+        s = f"{v:.2f}".rstrip("0").rstrip(".")
+    if s in ("-0", "-0.0", ""):
+        s = "0"
+    if unit == "%":
+        return f"{s}%"
+    if unit == "x":
+        return f"{s}x"
+    return s
 
 
-def _unit_label(unit: str, loc: str) -> str:
-    zh = {
-        "JPY_trillion": "万亿日元",
-        "CNY_trillion": "万亿元人民币",
-        "percent_gdp": "占 GDP 比重（%）",
-        "percent": "%",
-        "percentage_points": "百分点",
-        "index_peak_100": "峰值 = 100",
-        "applications_per_100_graduates": "每百名本科毕业生报考人次",
-        "persons": "人",
-        "JPY_billion": "十亿日元",
-    }
-    en = {
-        "JPY_trillion": "JPY tn",
-        "CNY_trillion": "CNY tn",
-        "percent_gdp": "% of GDP",
-        "percent": "%",
-        "percentage_points": "pp",
-        "index_peak_100": "Peak = 100",
-        "applications_per_100_graduates": "Applications / 100 grads",
-        "persons": "persons",
-        "JPY_billion": "JPY bn",
-    }
-    return (zh if loc == "zh" else en).get(unit, unit)
+def _unit_suffix(unit_text: str) -> str:
+    u = (unit_text or "").strip()
+    if u == "%":
+        return "%"
+    if u == "x" or u.endswith("(x)"):
+        return "x"
+    return ""
 
 
-def _svg_multi_line(
-    series_list: list[dict],
-    *,
-    chart_id: str,
-    label: str,
-    unit: str,
+def _nice_range(lo: float, hi: float, n: int = 5) -> tuple[float, float, list[float]]:
+    ticks = list(nice_ticks(lo, hi, n))
+    if not ticks:
+        hi_v = hi if hi > lo else lo + 1.0
+        return lo, hi_v, [lo, hi_v]
+    return ticks[0], ticks[-1], ticks
+
+
+def _padded_range(lo: float, hi: float, n: int = 5) -> tuple[float, float, list[float]]:
+    orig_lo, orig_hi = float(lo), float(hi)
+    span = max(orig_hi - orig_lo, 1e-6)
+    hi_pad = orig_hi + max(span * 0.08, abs(orig_hi) * 0.05)
+    if orig_lo < 0:
+        lo_pad = orig_lo - span * 0.05
+    elif orig_lo == 0:
+        lo_pad = 0.0
+    else:
+        lo_pad = max(0.0, orig_lo - span * 0.05)
+    ylo, yhi, ticks = _nice_range(lo_pad, hi_pad, n)
+    step = abs(ticks[1] - ticks[0]) if len(ticks) > 1 else 1.0
+    while ticks[-1] < orig_hi - 1e-9:
+        ticks.append(round(ticks[-1] + step, 10))
+    while ticks[0] > orig_lo + 1e-9:
+        ticks.insert(0, round(ticks[0] - step, 10))
+    return ticks[0], ticks[-1], ticks
+
+
+def _resolve_categories(view: dict[str, Any]) -> tuple[list[str], dict[str, int], dict[str, dict[str, Any]], bool]:
+    raw_cats: list[str] = []
+    pt_by_cat: dict[str, dict[str, Any]] = {}
+    t_by_cat: dict[str, float] = {}
+    for s in view.get("series") or []:
+        for p in s.get("points") or []:
+            raw = str(p.get("x"))
+            if raw not in pt_by_cat:
+                pt_by_cat[raw] = p
+                raw_cats.append(raw)
+            if raw not in t_by_cat and _is_finite_num(p.get("t")):
+                t_by_cat[raw] = float(p["t"])
+
+    explicit = view.get("categories")
+    if isinstance(explicit, list) and len(explicit) > 0:
+        cats = [str(c["id"] if isinstance(c, dict) else c) for c in explicit]
+        time_ordered = all((c in t_by_cat or _period_sort_key(c) is not None) for c in cats)
+    else:
+        time_ordered = len(raw_cats) > 0 and all(
+            (c in t_by_cat or _period_sort_key(c) is not None) for c in raw_cats
+        )
+        if time_ordered:
+            cats = sorted(
+                raw_cats,
+                key=lambda c: t_by_cat[c] if c in t_by_cat else (_period_sort_key(c) or 0.0),
+            )
+        else:
+            cats = raw_cats
+
+    cat_idx = {c: i for i, c in enumerate(cats)}
+    return cats, cat_idx, pt_by_cat, time_ordered
+
+
+def _prepare_series_points(
+    s: dict[str, Any],
+    x_mode: str,
+    cat_idx: dict[str, int],
+    time_ordered: bool,
+) -> list[tuple[bool, Any, float | None, dict[str, Any], str]]:
+    """Return ordered list of (is_valid, x_coord_key, y_val, pt, raw_x)."""
+    items: list[tuple[float, int, bool, Any, float | None, dict[str, Any], str]] = []
+    last_pos = -1.0
+    for orig_i, pt in enumerate(s.get("points") or []):
+        raw_x = str(pt.get("x"))
+        y_raw = pt.get("y")
+        y_ok = _is_finite_num(y_raw)
+        y_val = float(y_raw) if y_ok else None
+
+        if x_mode == "category":
+            idx = cat_idx.get(raw_x, -1)
+            valid = idx >= 0 and y_ok
+            sort_pos = float(idx) if idx >= 0 else (last_pos + 0.5)
+            if idx >= 0:
+                last_pos = float(idx)
+            items.append((sort_pos, orig_i, valid, raw_x, y_val, pt, raw_x))
+        else:
+            x_raw = pt.get("x")
+            x_ok = _is_finite_num(x_raw)
+            x_val = float(x_raw) if x_ok else None
+            valid = x_ok and y_ok
+            sort_pos = x_val if x_val is not None else (last_pos + 0.5)
+            if x_val is not None:
+                last_pos = x_val
+            items.append((sort_pos, orig_i, valid, x_val, y_val, pt, raw_x))
+
+    if x_mode == "numeric" or time_ordered or len(cat_idx) > 0:
+        items.sort(key=lambda item: (item[0], item[1]))
+    return [(it[2], it[3], it[4], it[5], it[6]) for it in items]
+
+
+def _svg_open(view: dict[str, Any], chart_id: str, loc: str, width: int, height: int) -> list[str]:
+    title_txt = pick_text(view.get("label"), loc) or chart_id
+    x_lbl = pick_text(view.get("x_label"), loc)
+    s_names = ", ".join(
+        pick_text(s.get("name"), loc)
+        for s in (view.get("series") or [])
+        if pick_text(s.get("name"), loc)
+    )
+    desc_txt = " — ".join(p for p in (x_lbl, s_names) if p) or title_txt
+    return [
+        f'<svg class="chart jp-svg" id="svg-{escape(chart_id)}-{escape(view["id"])}" '
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="{escape(title_txt)}">',
+        f"<title>{escape(title_txt)}</title>",
+        f"<desc>{escape(desc_txt)}</desc>",
+    ]
+
+
+def _render_v_lines(
+    parts: list[str],
+    v_lines: list[dict[str, Any]],
+    sx: Any,
+    pad_l: int,
+    pad_r: int,
+    pad_t: int,
+    y_top: float,
+    y_bot: float,
+    width: int,
     loc: str,
-    width: int = 580,
-    height: int = 230,
-    ref_line: float | None = None,
-    x_mode: str = "period",  # "period" | "numeric"
-    break_x: list[tuple[float, str]] | None = None,
-    highlight_band: tuple[float, float, str] | None = None,
-    digits: int = 1,
-) -> Markup:
-    """Render a crisp Masonry-Red SVG multi-line chart compatible with site/static/charts.js."""
-    pad_l, pad_r, pad_t, pad_b = 50, 22, 18, 28
-    all_pts = [pt for s in series_list for pt in s.get("points", [])]
-    if not all_pts:
-        msg = "暂无可绘制的公开观测。" if loc == "zh" else "No public observations available."
-        return Markup(f'<p class="muted small">{escape(msg)}</p>')
+    *,
+    has_right_unit: bool = False,
+) -> None:
+    for vl in v_lines:
+        if not _is_finite_num(vl.get("x")):
+            continue
+        vx = sx(float(vl["x"]))
+        if pad_l <= vx <= width - pad_r:
+            parts.append(
+                f'<line class="jp-v-line" x1="{vx:.1f}" x2="{vx:.1f}" y1="{y_top:.1f}" y2="{y_bot:.1f}"/>'
+            )
+            lbl = pick_text(vl.get("label"), loc)
+            if lbl:
+                if vx - pad_l < 70:
+                    lx, ly, anchor = vx + 6, pad_t + 14, "start"
+                elif (has_right_unit and width - pad_r - vx < 70) or (width - pad_r - vx < 45):
+                    lx, ly, anchor = vx - 6, pad_t + 14, "end"
+                else:
+                    lx, ly, anchor = vx, pad_t - 7, "middle"
+                parts.append(
+                    f'<text class="jp-anno-txt" x="{lx:.1f}" y="{ly}" text-anchor="{anchor}">{escape(lbl)}</text>'
+                )
 
-    xs = [pt["x"] for pt in all_pts]
-    ys = [pt["y"] for pt in all_pts]
-    if ref_line is not None:
-        ys.append(ref_line)
-    x_min, x_max = min(xs), max(xs)
-    if x_min == x_max:
-        x_min, x_max = x_min - 1, x_max + 1
-    ticks = nice_ticks(min(ys), max(ys), n=4)
-    y0, y1 = ticks[0], ticks[-1]
-    iw, ih = width - pad_l - pad_r, height - pad_t - pad_b
+
+def _render_series_path_and_dots(
+    parts: list[str],
+    cls: str,
+    sid: str,
+    ordered_pts: list[tuple[bool, Any, float | None, dict[str, Any], str]],
+    sx: Any,
+    sy: Any,
+) -> tuple[float, float, float, dict[str, Any], str] | None:
+    """Emit segmented SVG path(s), YTD dashed final segment, and endpoint dot.
+
+    Returns (last_cx, last_cy, last_y, last_pt, last_raw_x) for endpoint annotation, or None.
+    """
+    segments: list[list[tuple[float, float, float, dict[str, Any], str]]] = []
+    cur: list[tuple[float, float, float, dict[str, Any], str]] = []
+    for valid, x_key, y_val, pt, raw_x in ordered_pts:
+        if not valid or y_val is None:
+            if cur:
+                segments.append(cur)
+                cur = []
+            continue
+        cx, cy = sx(x_key), sy(y_val)
+        cur.append((cx, cy, y_val, pt, raw_x))
+    if cur:
+        segments.append(cur)
+
+    if not segments:
+        return None
+
+    last_seg = segments[-1]
+    last_cx, last_cy, last_y, last_pt, last_raw_x = last_seg[-1]
+    is_ytd = _is_ytd_point(last_pt, last_raw_x)
+
+    solid_segments = list(segments[:-1])
+    ytd_seg: tuple[tuple[float, float], tuple[float, float]] | None = None
+    if is_ytd:
+        if len(last_seg) >= 2:
+            solid_segments.append(last_seg[:-1])
+            p0, p1 = last_seg[-2], last_seg[-1]
+            ytd_seg = ((p0[0], p0[1]), (p1[0], p1[1]))
+    else:
+        solid_segments.append(last_seg)
+
+    d_parts: list[str] = []
+    for seg in solid_segments:
+        if len(seg) >= 2:
+            d_parts.append(
+                " ".join(f"{'M' if i == 0 else 'L'}{cx:.1f},{cy:.1f}" for i, (cx, cy, _, _, _) in enumerate(seg))
+            )
+        elif len(seg) == 1 and seg is not last_seg:
+            cx, cy, _, _, _ = seg[0]
+            parts.append(
+                f'<circle class="jp-dot {cls}" data-series="{escape(sid)}" cx="{cx:.1f}" cy="{cy:.1f}" r="3"/>'
+            )
+
+    if d_parts:
+        parts.append(f'<path class="jp-line {cls}" data-series="{escape(sid)}" d="{" ".join(d_parts)}"/>')
+
+    if ytd_seg is not None:
+        (x0, y0), (x1, y1) = ytd_seg
+        parts.append(
+            f'<path class="jp-line jp-line-ytd {cls}" data-series="{escape(sid)}" '
+            f'stroke-dasharray="4 3" d="M{x0:.1f},{y0:.1f} L{x1:.1f},{y1:.1f}"/>'
+        )
+
+    dot_cls = f"jp-dot jp-dot-ytd {cls}" if is_ytd else f"jp-dot {cls}"
+    parts.append(
+        f'<circle class="{dot_cls}" data-series="{escape(sid)}" cx="{last_cx:.1f}" cy="{last_cy:.1f}" r="3.5"/>'
+    )
+    return (last_cx, last_cy, last_y, last_pt, last_raw_x)
+
+
+def _render_end_annotations(
+    parts: list[str],
+    endpoints: list[dict[str, Any]],
+    panel_top: float,
+    panel_bot: float,
+) -> None:
+    if not endpoints:
+        return
+    ordered = sorted(endpoints, key=lambda e: e["y"])
+    for i in range(1, len(ordered)):
+        if ordered[i]["y"] < ordered[i - 1]["y"] + 14.0:
+            ordered[i]["y"] = ordered[i - 1]["y"] + 14.0
+    max_y = panel_bot - 4.0
+    min_y = panel_top + 10.0
+    if ordered[-1]["y"] > max_y:
+        ordered[-1]["y"] = max_y
+        for i in range(len(ordered) - 2, -1, -1):
+            if ordered[i]["y"] > ordered[i + 1]["y"] - 14.0:
+                ordered[i]["y"] = ordered[i + 1]["y"] - 14.0
+        if ordered[0]["y"] < min_y:
+            ordered[0]["y"] = min_y
+    for ep in ordered:
+        parts.append(
+            f'<text class="jp-end-lbl {ep["cls"]}" x="{ep["x"] + 7:.1f}" y="{ep["y"] + 3.5:.1f}" text-anchor="start">{escape(ep["text"])}</text>'
+        )
+
+
+def _render_view_svg(view: dict[str, Any], chart_id: str, loc: str, width: int = 760, height: int = 310) -> Markup:
+    """Render server-side Masonry Red SVG for any v3 / v3.2 chart type."""
+    ctype = view.get("chart_type", "line")
+    if ctype == "hbar":
+        return _svg_hbar(view, chart_id, loc, width=width, height=max(height, 290))
+    if ctype == "scatter":
+        return _svg_scatter(view, chart_id, loc, width=width, height=340)
+    if ctype in ("grouped_bar", "bar_line"):
+        return _svg_bar_line(view, chart_id, loc, width=width, height=height)
+    if ctype == "stacked_dual" or view.get("id") == "event_time_dual":
+        return _svg_stacked_dual(view, chart_id, loc, width=width, height=max(height, 380))
+    if ctype == "dual_line":
+        return _svg_dual_line(view, chart_id, loc, width=width, height=height)
+    return _svg_line(view, chart_id, loc, width=width, height=height)
+
+
+def _svg_line(view: dict[str, Any], chart_id: str, loc: str, *, width: int, height: int) -> Markup:
+    series = view.get("series") or []
+    show_end_labels = width >= 520 and len(series) <= 4 and view.get("end_annotations") is not False
+    pad_l, pad_r, pad_t, pad_b = 56, (68 if show_end_labels else 22), 32, 42
+    pw, ph = width - pad_l - pad_r, height - pad_t - pad_b
+    x_mode = view.get("x_mode", "numeric")
+    y_unit = pick_text(view.get("y_unit", ""), loc)
+    unit_sfx = _unit_suffix(y_unit)
+
+    all_y = [float(p["y"]) for s in series for p in s.get("points", []) if _is_finite_num(p.get("y"))]
+    for rl in view.get("ref_lines") or []:
+        if _is_finite_num(rl.get("y")):
+            all_y.append(float(rl["y"]))
+    if not all_y:
+        return Markup("")
+    ylo, yhi, yticks = _padded_range(min(all_y), max(all_y), 5)
+    if yhi == ylo:
+        yhi = ylo + 1.0
+
+    def sy(v: float) -> float:
+        return pad_t + ph - (v - ylo) / (yhi - ylo) * ph
+
+    cat_idx: dict[str, int] = {}
+    time_ordered = False
+    if x_mode == "numeric":
+        all_x = [float(p["x"]) for s in series for p in s.get("points", []) if _is_finite_num(p.get("x"))]
+        if not all_x:
+            return Markup("")
+        xlo, xhi = min(all_x), max(all_x)
+        if xhi == xlo:
+            xhi = xlo + 1.0
+
+        def sx(v: Any) -> float:
+            return pad_l + (float(v) - xlo) / (xhi - xlo) * pw
+
+        _, _, xticks = _nice_range(xlo, xhi, 7)
+        x_tick_pairs = [
+            (
+                sx(t),
+                (
+                    f"T{t:+g}"
+                    if xlo < 0 and xhi < 100 and t != 0
+                    else ("T=0" if xlo < 0 and xhi < 100 and t == 0 else f"{t:g}")
+                ),
+            )
+            for t in xticks
+            if xlo - 0.01 <= t <= xhi + 0.01
+        ]
+    else:
+        cats, cat_idx, pt_by_cat, time_ordered = _resolve_categories(view)
+        if not cats:
+            return Markup("")
+        n = max(len(cats) - 1, 1)
+
+        def sx(v: Any) -> float:
+            return pad_l + cat_idx.get(str(v), 0) / n * pw
+
+        step = max(1, len(cats) // 7)
+        x_tick_pairs = [
+            (sx(cats[i]), _fmt_axis_tick(cats[i], view, pt_by_cat.get(cats[i]), loc))
+            for i in range(0, len(cats), step)
+        ]
+        if cats and (len(cats) - 1) % step != 0:
+            x_tick_pairs.append((sx(cats[-1]), _fmt_axis_tick(cats[-1], view, pt_by_cat.get(cats[-1]), loc)))
+
+    parts = _svg_open(view, chart_id, loc, width, height)
+    for yt in yticks:
+        yy = sy(yt)
+        parts.append(f'<line class="jp-grid" x1="{pad_l}" x2="{width - pad_r}" y1="{yy:.1f}" y2="{yy:.1f}"/>')
+        parts.append(
+            f'<text class="jp-axis-txt" x="{pad_l - 8}" y="{yy + 4:.1f}" text-anchor="end">'
+            f'{escape(_fmt_val(yt, unit_sfx))}</text>'
+        )
+
+    gb = view.get("gap_band")
+    if gb and x_mode == "numeric" and _is_finite_num(gb.get("x1")) and _is_finite_num(gb.get("x2")):
+        gx1, gx2 = sx(gb["x1"]), sx(gb["x2"])
+        parts.append(
+            f'<rect class="jp-gap-band" x="{gx1:.1f}" y="{pad_t}" width="{max(gx2 - gx1, 4):.1f}" height="{ph:.1f}"/>'
+        )
+        parts.append(
+            f'<text class="jp-anno-txt" x="{(gx1 + gx2)/2:.1f}" y="{pad_t + 14}" text-anchor="middle">'
+            f'{escape(pick_text(gb.get("label"), loc))}</text>'
+        )
+
+    for rl in view.get("ref_lines") or []:
+        if not _is_finite_num(rl.get("y")):
+            continue
+        ry = sy(float(rl["y"]))
+        parts.append(f'<line class="jp-ref-line" x1="{pad_l}" x2="{width - pad_r}" y1="{ry:.1f}" y2="{ry:.1f}"/>')
+        if rl.get("label"):
+            parts.append(
+                f'<text class="jp-anno-txt" x="{width - pad_r - 4}" y="{ry - 5:.1f}" text-anchor="end">'
+                f'{escape(pick_text(rl["label"], loc))}</text>'
+            )
+
+    if x_mode == "numeric":
+        _render_v_lines(parts, view.get("v_lines") or [], sx, pad_l, pad_r, pad_t, pad_t, pad_t + ph, width, loc)
+
+    parts.append(f'<line class="jp-axis-line" x1="{pad_l}" x2="{width - pad_r}" y1="{pad_t + ph:.1f}" y2="{pad_t + ph:.1f}"/>')
+    for tx, tlbl in x_tick_pairs:
+        parts.append(f'<text class="jp-axis-txt" x="{tx:.1f}" y="{pad_t + ph + 18:.1f}" text-anchor="middle">{escape(tlbl)}</text>')
+
+    endpoints: list[dict[str, Any]] = []
+    for s in series:
+        cls = STYLE_CLASS.get(s.get("style", "cn-primary"), "jp-s-cn1")
+        ordered_pts = _prepare_series_points(s, x_mode, cat_idx, time_ordered)
+        ep = _render_series_path_and_dots(parts, cls, s["id"], ordered_pts, sx, sy)
+        if ep and show_end_labels:
+            lx, ly, last_y, _, _ = ep
+            endpoints.append({"cls": cls, "x": lx, "y": ly, "text": _fmt_val(last_y, unit_sfx)})
+
+    if show_end_labels:
+        _render_end_annotations(parts, endpoints, pad_t, pad_t + ph)
+
+    parts.append(f'<line class="jp-cross" x1="0" x2="0" y1="{pad_t}" y2="{pad_t + ph:.1f}" visibility="hidden"/>')
+    if y_unit and y_unit not in ("%", "x"):
+        parts.append(f'<text class="jp-unit-txt" x="{pad_l}" y="16">{escape(y_unit)}</text>')
+    parts.append("</svg>")
+    return Markup("".join(parts))
+
+
+def _svg_dual_line(view: dict[str, Any], chart_id: str, loc: str, *, width: int, height: int) -> Markup:
+    pad_l, pad_r, pad_t, pad_b = 54, 54, 32, 42
+    pw, ph = width - pad_l - pad_r, height - pad_t - pad_b
+    series = view.get("series") or []
+    x_mode = view.get("x_mode", "numeric")
+    y1_unit = pick_text(view.get("y_unit", ""), loc)
+    y2_unit = pick_text(view.get("y2_unit", ""), loc)
+
+    left_s = [s for s in series if s.get("axis", "left") == "left"]
+    right_s = [s for s in series if s.get("axis") == "right"]
+    y1_vals = [float(p["y"]) for s in left_s for p in s.get("points", []) if _is_finite_num(p.get("y"))] or [0.0, 1.0]
+    y2_vals = [float(p["y"]) for s in right_s for p in s.get("points", []) if _is_finite_num(p.get("y"))] or [0.0, 1.0]
+    y1lo, y1hi, y1ticks = _padded_range(min(y1_vals), max(y1_vals), 5)
+    y2lo, y2hi, y2ticks = _padded_range(min(y2_vals), max(y2_vals), 5)
+
+    def sy1(v: float) -> float:
+        return pad_t + ph - (v - y1lo) / max(y1hi - y1lo, 1e-6) * ph
+
+    def sy2(v: float) -> float:
+        return pad_t + ph - (v - y2lo) / max(y2hi - y2lo, 1e-6) * ph
+
+    cat_idx: dict[str, int] = {}
+    time_ordered = False
+    if x_mode == "numeric":
+        all_x = [float(p["x"]) for s in series for p in s.get("points", []) if _is_finite_num(p.get("x"))]
+        if not all_x:
+            return Markup("")
+        xlo, xhi = min(all_x), max(all_x)
+        if xhi == xlo:
+            xhi = xlo + 1.0
+
+        def sx(v: Any) -> float:
+            return pad_l + (float(v) - xlo) / max(xhi - xlo, 1e-6) * pw
+
+        _, _, xticks = _nice_range(xlo, xhi, 7)
+        x_tick_pairs = [
+            (sx(t), (f"T{t:+g}" if xlo < 0 and xhi < 100 and t != 0 else ("T=0" if xlo < 0 and xhi < 100 and t == 0 else f"{t:g}")))
+            for t in xticks
+            if xlo - 0.01 <= t <= xhi + 0.01
+        ]
+    else:
+        cats, cat_idx, pt_by_cat, time_ordered = _resolve_categories(view)
+        if not cats:
+            return Markup("")
+        n = max(len(cats) - 1, 1)
+
+        def sx(v: Any) -> float:
+            return pad_l + cat_idx.get(str(v), 0) / n * pw
+
+        step = max(1, len(cats) // 7)
+        x_tick_pairs = [
+            (sx(cats[i]), _fmt_axis_tick(cats[i], view, pt_by_cat.get(cats[i]), loc))
+            for i in range(0, len(cats), step)
+        ]
+        if cats and (len(cats) - 1) % step != 0:
+            x_tick_pairs.append((sx(cats[-1]), _fmt_axis_tick(cats[-1], view, pt_by_cat.get(cats[-1]), loc)))
+
+    parts = _svg_open(view, chart_id, loc, width, height)
+    for yt in y1ticks:
+        yy = sy1(yt)
+        parts.append(f'<line class="jp-grid" x1="{pad_l}" x2="{width - pad_r}" y1="{yy:.1f}" y2="{yy:.1f}"/>')
+        parts.append(f'<text class="jp-axis-txt" x="{pad_l - 8}" y="{yy + 4:.1f}" text-anchor="end">{escape(_fmt_val(yt))}</text>')
+    for yt in y2ticks:
+        yy = sy2(yt)
+        parts.append(f'<text class="jp-axis-txt jp-axis-r" x="{width - pad_r + 8}" y="{yy + 4:.1f}" text-anchor="start">{escape(_fmt_val(yt))}</text>')
+
+    if x_mode == "numeric":
+        _render_v_lines(
+            parts, view.get("v_lines") or [], sx, pad_l, pad_r, pad_t, pad_t, pad_t + ph, width, loc,
+            has_right_unit=bool(y2_unit),
+        )
+
+    parts.append(f'<line class="jp-axis-line" x1="{pad_l}" x2="{width - pad_r}" y1="{pad_t + ph:.1f}" y2="{pad_t + ph:.1f}"/>')
+    for tx, tlbl in x_tick_pairs:
+        parts.append(f'<text class="jp-axis-txt" x="{tx:.1f}" y="{pad_t + ph + 18:.1f}" text-anchor="middle">{escape(tlbl)}</text>')
+
+    for s in series:
+        cls = STYLE_CLASS.get(s.get("style", "cn-primary"), "jp-s-cn1")
+        fy = sy2 if s.get("axis") == "right" else sy1
+        ordered_pts = _prepare_series_points(s, x_mode, cat_idx, time_ordered)
+        _render_series_path_and_dots(parts, cls, s["id"], ordered_pts, sx, fy)
+
+    parts.append(f'<text class="jp-unit-txt" x="{pad_l}" y="16">{escape(y1_unit)}</text>')
+    parts.append(f'<text class="jp-unit-txt jp-axis-r" x="{width - pad_r}" y="16" text-anchor="end">{escape(y2_unit)}</text>')
+    parts.append(f'<line class="jp-cross" x1="0" x2="0" y1="{pad_t}" y2="{pad_t + ph:.1f}" visibility="hidden"/>')
+    parts.append("</svg>")
+    return Markup("".join(parts))
+
+
+def _svg_stacked_dual(view: dict[str, Any], chart_id: str, loc: str, *, width: int, height: int) -> Markup:
+    """Two vertically stacked aligned SVG panels sharing one X-axis and crosshair."""
+    series = view.get("series") or []
+    show_end_labels = width >= 520 and len(series) <= 4 and view.get("end_annotations") is not False
+    pad_l, pad_r, pad_t, pad_b = 56, (68 if show_end_labels else 24), 32, 42
+    gap_h = 38
+    pw = width - pad_l - pad_r
+    avail_h = max(height - pad_t - pad_b - gap_h, 160)
+    ph1 = round(avail_h * 0.5)
+    ph2 = avail_h - ph1
+    top1, bot1 = pad_t, pad_t + ph1
+    top2, bot2 = bot1 + gap_h, bot1 + gap_h + ph2
+
+    x_mode = view.get("x_mode", "numeric")
+    y1_unit = pick_text(view.get("y_unit", ""), loc)
+    y2_unit = pick_text(view.get("y2_unit", ""), loc)
+    u1_sfx = _unit_suffix(y1_unit)
+    u2_sfx = _unit_suffix(y2_unit)
+
+    left_s = [s for s in series if s.get("axis", "left") != "right"]
+    right_s = [s for s in series if s.get("axis") == "right"]
+    y1_vals = [float(p["y"]) for s in left_s for p in s.get("points", []) if _is_finite_num(p.get("y"))] or [0.0, 1.0]
+    y2_vals = [float(p["y"]) for s in right_s for p in s.get("points", []) if _is_finite_num(p.get("y"))] or [0.0, 1.0]
+    y1lo, y1hi, y1ticks = _padded_range(min(y1_vals), max(y1_vals), 4)
+    y2lo, y2hi, y2ticks = _padded_range(min(y2_vals), max(y2_vals), 4)
+
+    def sy1(v: float) -> float:
+        return top1 + ph1 - (v - y1lo) / max(y1hi - y1lo, 1e-6) * ph1
+
+    def sy2(v: float) -> float:
+        return top2 + ph2 - (v - y2lo) / max(y2hi - y2lo, 1e-6) * ph2
+
+    cat_idx: dict[str, int] = {}
+    time_ordered = False
+    if x_mode == "numeric":
+        all_x = [float(p["x"]) for s in series for p in s.get("points", []) if _is_finite_num(p.get("x"))]
+        if not all_x:
+            return Markup("")
+        xlo, xhi = min(all_x), max(all_x)
+        if xhi == xlo:
+            xhi = xlo + 1.0
+
+        def sx(v: Any) -> float:
+            return pad_l + (float(v) - xlo) / max(xhi - xlo, 1e-6) * pw
+
+        _, _, xticks = _nice_range(xlo, xhi, 7)
+        x_tick_pairs = [
+            (sx(t), (f"T{t:+g}" if xlo < 0 and xhi < 100 and t != 0 else ("T=0" if xlo < 0 and xhi < 100 and t == 0 else f"{t:g}")))
+            for t in xticks
+            if xlo - 0.01 <= t <= xhi + 0.01
+        ]
+    else:
+        cats, cat_idx, pt_by_cat, time_ordered = _resolve_categories(view)
+        if not cats:
+            return Markup("")
+        n = max(len(cats) - 1, 1)
+
+        def sx(v: Any) -> float:
+            return pad_l + cat_idx.get(str(v), 0) / n * pw
+
+        step = max(1, len(cats) // 7)
+        x_tick_pairs = [
+            (sx(cats[i]), _fmt_axis_tick(cats[i], view, pt_by_cat.get(cats[i]), loc))
+            for i in range(0, len(cats), step)
+        ]
+
+    parts = _svg_open(view, chart_id, loc, width, height)
+    # Top panel grid & ticks
+    for yt in y1ticks:
+        yy = sy1(yt)
+        parts.append(f'<line class="jp-grid" x1="{pad_l}" x2="{width - pad_r}" y1="{yy:.1f}" y2="{yy:.1f}"/>')
+        parts.append(f'<text class="jp-axis-txt" x="{pad_l - 8}" y="{yy + 4:.1f}" text-anchor="end">{escape(_fmt_val(yt, u1_sfx))}</text>')
+    parts.append(f'<line class="jp-axis-line" x1="{pad_l}" x2="{width - pad_r}" y1="{bot1:.1f}" y2="{bot1:.1f}"/>')
+
+    # Bottom panel grid & ticks
+    for yt in y2ticks:
+        yy = sy2(yt)
+        parts.append(f'<line class="jp-grid" x1="{pad_l}" x2="{width - pad_r}" y1="{yy:.1f}" y2="{yy:.1f}"/>')
+        parts.append(f'<text class="jp-axis-txt jp-axis-r" x="{pad_l - 8}" y="{yy + 4:.1f}" text-anchor="end">{escape(_fmt_val(yt, u2_sfx))}</text>')
+    parts.append(f'<line class="jp-axis-line" x1="{pad_l}" x2="{width - pad_r}" y1="{bot2:.1f}" y2="{bot2:.1f}"/>')
+
+    # Shared vertical event markers across both panels
+    if x_mode == "numeric":
+        _render_v_lines(parts, view.get("v_lines") or [], sx, pad_l, pad_r, pad_t, top1, bot2, width, loc)
+
+    # Shared X ticks at bottom
+    for tx, tlbl in x_tick_pairs:
+        parts.append(f'<text class="jp-axis-txt" x="{tx:.1f}" y="{bot2 + 18:.1f}" text-anchor="middle">{escape(tlbl)}</text>')
+
+    # Panel titles / units
+    top_title = pick_text(view.get("top_title"), loc) or y1_unit
+    bot_title = pick_text(view.get("bottom_title"), loc) or y2_unit
+    if top_title:
+        parts.append(f'<text class="jp-unit-txt" x="{pad_l}" y="16">{escape(top_title)}</text>')
+    if bot_title:
+        parts.append(f'<text class="jp-unit-txt jp-axis-r" x="{pad_l}" y="{top2 - 10:.1f}">{escape(bot_title)}</text>')
+
+    # Render series in respective panels
+    ep_top: list[dict[str, Any]] = []
+    ep_bot: list[dict[str, Any]] = []
+    for s in series:
+        cls = STYLE_CLASS.get(s.get("style", "cn-primary"), "jp-s-cn1")
+        is_right = s.get("axis") == "right"
+        fy = sy2 if is_right else sy1
+        ordered_pts = _prepare_series_points(s, x_mode, cat_idx, time_ordered)
+        ep = _render_series_path_and_dots(parts, cls, s["id"], ordered_pts, sx, fy)
+        if ep and show_end_labels:
+            lx, ly, last_y, _, _ = ep
+            target = ep_bot if is_right else ep_top
+            target.append({"cls": cls, "x": lx, "y": ly, "text": _fmt_val(last_y, u2_sfx if is_right else u1_sfx)})
+
+    if show_end_labels:
+        _render_end_annotations(parts, ep_top, top1, bot1)
+        _render_end_annotations(parts, ep_bot, top2, bot2)
+
+    parts.append(f'<line class="jp-cross" x1="0" x2="0" y1="{top1:.1f}" y2="{bot2:.1f}" visibility="hidden"/>')
+    parts.append("</svg>")
+    return Markup("".join(parts))
+
+
+def _svg_bar_line(view: dict[str, Any], chart_id: str, loc: str, *, width: int, height: int) -> Markup:
+    pad_l, pad_r, pad_t, pad_b = 56, 22, 32, 56
+    pw, ph = width - pad_l - pad_r, height - pad_t - pad_b
+    series = view.get("series") or []
+    y_unit = pick_text(view.get("y_unit", ""), loc)
+    unit_sfx = _unit_suffix(y_unit)
+    cats, cat_idx, pt_by_cat, _ = _resolve_categories(view)
+    if not cats:
+        return Markup("")
+
+    all_y = [float(p["y"]) for s in series for p in s.get("points", []) if _is_finite_num(p.get("y"))] + [0.0]
+    ylo, yhi, yticks = _padded_range(min(all_y), max(all_y), 5)
+
+    def sy(v: float) -> float:
+        return pad_t + ph - (v - ylo) / max(yhi - ylo, 1e-6) * ph
+
+    y0 = sy(0.0)
+    slot_w = pw / len(cats)
+
+    bar_s = [s for s in series if s.get("kind", "bar") == "bar"]
+    line_s = [s for s in series if s.get("kind") == "line"]
+    bw = min(22.0, (slot_w * 0.72) / max(len(bar_s), 1))
+
+    parts = _svg_open(view, chart_id, loc, width, height)
+    for yt in yticks:
+        yy = sy(yt)
+        parts.append(f'<line class="jp-grid" x1="{pad_l}" x2="{width - pad_r}" y1="{yy:.1f}" y2="{yy:.1f}"/>')
+        parts.append(f'<text class="jp-axis-txt" x="{pad_l - 8}" y="{yy + 4:.1f}" text-anchor="end">{escape(_fmt_val(yt, unit_sfx))}</text>')
+
+    # Category gap band (e.g. C04 jp_fof 1997-2005 deleveraging)
+    gb = view.get("gap_band")
+    if not gb and view.get("id") == "jp_fof":
+        gb = {
+            "x1_cat": "1997-1999 FY",
+            "x2_cat": "2002-2005 FY",
+            "label": {"zh": "1997–2005 主动缩表期", "en": "1997–2005 Deleveraging"},
+        }
+    if gb:
+        i1 = cat_idx.get(str(gb.get("x1_cat", gb.get("x1"))), -1)
+        i2 = cat_idx.get(str(gb.get("x2_cat", gb.get("x2"))), -1)
+        if i1 >= 0 and i2 >= 0:
+            lo_i, hi_i = min(i1, i2), max(i1, i2)
+            gx1 = pad_l + lo_i * slot_w
+            gx2 = pad_l + (hi_i + 1) * slot_w
+            parts.append(
+                f'<rect class="jp-gap-band" x="{gx1:.1f}" y="{pad_t}" width="{max(gx2 - gx1, 4):.1f}" height="{ph:.1f}"/>'
+            )
+            lbl = pick_text(gb.get("label"), loc)
+            if lbl:
+                parts.append(
+                    f'<text class="jp-anno-txt" x="{(gx1 + gx2)/2:.1f}" y="{pad_t + 14}" text-anchor="middle">{escape(lbl)}</text>'
+                )
+
+    parts.append(f'<line class="jp-ref-line" x1="{pad_l}" x2="{width - pad_r}" y1="{y0:.1f}" y2="{y0:.1f}"/>')
+
+    for bi, s in enumerate(bar_s):
+        cls = STYLE_CLASS.get(s.get("style", "cn-primary"), "jp-s-cn1")
+        pmap: dict[str, float] = {}
+        for p in s.get("points", []):
+            if _is_finite_num(p.get("y")):
+                pmap[str(p["x"])] = float(p["y"])
+        offset = (bi - (len(bar_s) - 1) / 2.0) * (bw + 2)
+        for ci, c in enumerate(cats):
+            if c not in pmap:
+                continue
+            v = pmap[c]
+            cx = pad_l + (ci + 0.5) * slot_w + offset - bw / 2.0
+            yv = sy(v)
+            top, bh = (yv, y0 - yv) if v >= 0 else (y0, yv - y0)
+            parts.append(
+                f'<rect class="jp-bar {cls}" data-series="{escape(s["id"])}" x="{cx:.1f}" y="{top:.1f}" '
+                f'width="{bw:.1f}" height="{max(bh, 1.5):.1f}" rx="3"/>'
+            )
+
+    for s in line_s:
+        cls = STYLE_CLASS.get(s.get("style", "cn-primary"), "jp-s-cn1")
+        pmap_pt: dict[str, dict[str, Any]] = {}
+        for p in s.get("points", []):
+            if _is_finite_num(p.get("y")):
+                pmap_pt[str(p["x"])] = p
+        segments: list[list[tuple[float, float, dict[str, Any], str]]] = []
+        cur: list[tuple[float, float, dict[str, Any], str]] = []
+        for ci, c in enumerate(cats):
+            if c not in pmap_pt:
+                if cur:
+                    segments.append(cur)
+                    cur = []
+                continue
+            pt = pmap_pt[c]
+            cur.append((pad_l + (ci + 0.5) * slot_w, sy(float(pt["y"])), pt, c))
+        if cur:
+            segments.append(cur)
+        if segments:
+            d_parts = [
+                " ".join(f"{'M' if i == 0 else 'L'}{cx:.1f},{cy:.1f}" for i, (cx, cy, _, _) in enumerate(seg))
+                for seg in segments if len(seg) >= 2
+            ]
+            if d_parts:
+                parts.append(f'<path class="jp-line {cls}" data-series="{escape(s["id"])}" d="{" ".join(d_parts)}"/>')
+            for seg in segments:
+                for cx, cy, pt, raw_c in seg:
+                    dcls = f"jp-dot jp-dot-ytd {cls}" if _is_ytd_point(pt, raw_c) else f"jp-dot {cls}"
+                    parts.append(f'<circle class="{dcls}" data-series="{escape(s["id"])}" cx="{cx:.1f}" cy="{cy:.1f}" r="3"/>')
+
+    step = max(1, len(cats) // 8)
+    for ci, c in enumerate(cats):
+        if ci % step == 0 or ci == len(cats) - 1:
+            lbl = _fmt_axis_tick(c, view, pt_by_cat.get(c), loc)
+            if len(lbl) > 13:
+                lbl = lbl[:12] + "…"
+            parts.append(
+                f'<text class="jp-axis-txt" x="{pad_l + (ci + 0.5) * slot_w:.1f}" '
+                f'y="{pad_t + ph + 18:.1f}" text-anchor="middle">{escape(lbl)}</text>'
+            )
+
+    if y_unit and y_unit not in ("%", "x"):
+        parts.append(f'<text class="jp-unit-txt" x="{pad_l}" y="16">{escape(y_unit)}</text>')
+    parts.append(f'<line class="jp-cross" x1="0" x2="0" y1="{pad_t}" y2="{pad_t + ph:.1f}" visibility="hidden"/>')
+    parts.append("</svg>")
+    return Markup("".join(parts))
+
+
+def _svg_hbar(view: dict[str, Any], chart_id: str, loc: str, *, width: int, height: int) -> Markup:
+    s = (view.get("series") or [{}])[0]
+    pts = s.get("points_en") if loc == "en" and s.get("points_en") else s.get("points", [])
+    pts = [p for p in pts if _is_finite_num(p.get("y"))]
+    if not pts:
+        return Markup("")
+    pad_l, pad_r, pad_t, pad_b = 185, 62, 18, 28
+    row_h = max(24, min(32, (height - pad_t - pad_b) // max(len(pts), 1)))
+    real_h = pad_t + pad_b + row_h * len(pts)
+    pw = width - pad_l - pad_r
+    y_unit = pick_text(view.get("y_unit", ""), loc)
+    unit_sfx = _unit_suffix(y_unit)
+    vmax = max(max(float(p["y"]) for p in pts), 1.0) * 1.10
 
     def sx(v: float) -> float:
-        return pad_l + iw * (v - x_min) / (x_max - x_min or 1.0)
+        return pad_l + (v / vmax) * pw
 
-    def sy(v: float) -> float:
-        return pad_t + ih * (1.0 - (v - y0) / (y1 - y0 or 1.0))
+    parts = _svg_open(view, chart_id, loc, width, real_h)
+    for rl in view.get("ref_lines") or []:
+        if _is_finite_num(rl.get("y")):
+            rx = sx(float(rl["y"]))
+            parts.append(f'<line class="jp-v-line" x1="{rx:.1f}" x2="{rx:.1f}" y1="{pad_t}" y2="{real_h - pad_b}"/>')
 
-    parts = [
-        f'<svg class="chart jp-svg" id="{escape(chart_id)}" viewBox="0 0 {width} {height}" '
-        f'role="img" aria-label="{escape(label)}">'
-    ]
+    for i, p in enumerate(pts):
+        cy = pad_t + i * row_h + row_h * 0.5
+        val = float(p["y"])
+        bw = max((val / vmax) * pw, 2.5)
+        full_lbl = str(p["x"])
+        lbl = full_lbl if len(full_lbl) <= 22 else full_lbl[:21] + "…"
+        cls = "jp-s-jp1" if full_lbl.startswith(("日本", "Japan")) else STYLE_CLASS.get(s.get("style"), "jp-s-cn1")
+        parts.append('<g class="jp-hbar-row">')
+        parts.append(f'<text class="jp-axis-txt" x="{pad_l - 10}" y="{cy + 4:.1f}" text-anchor="end">{escape(lbl)}</text>')
+        parts.append(f'<rect class="jp-bar {cls}" x="{pad_l}" y="{cy - 8:.1f}" width="{bw:.1f}" height="16" rx="4"/>')
+        parts.append(f'<text class="jp-val-txt" x="{pad_l + bw + 7:.1f}" y="{cy + 4:.1f}">{escape(_fmt_val(val, unit_sfx))}</text>')
+        parts.append("</g>")
 
-    if highlight_band:
-        b0, b1, blabel = highlight_band
-        bx0 = max(pad_l, sx(b0))
-        bx1 = min(width - pad_r, sx(b1))
-        if bx1 > bx0:
-            parts.append(
-                f'<rect class="jp-band" x="{bx0:.1f}" y="{pad_t}" width="{bx1 - bx0:.1f}" height="{ih}"/>'
-            )
-            parts.append(
-                f'<text class="jp-band-label" x="{(bx0 + bx1) / 2:.1f}" y="{pad_t + 11}" text-anchor="middle">{escape(blabel)}</text>'
-            )
-
-    for t in ticks:
-        yy = sy(t)
-        parts.append(f'<line class="grid" x1="{pad_l}" x2="{width - pad_r}" y1="{yy:.1f}" y2="{yy:.1f}"/>')
-        parts.append(
-            f'<text class="tick" x="{pad_l - 6}" y="{yy + 4:.1f}" text-anchor="end">{escape(_fmt_num(t, unit, digits=0 if abs(t) >= 100 else digits))}</text>'
-        )
-
-    if ref_line is not None and y0 <= ref_line <= y1:
-        ry = sy(ref_line)
-        parts.append(f'<line class="ref" x1="{pad_l}" x2="{width - pad_r}" y1="{ry:.1f}" y2="{ry:.1f}"/>')
-
-    if break_x:
-        for bx_val, bx_label in break_x:
-            if x_min <= bx_val <= x_max:
-                xx = sx(bx_val)
-                parts.append(
-                    f'<line class="jp-break" x1="{xx:.1f}" x2="{xx:.1f}" y1="{pad_t}" y2="{height - pad_b}"/>'
-                )
-                parts.append(
-                    f'<text class="jp-break-label" x="{min(width - pad_r - 4, xx + 4):.1f}" y="{pad_t + 10}" text-anchor="start">{escape(bx_label)}</text>'
-                )
-
-    # X axis ticks (first, middle, last unique x values)
-    uniq_x = sorted({(pt["x"], pt["x_label"]) for pt in all_pts}, key=lambda pair: pair[0])
-    tick_indices = sorted({0, len(uniq_x) // 2, len(uniq_x) - 1}) if len(uniq_x) > 2 else list(range(len(uniq_x)))
-    for idx in tick_indices:
-        xv, xl = uniq_x[idx]
-        anchor = "start" if idx == 0 else ("end" if idx == len(uniq_x) - 1 else "middle")
-        parts.append(f'<text class="tick" x="{sx(xv):.1f}" y="{height - 6}" text-anchor="{anchor}">{escape(xl)}</text>')
-
-    # Draw series
-    for idx, s in enumerate(series_list):
-        pts = sorted(s.get("points", []), key=lambda p: p["x"])
-        if not pts:
-            continue
-        cls = s.get("cls") or SERIES_CLASSES[idx % len(SERIES_CLASSES)]
-        scatter_only = bool(s.get("scatter_only"))
-        max_gap = s.get("max_gap")
-        if not scatter_only and len(pts) >= 2:
-            segs = []
-            for i, pt in enumerate(pts):
-                cmd = "M"
-                if i > 0:
-                    gap = pt["x"] - pts[i - 1]["x"]
-                    if not pt.get("break_before") and (max_gap is None or gap <= max_gap):
-                        cmd = "L"
-                segs.append(f"{cmd}{sx(pt['x']):.1f},{sy(pt['y']):.1f}")
-            parts.append(f'<path class="series {cls}" d="{" ".join(segs)}"/>')
-        if scatter_only or len(pts) <= 16:
-            r = 3.2 if scatter_only else 2.6
-            for pt in pts:
-                parts.append(f'<circle class="jp-dot {cls}" cx="{sx(pt["x"]):.1f}" cy="{sy(pt["y"]):.1f}" r="{r}"/>')
-        else:
-            last = pts[-1]
-            parts.append(f'<circle class="end {cls}" cx="{sx(last["x"]):.1f}" cy="{sy(last["y"]):.1f}" r="3.5"/>')
-
-    parts.append('<line class="cross" x1="0" x2="0" y1="0" y2="0" visibility="hidden"/>')
     parts.append("</svg>")
-
-    # Build tooltip data aligned by unique x coordinate
-    by_x: dict[float, dict[str, Any]] = {}
-    for s in series_list:
-        sname = s["name"]
-        for pt in s.get("points", []):
-            slot = by_x.setdefault(pt["x"], {"x_label": pt["x_label"], "entries": [], "y_vals": []})
-            slot["y_vals"].append(pt["y"])
-            val_str = pt.get("tip_value") or _fmt_num(pt["y"], unit, digits=digits)
-            slot["entries"].append(f"{sname}: {val_str}")
-    sorted_xs = sorted(by_x.keys())
-    unit_suffix = _unit_label(unit, loc)
-    tip_data = {
-        "x": [round(sx(xv), 1) for xv in sorted_xs],
-        "y": [round(sy(sum(by_x[xv]["y_vals"]) / len(by_x[xv]["y_vals"])), 1) for xv in sorted_xs],
-        "labels": [by_x[xv]["x_label"] for xv in sorted_xs],
-        "values": [" · ".join(by_x[xv]["entries"]) for xv in sorted_xs],
-        "details": [unit_suffix] * len(sorted_xs),
-        "top": pad_t,
-        "bottom": height - pad_b,
-    }
-    encoded = json.dumps(tip_data, ensure_ascii=False).replace("<", "\\u003c")
-    parts.append(f'<script type="application/json" data-for="{escape(chart_id)}">{encoded}</script>')
     return Markup("".join(parts))
 
 
-def _svg_grouped_bars(
-    periods: list[dict],
-    components: list[tuple[str, str, str]],  # (key, label, cls)
-    *,
-    chart_id: str,
-    label: str,
-    unit: str,
-    loc: str,
-    width: int = 580,
-    height: int = 230,
-) -> Markup:
-    """Grouped bar chart for China BoP (CNY trillion) with current-account marker."""
-    pad_l, pad_r, pad_t, pad_b = 50, 20, 18, 32
-    vals = [0.0]
-    for p in periods:
-        bd = p.get("breakdown", {})
-        for k, _, _ in components:
-            if k in bd and bd[k] is not None:
-                vals.append(float(bd[k]))
-        if bd.get("current_account") is not None:
-            vals.append(float(bd["current_account"]))
-    ticks = nice_ticks(min(vals), max(vals), n=4)
-    y0, y1 = ticks[0], ticks[-1]
-    iw, ih = width - pad_l - pad_r, height - pad_t - pad_b
+def _svg_scatter(view: dict[str, Any], chart_id: str, loc: str, *, width: int, height: int) -> Markup:
+    pad_l, pad_r, pad_t, pad_b = 58, 36, 32, 44
+    pw, ph = width - pad_l - pad_r, height - pad_t - pad_b
+    s = (view.get("series") or [{}])[0]
+    pts = [p for p in (s.get("points") or []) if _is_finite_num(p.get("x")) and _is_finite_num(p.get("y"))]
+    if not pts:
+        return Markup("")
+    xlo, xhi, xticks = _padded_range(min(min(float(p["x"]) for p in pts), -5.0), max(float(p["x"]) for p in pts), 6)
+    ylo, yhi, yticks = _padded_range(min(min(float(p["y"]) for p in pts), -10.0), max(float(p["y"]) for p in pts), 6)
+
+    def sx(v: float) -> float:
+        return pad_l + (v - xlo) / max(xhi - xlo, 1e-6) * pw
 
     def sy(v: float) -> float:
-        return pad_t + ih * (1.0 - (v - y0) / (y1 - y0 or 1.0))
+        return pad_t + ph - (v - ylo) / max(yhi - ylo, 1e-6) * ph
 
-    zero_y = sy(0.0)
-    n_groups = max(len(periods), 1)
-    group_w = iw / n_groups
-    bar_area = group_w * 0.72
-    bar_w = bar_area / max(len(components), 1)
+    parts = _svg_open(view, chart_id, loc, width, height)
+    for yt in yticks:
+        yy = sy(yt)
+        parts.append(f'<line class="jp-grid" x1="{pad_l}" x2="{width - pad_r}" y1="{yy:.1f}" y2="{yy:.1f}"/>')
+        parts.append(f'<text class="jp-axis-txt" x="{pad_l - 8}" y="{yy + 4:.1f}" text-anchor="end">{escape(_fmt_val(yt, "%"))}</text>')
+    for xt in xticks:
+        xx = sx(xt)
+        parts.append(f'<line class="jp-grid" x1="{xx:.1f}" x2="{xx:.1f}" y1="{pad_t}" y2="{pad_t + ph:.1f}"/>')
+        parts.append(f'<text class="jp-axis-txt" x="{xx:.1f}" y="{pad_t + ph + 18:.1f}" text-anchor="middle">{escape(_fmt_val(xt, "%"))}</text>')
 
-    parts = [
-        f'<svg class="chart jp-svg" id="{escape(chart_id)}" viewBox="0 0 {width} {height}" '
-        f'role="img" aria-label="{escape(label)}">'
-    ]
-    for t in ticks:
-        yy = sy(t)
-        parts.append(f'<line class="grid" x1="{pad_l}" x2="{width - pad_r}" y1="{yy:.1f}" y2="{yy:.1f}"/>')
-        parts.append(f'<text class="tick" x="{pad_l - 6}" y="{yy + 4:.1f}" text-anchor="end">{t:.1f}</text>')
-    parts.append(f'<line class="ref" x1="{pad_l}" x2="{width - pad_r}" y1="{zero_y:.1f}" y2="{zero_y:.1f}"/>')
+    x0, y0 = sx(0.0), sy(0.0)
+    parts.append(f'<line class="jp-ref-line" x1="{pad_l}" x2="{width - pad_r}" y1="{y0:.1f}" y2="{y0:.1f}"/>')
+    parts.append(f'<line class="jp-v-line" x1="{x0:.1f}" x2="{x0:.1f}" y1="{pad_t}" y2="{pad_t + ph:.1f}"/>')
+    q_a = "A · 产出↑ 就业↑" if loc == "zh" else "A · Output↑ Jobs↑"
+    q_b = "B · 产出↑ 就业↓" if loc == "zh" else "B · Output↑ Jobs↓"
+    parts.append(f'<text class="jp-quad-tag" x="{width - pad_r - 6}" y="{pad_t + 14}" text-anchor="end">{escape(q_a)}</text>')
+    parts.append(f'<text class="jp-quad-tag" x="{width - pad_r - 6}" y="{pad_t + ph - 8}" text-anchor="end">{escape(q_b)}</text>')
 
-    xs, ys, labels, values = [], [], [], []
-    for gi, p in enumerate(periods):
-        gx = pad_l + gi * group_w + (group_w - bar_area) / 2
-        cx = pad_l + (gi + 0.5) * group_w
-        bd = p.get("breakdown", {})
-        status_tag = p.get("status", "")
-        plabel = f"{p['period']} ({status_tag})" if status_tag else p["period"]
-        parts.append(f'<text class="tick" x="{cx:.1f}" y="{height - 8}" text-anchor="middle">{escape(plabel)}</text>')
-        tip_items = []
-        for ci, (k, cname, cls) in enumerate(components):
-            v = bd.get(k)
-            if v is None:
-                continue
-            bx = gx + ci * bar_w + 1
-            by = sy(v)
-            top = min(by, zero_y)
-            bh = max(abs(zero_y - by), 1.0)
-            parts.append(f'<rect class="jp-bar {cls}" x="{bx:.1f}" y="{top:.1f}" width="{max(bar_w - 2, 4):.1f}" height="{bh:.1f}" rx="2"/>')
-            tip_items.append(f"{cname}: {v:+.2f}")
-        ca = bd.get("current_account")
-        if ca is not None:
-            cay = sy(ca)
-            parts.append(f'<circle class="end jp-s0" cx="{cx:.1f}" cy="{cay:.1f}" r="4"/>')
-            ca_lbl = "经常账户" if loc == "zh" else "Current account"
-            tip_items.append(f"{ca_lbl}: {ca:+.2f}")
-        xs.append(round(cx, 1))
-        ys.append(round(sy(ca if ca is not None else 0.0), 1))
-        labels.append(plabel)
-        values.append(" · ".join(tip_items))
+    for p in pts:
+        cx, cy = sx(float(p["x"])), sy(float(p["y"]))
+        lbl = p.get("label_en") if loc == "en" and p.get("label_en") else p.get("label", "")
+        if len(lbl) > 10 and loc == "zh":
+            lbl = lbl[:8] + "…"
+        cls = "jp-s-cn1" if p.get("quad") == "A" else "jp-s-warn"
+        parts.append(f'<circle class="jp-dot {cls}" cx="{cx:.1f}" cy="{cy:.1f}" r="5.5"/>')
+        anchor = "end" if cx > width - 130 else "start"
+        dx = -8 if anchor == "end" else 8
+        parts.append(f'<text class="jp-scatter-lbl" x="{cx + dx:.1f}" y="{cy + 4:.1f}" text-anchor="{anchor}">{escape(lbl)}</text>')
 
-    parts.append('<line class="cross" x1="0" x2="0" y1="0" y2="0" visibility="hidden"/>')
+    parts.append(f'<line class="jp-cross" x1="0" x2="0" y1="{pad_t}" y2="{pad_t + ph:.1f}" visibility="hidden"/>')
     parts.append("</svg>")
-    unit_suffix = _unit_label(unit, loc)
-    tip_data = {
-        "x": xs,
-        "y": ys,
-        "labels": labels,
-        "values": values,
-        "details": [unit_suffix] * len(xs),
-        "top": pad_t,
-        "bottom": height - pad_b,
-    }
-    encoded = json.dumps(tip_data, ensure_ascii=False).replace("<", "\\u003c")
-    parts.append(f'<script type="application/json" data-for="{escape(chart_id)}">{encoded}</script>')
     return Markup("".join(parts))
 
 
-# ------------------------------------------------------------------ 6 chart builders
-def _build_chart_01(raw: dict, loc: str) -> dict:
-    facets_nominal = []
-    facets_gdp = []
-    archived = raw.get("archived_comparison") or {}
-    vintage = archived.get("vintage") or raw.get("as_of", "")
+# ---------------------------------------------------------------------------
+# MODEL BUILDER & LOCALIZED CONTEXT FOR site/build.py
+# ---------------------------------------------------------------------------
 
-    for facet in raw.get("facets", []):
-        geo = facet["geography"]
-        geo_name = ("日本" if geo == "JP" else "中国") if loc == "zh" else ("Japan" if geo == "JP" else "China")
-        window = f"{facet['start']}–{facet['end']}"
-        by_id = {s["series_id"]: s for s in facet.get("series", [])}
-        prefix = "jp" if geo == "JP" else "cn"
-        nfc_nom = by_id.get(f"{prefix}_bis_nfc_credit_nominal")
-        hh_nom = by_id.get(f"{prefix}_bis_household_credit_nominal")
-        nfc_gdp = by_id.get(f"{prefix}_bis_nfc_credit_gdp")
-        hh_gdp = by_id.get(f"{prefix}_bis_household_credit_gdp")
-
-        def _pct_change(s: dict | None) -> str:
-            pts = (s or {}).get("points") or []
-            if len(pts) < 2 or not pts[0]["value"]:
-                return "—"
-            chg = (pts[-1]["value"] / pts[0]["value"] - 1.0) * 100.0
-            return f"{chg:+.2f}%"
-
-        def _pp_change(s: dict | None) -> str:
-            pts = (s or {}).get("points") or []
-            if len(pts) < 2:
-                return "—"
-            chg = pts[-1]["value"] - pts[0]["value"]
-            return f"{chg:+.1f} pp"
-
-        nfc_label = "非金融企业" if loc == "zh" else "Non-financial corps"
-        hh_label = "住户及 NPISH" if loc == "zh" else "Households & NPISH"
-
-        nom_unit = (nfc_nom or {}).get("unit", f"{facet['currency']}_trillion")
-        nom_series = []
-        if nfc_nom:
-            nom_series.append({
-                "name": nfc_label, "cls": "jp-s0",
-                "points": [{"x": _period_num(p["period"]), "y": p["value"], "x_label": p["period"]} for p in nfc_nom["points"]],
-            })
-        if hh_nom:
-            nom_series.append({
-                "name": hh_label, "cls": "jp-s1",
-                "points": [{"x": _period_num(p["period"]), "y": p["value"], "x_label": p["period"]} for p in hh_nom["points"]],
-            })
-        facets_nominal.append({
-            "geo": geo,
-            "heading": f"{geo_name} · {window}",
-            "unit": _unit_label(nom_unit, loc),
-            "badges": [
-                {"label": nfc_label, "value": _pct_change(nfc_nom), "cls": "jp-s0"},
-                {"label": hh_label, "value": _pct_change(hh_nom), "cls": "jp-s1"},
-            ],
-            "svg": _svg_multi_line(
-                nom_series,
-                chart_id=f"jp-c01-{geo.lower()}-nom",
-                label=f"{geo_name} {window} {_unit_label(nom_unit, loc)}",
-                unit=nom_unit,
-                loc=loc,
-            ),
-        })
-
-        gdp_series = []
-        if nfc_gdp:
-            gdp_series.append({
-                "name": nfc_label, "cls": "jp-s0",
-                "points": [{"x": _period_num(p["period"]), "y": p["value"], "x_label": p["period"]} for p in nfc_gdp["points"]],
-            })
-        if hh_gdp:
-            gdp_series.append({
-                "name": hh_label, "cls": "jp-s1",
-                "points": [{"x": _period_num(p["period"]), "y": p["value"], "x_label": p["period"]} for p in hh_gdp["points"]],
-            })
-        facets_gdp.append({
-            "geo": geo,
-            "heading": f"{geo_name} · {window}",
-            "unit": _unit_label("percent_gdp", loc),
-            "badges": [
-                {"label": nfc_label, "value": _pp_change(nfc_gdp), "cls": "jp-s0"},
-                {"label": hh_label, "value": _pp_change(hh_gdp), "cls": "jp-s1"},
-            ],
-            "svg": _svg_multi_line(
-                gdp_series,
-                chart_id=f"jp-c01-{geo.lower()}-gdp",
-                label=f"{geo_name} {window} {_unit_label('percent_gdp', loc)}",
-                unit="percent_gdp",
-                loc=loc,
-            ),
-        })
-
-    return {
-        "id": "01-credit",
-        "kind": "credit_toggle",
-        "as_of": raw.get("as_of", ""),
-        "vintage": vintage,
-        "meta_note": (
-            f"BIS 市值与断点调整口径（版本 {vintage}）。两国名义余额采用各自本币，不共轴；住户口径含非营利机构（NPISH）。"
-            if loc == "zh"
-            else f"BIS market-value, break-adjusted basis (vintage {vintage}). Nominal balances use separate local currencies (not shared-axis); households include NPISH."
-        ),
-        "facets_nominal": facets_nominal,
-        "facets_gdp": facets_gdp,
-    }
+def build_japanification_model() -> dict[str, Any]:
+    if not V3_BUNDLE.exists():
+        return {}
+    return json.loads(V3_BUNDLE.read_text(encoding="utf-8"))
 
 
-def _build_chart_02(raw: dict, loc: str) -> dict:
-    peak_series = []
-    peak_badges = []
-    for idx, pa in enumerate(raw.get("peak_adjusted", [])):
-        geo = pa["geography"]
-        geo_name = ("日本实际住宅价" if geo == "JP" else "中国实际住宅价") if loc == "zh" else ("Japan real house prices" if geo == "JP" else "China real house prices")
-        pk = pa["peak"]
-        pts = pa["series"][0]["points"]
-        last = pts[-1]
-        peak_badges.append({
-            "label": f"{geo_name} ({pk['period']} = 100)",
-            "value": f"{last['value']:.1f} ({last['period']}, +{last['quarter_from_peak']}Q)",
-            "cls": f"jp-s{idx}",
-        })
-        peak_series.append({
-            "name": geo_name,
-            "cls": f"jp-s{idx}",
-            "points": [
+def write_japanification_assets(out: Path) -> None:
+    """Copy Track 02 v3 JSON payloads (plus legacy chart JSONs for backward link safety) to site/dist/data/japanification/."""
+    dst = out / "data/japanification"
+    dst_v3 = dst / "v3"
+    dst_charts = dst_v3 / "charts"
+    dst_charts.mkdir(parents=True, exist_ok=True)
+    if V3_BUNDLE.exists():
+        shutil.copy2(V3_BUNDLE, dst_v3 / "v3_bundle.json")
+    if (V3_DIR / "charts").exists():
+        for p in sorted((V3_DIR / "charts").glob("*.json")):
+            shutil.copy2(p, dst_charts / p.name)
+    if LEGACY_CHARTS_DIR.exists():
+        for p in sorted(LEGACY_CHARTS_DIR.glob("*.json")):
+            shutil.copy2(p, dst / p.name)
+
+
+def _view_tab_label(chart_id: str, view: dict[str, Any], loc: str, use_short_c03: bool) -> str:
+    if chart_id == "c03-credit" and use_short_c03 and view.get("id") in C03_SHORT_TABS:
+        return pick_text(C03_SHORT_TABS[view["id"]], loc)
+    return pick_text(view.get("label"), loc)
+
+
+def japanification_context(model: dict[str, Any], loc: str) -> dict[str, Any]:
+    if not model:
+        return {}
+    loc_data = _localize(model, loc)
+    raw_charts = model.get("charts") or []
+    charts_by_id: dict[str, dict[str, Any]] = {}
+    charts_rendered: list[dict[str, Any]] = []
+
+    for raw_c, loc_c in zip(raw_charts, loc_data.get("charts") or []):
+        cid = raw_c["id"]
+        if cid == "c07-youth-unemployment":
+            raw_c = _normalize_c07(copy.deepcopy(raw_c))
+            loc_c = _normalize_c07(loc_c)
+
+        use_short_c03 = False
+        if cid == "c03-credit":
+            limit = 12 if loc == "zh" else 20
+            use_short_c03 = any(len(pick_text(v.get("label"), loc)) > limit for v in raw_c.get("views") or [])
+
+        def_id = raw_c.get("default_view") or raw_c["views"][0]["id"]
+        def_view = next((v for v in raw_c["views"] if v["id"] == def_id), raw_c["views"][0])
+        svg = _render_view_svg(def_view, cid, loc)
+
+        item = {
+            **loc_c,
+            "default_svg": svg,
+            "download_json": f"../data/japanification/v3/charts/{cid}.json",
+            "views_meta": [
                 {
-                    "x": float(p["quarter_from_peak"]),
-                    "y": float(p["value"]),
-                    "x_label": f"+{p['quarter_from_peak']}Q",
-                    "tip_value": f"{p['value']:.1f} ({p['period']}, BIS {p['raw_value']:.1f})",
-                }
-                for p in pts
-            ],
-        })
-    peak_svg = _svg_multi_line(
-        peak_series,
-        chart_id="jp-c02-peak",
-        label="BIS 实际住宅价格峰值归一化（峰值=100）" if loc == "zh" else "BIS real house prices normalized to local peak = 100",
-        unit="index_peak_100",
-        loc=loc,
-        ref_line=100.0,
-        x_mode="numeric",
-        width=620,
-        height=240,
-    )
-
-    cn_cal = raw.get("china_calendar") or {}
-    cn_series = []
-    cn_badges = []
-    name_map = {
-        "cn_property_development_investment_ytd_yoy": ("房地产开发投资累计同比", "Property dev. investment (YTD YoY)", "jp-s0"),
-        "cn_land_conveyance_revenue_ytd_yoy": ("国有土地出让收入累计同比", "Land conveyance revenue (YTD YoY)", "jp-s2"),
-    }
-    for s in cn_cal.get("series", []):
-        zh_n, en_n, cls = name_map.get(s["series_id"], (s["series_id"], s["series_id"], "jp-s0"))
-        sname = zh_n if loc == "zh" else en_n
-        pts = s["points"]
-        cn_badges.append({"label": sname, "value": f"{pts[-1]['value']:+.1f}% ({pts[-1]['period']})", "cls": cls})
-        cn_series.append({
-            "name": sname,
-            "cls": cls,
-            "max_gap": 0.35,
-            "points": [{"x": _period_num(p["period"]), "y": p["value"], "x_label": p["period"]} for p in pts],
-        })
-    reused = cn_cal.get("reused_context") or {}
-    if reused.get("points"):
-        rpts = [p for p in reused["points"] if p["period"] >= "2021-01"]
-        rname = "商品房销售面积累计同比（背景）" if loc == "zh" else "Residential floor space sold YTD YoY (context)"
-        cn_badges.append({"label": rname, "value": f"{rpts[-1]['value']:+.1f}% ({rpts[-1]['period']})", "cls": "jp-s1"})
-        cn_series.append({
-            "name": rname,
-            "cls": "jp-s1",
-            "max_gap": 0.35,
-            "points": [{"x": _period_num(p["period"]), "y": p["value"], "x_label": p["period"]} for p in rpts],
-        })
-    cn_svg = _svg_multi_line(
-        cn_series,
-        chart_id="jp-c02-cn-cal",
-        label="中国房地产投资与土地出让收入累计同比" if loc == "zh" else "China property investment and land conveyance revenue YTD YoY",
-        unit="percent",
-        loc=loc,
-        ref_line=0.0,
-        width=620,
-        height=240,
-    )
-
-    return {
-        "id": "02-housing",
-        "kind": "housing_dual",
-        "as_of": raw.get("as_of", ""),
-        "peak_heading": "BIS 实际住宅价格：各自局部峰值 = 100（横轴为距峰季度）" if loc == "zh" else "BIS real house prices: local peak = 100 (quarters from peak)",
-        "peak_badges": peak_badges,
-        "peak_svg": peak_svg,
-        "cn_heading": "中国日历时间副图：地产开发投资与土地出让收入（名义累计同比，%）" if loc == "zh" else "China calendar sub-chart: property investment & land revenue (nominal YTD YoY, %)",
-        "cn_badges": cn_badges,
-        "cn_svg": cn_svg,
-        "meta_note": (
-            "BIS 实际住宅价格（版本 2026-11-26）与日本地价指数口径不同；中国副图保留国家统计局与财政部原始累计同比频率。"
-            if loc == "zh"
-            else "BIS real residential property prices (vintage 2026-11-26) differ from Japanese land-price indices; China sub-chart preserves official NBS and MOF YTD YoY frequency."
-        ),
-    }
-
-
-def _build_chart_03(raw: dict, loc: str) -> dict:
-    labels_map = {
-        "gdp_deflator": ("GDP 平减指数同比（%）", "GDP deflator YoY (%)"),
-        "core_cpi": ("核心 CPI 同比（%）", "Core CPI YoY (%)"),
-        "producer_prices": ("生产价格同比（中国 PPI / 日本 CGPI，%）", "Producer prices YoY (CN PPI / JP CGPI, %)"),
-    }
-    scope_notes = {
-        "gdp_deflator": (
-            "日本 1995Q1 切换 SNA 基准（ESRI 2000 基准 → 2020 基准），断点处不连线；中国复用 Track 01 平减指数口径。",
-            "Japan switches SNA benchmark at 1995Q1 (ESRI 2000 → 2020 base; line broken); China reuses Track 01 GDP deflator.",
-        ),
-        "core_cpi": (
-            "排除项不同：中国核心 CPI 排除食品和能源；日本核心 CPI 排除生鲜食品（全国 2025 基期链接序列）。",
-            "Exclusions differ: China core CPI excludes food & energy; Japan core CPI excludes fresh food (nationwide 2025-linked base).",
-        ),
-        "producer_prices": (
-            "覆盖口径不同：中国为工业生产者出厂价格（PPI）；日本为日本银行国内企业商品价格指数（CGPI）。",
-            "Scope differs: China covers industrial factory-gate PPI; Japan covers BoJ domestic corporate goods price index (CGPI).",
-        ),
-    }
-    facets = []
-    for f in raw.get("facets", []):
-        metric = f["metric"]
-        title_zh, title_en = labels_map.get(metric, (metric, metric))
-        note_zh, note_en = scope_notes.get(metric, ("", ""))
-
-        # CN series
-        cn_s = f["CN"]
-        cn_pts = [{"x": _period_num(p["period"]), "y": p["value"], "x_label": p["period"]} for p in cn_s["points"]]
-        cn_svg = _svg_multi_line(
-            [{"name": "中国" if loc == "zh" else "China", "cls": "jp-s0", "points": cn_pts}],
-            chart_id=f"jp-c03-{metric}-cn",
-            label=f"{title_zh if loc == 'zh' else title_en} — {'中国' if loc == 'zh' else 'China'}",
-            unit="percent",
-            loc=loc,
-            ref_line=0.0,
-            width=460,
-            height=190,
-        )
-
-        # JP series (may have multiple segments, e.g. 1995Q1 SNA break)
-        jp_series = []
-        jp_breaks = []
-        jp_segs = f["JP"] if isinstance(f["JP"], list) else [f["JP"]]
-        for sidx, seg in enumerate(jp_segs):
-            seg_name = seg.get("segment", "")
-            for s in seg.get("series", []):
-                pts = [{"x": _period_num(p["period"]), "y": p["value"], "x_label": p["period"]} for p in s["points"]]
-                jp_series.append({
-                    "name": f"{'日本' if loc == 'zh' else 'Japan'} ({seg_name})" if len(jp_segs) > 1 else ("日本" if loc == "zh" else "Japan"),
-                    "cls": "jp-s1" if sidx == 0 else "jp-s2",
-                    "points": pts,
-                })
-        if metric == "gdp_deflator" and raw.get("jp_deflator_sna_break"):
-            jp_breaks.append((_period_num(raw["jp_deflator_sna_break"]), "1995Q1 SNA"))
-        jp_svg = _svg_multi_line(
-            jp_series,
-            chart_id=f"jp-c03-{metric}-jp",
-            label=f"{title_zh if loc == 'zh' else title_en} — {'日本' if loc == 'zh' else 'Japan'}",
-            unit="percent",
-            loc=loc,
-            ref_line=0.0,
-            break_x=jp_breaks,
-            width=460,
-            height=190,
-        )
-        cn_last = cn_s["points"][-1]
-        jp_last = jp_segs[-1]["series"][0]["points"][-1]
-        facets.append({
-            "metric": metric,
-            "title": title_zh if loc == "zh" else title_en,
-            "note": note_zh if loc == "zh" else note_en,
-            "cn_latest": f"{cn_last['value']:+.1f}% ({cn_last['period']})",
-            "jp_latest": f"{jp_last['value']:+.1f}% ({jp_last['period']})",
-            "cn_svg": cn_svg,
-            "jp_svg": jp_svg,
-        })
-    return {
-        "id": "03-prices",
-        "kind": "prices_facets",
-        "as_of": raw.get("as_of", ""),
-        "facets": facets,
-    }
-
-
-def _build_chart_04(raw: dict, loc: str) -> dict:
-    # China: Q1-Q4 same-quarter cumulative APC
-    cn_groups = raw.get("CN", {}).get("groups", [])
-    cn_series = []
-    cn_badges = []
-    seg_cls = {"Q1": "jp-s3", "Q2": "jp-s2", "Q3": "jp-s0", "Q4": "jp-s1"}
-    for g in cn_groups:
-        seg = g["segment"]
-        pts = g["series"][0]["points"]
-        lbl = f"中国 {seg}" if loc == "zh" else f"China {seg}"
-        cn_series.append({
-            "name": lbl,
-            "cls": seg_cls.get(seg, "jp-s0"),
-            "points": [
-                {
-                    "x": float(p["period"][:4]),
-                    "y": float(p["value"]),
-                    "x_label": p["period"][:4],
-                    "tip_value": f"{p['value']:.2f}% ({p['period']})",
-                }
-                for p in pts
-            ],
-        })
-        if seg == "Q3" and len(pts) >= 2:
-            prev, curr = pts[-2], pts[-1]
-            diff = curr["value"] - prev["value"]
-            cn_badges.append({
-                "label": f"{prev['period']} → {curr['period']}",
-                "value": f"{prev['value']:.2f}% → {curr['value']:.2f}% ({diff:+.2f} pp)",
-                "cls": "jp-s0",
-            })
-    cn_svg = _svg_multi_line(
-        cn_series,
-        chart_id="jp-c04-cn-apc",
-        label="中国全国住户同季累计平均消费倾向（%）" if loc == "zh" else "China household same-quarter cumulative average propensity to consume (%)",
-        unit="percent",
-        loc=loc,
-        x_mode="numeric",
-        digits=2,
-        width=580,
-        height=230,
-    )
-
-    # Japan: ESRI SNA saving ratio (1993SNA vs 2008SNA, broken at 1994)
-    jp_raw = raw.get("JP") or {}
-    jp_series = []
-    jp_badges = []
-    for idx, seg in enumerate(jp_raw.get("series", [])):
-        seg_id = seg["segment"]
-        ratio_s = next((s for s in seg["series"] if s["series_id"] == "jp_household_saving_ratio"), None)
-        if not ratio_s:
-            continue
-        pts = ratio_s["points"]
-        sname = "日本储蓄率 (1993SNA)" if seg_id == "ESRI_HH_1993SNA" else "日本储蓄率 (2008SNA)"
-        if loc == "en":
-            sname = "Japan saving ratio (1993SNA)" if seg_id == "ESRI_HH_1993SNA" else "Japan saving ratio (2008SNA)"
-        jp_series.append({
-            "name": sname,
-            "cls": "jp-s1" if idx == 0 else "jp-s0",
-            "points": [{"x": float(p["period"]), "y": float(p["value"]), "x_label": p["period"]} for p in pts],
-        })
-        jp_badges.append({
-            "label": f"{pts[0]['period']}–{pts[-1]['period']}",
-            "value": f"{pts[0]['value']:.1f}% → {pts[-1]['value']:.1f}%",
-            "cls": "jp-s1" if idx == 0 else "jp-s0",
-        })
-    fw = jp_raw.get("focus_window") or {}
-    band = (float(fw["start"]), float(fw["end"]), f"{fw['start']}–{fw['end']}") if fw else None
-    jp_svg = _svg_multi_line(
-        jp_series,
-        chart_id="jp-c04-jp-saving",
-        label="日本国民账户住户净储蓄率（%，1994 年 SNA 口径分段）" if loc == "zh" else "Japan SNA household net saving ratio (%, 1994 SNA break)",
-        unit="percent",
-        loc=loc,
-        ref_line=0.0,
-        break_x=[(1994.0, "1994 SNA")],
-        highlight_band=band,
-        x_mode="numeric",
-        width=580,
-        height=230,
-    )
-
-    return {
-        "id": "04-households",
-        "kind": "households_dual",
-        "as_of": raw.get("as_of", ""),
-        "cn_heading": "中国：全国住户同季累计平均消费倾向（%，按 Q1–Q4 分组）" if loc == "zh" else "China: same-quarter cumulative average propensity to consume (%, Q1–Q4)",
-        "cn_badges": cn_badges,
-        "cn_svg": cn_svg,
-        "cn_note": (
-            "按累计人均名义消费支出 ÷ 人均可支配收入计算；年度（Q4）含自产自用，季度（Q1–Q3）不含，故同季比较。"
-            if loc == "zh"
-            else "Cumulative nominal consumption ÷ disposable income per capita; Q4 annual includes own-production, Q1–Q3 do not, so compare same quarters."
-        ),
-        "jp_heading": "日本：内阁府国民账户住户净储蓄率（%，独立分面）" if loc == "zh" else "Japan: Cabinet Office SNA household net saving ratio (%, separate facet)",
-        "jp_badges": jp_badges,
-        "jp_svg": jp_svg,
-        "jp_note": (
-            "公式：净储蓄 /（净可支配收入 + 养老金权益变动调整）。1994 年起切换 2008SNA，断点不连线，金额与比率不共轴。"
-            if loc == "zh"
-            else "Definition: net saving / (net disposable income + pension adjustment). Switches from 1993SNA to 2008SNA in 1994 (line broken); levels and ratios never share an axis."
-        ),
-    }
-
-
-def _build_chart_05(raw: dict, loc: str) -> dict:
-    # Left: Japan civil service exam applications per 100 university graduates
-    jp_raw = raw.get("JP") or {}
-    jp_series = []
-    jp_badges = []
-    regime_names = {
-        "old_I_II": ("旧Ⅰ/Ⅱ类（1989–2011）", "Old Type I & II (1989–2011)", "jp-s0"),
-        "comprehensive_and_general": ("新综合职+大卒一般职（2012–2024）", "Post-2012 Comprehensive & General", "jp-s2"),
-    }
-    for seg in jp_raw.get("segments", []):
-        zh_n, en_n, cls = regime_names.get(seg["regime"], (seg["regime"], seg["regime"], "jp-s0"))
-        pts = seg["series"][0]["points"]
-        jp_series.append({
-            "name": zh_n if loc == "zh" else en_n,
-            "cls": cls,
-            "points": [{"x": float(p["period"]), "y": float(p["value"]), "x_label": p["period"]} for p in pts],
-        })
-        by_y = {p["period"]: p["value"] for p in pts}
-        if seg["regime"] == "old_I_II":
-            for y in ("1989", "1995", "2002"):
-                if y in by_y:
-                    jp_badges.append({"label": y, "value": f"{by_y[y]:.2f}", "cls": cls})
-        else:
-            jp_badges.append({"label": pts[-1]["period"], "value": f"{pts[-1]['value']:.2f}", "cls": cls})
-    jp_svg = _svg_multi_line(
-        jp_series,
-        chart_id="jp-c05-jp-exam",
-        label="日本国家公务员每百名本科毕业生报考人次（2012 年改制断点）" if loc == "zh" else "Japan civil service exam applications per 100 university graduates (2012 regime break)",
-        unit="applications_per_100_graduates",
-        loc=loc,
-        break_x=[(2012.0, "2012")],
-        x_mode="numeric",
-        digits=2,
-        width=580,
-        height=235,
-    )
-
-    # Right: China urban unemployment by age (new excludes students + legacy separate scatter)
-    cn_raw = raw.get("CN") or {}
-    cn_series = []
-    cn_badges = []
-    age_map = {
-        "cn_urban_unemployment_16_24": ("16–24 岁（新口径，不含在校生）", "Ages 16–24 (new, excl. students)", "jp-s0"),
-        "cn_urban_unemployment_25_29": ("25–29 岁（新口径）", "Ages 25–29 (new)", "jp-s2"),
-        "cn_urban_unemployment_30_59": ("30–59 岁（新口径）", "Ages 30–59 (new)", "jp-s1"),
-    }
-    gaps = {}
-    for s in cn_raw.get("new_excludes_students", []):
-        sid = s["series_id"]
-        if sid in age_map:
-            zh_n, en_n, cls = age_map[sid]
-            pts = s["points"]
-            cn_series.append({
-                "name": zh_n if loc == "zh" else en_n,
-                "cls": cls,
-                "max_gap": 0.12,
-                "points": [{"x": _period_num(p["period"]), "y": p["value"], "x_label": p["period"]} for p in pts],
-            })
-            cn_badges.append({"label": (zh_n.split("（")[0] if loc == "zh" else en_n.split(" (")[0]), "value": f"{pts[-1]['value']:.1f}% ({pts[-1]['period']})", "cls": cls})
-        elif sid.startswith("cn_unemployment_gap_"):
-            gaps[sid] = s["points"][-1]
-    for s in cn_raw.get("legacy", []):
-        pts = s["points"]
-        cn_series.append({
-            "name": "16–24 岁旧口径（2023-01–06，含在校生）" if loc == "zh" else "Ages 16–24 legacy (2023-01–06, incl. students)",
-            "cls": "jp-s3",
-            "scatter_only": True,
-            "points": [{"x": _period_num(p["period"]), "y": p["value"], "x_label": p["period"]} for p in pts],
-        })
-    if "cn_unemployment_gap_16_24_vs_30_59" in gaps:
-        g = gaps["cn_unemployment_gap_16_24_vs_30_59"]
-        cn_badges.append({
-            "label": "16–24 减 30–59 差值" if loc == "zh" else "16–24 vs 30–59 gap",
-            "value": f"+{g['value']:.1f} pp ({g['period']})",
-            "cls": "jp-s0",
-        })
-    cn_svg = _svg_multi_line(
-        cn_series,
-        chart_id="jp-c05-cn-unemp",
-        label="中国分年龄城镇调查失业率（2023-12 新口径断点）" if loc == "zh" else "China urban surveyed unemployment by age (2023-12 methodology break)",
-        unit="percent",
-        loc=loc,
-        break_x=[(_period_num("2023-12"), "2023-12")],
-        width=580,
-        height=235,
-    )
-
-    # National exam context cards
-    exam_by_id = {x["series_id"]: x for x in raw.get("cn_exam_context", [])}
-    attended = (exam_by_id.get("cn_national_exam_attended") or {}).get("value")
-    planned = (exam_by_id.get("cn_national_exam_planned_hires") or {}).get("value")
-    qualified = (exam_by_id.get("cn_national_exam_qualified") or {}).get("value")
-    grads = (exam_by_id.get("cn_university_graduates_projected") or {}).get("value")
-    ratio = (attended / planned) if (attended and planned) else None
-    exam_cards = [
-        {
-            "label": "2026 国考通过资格审查" if loc == "zh" else "2026 national exam qualified",
-            "value": f"{qualified / 1e4:,.1f} 万人" if (loc == "zh" and qualified) else (f"{qualified / 1e6:,.2f}M" if qualified else "—"),
-            "sub": "2025-11-30 笔试批次" if loc == "zh" else "2026 recruitment cycle",
-        },
-        {
-            "label": "实际参加笔试" if loc == "zh" else "Attended written exam",
-            "value": f"{attended / 1e4:,.1f} 万人" if (loc == "zh" and attended) else (f"{attended / 1e6:,.2f}M" if attended else "—"),
-            "sub": f"实考/计划 ≈ {ratio:.1f}:1" if (loc == "zh" and ratio) else (f"Attended / hires ≈ {ratio:.1f}:1" if ratio else ""),
-        },
-        {
-            "label": "计划招录" if loc == "zh" else "Planned hires",
-            "value": f"{planned:,.0f} 人" if (loc == "zh" and planned) else (f"{planned:,.0f}" if planned else "—"),
-            "sub": "国家公务员局公开口径" if loc == "zh" else "National Civil Service Admin.",
-        },
-        {
-            "label": "2026 届高校毕业生（预计）" if loc == "zh" else "Class of 2026 graduates (projected)",
-            "value": f"{grads / 1e4:,.0f} 万人" if (loc == "zh" and grads) else (f"{grads / 1e6:,.2f}M" if grads else "—"),
-            "sub": "教育部供给背景预估" if loc == "zh" else "MOE labor-supply projection",
-        },
-    ]
-
-    return {
-        "id": "05-employment",
-        "kind": "employment_dual",
-        "as_of": raw.get("as_of", ""),
-        "jp_heading": "日本：国家公务员每百名本科毕业生报考人次（2012 年改制断点）" if loc == "zh" else "Japan: civil service exam applications per 100 university graduates (2012 break)",
-        "jp_badges": jp_badges,
-        "jp_svg": jp_svg,
-        "jp_note": (
-            "人事院报考人次 ÷ 文科省本科毕业生数；考生可跨类重复报考。2012 年改制后不与旧Ⅰ/Ⅱ类连线。"
-            if loc == "zh"
-            else "NPA applications ÷ MEXT undergraduate graduates; candidates may sit multiple exams. Post-2012 regime is not connected to old Type I/II."
-        ),
-        "cn_heading": "中国：分年龄城镇调查失业率（%，新旧口径分离）" if loc == "zh" else "China: urban surveyed unemployment by age (%, legacy & new separated)",
-        "cn_badges": cn_badges,
-        "cn_svg": cn_svg,
-        "cn_note": (
-            "2024 年 1 月起国家统计局发布不含在校生的新口径（首月 2023-12）；2023 年 1–6 月旧口径仅作散点单列，不跨断点连线。"
-            if loc == "zh"
-            else "New NBS methodology excluding students starts 2023-12 (published Jan 2024); 2023-01–06 legacy points are shown separately as unlinked markers."
-        ),
-        "exam_cards": exam_cards,
-    }
-
-
-def _build_chart_06(raw: dict, loc: str) -> dict:
-    facets_by_geo = {f["geography"]: f for f in raw.get("facets", [])}
-    featured = raw.get("featured") or {}
-
-    # China facet (CNY trillion grouped bars)
-    cn_facet = facets_by_geo.get("CN") or {}
-    cn_comps = [
-        ("goods", "货物" if loc == "zh" else "Goods", "jp-s0"),
-        ("services", "服务" if loc == "zh" else "Services", "jp-s1"),
-        ("primary_income", "初次收入" if loc == "zh" else "Primary income", "jp-s2"),
-        ("secondary_income", "二次收入" if loc == "zh" else "Secondary income", "jp-s3"),
-    ]
-    cn_svg = _svg_grouped_bars(
-        cn_facet.get("points", []),
-        cn_comps,
-        chart_id="jp-c06-cn-bop",
-        label="中国经常账户分项（万亿元人民币，BPM6）" if loc == "zh" else "China current account components (CNY trillion, BPM6)",
-        unit="CNY_trillion",
-        loc=loc,
-    )
-    cn_feat = featured.get("CN") or {}
-    cn_bd = cn_feat.get("breakdown") or {}
-    cn_badges = [
-        {
-            "label": f"{cn_feat.get('period', '2026Q3')} {'初值 · 初次收入' if loc == 'zh' else 'prelim. · Primary income'}",
-            "value": f"{cn_bd.get('primary_income', 0):+.4f} {'万亿元' if loc == 'zh' else 'CNY tn'}",
-            "cls": "jp-s2",
-        },
-        {
-            "label": f"{cn_feat.get('period', '2026Q3')} {'经常账户' if loc == 'zh' else 'Current account'}",
-            "value": f"{cn_bd.get('current_account', 0):+.4f} {'万亿元' if loc == 'zh' else 'CNY tn'}",
-            "cls": "jp-s0",
-        },
-    ]
-
-    # Japan facet (JPY trillion multi-line, broken at 1996 BPM5 -> BPM6)
-    jp_facet = facets_by_geo.get("JP") or {}
-    jp_points = jp_facet.get("points", [])
-    jp_series_specs = [
-        ("goods", "货物" if loc == "zh" else "Goods", "jp-s0"),
-        ("primary_income", "初次收入" if loc == "zh" else "Primary income", "jp-s2"),
-        ("services", "服务" if loc == "zh" else "Services", "jp-s1"),
-        ("current_account", "经常账户合计" if loc == "zh" else "Current account", "jp-s3"),
-    ]
-    jp_series = []
-    for key, sname, cls in jp_series_specs:
-        pts = []
-        for p in jp_points:
-            bd = p.get("breakdown") or {}
-            if key not in bd or bd[key] is None:
-                continue
-            pts.append({
-                "x": float(p["period"]),
-                "y": float(bd[key]),
-                "x_label": p["period"],
-                "break_before": p["period"] == "1996",
-                "tip_value": f"{bd[key]:+.2f} ({p.get('bpm_version', '')}, {p.get('status', '')})",
-            })
-        jp_series.append({"name": sname, "cls": cls, "points": pts})
-    jp_svg = _svg_multi_line(
-        jp_series,
-        chart_id="jp-c06-jp-bop",
-        label="日本经常账户分项（万亿日元，1996 年 BPM6 断点）" if loc == "zh" else "Japan current account components (JPY trillion, 1996 BPM6 break)",
-        unit="JPY_trillion",
-        loc=loc,
-        ref_line=0.0,
-        break_x=[(1996.0, "1996 BPM6")],
-        x_mode="numeric",
-        width=580,
-        height=235,
-    )
-    jp_feat = featured.get("JP") or {}
-    jp_bd = jp_feat.get("breakdown") or {}
-    jp_rev_2025 = next((p for p in jp_points if p["period"] == "2025"), None)
-    jp_badges = [
-        {
-            "label": f"{jp_feat.get('period', '2025')} {'初值 · 初次收入' if loc == 'zh' else 'prelim. · Primary income'}",
-            "value": f"{jp_bd.get('primary_income', 0):+.4f} {'万亿日元' if loc == 'zh' else 'JPY tn'}",
-            "cls": "jp-s2",
-        },
-    ]
-    if jp_rev_2025:
-        jp_badges.append({
-            "label": "2025 修订 · 初次收入" if loc == "zh" else "2025 revised · Primary income",
-            "value": f"{jp_rev_2025['breakdown']['primary_income']:+.4f} {'万亿日元' if loc == 'zh' else 'JPY tn'}",
-            "cls": "jp-s0",
-        })
-
-    return {
-        "id": "06-bop",
-        "kind": "bop_dual",
-        "as_of": raw.get("as_of", ""),
-        "cn_heading": "中国：经常账户分项（万亿元人民币，SAFE BPM6）" if loc == "zh" else "China: current account breakdown (CNY trillion, SAFE BPM6)",
-        "cn_badges": cn_badges,
-        "cn_svg": cn_svg,
-        "cn_note": (
-            "人民币与日元独立分面、不共轴。2026Q3 为前三季度累计初值；初次收入含应计再投资收益，母公司实收分红需单独核验。"
-            if loc == "zh"
-            else "CNY and JPY facets never share an axis. 2026Q3 is YTD preliminary; primary income includes accrued reinvested earnings, distinct from parent cash dividends."
-        ),
-        "jp_heading": "日本：经常账户分项（万亿日元，MOF/BOJ 1985–2025）" if loc == "zh" else "Japan: current account breakdown (JPY trillion, MOF/BOJ 1985–2025)",
-        "jp_badges": jp_badges,
-        "jp_svg": jp_svg,
-        "jp_note": (
-            "1985–1987 年货物与服务仅公布合计，1988–1995 年采 BPM5 分项，1996 年起为 BPM6（断点不连线）；2006 年日本初次收入顺差历史性超过货物顺差。"
-            if loc == "zh"
-            else "1985–1987 report goods & services combined; 1988–1995 use BPM5 split; 1996+ use BPM6 (line broken). Japan's primary income surplus surpassed goods in 2006."
-        ),
-    }
-
-
-def _default_chart_title(cid: str, loc: str) -> str:
-    zh = {
-        "01-credit": "图 1 · 资产负债表衰退试金石：非金融企业与住户信用",
-        "02-housing": "图 2 · 房地产峰值调整压力与中国地产财政副图",
-        "03-prices": "图 3 · 通缩与名义循环：GDP 平减指数、核心 CPI 与生产价格",
-        "04-households": "图 4 · 住户消费倾向与日本国民账户储蓄率",
-        "05-employment": "图 5 · 求稳与青年就业分化：日本国考报考强度与中国分年龄失业率",
-        "06-bop": "图 6 · 经常账户与海外初次收入：人民币与日元独立分面",
-    }
-    en = {
-        "01-credit": "Chart 1 · Balance-sheet recession litmus test: corporate & household credit",
-        "02-housing": "Chart 2 · Real house price peak adjustment & China property/fiscal sub-chart",
-        "03-prices": "Chart 3 · Deflation & nominal cycle: GDP deflator, core CPI & producer prices",
-        "04-households": "Chart 4 · Household propensity to consume & Japan SNA saving ratio",
-        "05-employment": "Chart 5 · Security-seeking & youth employment: Japan civil-service intensity & China age unemployment",
-        "06-bop": "Chart 6 · Current account & primary income: separate CNY and JPY facets",
-    }
-    return (zh if loc == "zh" else en).get(cid, cid)
-
-
-# ------------------------------------------------------------------ public API
-def build_japanification_model() -> dict:
-    """Load all Track 02 static public YAML and JSON artifacts once (language-neutral)."""
-    case = _load_yaml(CASE_DIR / "case.yaml")
-    sources = _load_yaml(CASE_DIR / "evidence/sources.yaml")
-    monitor = _load_yaml(CASE_DIR / "content/monitor.yaml")
-    buy_side = _load_yaml(CASE_DIR / "content/buy_side.yaml")
-    evidence = _load_yaml(CASE_DIR / "content/evidence.yaml")
-    charts_raw = {cid: _load_json(CHARTS_DIR / fname) for cid, fname in CHART_FILES}
-    return {
-        "case": case,
-        "sources": sources,
-        "monitor": monitor,
-        "buy_side": buy_side,
-        "evidence": evidence,
-        "charts_raw": charts_raw,
-    }
-
-
-def write_japanification_assets(out: Path) -> list[dict]:
-    """Copy redistributable public chart snapshots into site/dist/data/japanification/.
-
-    Never copies link_only sources (e.g. Nikkei, MSCI). Returns manifest metadata.
-    """
-    target = out / "data/japanification"
-    target.mkdir(parents=True, exist_ok=True)
-    written = []
-    for cid, fname in CHART_FILES:
-        src = CHARTS_DIR / fname
-        if src.exists():
-            shutil.copy2(src, target / fname)
-            written.append({"id": cid, "filename": fname, "href": f"../data/japanification/{fname}"})
-    return written
-
-
-def japanification_context(jp_model: dict, loc: str) -> dict:
-    """Build localized template context for /{loc}/japanification.html."""
-    case = jp_model.get("case") or {}
-    sources_reg = (jp_model.get("sources") or {}).get("sources") or {}
-    monitor = jp_model.get("monitor") or {}
-    buy_side = jp_model.get("buy_side") or {}
-    evidence = jp_model.get("evidence") or {}
-    charts_raw = jp_model.get("charts_raw") or {}
-
-    # Evidence items indexed by ID so all internal #evidence-<id> links are verified
-    ev_items = []
-    ev_ids = set()
-    for it in evidence.get("items") or []:
-        eid = it["id"]
-        ev_ids.add(eid)
-        sid = it.get("source_id")
-        smeta = sources_reg.get(sid) or {}
-        url = it.get("url") or smeta.get("url") or ""
-        ev_items.append({
-            "id": eid,
-            "anchor": f"evidence-{eid}",
-            "label": pick_text(it.get("label"), loc),
-            "source_id": sid or "",
-            "publisher": smeta.get("publisher") or sid or "",
-            "url": url,
-            "redistribution": smeta.get("redistribution", ""),
-            "period": str(it.get("period") or ""),
-            "release_date": str(it.get("release_date") or ""),
-            "vintage": str(it.get("vintage") or ""),
-            "chart_id": str(it.get("chart_id") or ""),
-            "series_id": str(it.get("series_id") or ""),
-            "value": it.get("value"),
-            "unit": str(it.get("unit") or ""),
-            "unit_label": _unit_label(str(it.get("unit") or ""), loc) if it.get("unit") else "",
-            "definition": pick_text(it.get("definition"), loc),
-        })
-
-    def _resolve_refs(refs: list[str] | None) -> list[dict]:
-        out = []
-        for r in refs or []:
-            if r in ev_ids:
-                item = next(x for x in ev_items if x["id"] == r)
-                out.append({"id": r, "anchor": f"#evidence-{r}", "label": item["label"]})
-        return out
-
-    # Headline evidence
-    headline_evidence = []
-    for h in monitor.get("headline_evidence") or []:
-        headline_evidence.append({
-            "id": h["id"],
-            "title": pick_text(h.get("title"), loc),
-            "observation": pick_text(h.get("observation"), loc),
-            "interpretation": pick_text(h.get("interpretation"), loc),
-            "refs": _resolve_refs(h.get("evidence_refs")),
-        })
-
-    # Scenarios A/B/C
-    scenarios = []
-    for sc in monitor.get("scenarios") or []:
-        st = sc.get("status", "watch")
-        st_label = (
-            ("当前基准草案" if st == "draft_baseline" else "并行观察")
-            if loc == "zh"
-            else ("Draft baseline" if st == "draft_baseline" else "Active watch")
-        )
-        scenarios.append({
-            "id": sc["id"],
-            "anchor": f"scenario-{sc['id']}",
-            "status": st,
-            "status_label": st_label,
-            "title": pick_text(sc.get("title"), loc),
-            "trigger": pick_text(sc.get("trigger"), loc),
-            "confirmation": pick_text(sc.get("confirmation"), loc),
-            "reconsider_if": pick_text(sc.get("reconsider_if"), loc),
-            "asset_pricing": pick_text(sc.get("asset_pricing"), loc),
-            "refs": _resolve_refs(sc.get("evidence_refs")),
-        })
-
-    # 10 monitoring indicators
-    indicators = []
-    for ind in monitor.get("indicators") or []:
-        st = str(ind.get("status") or "gray").lower()
-        sm = STATUS_META.get(st, STATUS_META["gray"])
-        indicators.append({
-            "id": ind.get("id", ""),
-            "name": pick_text(ind.get("title") or ind.get("name"), loc),
-            "status": st,
-            "status_tone": sm["tone"],
-            "status_symbol": sm["symbol"],
-            "status_label": sm[loc],
-            "period": str(ind.get("period") or ""),
-            "frequency": pick_text(ind.get("frequency"), loc),
-            "basis": pick_text(ind.get("basis") or ind.get("observation") or ind.get("evidence"), loc),
-            "improvement": pick_text(ind.get("improvement"), loc),
-            "counter_signal": pick_text(ind.get("reverse_signal") or ind.get("counter_signal") or ind.get("reconsider_if"), loc),
-            "refs": _resolve_refs(ind.get("evidence_refs")),
-        })
-
-    # 5-pillar revision rule
-    rev_raw = monitor.get("revision_rule") or {}
-    pillars = []
-    for p in rev_raw.get("pillars") or []:
-        if isinstance(p, dict):
-            pillars.append({
-                "id": p.get("id", ""),
-                "name": pick_text(p.get("title") or p.get("name"), loc),
-                "detail": pick_text(p.get("measure") or p.get("detail") or p.get("description"), loc),
-            })
-        else:
-            pillars.append({"id": "", "name": pick_text(p, loc), "detail": ""})
-    revision_rule = {
-        "summary": pick_text(rev_raw.get("summary") or rev_raw.get("scope") or rev_raw.get("description"), loc),
-        "upgrade_a": pick_text(rev_raw.get("upgrade_a") or rev_raw.get("to_a"), loc),
-        "upgrade_b": pick_text(rev_raw.get("upgrade_b") or rev_raw.get("to_b"), loc),
-        "constraints": pick_text(rev_raw.get("scope") if rev_raw.get("summary") else rev_raw.get("constraints"), loc),
-        "pillars": pillars,
-    } if rev_raw else None
-
-    # 4x2 mechanisms matrix (dict with dimensions/matrix/buffers/constraints, or list fallback)
-    mech_raw = monitor.get("mechanisms")
-    mechanisms = []
-    mechanisms_summary = ""
-    if isinstance(mech_raw, dict):
-        mechanisms_summary = pick_text(mech_raw.get("summary"), loc)
-        dim_map = {d["id"]: pick_text(d.get("title"), loc) for d in (mech_raw.get("dimensions") or [])}
-        buffers_by_row: dict[str, list[dict]] = {}
-        for b in mech_raw.get("buffers") or []:
-            buffers_by_row.setdefault(b.get("matrix_id", ""), []).append({
-                "kind": "buffer",
-                "title": pick_text(b.get("title"), loc),
-                "detail": pick_text(b.get("detail"), loc),
-                "refs": _resolve_refs(b.get("evidence_refs")),
-            })
-        for c in mech_raw.get("constraints") or []:
-            buffers_by_row.setdefault(c.get("matrix_id", ""), []).append({
-                "kind": "constraint",
-                "title": pick_text(c.get("title"), loc),
-                "detail": pick_text(c.get("detail"), loc),
-                "refs": _resolve_refs(c.get("evidence_refs")),
-            })
-        for m in mech_raw.get("matrix") or []:
-            mid = m.get("id", "")
-            mechanisms.append({
-                "id": mid,
-                "dimension": dim_map.get(m.get("dimension"), pick_text(m.get("dimension"), loc)),
-                "item": pick_text(m.get("title") or m.get("item"), loc),
-                "japan": pick_text(m.get("japan") or m.get("japan_mechanism"), loc),
-                "china": pick_text(m.get("china") or m.get("china_observation"), loc),
-                "comparability": pick_text(m.get("comparability"), loc),
-                "counterevidence": pick_text(m.get("counterevidence") or m.get("conditions"), loc),
-                "modifiers": buffers_by_row.get(mid, []),
-                "refs": _resolve_refs(m.get("evidence_refs")),
-            })
-    elif isinstance(mech_raw, list):
-        for m in mech_raw:
-            mechanisms.append({
-                "id": m.get("id", ""),
-                "dimension": pick_text(m.get("dimension"), loc),
-                "item": pick_text(m.get("item") or m.get("title"), loc),
-                "japan": pick_text(m.get("japan") or m.get("japan_mechanism"), loc),
-                "china": pick_text(m.get("china") or m.get("china_observation"), loc),
-                "comparability": pick_text(m.get("comparability"), loc),
-                "counterevidence": pick_text(m.get("counterevidence") or m.get("conditions"), loc),
-                "modifiers": [],
-                "refs": _resolve_refs(m.get("evidence_refs")),
-            })
-
-    # 4 financial transmission propositions
-    propositions = []
-    for pr in monitor.get("propositions") or []:
-        propositions.append({
-            "id": pr.get("id", ""),
-            "title": pick_text(pr.get("title") or pr.get("question"), loc),
-            "hypothesis": pick_text(pr.get("hypothesis"), loc),
-            "signal": pick_text(pr.get("minimum_evidence") or pr.get("signal"), loc),
-            "falsification": pick_text(pr.get("counterevidence") or pr.get("falsification") or pr.get("reconsider_if"), loc),
-            "boundary": pick_text(pr.get("boundary"), loc),
-            "refs": _resolve_refs(pr.get("evidence_refs")),
-        })
-
-    # Employment narrative block (quantity / quality / mobility / methodology / exams)
-    emp_raw = monitor.get("employment") or {}
-    if emp_raw:
-        q_blk = emp_raw.get("quantity") or {}
-        ql_blk = emp_raw.get("quality") or {}
-        m_blk = emp_raw.get("mobility") or {}
-        employment = {
-            "quantity": {
-                "title": pick_text(q_blk.get("title"), loc),
-                "text": pick_text(q_blk.get("observation"), loc),
-                "refs": _resolve_refs(q_blk.get("evidence_refs")),
-            } if q_blk else None,
-            "quality": {
-                "title": pick_text(ql_blk.get("title"), loc),
-                "text": pick_text(ql_blk.get("observation"), loc),
-                "boundary": pick_text(ql_blk.get("boundary"), loc),
-                "refs": _resolve_refs(ql_blk.get("evidence_refs")),
-            } if ql_blk else None,
-            "mobility": {
-                "title": pick_text(m_blk.get("title"), loc),
-                "text": pick_text(m_blk.get("interpretation"), loc),
-                "data_gap": pick_text(m_blk.get("data_gap"), loc),
-                "refs": _resolve_refs(m_blk.get("evidence_refs")),
-            } if m_blk else None,
-            "exams": [
-                {
-                    "id": ex.get("id", ""),
-                    "title": pick_text(ex.get("title"), loc),
-                    "observation": pick_text(ex.get("observation"), loc),
-                    "boundary": pick_text(ex.get("boundary"), loc),
-                    "refs": _resolve_refs(ex.get("evidence_refs")),
-                }
-                for ex in (emp_raw.get("exams") or [])
-            ],
-            "methodology": [
-                {
-                    "id": mt.get("id", ""),
-                    "break_period": str(mt.get("break_period") or ""),
-                    "title": pick_text(mt.get("title"), loc),
-                    "detail": pick_text(mt.get("detail"), loc),
-                    "refs": _resolve_refs(mt.get("evidence_refs")),
-                }
-                for mt in (emp_raw.get("methodology") or [])
-            ],
-        }
-    else:
-        employment = None
-
-    # Build all 6 real charts + merge Worker B chart_notes
-    builders = {
-        "01-credit": _build_chart_01,
-        "02-housing": _build_chart_02,
-        "03-prices": _build_chart_03,
-        "04-households": _build_chart_04,
-        "05-employment": _build_chart_05,
-        "06-bop": _build_chart_06,
-    }
-    chart_notes = monitor.get("chart_notes") or {}
-    charts = {}
-    for cid, builder in builders.items():
-        rendered = builder(charts_raw.get(cid) or {}, loc)
-        note = chart_notes.get(cid) or {}
-        rendered["anchor"] = f"chart-{cid}"
-        rendered["title"] = pick_text(note.get("title"), loc) or _default_chart_title(cid, loc)
-        rendered["observation"] = pick_text(note.get("observation"), loc)
-        rendered["mechanism"] = pick_text(note.get("mechanism"), loc)
-        rendered["reconsider_if"] = pick_text(note.get("reconsider_if"), loc)
-        rendered["similarity"] = pick_text(note.get("similarity"), loc)
-        rendered["counterevidence"] = pick_text(note.get("counterevidence"), loc)
-        rendered["refs"] = _resolve_refs(note.get("evidence_refs"))
-        rendered["download_href"] = f"../data/japanification/{cid}.json"
-        charts[cid] = rendered
-
-    # Buy-side themes + filters
-    themes = []
-    industries_seen = {}
-    for th in buy_side.get("themes") or []:
-        tid = th["id"]
-        ind_label = pick_text(th.get("industry"), loc)
-        ind_key = th.get("industry_id") or tid
-        industries_seen[ind_key] = ind_label
-        detail = th.get("detail") or {}
-        themes.append({
-            "id": tid,
-            "anchor": f"theme-{tid}",
-            "industry_key": ind_key,
-            "industry": ind_label,
-            "scenarios": [str(s).lower() for s in (th.get("scenarios") or [])],
-            "title": pick_text(th.get("title"), loc),
-            "summary": pick_text(th.get("summary"), loc),
-            "detail": {
-                "japan_benchmarks": pick_text(detail.get("japan_benchmarks"), loc),
-                "japan_counterexamples": pick_text(detail.get("japan_counterexamples"), loc),
-                "china_opportunity": pick_text(detail.get("china_opportunity"), loc),
-                "business_model": pick_text(detail.get("business_model"), loc),
-                "financial_red_flags": pick_text(detail.get("financial_red_flags"), loc),
-                "reconsider_if": pick_text(detail.get("reconsider_if"), loc),
-            },
-            "refs": _resolve_refs(th.get("evidence_refs")),
-        })
-
-    valuation_anchors = []
-    for va in buy_side.get("valuation_anchors") or []:
-        valuation_anchors.append({
-            "id": va.get("id", ""),
-            "sector": pick_text(va.get("title") or va.get("sector"), loc),
-            "metric": pick_text(va.get("metric") or va.get("anchor"), loc),
-            "conditions": pick_text(va.get("summary") or va.get("conditions") or va.get("detail"), loc),
-            "refs": _resolve_refs(va.get("evidence_refs")),
-        })
-
-    red_flags = []
-    for rf in buy_side.get("red_flags") or []:
-        red_flags.append({
-            "id": rf.get("id", ""),
-            "title": pick_text(rf.get("title"), loc),
-            "detail": pick_text(rf.get("summary") or rf.get("detail") or rf.get("description"), loc),
-            "refs": _resolve_refs(rf.get("evidence_refs")),
-        })
-
-    returns_raw = buy_side.get("returns_context") or {}
-    if isinstance(returns_raw, dict) and returns_raw:
-        groups = []
-        for gkey in ("nikkei", "msci"):
-            g = returns_raw.get(gkey)
-            if isinstance(g, dict):
-                groups.append({
-                    "id": gkey,
-                    "title": pick_text(g.get("title"), loc),
-                    "currency": str(g.get("currency") or ""),
-                    "method": pick_text(g.get("method"), loc),
-                    "windows": [
+                    "id": v["id"],
+                    "label": _view_tab_label(cid, v, loc, use_short_c03),
+                    "is_default": v["id"] == def_id,
+                    "x_label": pick_text(v.get("x_label"), loc),
+                    "series": [
                         {
-                            "id": w.get("id", ""),
-                            "period": f"{w.get('start', '')}–{w.get('end', '')}",
-                            "observation": pick_text(w.get("observation"), loc),
+                            "id": s["id"],
+                            "name": pick_text(s.get("name"), loc),
+                            "style": STYLE_CLASS.get(s.get("style", "cn-primary"), "jp-s-cn1"),
+                            "country": s.get("country", "CN"),
                         }
-                        for w in (g.get("windows") or [])
+                        for s in v.get("series") or []
                     ],
-                    "refs": _resolve_refs(g.get("evidence_refs")),
-                })
-        returns_context = {
-            "summary": pick_text(returns_raw.get("summary"), loc),
-            "groups": groups,
-            "protocol": pick_text(returns_raw.get("sample_bias") or returns_raw.get("protocol"), loc),
-            "publication": pick_text(returns_raw.get("publication"), loc),
+                }
+                for v in raw_c["views"]
+            ],
         }
-    else:
-        returns_context = None
+        if loc_c.get("display_num") is not None:
+            item["display_num"] = loc_c.get("display_num")
+        charts_by_id[cid] = item
+        charts_rendered.append(item)
 
-    # Evidence library: viewpoint matrix, calculations, source registry, update log
-    views_matrix = []
-    for vw in evidence.get("views") or []:
-        views_matrix.append({
-            "id": vw.get("id", ""),
-            "author": pick_text(vw.get("title") or vw.get("author") or vw.get("source"), loc),
-            "thesis": pick_text(vw.get("claim") or vw.get("thesis"), loc),
-            "conditions": pick_text(vw.get("applies_when") or vw.get("conditions") or vw.get("applicability"), loc),
-            "counterevidence": pick_text(vw.get("counterevidence"), loc),
-            "refs": _resolve_refs(vw.get("evidence_refs")),
-        })
-
-    calculations = []
-    for cal in evidence.get("calculations") or []:
-        calculations.append({
-            "id": cal.get("id", ""),
-            "title": pick_text(cal.get("title"), loc),
-            "definition": pick_text(cal.get("definition"), loc),
-            "refs": _resolve_refs(cal.get("evidence_refs")),
-        })
-
-    update_log = []
-    for ul in evidence.get("update_log") or []:
-        update_log.append({
-            "id": ul.get("id", ""),
-            "date": str(ul.get("compiled_on") or ul.get("as_of") or ul.get("date") or ""),
-            "title": pick_text(ul.get("title"), loc),
-            "summary": pick_text(ul.get("summary") or ul.get("note"), loc),
-            "status": str(ul.get("review_status") or ul.get("status") or ""),
-        })
-
-    # Sources list with redistribution boundary
-    sources_list = []
-    for sid, sm in sources_reg.items():
-        redist = sm.get("redistribution", "")
-        sources_list.append({
-            "id": sid,
-            "publisher": sm.get("publisher", sid),
-            "url": sm.get("url", ""),
-            "terms": sm.get("terms", ""),
-            "redistribution": redist,
-            "is_link_only": redist == "link_only",
-            "coverage": sm.get("coverage", ""),
-        })
-
-    downloads = [
-        {"id": cid, "filename": fname, "href": f"../data/japanification/{fname}", "label": _default_chart_title(cid, loc)}
-        for cid, fname in CHART_FILES
-    ]
-
-    sw = case.get("scenario_window") or {}
-    window_str = f"{sw.get('start', 2027)}–{sw.get('end', 2029)}"
-
+    mon = loc_data.get("monitor") or {}
     return {
-        "id": case.get("id", "cn-japanification"),
-        "title": pick_text(case.get("title"), loc) or ("中国日本化观察" if loc == "zh" else "China Japanification Monitor"),
-        "as_of": str(case.get("as_of") or "2026-11"),
-        "chart_data_as_of": str(case.get("chart_data_as_of") or "2026-12-01"),
-        "review_status": str(case.get("review_status") or "draft"),
-        "review_label": pick_text(case.get("review_label"), loc) or ("研究草案，待 Owner 确认" if loc == "zh" else "Research draft pending owner review"),
-        "scenario_window": window_str,
-        "summary": pick_text(monitor.get("summary"), loc),
-        "headline_evidence": headline_evidence,
-        "scenarios": scenarios,
-        "indicators": indicators,
-        "revision_rule": revision_rule,
-        "mechanisms": mechanisms,
-        "mechanisms_summary": mechanisms_summary,
-        "propositions": propositions,
-        "employment": employment,
-        "charts": charts,
-        "themes": themes,
-        "industries": [{"key": k, "label": v} for k, v in industries_seen.items()],
-        "valuation_anchors": valuation_anchors,
-        "red_flags": red_flags,
-        "returns_context": returns_context,
-        "evidence_items": ev_items,
-        "views_matrix": views_matrix,
-        "calculations": calculations,
-        "update_log": update_log,
-        "sources": sources_list,
-        "downloads": downloads,
+        "as_of": loc_data.get("as_of", "2026-12-02"),
+        "title": mon.get("headline", ""),
+        "summary": mon.get("verdict", ""),
+        "v3_bundle_href": "../data/japanification/v3/v3_bundle.json",
+        "monitor": mon,
+        "charts": charts_rendered,
+        "charts_by_id": charts_by_id,
+        "cohort_tracker": loc_data.get("cohort_tracker") or {},
+        "ai_module": loc_data.get("ai_module") or {},
+        "alpha": loc_data.get("alpha") or {},
+        "library": loc_data.get("library") or {},
+        "signoff": loc_data.get("signoff") or {},
+        "research_page": loc_data.get("research_page") or {},
     }

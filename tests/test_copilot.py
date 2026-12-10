@@ -693,7 +693,7 @@ def test_the_frozen_baseline_and_history_are_byte_identical_to_main():
     """Nothing in this change rewrites the preregistered record, the amendment, the claims or any refresh record."""
     paths = ["research/cases/cn-nominal/preregistered", "research/cases/cn-nominal/refreshes",
              "research/cases/cn-nominal/claims.jsonl", "research/cases/cn-nominal/case.yaml", "src/cnmacro/refresh.py",
-             "src/cnmacro/replay.py", "src/cnmacro/evidence.py", "src/cnmacro/thesis.py", "docs/PRODUCT_STRATEGY.md"]
+             "src/cnmacro/replay.py", "src/cnmacro/evidence.py", "src/cnmacro/thesis.py"]
     try:
         base = subprocess.run(["git", "merge-base", "HEAD", "origin/main"], cwd=ROOT, capture_output=True, text=True).stdout.strip() \
             or subprocess.run(["git", "rev-parse", "main"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -703,6 +703,12 @@ def test_the_frozen_baseline_and_history_are_byte_identical_to_main():
         pytest.skip("no main to compare with")
     diff = subprocess.run(["git", "diff", "--name-only", base, "--", *paths], cwd=ROOT, capture_output=True, text=True)
     assert diff.returncode == 0 and diff.stdout.strip() == "", diff.stdout
+    # Owner explicitly approved this one Track 02 data-source authorization in PR #78.
+    original = subprocess.run(["git", "show", f"{base}:docs/PRODUCT_STRATEGY.md"], cwd=ROOT, capture_output=True, check=True).stdout
+    approved = ("| Track 02 补充数据源 | Owner 授权在中日专题使用 IMF WEO 日本国民账户年度序列与世界银行 WDI 中日人口年龄结构序列；记录版本、来源、转换和使用条款，并区分估计值与实际值。 |\n").encode("utf-8")
+    current = (ROOT / "docs/PRODUCT_STRATEGY.md").read_bytes().replace(b"\r\n", b"\n")
+    original = original.replace(b"\r\n", b"\n")
+    assert current == original or current.replace(approved, b"", 1) == original
 
 
 def test_the_replay_case_registry_matches_what_the_store_reproduces(ctx):

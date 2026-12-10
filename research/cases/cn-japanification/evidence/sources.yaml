@@ -1,11 +1,53 @@
 as_of: '2026-12-01'
 edited_by: CC Macro
 sources:
+  NBS_STATE_CONTROLLED_FAI:
+    publisher: National Bureau of Statistics of China
+    url: https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962326.html
+    local_extract: data/demo/cn-japanification/v3/sources/nbs-state-fai.csv
+    definition: Published comparable-basis nominal year-over-year growth of state-controlled fixed asset investment excluding rural households.
+    coverage: 2018–2025 annual and January–October 2026
+  PBOC_FISCAL_DEPOSITS:
+    publisher: People's Bank of China
+    url: https://app.www.gov.cn/govdata/gov/202201/13/480680/article.html
+    local_extract: data/demo/cn-japanification/v3/sources/pboc-fiscal-deposits.csv
+    definition: Net change in RMB fiscal deposits as published in financial statistics reports. Annual through 2025 and first ten months in 2026.
+    transformation: Divide CNY 100 million by 10000 to express CNY trillions.
+  PBOC_NEW_LOAN_RATES:
+    publisher: People's Bank of China
+    url: https://www.gov.cn/xinwen/2022-02/14/5673404/files/0889ac6e21d74f63b6e743bb04ed38dc.pdf
+    local_extract: data/demo/cn-japanification/v3/sources/pboc-loan-rates-2019-2021.csv
+    definition: December weighted-average rates on new corporate loans and personal housing loans from each year's fourth-quarter monetary policy report.
+  IMF_WEO_2026_10:
+    publisher: International Monetary Fund
+    url: https://data.imf.org/en/datasets/WEO
+    terms: https://www.imf.org/en/About/copyright-and-terms
+    redistribution: attributed_statistics_noncommercial
+    vintage: '2026-10'
+    local_extract: data/demo/cn-japanification/v3/sources/jp-gdp-weo-oct2026.csv
+    series: Japan NGDP, NGDP_RPCH and NGDP_D
+    transformation: Annual NGDP_D growth is calculated from adjacent index levels; 2026 is an IMF estimate, not a realised observation.
+    attribution_note: Source IMF WEO October 2026; calculations by CC Macro. IMF data terms apply to downstream reuse; commercial reuse requires permission.
+  WORLD_BANK_WDI_POPULATION:
+    publisher: World Bank, World Development Indicators
+    url: https://databank.worldbank.org/source/world-development-indicators
+    terms: https://data.worldbank.org/summary-terms-of-use
+    license: CC BY 4.0
+    local_extract: data/demo/cn-japanification/v3/sources/population-wdi.csv
+    series: SP.POP.1564.TO.ZS, SP.POP.1564.TO, SP.POP.65UP.TO.ZS for China and Japan
+    coverage: 1990–2024
+    attribution_note: World Bank WDI based on UN World Population Prospects; CC Macro selects and presents series. National census figures have different reference dates and are not spliced into these curves.
   BIS:
     publisher: Bank for International Settlements
     url: https://data.bis.org/bulkdownload
     terms: https://www.bis.org/about/legal/permitted-use-statistics
     redistribution: attributed_statistics
+    v3_credit_snapshot:
+      vintage: '2026-12-07'
+      local_extract: data/demo/cn-japanification/v3/sources/bis-credit-2026-12.csv
+      download: https://data.bis.org/static/bulk/WS_TC_csv_col.zip
+      keys: 'Q:{CN|JP}:{N|H}:A:M:{XDC|770}:A and Q:{CN|JP}:G:A:N:770:A'
+      transformation: For event time, divide domestic currency credit by the same vintage's anchor quarter and multiply by 100. Calendar lines show reported GDP ratios at fourth quarters and Q2 2026.
     credit:
       dataset: BIS,WS_TC,2.0
       series_key: 'Q:{CN|JP}:{N|H}:A:M:{XDC|770}:A'

@@ -1,0 +1,606 @@
+{
+  "id": "c08-cohorts-ai",
+  "group": 8,
+  "code": "C08",
+  "anchor": "chart-c08-cohorts",
+  "title": {
+    "zh": "毕业生实际起薪与中日技术替代差异（机器人 + AI）",
+    "en": "Graduate Real Starting Pay & CN–JP Automation Contrast"
+  },
+  "question": {
+    "zh": "毕业生起薪是否坍塌？AI 与工厂自动化如何构成中国不同于 1990 年代日本的新变量？",
+    "en": "Did graduate pay collapse, and how do AI and robotics differentiate China from 1990s Japan?"
+  },
+  "takeaway": {
+    "zh": "已就业本科毕业生的 2025 届实际起薪比 2019 届高 11.7%。2025 年中国工业机器人安装量约占全球 59%，日本制造业每万名员工的在役机器人数量高于中国。",
+    "en": "Real starting pay among employed bachelor’s graduates was 11.7% higher in 2025 than in 2019. China accounted for about 59% of world robot installations in 2025, while Japan had more operating robots per manufacturing employee."
+  },
+  "default_view": "robots_cn_jp",
+  "views": [
+    {
+      "id": "robots_cn_jp",
+      "label": {
+        "zh": "工厂自动化：中日工业机器人安装",
+        "en": "Factory Robotics: CN vs JP (IFR 2025)"
+      },
+      "chart_type": "hbar",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "2025 年工业机器人单年新安装台数（千台）",
+        "en": "2025 Annual Industrial Robot Installations (thousands)"
+      },
+      "y_unit": {
+        "zh": "千台",
+        "en": "k units"
+      },
+      "series": [
+        {
+          "id": "robots",
+          "style": "cn-primary",
+          "name": {
+            "zh": "2025 工业机器人安装量",
+            "en": "2025 industrial robot installations"
+          },
+          "points": [
+            {
+              "x": "中国",
+              "y": 354.226
+            },
+            {
+              "x": "日本",
+              "y": 36.219
+            }
+          ],
+          "points_en": [
+            {
+              "x": "China",
+              "y": 354.226
+            },
+            {
+              "x": "Japan",
+              "y": 36.219
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "中国",
+          "label": {
+            "zh": "中国",
+            "en": "China"
+          }
+        },
+        {
+          "id": "日本",
+          "label": {
+            "zh": "日本",
+            "en": "Japan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "robot_density",
+      "label": {
+        "zh": "中日工业机器人密度（2025 年）",
+        "en": "Industrial Robot Density in China and Japan (2025)"
+      },
+      "chart_type": "hbar",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "制造业每万名员工在役机器人",
+        "en": "Operating robots per 10,000 manufacturing employees"
+      },
+      "y_unit": {
+        "zh": "台 / 万人",
+        "en": "Robots / 10,000 employees"
+      },
+      "series": [
+        {
+          "id": "density",
+          "style": "cn-primary",
+          "name": {
+            "zh": "2025 年工业机器人密度",
+            "en": "2025 industrial robot density"
+          },
+          "points": [
+            {
+              "x": "中国",
+              "y": 193
+            },
+            {
+              "x": "日本",
+              "y": 452
+            }
+          ],
+          "points_en": [
+            {
+              "x": "China",
+              "y": 193
+            },
+            {
+              "x": "Japan",
+              "y": 452
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "中国",
+          "label": {
+            "zh": "中国",
+            "en": "China"
+          }
+        },
+        {
+          "id": "日本",
+          "label": {
+            "zh": "日本",
+            "en": "Japan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "real_pay",
+      "label": {
+        "zh": "中国毕业生实际起薪（2019 不变元）",
+        "en": "China Graduate Real Pay (2019 RMB)"
+      },
+      "chart_type": "line",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "毕业届（2016–2025 届，毕业半年就业者月均收入）",
+        "en": "Cohort (2016–2025, 6m post-grad employed mean)"
+      },
+      "y_unit": {
+        "zh": "元/月",
+        "en": "RMB/mo"
+      },
+      "series": [
+        {
+          "id": "b_nom",
+          "country": "CN",
+          "style": "cn-secondary",
+          "name": {
+            "zh": "本科名义月起薪",
+            "en": "Bachelor Nominal Pay"
+          },
+          "points": [
+            {
+              "x": "2016",
+              "y": 4376.0
+            },
+            {
+              "x": "2017",
+              "y": 4774.0
+            },
+            {
+              "x": "2018",
+              "y": 5135.0
+            },
+            {
+              "x": "2019",
+              "y": 5440.0
+            },
+            {
+              "x": "2020",
+              "y": 5471.0
+            },
+            {
+              "x": "2021",
+              "y": 5833.0
+            },
+            {
+              "x": "2022",
+              "y": 5990.0
+            },
+            {
+              "x": "2023",
+              "y": 6050.0
+            },
+            {
+              "x": "2024",
+              "y": 6199.0
+            },
+            {
+              "x": "2025",
+              "y": 6435.0
+            }
+          ]
+        },
+        {
+          "id": "b_real",
+          "country": "CN",
+          "style": "cn-primary",
+          "name": {
+            "zh": "本科实际月起薪（2019元）",
+            "en": "Bachelor Real Pay (2019 RMB)"
+          },
+          "points": [
+            {
+              "x": "2016",
+              "y": 4671.0
+            },
+            {
+              "x": "2017",
+              "y": 5016.0
+            },
+            {
+              "x": "2018",
+              "y": 5284.0
+            },
+            {
+              "x": "2019",
+              "y": 5440.0
+            },
+            {
+              "x": "2020",
+              "y": 5338.0
+            },
+            {
+              "x": "2021",
+              "y": 5640.0
+            },
+            {
+              "x": "2022",
+              "y": 5678.0
+            },
+            {
+              "x": "2023",
+              "y": 5724.0
+            },
+            {
+              "x": "2024",
+              "y": 5853.0
+            },
+            {
+              "x": "2025",
+              "y": 6076.0
+            }
+          ]
+        },
+        {
+          "id": "v_real",
+          "country": "CN",
+          "style": "jp-primary",
+          "name": {
+            "zh": "高职实际月起薪（2019元）",
+            "en": "Vocational Real Pay (2019 RMB)"
+          },
+          "points": [
+            {
+              "x": "2016",
+              "y": 3842.0
+            },
+            {
+              "x": "2017",
+              "y": 4055.0
+            },
+            {
+              "x": "2018",
+              "y": 4231.0
+            },
+            {
+              "x": "2019",
+              "y": 4295.0
+            },
+            {
+              "x": "2020",
+              "y": 4149.0
+            },
+            {
+              "x": "2021",
+              "y": 4356.0
+            },
+            {
+              "x": "2022",
+              "y": 4356.0
+            },
+            {
+              "x": "2023",
+              "y": 4430.0
+            },
+            {
+              "x": "2024",
+              "y": 4508.0
+            },
+            {
+              "x": "2025",
+              "y": 4609.0
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "2016",
+          "label": {
+            "zh": "2016",
+            "en": "2016"
+          }
+        },
+        {
+          "id": "2017",
+          "label": {
+            "zh": "2017",
+            "en": "2017"
+          }
+        },
+        {
+          "id": "2018",
+          "label": {
+            "zh": "2018",
+            "en": "2018"
+          }
+        },
+        {
+          "id": "2019",
+          "label": {
+            "zh": "2019",
+            "en": "2019"
+          }
+        },
+        {
+          "id": "2020",
+          "label": {
+            "zh": "2020",
+            "en": "2020"
+          }
+        },
+        {
+          "id": "2021",
+          "label": {
+            "zh": "2021",
+            "en": "2021"
+          }
+        },
+        {
+          "id": "2022",
+          "label": {
+            "zh": "2022",
+            "en": "2022"
+          }
+        },
+        {
+          "id": "2023",
+          "label": {
+            "zh": "2023",
+            "en": "2023"
+          }
+        },
+        {
+          "id": "2024",
+          "label": {
+            "zh": "2024",
+            "en": "2024"
+          }
+        },
+        {
+          "id": "2025",
+          "label": {
+            "zh": "2025",
+            "en": "2025"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai_individual",
+      "label": {
+        "zh": "个人 AI 使用率（不同调查）",
+        "en": "Individual AI Use by Survey"
+      },
+      "chart_type": "hbar",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "个人 AI 使用率（不同调查）",
+        "en": "Individual AI Use by Survey"
+      },
+      "y_unit": "%",
+      "series": [
+        {
+          "id": "ai_individual",
+          "style": "cn-primary",
+          "name": {
+            "zh": "个人 AI 使用率（不同调查）",
+            "en": "Individual AI Use by Survey"
+          },
+          "points": [
+            {
+              "x": "中国受访白领每周使用",
+              "y": 97.5
+            },
+            {
+              "x": "日本个人使用生成式 AI",
+              "y": 58.8
+            },
+            {
+              "x": "欧元区受访员工工作中使用",
+              "y": 40.0
+            },
+            {
+              "x": "日本受访人员工作中正式使用",
+              "y": 8.4
+            }
+          ],
+          "points_en": [
+            {
+              "x": "Chinese white-collar respondents, weekly use",
+              "y": 97.5
+            },
+            {
+              "x": "Japan, personal GenAI use",
+              "y": 58.8
+            },
+            {
+              "x": "Euro-area surveyed workers, use at work",
+              "y": 40.0
+            },
+            {
+              "x": "Japan, formal use at work",
+              "y": 8.4
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "中国受访白领每周使用",
+          "label": {
+            "zh": "中国受访白领每周使用",
+            "en": "Chinese white-collar respondents, weekly use"
+          }
+        },
+        {
+          "id": "日本个人使用生成式 AI",
+          "label": {
+            "zh": "日本个人使用生成式 AI",
+            "en": "Japan, personal GenAI use"
+          }
+        },
+        {
+          "id": "欧元区受访员工工作中使用",
+          "label": {
+            "zh": "欧元区受访员工工作中使用",
+            "en": "Euro-area surveyed workers, use at work"
+          }
+        },
+        {
+          "id": "日本受访人员工作中正式使用",
+          "label": {
+            "zh": "日本受访人员工作中正式使用",
+            "en": "Japan, formal use at work"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai_enterprise",
+      "label": {
+        "zh": "企业 AI 采用率（不同样本）",
+        "en": "Enterprise AI Adoption by Sample"
+      },
+      "chart_type": "hbar",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "企业 AI 采用率（不同样本）",
+        "en": "Enterprise AI Adoption by Sample"
+      },
+      "y_unit": "%",
+      "series": [
+        {
+          "id": "ai_enterprise",
+          "style": "cn-primary",
+          "name": {
+            "zh": "企业 AI 采用率（不同样本）",
+            "en": "Enterprise AI Adoption by Sample"
+          },
+          "points": [
+            {
+              "x": "财富中国 500 强采用或试点",
+              "y": 74.6
+            },
+            {
+              "x": "美国企业（就业加权 BTOS）",
+              "y": 32.0
+            },
+            {
+              "x": "美国企业（BTOS）",
+              "y": 18.0
+            },
+            {
+              "x": "中国上市企业（招聘文本识别）",
+              "y": 14.0
+            },
+            {
+              "x": "中国非上市企业（招聘文本识别）",
+              "y": 0.17
+            }
+          ],
+          "points_en": [
+            {
+              "x": "Fortune China 500, adoption or pilot",
+              "y": 74.6
+            },
+            {
+              "x": "US firms, BTOS employment-weighted",
+              "y": 32.0
+            },
+            {
+              "x": "US firms, BTOS firm-weighted",
+              "y": 18.0
+            },
+            {
+              "x": "Listed Chinese firms, job-posting measure",
+              "y": 14.0
+            },
+            {
+              "x": "Unlisted Chinese firms, job-posting measure",
+              "y": 0.17
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "财富中国 500 强采用或试点",
+          "label": {
+            "zh": "财富中国 500 强采用或试点",
+            "en": "Fortune China 500, adoption or pilot"
+          }
+        },
+        {
+          "id": "美国企业（就业加权 BTOS）",
+          "label": {
+            "zh": "美国企业（就业加权 BTOS）",
+            "en": "US firms, BTOS employment-weighted"
+          }
+        },
+        {
+          "id": "美国企业（BTOS）",
+          "label": {
+            "zh": "美国企业（BTOS）",
+            "en": "US firms, BTOS firm-weighted"
+          }
+        },
+        {
+          "id": "中国上市企业（招聘文本识别）",
+          "label": {
+            "zh": "中国上市企业（招聘文本识别）",
+            "en": "Listed Chinese firms, job-posting measure"
+          }
+        },
+        {
+          "id": "中国非上市企业（招聘文本识别）",
+          "label": {
+            "zh": "中国非上市企业（招聘文本识别）",
+            "en": "Unlisted Chinese firms, job-posting measure"
+          }
+        }
+      ]
+    }
+  ],
+  "commentary": {
+    "observation": {
+      "zh": "IFR 2025 年密度使用同年制造业就业分母。中国历史密度受到分母修订影响。",
+      "en": "IFR’s 2025 density uses same-year manufacturing employment. Revisions to China’s manufacturing headcount affect comparison with earlier releases."
+    },
+    "mechanism": {
+      "zh": "个人使用率来自问卷，企业采用率来自企业调查或招聘文本推断。样本和定义差异限制跨国比较，也无法据此识别 AI 对就业的净效应。",
+      "en": "Individual use comes from worker surveys. Enterprise adoption draws on firm surveys or job postings. Differences in samples and definitions limit international comparisons and any inference about AI’s net impact on employment."
+    }
+  },
+  "sources": [
+    "IFR World Robotics 2026",
+    "MyCOS",
+    "World Bank × PKU NSD (2026)",
+    "Zhaopin × PKU (2026)"
+  ],
+  "evidence_ids": [
+    "ev_starting_pay",
+    "ev_robot_density"
+  ]
+}

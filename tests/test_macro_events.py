@@ -97,7 +97,10 @@ def test_news_to_occurrence_to_calendar_to_research_inputs(model, tmp_path):
                  "metrics": ["cn_cpi_yoy"], "url": "https://www.stats.gov.cn/sj/fbrc/"}]
     gacc = [{"source": "GACC", "kind": "gacc_flash", "period": "2026-10", "published": "2026-11-10",
              "url": "http://english.customs.gov.cn/Statics/oct.html"}]
-    cal = build_calendar({**model, "release_calendar": releases, "official_publications": gacc},
+    # This case exercises media-only reporting before an observation exists.
+    obs = model["observations"]
+    obs = obs[~((obs.metric_id == "cn_exports_usd_yoy") & (obs.reference_period == "2026-10"))]
+    cal = build_calendar({**model, "observations": obs, "release_calendar": releases, "official_publications": gacc},
                          "2026-11-11T06:00:00Z", occurrences=list(occ.values()))
     assert len(cal) == 3                                                  # CPI and trade coverage folded into releases
     cpi = next(e for e in cal if e["kinds"] == ["cpi"])

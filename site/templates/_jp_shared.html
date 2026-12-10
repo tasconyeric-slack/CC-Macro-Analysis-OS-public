@@ -1,0 +1,116 @@
+{# Shared macros for Track 02 v3.1 (Monitor / Research / Structural Alpha / Library) #}
+
+{% macro jp_subnav(active) -%}
+<nav class="jp-subnav" aria-label="{{ '专题导航' if loc == 'zh' else 'Track 02 navigation' }}">
+  <a class="jp-subnav-link{% if active == 'monitor' %} is-active{% endif %}" href="japanification.html"{% if active == 'monitor' %} aria-current="page"{% endif %}>
+    <span class="jp-subnav-num">01</span>
+    <span>{{ 'Monitor · 中日宏观总览' if loc == 'zh' else 'Macro Monitor' }}</span>
+  </a>
+  <a class="jp-subnav-link{% if active == 'research' %} is-active{% endif %}" href="japanification-research.html"{% if active == 'research' %} aria-current="page"{% endif %}>
+    <span class="jp-subnav-num">02</span>
+    <span>{{ 'Research · 深度实证' if loc == 'zh' else 'Deep Research' }}</span>
+  </a>
+  <a class="jp-subnav-link{% if active == 'alpha' %} is-active{% endif %}" href="japanification-alpha.html"{% if active == 'alpha' %} aria-current="page"{% endif %}>
+    <span class="jp-subnav-num">03</span>
+    <span>{{ 'Alpha · 产业与投资机会' if loc == 'zh' else 'Structural Alpha' }}</span>
+  </a>
+  <a class="jp-subnav-link{% if active == 'library' %} is-active{% endif %}" href="library.html"{% if active == 'library' %} aria-current="page"{% endif %}>
+    <span class="jp-subnav-num">04</span>
+    <span>{{ 'Framework · 研究框架与方法' if loc == 'zh' else 'Framework & Method' }}</span>
+  </a>
+</nav>
+{%- endmacro %}
+
+{% macro jp_chart_card(ch, fig_label=None) -%}
+<section class="card jp-chart-card" id="{{ ch.anchor }}" data-jp-chart="{{ ch.id }}" data-default-view="{{ ch.default_view }}">
+  <div class="jp-chart-head">
+    <div class="jp-chart-titles">
+      <div class="jp-chart-kicker">
+        <span class="jp-code-badge">{{ fig_label or ch.display_num or ch.code }}</span>
+        <span class="jp-chart-q">{{ ch.question }}</span>
+      </div>
+      <h3>{{ ch.title }}</h3>
+    </div>
+    <div class="jp-chart-tools">
+      <button type="button" class="jp-tool-btn" data-chart-expand="{{ ch.id }}">{{ '放大' if loc == 'zh' else 'Expand' }}</button>
+      <button type="button" class="jp-tool-btn" data-chart-csv="{{ ch.id }}">CSV</button>
+    </div>
+  </div>
+
+  <p class="jp-chart-takeaway">{{ ch.takeaway }}</p>
+
+  <div class="jp-chart-controls">
+    <div class="mr-chips jp-view-tabs" role="tablist">
+      {% for vm in ch.views_meta %}
+      <button type="button" class="mr-chip jp-view-btn" role="tab"
+              aria-selected="{{ 'true' if vm.is_default else 'false' }}"
+              tabindex="{{ '0' if vm.is_default else '-1' }}"
+              data-view-id="{{ vm.id }}">{{ vm.label }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% set first_vm = (ch.views_meta | selectattr('is_default') | list | first) or ch.views_meta[0] %}
+  <div class="jp-legend-row" data-jp-legend>
+    {% for s in first_vm.series %}
+    <button type="button" class="jp-legend-pill {{ s.style }}" data-series-toggle="{{ s.id }}" aria-pressed="true">{{ s.name }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="jp-svg-stage" data-jp-stage>
+    {{ ch.default_svg }}
+    <div class="jp-tooltip" data-jp-tip hidden></div>
+  </div>
+  <p class="jp-axis-caption" data-jp-xcaption>{{ first_vm.x_label }}</p>
+
+  <div class="jp-note-strip">
+    <div class="jp-note-col">
+      <span class="jp-note-k">{{ '核心事实' if loc == 'zh' else 'Evidence' }}</span>
+      <span>{{ ch.commentary.observation }}</span>
+    </div>
+    <div class="jp-note-col">
+      <div class="jp-note-head">
+        <span class="jp-note-k">{{ '经济机制' if loc == 'zh' else 'Mechanism' }}</span>
+        <span class="jp-signoff-inline">{{ '分析师判断 · Owner 已签署' if loc == 'zh' else 'Analyst View · Signed' }}</span>
+      </div>
+      <span>{{ ch.commentary.mechanism }}</span>
+    </div>
+  </div>
+
+  <div class="jp-chart-foot">
+    <span class="jp-sources-inline">{{ '数据来源：' if loc == 'zh' else 'Sources: ' }}{{ ch.sources | join(' · ') }}</span>
+    {% if ch.evidence_ids %}
+    <button type="button" class="jp-source-trigger" data-drawer-id="{{ ch.evidence_ids[0] }}">{{ '口径与信源' if loc == 'zh' else 'Sources & Notes' }} ›</button>
+    {% endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{% macro jp_drawer_and_modal() -%}
+<div class="jp-backdrop" id="jp-backdrop" hidden></div>
+<aside class="jp-drawer" id="jp-drawer" role="dialog" aria-modal="true" aria-labelledby="jp-drawer-title" hidden>
+  <div class="jp-drawer-head">
+    <div>
+      <div class="jp-drawer-eyebrow" id="jp-drawer-eyebrow">{{ '口径与信源' if loc == 'zh' else 'Sources & Definitions' }}</div>
+      <h2 id="jp-drawer-title"></h2>
+    </div>
+    <button type="button" class="jp-close-btn" id="jp-drawer-close" aria-label="{{ '关闭' if loc == 'zh' else 'Close' }}">✕</button>
+  </div>
+  <div class="jp-drawer-body" id="jp-drawer-body"></div>
+</aside>
+
+<div class="jp-modal" id="jp-chart-modal" role="dialog" aria-modal="true" aria-labelledby="jp-modal-title" hidden>
+  <div class="jp-modal-card">
+    <div class="jp-modal-head">
+      <div>
+        <div class="jp-drawer-eyebrow" id="jp-modal-code"></div>
+        <h2 id="jp-modal-title"></h2>
+      </div>
+      <button type="button" class="jp-close-btn" id="jp-modal-close" aria-label="{{ '关闭' if loc == 'zh' else 'Close' }}">✕</button>
+    </div>
+    <div class="jp-modal-controls" id="jp-modal-controls"></div>
+    <div class="jp-modal-stage" id="jp-modal-stage"></div>
+    <p class="jp-axis-caption" id="jp-modal-caption"></p>
+  </div>
+</div>
+{%- endmacro %}

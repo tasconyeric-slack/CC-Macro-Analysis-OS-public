@@ -1,0 +1,301 @@
+{
+  "id": "c04-flow-of-funds",
+  "group": 4,
+  "code": "C04",
+  "anchor": "chart-c04-fof",
+  "title": {
+    "zh": "日本企业还债、再借贷与出海",
+    "en": "Japan’s Corporate Paydown, Renewed Borrowing & Outward FDI"
+  },
+  "question": {
+    "zh": "日本企业何时净还贷？为何资金盈余也能与净借款并存？",
+    "en": "When did Japanese firms repay loans, and how could net lending coexist with net borrowing?"
+  },
+  "takeaway": {
+    "zh": "日本私人非金融企业在 1997–2005 财年阶段净还贷，2006–2007 财年恢复净借贷，2008–2010 财年阶段再次净还贷。2011 财年后净借贷与对外直接投资并存。",
+    "en": "Japan’s private nonfinancial firms repaid loans on net in FY1997–2005 and FY2008–2010, with renewed borrowing in FY2006–2007. Net borrowing and outward FDI coexisted from FY2011."
+  },
+  "default_view": "jp_fof",
+  "views": [
+    {
+      "id": "jp_fof",
+      "label": {
+        "zh": "日本 10 阶段资金循环（1988–2024）",
+        "en": "Japan 10-Phase Flow of Funds"
+      },
+      "chart_type": "bar_line",
+      "x_mode": "category",
+      "x_label": {
+        "zh": "日本财年阶段（1988–2024）",
+        "en": "Japan Fiscal Year Groups (1988–2024)"
+      },
+      "y_unit": {
+        "zh": "万亿日元",
+        "en": "JPY tn"
+      },
+      "gap_band": {
+        "x1": "1997-1999 FY",
+        "x2": "2002-2005 FY",
+        "label": {
+          "zh": "持续净还贷",
+          "en": "Sustained net loan repayment"
+        }
+      },
+      "ref_lines": [
+        {
+          "y": 0,
+          "label": {
+            "zh": "0",
+            "en": "0"
+          }
+        }
+      ],
+      "series": [
+        {
+          "id": "jp_nfc_nl",
+          "country": "JP",
+          "style": "jp-primary",
+          "kind": "bar",
+          "name": {
+            "zh": "私人企业资金盈余 (净贷出)",
+            "en": "Private NFC Net Lending"
+          },
+          "points": [
+            {
+              "x": "1988-1990 FY",
+              "y": -25.45
+            },
+            {
+              "x": "1991-1996 FY",
+              "y": -12.49
+            },
+            {
+              "x": "1997-1999 FY",
+              "y": 8.9
+            },
+            {
+              "x": "2000-2001 FY",
+              "y": 19.96
+            },
+            {
+              "x": "2002-2005 FY",
+              "y": 21.34
+            },
+            {
+              "x": "2006-2007 FY",
+              "y": 1.84
+            },
+            {
+              "x": "2008-2010 FY",
+              "y": 23.75
+            },
+            {
+              "x": "2011-2019 FY",
+              "y": 16.36
+            },
+            {
+              "x": "2020-2022 FY",
+              "y": 6.38
+            },
+            {
+              "x": "2023-2024 FY",
+              "y": 20.03
+            }
+          ]
+        },
+        {
+          "id": "jp_gov_nl",
+          "country": "JP",
+          "style": "accent-warn",
+          "kind": "bar",
+          "name": {
+            "zh": "广义政府资金余额",
+            "en": "General Government Net Lending"
+          },
+          "points": [
+            {
+              "x": "1988-1990 FY",
+              "y": 8.34
+            },
+            {
+              "x": "1991-1996 FY",
+              "y": -8.41
+            },
+            {
+              "x": "1997-1999 FY",
+              "y": -38.15
+            },
+            {
+              "x": "2000-2001 FY",
+              "y": -36.17
+            },
+            {
+              "x": "2002-2005 FY",
+              "y": -32.46
+            },
+            {
+              "x": "2006-2007 FY",
+              "y": -11.85
+            },
+            {
+              "x": "2008-2010 FY",
+              "y": -36.63
+            },
+            {
+              "x": "2011-2019 FY",
+              "y": -21.7
+            },
+            {
+              "x": "2020-2022 FY",
+              "y": -36.5
+            },
+            {
+              "x": "2023-2024 FY",
+              "y": -11.11
+            }
+          ]
+        },
+        {
+          "id": "jp_nfc_bor",
+          "country": "JP",
+          "style": "cn-primary",
+          "kind": "line",
+          "name": {
+            "zh": "企业贷款净借入（负值为净还贷）",
+            "en": "Corporate Net Loan Borrowing (negative = net repayment)"
+          },
+          "points": [
+            {
+              "x": "1988-1990 FY",
+              "y": 42.94
+            },
+            {
+              "x": "1991-1996 FY",
+              "y": 8.13
+            },
+            {
+              "x": "1997-1999 FY",
+              "y": -12.39
+            },
+            {
+              "x": "2000-2001 FY",
+              "y": -19.32
+            },
+            {
+              "x": "2002-2005 FY",
+              "y": -13.16
+            },
+            {
+              "x": "2006-2007 FY",
+              "y": 5.06
+            },
+            {
+              "x": "2008-2010 FY",
+              "y": -5.46
+            },
+            {
+              "x": "2011-2019 FY",
+              "y": 8.46
+            },
+            {
+              "x": "2020-2022 FY",
+              "y": 25.56
+            },
+            {
+              "x": "2023-2024 FY",
+              "y": 19.48
+            }
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "id": "1988-1990 FY",
+          "label": {
+            "zh": "1988-1990 FY",
+            "en": "1988-1990 FY"
+          }
+        },
+        {
+          "id": "1991-1996 FY",
+          "label": {
+            "zh": "1991-1996 FY",
+            "en": "1991-1996 FY"
+          }
+        },
+        {
+          "id": "1997-1999 FY",
+          "label": {
+            "zh": "1997-1999 FY",
+            "en": "1997-1999 FY"
+          }
+        },
+        {
+          "id": "2000-2001 FY",
+          "label": {
+            "zh": "2000-2001 FY",
+            "en": "2000-2001 FY"
+          }
+        },
+        {
+          "id": "2002-2005 FY",
+          "label": {
+            "zh": "2002-2005 FY",
+            "en": "2002-2005 FY"
+          }
+        },
+        {
+          "id": "2006-2007 FY",
+          "label": {
+            "zh": "2006-2007 FY",
+            "en": "2006-2007 FY"
+          }
+        },
+        {
+          "id": "2008-2010 FY",
+          "label": {
+            "zh": "2008-2010 FY",
+            "en": "2008-2010 FY"
+          }
+        },
+        {
+          "id": "2011-2019 FY",
+          "label": {
+            "zh": "2011-2019 FY",
+            "en": "2011-2019 FY"
+          }
+        },
+        {
+          "id": "2020-2022 FY",
+          "label": {
+            "zh": "2020-2022 FY",
+            "en": "2020-2022 FY"
+          }
+        },
+        {
+          "id": "2023-2024 FY",
+          "label": {
+            "zh": "2023-2024 FY",
+            "en": "2023-2024 FY"
+          }
+        }
+      ]
+    }
+  ],
+  "commentary": {
+    "observation": {
+      "zh": "2008–2010 财年阶段企业贷款净借入为 −5.46 万亿日元，资金余额仍为盈余。",
+      "en": "Corporate net loan borrowing was −JPY 5.46T in FY2008–2010 while the sector maintained a financial surplus."
+    },
+    "mechanism": {
+      "zh": "资金盈余反映净金融投资，贷款净借入只衡量贷款融资。两者可同时为正，须结合企业资金用途判断。",
+      "en": "The financial surplus reflects net financial investment, while net loan borrowing captures one funding channel. Both can be positive, so the use of funds matters."
+    }
+  },
+  "sources": [
+    "Bank of Japan Flow of Funds"
+  ],
+  "evidence_ids": [
+    "ev_jp_flow_of_funds"
+  ]
+}

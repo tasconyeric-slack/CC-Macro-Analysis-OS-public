@@ -62,8 +62,9 @@ from japanification import build_japanification_model, japanification_context, w
 SITE = yaml.safe_load((ROOT / "site/site.yaml").read_text(encoding="utf-8"))
 SITE_URL = SITE["url"].rstrip("/")
 HYP_ORDER = ["H1", "H2", "H3", "H4", "H0"]
-PAGES = ["index", "news", "daily", "data", "policy", "memo", "research", "japanification", "evidence", "updates", "charts", "method"] + [f"data-{c}" for c in CATEGORY_METRICS]
+PAGES = ["index", "news", "daily", "data", "policy", "memo", "research", "japanification", "japanification-research", "japanification-alpha", "library", "evidence", "updates", "charts", "method"] + [f"data-{c}" for c in CATEGORY_METRICS]
 PRIMARY_PAGES = ["index", "news", "data", "research", "japanification"]
+TRACK02_PAGES = ("japanification", "japanification-research", "japanification-alpha", "library")
 REF_LINES = {"%": 0.0}
 
 
@@ -560,8 +561,9 @@ def context(model: dict, v: View, stem: str, env_md: Environment) -> dict:
     if stem == "data":
         ctx["data_explorer"] = data_context(model, v)
     ctx["research_editions"] = [research_context(e, v) for e in model.get("research_editions", [])]
-    if stem in ("japanification", "research"):
+    if stem in (*TRACK02_PAGES, "research"):
         ctx["jp"] = japanification_context(model.get("japanification") or {}, loc)
+    ctx["footer_boundary"] = v.t("footer.boundary_track02") if stem in TRACK02_PAGES else v.t("footer.boundary")
     ctx["memo"], ctx["memo_refs"] = memo_html(model, v, env_md) if stem == "memo" else (None, [])
     return ctx
 
@@ -636,8 +638,8 @@ def render_site(model: dict, out: Path) -> dict:
             ctx["meta"] = meta(v, stem)
             ctx["asset"] = "../static/"
             ctx["lang_base"] = {l: f"../{l}/{page_file(stem)}" for l in L.LOCALES}
-            ctx["nav"] = [(page_file(s), v.t(f"nav.{s}"), s == stem or (s == "data" and stem.startswith("data-")) or (s == "research" and stem == "memo")) for s in PRIMARY_PAGES]
-            ctx["footer_nav"] = [(page_file(s), v.t(f"nav.{s}")) for s in ["memo", "japanification", "daily", "policy", "evidence", "updates", "charts", "method"]]
+            ctx["nav"] = [(page_file(s), v.t(f"nav.{s}"), s == stem or (s == "data" and stem.startswith("data-")) or (s == "research" and stem == "memo") or (s == "japanification" and stem in TRACK02_PAGES)) for s in PRIMARY_PAGES]
+            ctx["footer_nav"] = [(page_file(s), v.t(f"nav.{s}")) for s in ["memo", "japanification", "library", "daily", "policy", "evidence", "updates", "charts", "method"]]
             html = env.get_template('prices.html' if stem == 'data-prices' else ("data-category.html" if stem.startswith("data-") else page_file(stem))).render(**ctx)
             (out / loc / page_file(stem)).write_text(html, encoding="utf-8")
             if stem == "news" and ctx["macro_news"]["enabled"]:
