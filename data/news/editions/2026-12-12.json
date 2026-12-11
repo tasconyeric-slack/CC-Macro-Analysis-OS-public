@@ -5,8 +5,49 @@
   "2026-12-12T08:00:00+08:00"
  ],
  "rule_version": "macro-rank-v1",
- "lead_events": [],
- "body": [],
+ "lead_events": [
+  "evt-d83f154ebf18",
+  "evt-12b71017509d"
+ ],
+ "body": [
+  {
+   "event_id": "evt-d83f154ebf18",
+   "title_zh": "央行：综合运用降准降息等多种货币政策工具，保持流动性充裕",
+   "summary_zh": "发挥支持资本市场的两项货币政策工具作用，支持中央汇金公司发挥“类平准基金”功能。",
+   "url": "https://www.yicai.com/news/103479109.html",
+   "publisher": "第一财经",
+   "topic": "credit",
+   "publishers": [
+    "第一财经"
+   ],
+   "score": 77,
+   "rank_key": 81.15888308335967,
+   "ai": {
+    "why_zh": "这则消息显示央行对下一步货币政策工具的表态，关系到市场流动性环境。",
+    "why_en": "The item signals the central bank's stated approach to monetary policy tools, which bears on the liquidity environment.",
+    "model": "deepseek-flash",
+    "prompt_version": "news-ai-prompt/3"
+   }
+  },
+  {
+   "event_id": "evt-12b71017509d",
+   "title_zh": "财政部等三部门明确平潭综合实验区货物进出口税收政策",
+   "summary_zh": "财政部等三部门明确平潭综合实验区货物进出口税收政策",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261211_4006372.htm",
+   "publisher": "财政部",
+   "topic": "fiscal",
+   "publishers": [
+    "中国新闻网"
+   ],
+   "score": 70,
+   "rank_key": 70.15888308335967,
+   "ai": {
+    "why_zh": "平潭综合实验区进出口税收政策明确，涉及该区域货物贸易的税收安排。",
+    "model": "deepseek-flash",
+    "prompt_version": "news-ai-prompt/3"
+   }
+  }
+ ],
  "quick": [],
  "final": false
 }
