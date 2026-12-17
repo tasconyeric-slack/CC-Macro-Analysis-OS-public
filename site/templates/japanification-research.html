@@ -18,19 +18,6 @@
 <article class="jp-page" id="jp-app" data-bundle-url="{{ jp.v3_bundle_href }}" data-locale="{{ loc }}">
   {{ jp_subnav('research') }}
 
-  {# ==================== READING PROGRESS & STICKY TOC ==================== #}
-  <div class="jp-progress-wrap" aria-hidden="true">
-    <div class="jp-progress-bar" data-jp-progress></div>
-  </div>
-
-  <nav class="jp-toc" data-jp-toc aria-label="{{ '研究章节导航' if loc == 'zh' else 'Research section navigation' }}">
-    <a class="jp-toc-link is-active" href="#sec-scorecard">{{ '总览记分卡' if loc == 'zh' else 'Scorecard' }}</a>
-    <a class="jp-toc-link" href="#res-japan">{{ '01 日本解剖' if loc == 'zh' else '01 Japan Anatomy' }}</a>
-    <a class="jp-toc-link" href="#res-cn-jp">{{ '02 中日对照' if loc == 'zh' else '02 CN–JP Cycle' }}</a>
-    <a class="jp-toc-link" href="#sec-divergence">{{ '03 结构差异' if loc == 'zh' else '03 Divergence' }}</a>
-    <a class="jp-toc-link" href="#res-employment">{{ '04 青年与自动化' if loc == 'zh' else '04 Youth & AI' }}</a>
-  </nav>
-
   {# ==================== COMPACT BLUF HERO ==================== #}
   <header class="jp-hero jp-hero--compact">
     <div class="jp-hero-meta">
@@ -40,15 +27,16 @@
     </div>
     <h1>{{ '深度实证 · 日本失落十年解剖、中日宏观对照与青年就业' if loc == 'zh' else 'Deep Research · Japan\'s Lost Decades, CN–JP Macro Cycle & Youth Labor' }}</h1>
     <p class="jp-verdict">{{ rp.bluf if rp.bluf is defined and rp.bluf else ('核心结论：中国未重演 1998–2005 年日本式银行业崩溃与全域企业缩表，而是呈现“结构性资产负债表再平衡”——住宅资产调整更陡（T+19Q 实际房价 −25.3%）、住户率先净缩表，但国有大行、中央财政与高端制造托住总量底盘。2026Q1–Q3 GDP 平减指数连负三年后回正至 +0.88%，研究焦点在于价格转向能否传导至内需与就业修复。' if loc == 'zh' else 'Bottom line: China has avoided a 1998–2005 Japan-style banking collapse and broad corporate deleveraging, entering sectoral balance-sheet rebalancing—real housing fell steeper (−25.3% at T+19Q) and households shifted to net paydown, while state banks, sovereign balance sheets, and advanced manufacturing hold the floor. With the 2026Q1–Q3 GDP deflator turning positive (+0.88%) after three negative years, the test is whether price reflation broadens to domestic demand and labor.') }}</p>
-    <div class="mr-chips jp-jump-chips">
-      <a class="mr-chip" href="#sec-scorecard">{{ '0A · 七维相似记分卡' if loc == 'zh' else '0A · 7-Dim Scorecard' }}</a>
-      <a class="mr-chip" href="#sec-thesis-bridge">{{ '0B · 名义增长主命题' if loc == 'zh' else '0B · Thesis Bridge' }}</a>
-      <a class="mr-chip" href="#res-japan">{{ '01 · 日本失落十年解剖' if loc == 'zh' else '01 · Japan Anatomy' }}</a>
-      <a class="mr-chip" href="#res-cn-jp">{{ '02 · 中日宏观对照' if loc == 'zh' else '02 · CN–JP Comparison' }}</a>
-      <a class="mr-chip" href="#sec-divergence">{{ '03 · 结构分水岭与锚点' if loc == 'zh' else '03 · Structural Divergence' }}</a>
-      <a class="mr-chip" href="#res-employment">{{ '04 · 青年就业与自动化' if loc == 'zh' else '04 · Youth & Automation' }}</a>
-    </div>
   </header>
+
+  <nav class="jp-toc" data-jp-toc aria-label="{{ '研究章节导航' if loc == 'zh' else 'Research section navigation' }}">
+    <a class="jp-toc-link is-active" aria-current="location" href="#sec-scorecard">{{ '0A · 七维相似记分卡' if loc == 'zh' else '0A · 7-Dim Scorecard' }}</a>
+    <a class="jp-toc-link" href="#sec-thesis-bridge">{{ '0B · 名义增长主命题' if loc == 'zh' else '0B · Thesis Bridge' }}</a>
+    <a class="jp-toc-link" href="#res-japan">{{ '01 · 日本失落十年解剖' if loc == 'zh' else '01 · Japan Anatomy' }}</a>
+    <a class="jp-toc-link" href="#res-cn-jp">{{ '02 · 中日宏观对照' if loc == 'zh' else '02 · CN–JP Comparison' }}</a>
+    <a class="jp-toc-link" href="#sec-divergence">{{ '03 · 结构分水岭与锚点' if loc == 'zh' else '03 · Structural Divergence' }}</a>
+    <a class="jp-toc-link" href="#res-employment">{{ '04 · 青年就业与自动化' if loc == 'zh' else '04 · Youth & Automation' }}</a>
+  </nav>
 
   {# ==================== SECTION 0A: 7-DIMENSION SIMILARITY SCORECARD ==================== #}
   <section class="jp-section" id="sec-scorecard" aria-labelledby="scorecard-h2">

@@ -423,15 +423,15 @@
   function renderLine(view, hidden, width, height) {
     var isMob = width < 480;
     var series = (view.series || []).filter(function (s) { return !hidden[s.id]; });
-    var showEndLabels = width >= 520 && series.length <= 4 && view.end_annotations !== false;
-    var padL = isMob ? 42 : 56;
-    var padR = showEndLabels ? 68 : (isMob ? 14 : 22);
-    var padT = 32, padB = isMob ? 38 : 42;
-    var pw = width - padL - padR, ph = height - padT - padB;
     var yUnit = pick(view.y_unit || "");
     var unitSfx = unitSuffix(yUnit);
     var xMode = view.x_mode || "numeric";
 
+    var showEndLabels = (width >= 520 || (xMode === "numeric" && unitSfx === "%")) && series.length <= 4 && view.end_annotations !== false;
+    var padL = isMob ? 42 : 56;
+    var padR = showEndLabels ? 68 : (isMob ? 14 : 22);
+    var padT = 32, padB = isMob ? 38 : 42;
+    var pw = width - padL - padR, ph = height - padT - padB;
     var allY = [];
     series.forEach(function (s) { (s.points || []).forEach(function (p) { if (isFiniteNum(p.y)) allY.push(Number(p.y)); }); });
     (view.ref_lines || []).forEach(function (r) { if (isFiniteNum(r.y)) allY.push(Number(r.y)); });
@@ -450,6 +450,12 @@
       if (xhi === xlo) xhi = xlo + 1;
       sx = function (v) { return padL + (Number(v) - xlo) / (xhi - xlo) * pw; };
       var xt = niceTicks(xlo, xhi, maxXTicks);
+      // Keep event years integral, including the common origin on narrow screens.
+      if (xlo < 0 && xhi > 0 && xhi < 100 && Number.isInteger(xlo) && Number.isInteger(xhi)) {
+        var stride = Math.ceil((xhi - xlo) / (maxXTicks - 1));
+        xt.ticks = [];
+        for (var year = Math.ceil(xlo / stride) * stride; year <= xhi; year += stride) xt.ticks.push(year);
+      }
       xt.ticks.forEach(function (t) {
         if (t >= xlo - 0.01 && t <= xhi + 0.01) {
           var lbl = numericTickLabel(t, xlo, xhi);
@@ -1334,13 +1340,11 @@
   wireFilter("data-sector-filter", "data-sector-cat", "#sector-tbody tr", "data-cat");
   wireFilter("data-lib-filter", "data-lib-series", "#lib-grid article", "data-series");
 
-  /* ================= STICKY TOC, READING PROGRESS & COPY CITATION ================= */
+  /* ================= STICKY TOC & COPY CITATION ================= */
   function initReadingChrome() {
     var tocRoot = document.querySelector("[data-jp-toc]");
     if (tocRoot) {
-      var tocLinks = tocRoot.tagName === "A"
-        ? Array.prototype.slice.call(document.querySelectorAll("a[data-jp-toc]"))
-        : Array.prototype.slice.call(tocRoot.querySelectorAll('a[href^="#"]'));
+      var tocLinks = tocRoot.querySelectorAll('a[href^="#"]');
       var pairs = [];
       tocLinks.forEach(function (a) {
         var href = a.getAttribute("href") || "";
@@ -1350,7 +1354,19 @@
       });
       function setActiveLink(targetSec) {
         pairs.forEach(function (pr) {
-          pr.link.classList.toggle("is-active", pr.sec === targetSec);
+          var active = pr.sec === targetSec;
+          pr.link.classList.toggle("is-active", active);
+          if (!active) {
+            pr.link.removeAttribute("aria-current");
+            return;
+          }
+          pr.link.setAttribute("aria-current", "location");
+          // Reveal the chapter without scrolling the document vertically.
+          var link = pr.link.getBoundingClientRect();
+          var rail = tocRoot.getBoundingClientRect();
+          if (link.left < rail.left || link.right > rail.right) {
+            tocRoot.scrollLeft += link.left - rail.left - (rail.width - link.width) / 2;
+          }
         });
       }
       if (pairs.length && "IntersectionObserver" in window) {
@@ -1361,27 +1377,9 @@
         }, { rootMargin: "-15% 0px -65% 0px", threshold: 0 });
         pairs.forEach(function (pr) { io.observe(pr.sec); });
       }
-      tocLinks.forEach(function (a) {
-        a.addEventListener("click", function () {
-          tocLinks.forEach(function (l) { l.classList.toggle("is-active", l === a); });
-        });
+      pairs.forEach(function (pr) {
+        pr.link.addEventListener("click", function () { setActiveLink(pr.sec); });
       });
-    }
-
-    var progEl = document.querySelector("[data-jp-progress]");
-    if (progEl) {
-      var rafPending = false;
-      function updateProgress() {
-        rafPending = false;
-        var docH = document.documentElement.scrollHeight - window.innerHeight;
-        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        progEl.style.width = pct.toFixed(1) + "%";
-      }
-      window.addEventListener("scroll", function () {
-        if (!rafPending) { rafPending = true; requestAnimationFrame(updateProgress); }
-      }, { passive: true });
-      window.addEventListener("resize", updateProgress);
-      updateProgress();
     }
 
     document.querySelectorAll("[data-jp-copy-cite]").forEach(function (btn) {

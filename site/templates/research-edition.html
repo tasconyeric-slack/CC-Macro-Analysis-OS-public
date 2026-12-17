@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% import "_research.html" as r with context %}
 {% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
 {% block body %}
+<div class="edition-layout">
 <article class="research-article">
 <header class="memo-head"><div><a class="eyebrow" href="research.html">{{ t('research.title') }} ›</a><h1>{{ edition.title }}</h1><p>{{ t('research.period') }}: {{ edition.period_start }} — {{ edition.period_end }}</p><p class="small muted">{{ t('research.draft') }} · {{ t('research.asof') }}: {{ edition.as_of|when }}</p></div></header>
 <nav class="research-series small">{% if edition.previous_edition %}<a href="{{ edition.previous_edition }}.html">‹ {{ edition.labels.prev }}</a>{% endif %}{% if edition.next_edition %}<a class="next" href="{{ edition.next_edition }}.html">{{ edition.labels.next }} ›</a>{% endif %}</nav>
@@ -20,4 +21,8 @@
 {% if edition.refresh_records %}<details><summary>{{ t('research.refreshes') }}</summary><ul>{% for record in edition.refresh_records %}<li><a href="updates.html">{{ record.id }}</a> · {{ record.as_of|when }}</li>{% endfor %}</ul></details>{% endif %}
 </section>
 </article>
+<nav class="report-toc" data-report-toc hidden aria-label="{{ t('research.title') }}">
+  <details><summary class="report-toc-title">{{ t('jp.toc_label') }}</summary><ol></ol></details>
+</nav>
+</div>
 {% endblock %}

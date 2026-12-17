@@ -410,7 +410,7 @@ def chart_card(model: dict, v: View, ch: dict) -> dict:
     m = ch["m"]
     label = v.t("chart.aria", name=v.metric_name(m.metric_id))
     svg = Markup(line_chart(ch["pts"], m.unit, ch["ref"], ch["id"], label=label,
-                            empty=v.t("chart.not_enough"),
+                            width=360, height=196, empty=v.t("chart.not_enough"),
                             break_before=('2026-01',) if m.metric_id.startswith('cn_cpi_fuel_') else ())) if ch["pts"] else None
     return {
         "id": m.metric_id, "chart_id": ch["id"], "svg": svg, "name": v.metric_name(m.metric_id),
@@ -495,7 +495,7 @@ def context(model: dict, v: View, stem: str, env_md: Environment) -> dict:
                                 "released": model["latest_release"]["latest_release"]}
                                if model["latest_release"] else None)
     pts = model["target_pts"]
-    ctx["target_chart"] = Markup(line_chart(pts, "%", 0.0, "ch-target", width=1000, height=280,
+    ctx["target_chart"] = Markup(line_chart(pts, "%", 0.0, "ch-target", width=408, height=162,
                                             label=t("chart.aria", name=t("home.target_title")),
                                             empty=t("chart.not_enough"))) if len(pts) >= 2 else None
     ctx["charts_by_h"] = {h: [chart_card(model, v, ch) for ch in chs] for h, chs in model["charts_by_h"].items()}

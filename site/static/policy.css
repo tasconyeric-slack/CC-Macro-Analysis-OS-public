@@ -1,20 +1,73 @@
-.policy-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;padding:1.4rem 0}.policy-heading h1{margin:.25rem 0 .8rem}.policy-eyebrow{color:var(--ink-3);font-size:12px;font-weight:700;margin:0}.policy-research-link{margin-top:2rem}.policy-counts{display:flex;gap:8px;flex-wrap:wrap;padding:0;margin-top:var(--mr-space-section);font-size:13px;font-weight:700}.policy-counts span{padding:var(--mr-space-xs) var(--mr-space-md);border-radius:var(--mr-radius-full);background:var(--surface-2);color:var(--ink)}.policy-boundary{max-width:58rem;color:var(--ink-2);font-size:.9rem;padding:.8rem 0 1.1rem}.policy-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:3rem}.policy-item{padding:1.4rem 0;border-bottom:1px solid var(--rule);min-width:0}.policy-item h3{font-size:18px;font-weight:600;line-height:1.5;margin:.75rem 0}.policy-item h3 a{color:var(--ink);text-decoration:none}.policy-item h3 a:hover{text-decoration:underline}.policy-item-meta{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--ink-2)}.policy-status{background:var(--surface-2);border-radius:var(--mr-radius-full);padding:.15rem .6rem;font-weight:700}.policy-excerpt{font-size:.94rem;line-height:1.8;color:var(--ink-2);overflow-wrap:anywhere}.policy-times{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;font-size:.78rem;color:var(--ink-2)}.policy-times div{min-width:0}.policy-times dt{font-weight:600}.policy-times dd{margin:.2rem 0 0}.policy-item-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;overflow-wrap:anywhere}.policy-source-panel{background:var(--surface-2);border:1px solid var(--rule);border-radius:var(--mr-radius-md);padding:1.5rem;height:fit-content}.policy-source-panel h2{font-size:18px;margin-top:0;padding:0;border:0}.policy-source{border-bottom:1px solid var(--rule);padding:.8rem 0;font-size:.86rem}.policy-source>span{float:right;font-size:.74rem}.policy-source p{font-size:.78rem;overflow-wrap:anywhere;margin:.4rem 0}.source-ok{color:var(--good)}.source-failed{color:var(--bad)}.policy-archive,.policy-reviewed{margin-top:3rem}.policy-archive>p{color:var(--ink-2);font-size:.9rem}.policy-archive summary{cursor:pointer;font-weight:600;padding:1rem 0}.policy-empty{padding:2rem 0}.policy-original{font-size:.75rem;color:var(--ink-2);margin:0}@media(max-width:760px){.policy-layout{grid-template-columns:1fr;gap:1.5rem}.policy-source-panel{order:-1}.policy-heading{display:block}.policy-research-link{display:inline-block;margin-top:0}.policy-counts{gap:.5rem 1rem}.policy-times{display:block}.policy-times div{margin-bottom:.6rem}.policy-item h3{font-size:1.08rem}}
-
-
-/* Masonry Red pass (docs/design/README.md): each official item is a structured event card on the
-   cream surface; the source panel is a borderless soft card; chips inside cards sit on white. */
-.policy-layout > div > .policy-item { margin: 0 0 var(--mr-space-lg); padding: var(--mr-space-xl); border: 0; border-radius: var(--mr-radius-md); background: var(--mr-surface-card); }
-.policy-archive .policy-item { margin: 0 0 var(--mr-space-lg); padding: var(--mr-space-xl); border: 0; border-radius: var(--mr-radius-md); background: var(--mr-surface-card); }
-.policy-item .policy-status, .policy-item .tier-external_view { background: var(--mr-canvas); }
-.policy-item h3 { margin: var(--mr-space-md) 0 var(--mr-space-sm); }
-.policy-times { margin: var(--mr-space-lg) 0; padding: var(--mr-space-md) 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.policy-item-links a { font-weight: 700; color: var(--ink); }
-.policy-triage { margin-top: var(--mr-space-lg); padding: var(--mr-space-lg); border-radius: var(--mr-radius-md); background: var(--mr-canvas); font-size: 14px; }
-.policy-triage p { margin: 0 0 var(--mr-space-sm); }
-.policy-triage .policy-status { background: var(--surface-2); }
-.policy-triage summary { cursor: pointer; font-weight: 700; color: var(--ink); }
-.policy-source-panel { position: sticky; top: calc(var(--mr-nav-h) + var(--mr-space-xl)); border: 0; padding: var(--mr-space-xl); }
-.policy-source-panel > a { font-weight: 700; color: var(--ink); }
-.policy-source:last-of-type { border-bottom: 0; }
-.policy-layout h2#inbox-title { margin-top: 0; }
-@media (max-width: 760px) { .policy-source-panel { position: static; } .policy-layout > div > .policy-item, .policy-archive .policy-item { padding: var(--mr-space-lg); } }
+.policy-heading, .policy-item-meta, .policy-times, .policy-item-links, .policy-counts {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.policy-heading { justify-content: space-between; padding-block: var(--space-6); }
+.policy-heading > div { flex: 1 1 36rem; }
+.policy-heading h1 { margin-block: var(--space-1) var(--space-3); }
+.policy-eyebrow, .policy-times, .policy-item-meta, .policy-original, .policy-source p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.policy-eyebrow { font-weight: 700; margin: 0; }
+.policy-counts {
+  border-block: 1px solid var(--line);
+  margin-top: var(--space-8);
+  padding-block: var(--space-3);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.policy-boundary, .policy-archive > p { color: var(--muted); font-size: 14px; }
+.policy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  gap: var(--space-12);
+  margin-top: var(--space-8);
+}
+.policy-layout h2 { margin-top: 0; }
+.policy-item { border-bottom: 1px solid var(--line); padding-block: var(--space-6); overflow-wrap: anywhere; }
+.policy-item h3 { font-size: 19px; line-height: 1.5; margin-block: var(--space-3) var(--space-2); }
+.policy-item h3 a { color: var(--ink); text-decoration: none; }
+.policy-item h3 a:hover { color: var(--accent); text-decoration: underline; }
+.policy-item-meta { gap: var(--space-2); }
+.policy-status {
+  padding: var(--space-1) var(--space-2);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+.policy-excerpt { line-height: 1.8; color: var(--muted); }
+.policy-times { margin-block: var(--space-4) var(--space-2); }
+.policy-times dt { font-weight: 600; }
+.policy-times dd { margin: 0; font-family: var(--font-mono); }
+.policy-item-links, .policy-source, .policy-triage { font-size: 14px; }
+.policy-item-links a { font-weight: 600; padding-block: var(--space-2); }
+.policy-triage, .policy-reading {
+  margin-top: var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--line-strong);
+}
+.policy-triage p, .policy-source p { margin: 0 0 var(--space-2); }
+.policy-triage .policy-status { background: var(--accent-wash); color: var(--accent-strong); }
+.policy-item summary, .policy-archive details > summary { cursor: pointer; font-weight: 600; padding-block: var(--space-3); }
+.policy-source-panel { align-self: start; overflow-wrap: anywhere; }
+.policy-source-panel h2 { font-size: 18px; }
+.policy-source { border-bottom: 1px solid var(--line); padding-block: var(--space-3); }
+.policy-source > span { float: right; font-size: 13px; }
+.policy-source p { margin: var(--space-1) 0 0; font-variant-numeric: tabular-nums; }
+.source-ok { color: var(--signal-pos); }
+.source-failed { color: var(--signal-neg); }
+.policy-archive, .policy-reviewed { margin-top: var(--space-12); }
+.policy-empty { padding-block: var(--space-8); }
+@media (max-width: 840px) {
+  .policy-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  .policy-times { display: grid; gap: var(--space-2); }
+  .policy-times div { display: flex; justify-content: space-between; gap: var(--space-2); }
+  .policy-times dd { text-align: right; }
+  .policy-item-links { gap: 0 var(--space-4); }
+  .policy-item-links a { padding-block: var(--space-3); }
+}

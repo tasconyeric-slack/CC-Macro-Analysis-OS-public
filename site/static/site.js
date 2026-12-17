@@ -10,9 +10,14 @@
       var open = menu.getAttribute('aria-expanded') !== 'true';
       menu.setAttribute('aria-expanded', String(open));
       navigation.classList.toggle('is-open', open);
+      if (open && menu.matches(':focus-visible')) navigation.querySelector("a").focus();
     });
-    navigation.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') { menu.setAttribute('aria-expanded', 'false'); navigation.classList.remove('is-open'); menu.focus(); }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        menu.setAttribute('aria-expanded', 'false');
+        navigation.classList.remove('is-open');
+        menu.focus();
+      }
     });
   }
 
@@ -56,4 +61,85 @@
   document.querySelectorAll("[data-print]").forEach(function (b) {
     b.addEventListener("click", function () { window.print(); });
   });
+
+  // 5. Reading progress fallback & editorial chapter TOC + ScrollSpy for long-form report pages.
+  var hasProgress = document.body && document.body.classList.contains("has-reading-progress");
+  if (hasProgress && !(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"))) {
+    document.documentElement.setAttribute("data-scroll-fallback", "true");
+    var ticking = false;
+    function updateProgress() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 20 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      document.documentElement.style.setProperty("--scroll-p", p.toFixed(4));
+    }
+    updateProgress();
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateProgress); }
+    }, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+  }
+
+  // Auto-populate report TOC & ScrollSpy where [data-report-toc] and <article class="memo"> exist.
+  var tocBox = document.querySelector("[data-report-toc]");
+  var article = document.querySelector("article.memo, article.research-article");
+  if (tocBox && article) {
+    var headings = Array.prototype.slice.call(article.querySelectorAll("h2"));
+    var tocList = tocBox.querySelector("ol, ul");
+    if (tocList && headings.length >= 2) {
+      var tocLinks = [];
+      var numbered = article.matches(".memo") && headings.some(function (h) {
+        return /^\d+[.、]\s*/.test(h.textContent.trim());
+      });
+      headings.forEach(function (h, idx) {
+        if (!h.id) h.id = "sec-" + String(idx + 1).padStart(2, "0");
+        var num = String(idx + 1).padStart(2, "0");
+        if (!numbered) h.setAttribute("data-sec-num", num);
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.className = "toc-link";
+        var numEl = document.createElement("span");
+        numEl.className = "toc-num";
+        numEl.textContent = num;
+        var txtEl = document.createElement("span");
+        txtEl.textContent = h.textContent.trim();
+        if (!numbered) a.appendChild(numEl);
+        a.appendChild(txtEl);
+        li.appendChild(a);
+        tocList.appendChild(li);
+        tocLinks.push({ id: h.id, el: h, link: a });
+      });
+      tocBox.removeAttribute("hidden");
+      var disclosure = tocBox.querySelector("details");
+      if (disclosure) disclosure.open = window.matchMedia("(min-width: 1001px)").matches;
+      function spyToc() {
+        var limit = window.innerHeight * 0.34;
+        var active = tocLinks[0];
+        for (var i = 0; i < tocLinks.length; i++) {
+          if (tocLinks[i].el.getBoundingClientRect().top <= limit) active = tocLinks[i];
+        }
+        tocLinks.forEach(function (item) {
+          var on = item === active;
+          item.link.classList.toggle("is-active", on);
+          if (on) item.link.setAttribute("aria-current", "location");
+          else item.link.removeAttribute("aria-current");
+        });
+      }
+      spyToc();
+      window.addEventListener("scroll", spyToc, { passive: true });
+    }
+  }
+})();
+
+(function () {
+  const toggle = document.getElementById("series-toggle");
+  if (!toggle) return;
+  const input = toggle.querySelector("input");
+  function filterSeries() {
+    document.querySelectorAll(".series-book [data-extra]").forEach(row => row.hidden = !input.checked);
+  }
+  toggle.hidden = false;
+  input.addEventListener("change", filterSeries);
+  filterSeries();
 })();

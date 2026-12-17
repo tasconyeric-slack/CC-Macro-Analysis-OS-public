@@ -2,12 +2,19 @@
 {% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
 {% block body %}
 <header class="memo-head"><div><div class="eyebrow">CC Macro</div><h1>{{ t('research.title') }}</h1><p>{{ t('research.description') }}</p></div></header>
-<section class="research-tracks" aria-label="{{ t('jp.tracks_heading') }}">
+<section class="research-tracks" aria-labelledby="tracks">
+  <h2 id="tracks">{{ t('jp.tracks_heading') }}</h2>
+  <article class="research-tile research-tile--featured">
+    <div class="eyebrow">{{ t('site.title') }}{% if baseline %} · {{ t('memo.baseline_asof', date=baseline.as_of|date) }}{% endif %}</div>
+    <h3><a href="memo.html">{{ case.question }}</a></h3>
+    <p>{{ case.statement }}</p>
+    <a class="more" href="memo.html">{{ t('nav.memo') }} ›</a>
+  </article>
   <article class="research-tile research-tile--featured">
     <div class="eyebrow">{{ t('jp.track02_kicker') }} · {{ jp.as_of }}</div>
-    <h2><a href="japanification.html">{{ jp.title }}</a></h2>
+    <h3><a href="japanification.html">{{ jp.title }}</a></h3>
     <p>{{ jp.summary }}</p>
-    <p><a class="mr-btn mr-btn--primary" href="japanification.html">{{ t('jp.open_special') }} ›</a></p>
+    <a class="more" href="japanification.html">{{ t('jp.open_special') }} ›</a>
   </article>
 </section>
 <div class="research-grid">

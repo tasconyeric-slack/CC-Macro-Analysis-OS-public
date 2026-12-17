@@ -43,6 +43,7 @@
 })();
 </script>
 {% if stem %}<meta name="robots" content="noindex">{% endif %}
+<link rel="stylesheet" href="{{ asset }}research-desk.css">
 </head>
 <body class="selector">
 <main class="wrap choose">
@@ -51,7 +52,7 @@
   <p class="lede">{{ t_en('selector.question') }}</p>
   <p class="lede" lang="zh-Hans">{{ t_zh('selector.question') }}</p>
   <p class="choices">
-    <a class="mr-btn" href="en/{% if stem %}{{ stem }}.html{% endif %}" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="mr-btn mr-btn--primary" href="en/{% if stem %}{{ stem }}.html{% endif %}" hreflang="en" lang="en" data-lang="en">English</a>
     <a class="mr-btn" href="zh/{% if stem %}{{ stem }}.html{% endif %}" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">中文</a>
   </p>
   <noscript><p class="small muted">{{ t_en('selector.noscript') }} · <span lang="zh-Hans">{{ t_zh('selector.noscript') }}</span></p></noscript>
