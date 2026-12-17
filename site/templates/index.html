@@ -1,50 +1,82 @@
 {% extends "base.html" %}{% import "_macros.html" as mx with context %}
+{% block head %}<link rel="stylesheet" href="{{ asset }}overview.css">{% endblock %}
 {% block body %}
-{# ---- 1. front band: the macro snapshot on a soft wash ---- #}
-<section class="front" aria-labelledby="front-title">
-  <div class="front-head"><div><p class="eyebrow">{{ t('reader.kicker') }}</p><h1 id="front-title">{{ t('reader.title') }}</h1><p class="lede">{{ t('reader.description') }}</p></div><a class="mr-btn" href="daily.html">{{ t('portal.daily_title') }}</a></div>
-  <div class="reader-snapshot" role="group" aria-label="{{ t('reader.snapshot') }}">{% for k in macro_snapshot %}<a class="reader-indicator" href="data-{{ metrics[k.metric_id].category }}.html#metric-{{ k.metric_id }}"><span>{{ k.name }}</span><strong>{{ '%.1f'|format(k.value) }}<small>{{ k.unit_label }}</small></strong><p>{{ k.period|period }}{% if k.delta is not none %} · {{ '%+.1f'|format(k.delta) }} {{ k.delta_unit }}{% endif %}</p>{{ k.spark or '' }}<small>{{ k.publisher_name }} · {{ k.release_date|date if k.release_date else k.retrieved_at|date }}</small></a>{% endfor %}</div>
+<div class="overview-meta-bar" id="front-title">
+  <div><strong>{{ t('portal.research_portal') }}</strong> · {{ t('portal.public_sources') }}</div>
+  <div class="overview-meta-items">
+    <span>{{ t('home.fig.evidence_as_of')|colon }}{{ evidence_as_of|when }}</span>
+    <span>{{ t('home.fig.refresh')|colon }}{{ refresh_at|when }}</span>
+  </div>
+</div>
+<section class="overview-lead-grid" aria-labelledby="q">
+  <div class="overview-thesis">
+    <p class="eyebrow">{{ t('home.eyebrow') }}</p>
+    <h1 id="q">{{ case.question }}</h1>
+    {% if view_current is false %}<p class="stale small">{{ t('home.view_stale') }}</p>{% endif %}
+    <p class="overview-verdict">{{ current_view.headline or case.statement }}</p>
+    {% if current_view.headline and current_view.body %}
+    {% set first, stop, rest = current_view.body.partition('。' if loc == 'zh' else '. ') %}
+    <p class="overview-synthesis">{{ first }}{{ stop }}</p>
+    {% if rest or current_view.policy %}
+    <details class="overview-reasoning">
+      <summary>{{ '判断依据与政策背景' if loc == 'zh' else 'Evidence and policy context' }}</summary>
+      {% if rest %}<p class="overview-synthesis">{{ rest }}</p>{% endif %}
+      {% if current_view.policy %}<p class="policyline"><span class="tag">{{ t('home.policy_tag') }}</span> {{ current_view.policy }} <a href="evidence.html#policy-context">{{ t('home.policy_link') }} ›</a></p>{% endif %}
+    </details>
+    {% endif %}
+    {% endif %}
+    <div class="overview-actions">
+      <a class="mr-btn mr-btn--primary" href="memo.html">{{ t('nav.memo') }}</a>
+      <a class="mr-btn" href="data.html">{{ t('nav.data') }}</a>
+      <a class="mr-btn mr-btn--tertiary" href="evidence.html">{{ t('nav.evidence') }} ›</a>
+    </div>
+  </div>
+  <aside class="judgment-card" aria-labelledby="judgment-title">
+    <div class="judgment-card-bar">
+      <p class="eyebrow" id="judgment-title">{{ t('home.current_view') }}</p>
+      <span class="status-dot">{{ t('desk.judgment_date')|colon }}{{ desk.judgment_as_of|date }}</span>
+    </div>
+    <div class="judgment-card-body">
+      <div class="judgment-prob"><div class="label">{{ t('home.fig.probability') }}</div><div class="value">{{ prob }}</div></div>
+      <p class="fignote">{{ t('home.prob_note') }}</p>
+      <dl class="judgment-meta" aria-label="{{ t('home.figures_label') }}">
+        <dt>{{ t('home.fig.confidence') }}</dt><dd>{{ confidence_label }}</dd>
+        <dt>{{ t('home.fig.status') }}</dt><dd>{{ status_label }}</dd>
+      </dl>
+      {% if latest_review %}<div class="judgment-review-line">{% set r = latest_review %}<p class="small"><span class="tag">{{ t('review.status.' ~ r.status) }}</span> {% if r.status in ('approved', 'edited') %}{{ t('review.home_signed', who=r.decision.signed_by, when=r.decision.at|when) }}{% elif r.status == 'rejected' %}{{ t('review.home_rejected', who=r.decision.signed_by) }}{% else %}{{ t('review.home_awaiting') }}{% endif %}</p><a class="change-source" href="updates.html#review-{{ r.id }}">{{ t('review.title') }} ›</a></div>{% endif %}
+    </div>
+  </aside>
 </section>
-
-{# ---- 2. headlines beside the current research judgment ---- #}
-<div class="front-split">
-<div class="front-news">{% include "news-feed.html" %}</div>
-<aside class="judgment-card" aria-labelledby="judgment-title">
-  <p class="eyebrow" id="judgment-title">{{ t('home.current_view') }}</p>
-  <p class="judgment-q">{{ case.question }}</p>
-  {% if current_view.headline %}<p class="judgment-headline">{{ current_view.headline }}</p>{% else %}<p class="judgment-headline">{{ case.statement }}</p>{% endif %}
-  {% if view_current is false %}<p class="stale small">{{ t('home.view_stale') }}</p>{% endif %}
-  <div class="judgment-prob"><div class="label">{{ t('home.fig.probability') }}</div><div class="value">{{ prob }}</div><p class="fignote">{{ t('home.prob_note') }}</p></div>
-  <dl class="judgment-meta" aria-label="{{ t('home.figures_label') }}">
-    <dt>{{ t('home.fig.confidence') }}</dt><dd>{{ confidence_label }}</dd>
-    <dt>{{ t('home.fig.status') }}</dt><dd>{{ status_label }}</dd>
-    <dt>{{ t('home.fig.evidence_as_of') }}</dt><dd>{{ evidence_as_of|when }}</dd>
-    <dt>{{ t('home.fig.refresh') }}</dt><dd>{{ refresh_at|when }}</dd>
-  </dl>
-  <div class="judgment-actions"><a class="mr-btn mr-btn--primary" href="memo.html">{{ t('portal.read_research') }}</a><a class="mr-btn mr-btn--tertiary" href="evidence.html">{{ t('portal.evidence_title') }} ›</a></div>
-</aside>
+<div class="overview-strip-section">
+  <div class="reader-snapshot" role="group" aria-label="{{ t('reader.snapshot') }}">{% for k in macro_snapshot %}<a class="reader-indicator" href="data-{{ metrics[k.metric_id].category }}.html#metric-{{ k.metric_id }}"><span>{{ k.name }}</span><strong>{{ '%.1f'|format(k.value) }}<small>{{ k.unit_label }}</small></strong><p>{{ k.period|period }}{% if k.delta is not none %} · {{ '%+.1f'|format(k.delta) }} {{ k.delta_unit }}{% endif %}</p>{{ k.spark or '' }}<small>{{ k.publisher_name }} · {{ k.release_date|date if k.release_date else k.retrieved_at|date }}</small></a>{% endfor %}</div>
 </div>
 
-{# ---- 3. what changed: the latest releases and the research view ---- #}
-<section class="change-section" aria-labelledby="recent-changes">
-  <div class="section-heading"><div><h2 id="recent-changes">{{ t('portal.changed') }}</h2><p>{{ t('portal.changed_note') }}</p></div><a class="mr-btn mr-btn--tertiary" href="updates.html">{{ t('portal.view_history') }} ›</a></div>
-  <div class="change-grid">{% for release in desk.releases[:2] %}<article><p class="change-date">{{ release.published_at|when if release.published_at else release.retrieved_at|when }}</p><h3><a href="daily.html#{{ release.item_id }}">{{ release.title }}</a></h3><dl class="change-values">{% for value in release['values'][:2] %}<div><dt>{{ value.name }}</dt><dd>{{ '%.1f'|format(value.value) }}<small>{{ value.unit_label }}</small></dd></div>{% endfor %}</dl><a class="change-source" href="{{ release.canonical_url }}">{{ release.publisher_name }}</a></article>{% endfor %}<article class="change-view"><p class="change-date">{{ t('desk.judgment_date')|colon }}{{ desk.judgment_as_of|date }}</p><h3><a href="memo.html">{{ t('reader.research') }}</a></h3><p>{{ current_view.headline if current_view else case.statement }}</p>{% if latest_review %}{% set r = latest_review %}<p class="small"><span class="tag">{{ t('review.status.' ~ r.status) }}</span> {% if r.status in ('approved', 'edited') %}{{ t('review.home_signed', who=r.decision.signed_by, when=r.decision.at|when) }}{% elif r.status == 'rejected' %}{{ t('review.home_rejected', who=r.decision.signed_by) }}{% else %}{{ t('review.home_awaiting') }}{% endif %}</p><a class="change-source" href="updates.html#review-{{ r.id }}">{{ t('review.title') }} ›</a>{% else %}<a class="change-source" href="updates.html">{{ t('portal.view_history') }} ›</a>{% endif %}</article></div>
-</section>
-
-{# ---- 4. the research view in full: question, reasoning, policy stance ---- #}
-<section class="research-view" aria-labelledby="q">
-  <div class="hero-kicker">{{ t('portal.research_portal') }} <span>{{ t('portal.public_sources') }}</span></div>
-  <p class="eyebrow">{{ t('home.eyebrow') }}</p>
-  <h2 id="q">{{ case.question }}</h2>
-  {% if current_view.headline %}<p class="viewbody">{{ current_view.body }}</p>
-  {% if current_view.policy %}<p class="policyline"><span class="tag">{{ t('home.policy_tag') }}</span> {{ current_view.policy }} <a href="evidence.html#policy-context">{{ t('home.policy_link') }} ›</a></p>{% endif %}
-  {% else %}<p class="viewbody">{{ case.statement }}</p>{% endif %}
-  <div class="hero-actions"><a class="mr-btn" href="memo.html">{{ t('portal.read_research') }}</a><a class="mr-btn mr-btn--tertiary" href="data.html">{{ t('portal.browse_data') }} ›</a></div>
+<section aria-labelledby="recent-changes">
+  <div class="section-heading"><span class="section-number">01</span><div><h2 id="recent-changes">{{ t('portal.changed') }}</h2><p>{{ t('portal.changed_note') }}</p></div><a class="mr-btn mr-btn--tertiary" href="updates.html">{{ t('portal.view_history') }} ›</a></div>
+  <div class="overview-developments">
+    <div>
+      <header class="news-heading"><h2>{{ t('desk.releases_title') }}</h2><a class="mr-btn mr-btn--tertiary" href="daily.html#released">{{ t('portal.daily_title') }} ›</a></header>
+      <div class="release-ledger">
+      {% for release in desk.releases[:4] %}
+        <article class="release-ledger-row">
+          <div class="release-ledger-meta"><span>{{ release.published_at|when if release.published_at else release.retrieved_at|when }}</span><a href="{{ release.canonical_url }}">{{ release.publisher_name }}</a></div>
+          <h3><a href="daily.html#{{ release.item_id }}">{{ release.title }}</a></h3>
+          {% if release['values'] %}<dl class="change-values">
+          {% for value in release['values'][:2] %}
+            <div><dt><a href="data-{{ metrics[value.metric_id].category }}.html#metric-{{ value.metric_id }}">{{ value.name }}</a></dt><dd>{{ '%.1f'|format(value.value) }}<small>{{ value.unit_label }}</small></dd></div>
+          {% endfor %}
+          </dl>{% endif %}
+        </article>
+      {% endfor %}
+      </div>
+    </div>
+    {% include "news-feed.html" %}
+  </div>
 </section>
 
 {# ---- 2. where each hypothesis stands (qualitative; counts live on the Evidence page) ---- #}
 <section aria-labelledby="hs">
-  <h2 id="hs">{{ t('home.states_title') }}</h2>
+  <div class="section-heading"><span class="section-number">02</span><div><h2 id="hs">{{ t('home.states_title') }}</h2></div></div>
   <div class="hstrip">
   {% for h in hypotheses %}
     <a class="hcell tone-{{ h.state.tone }}{% if h.id == 'H0' %} h0{% endif %}" href="evidence.html#{{ h.id }}">
@@ -60,7 +92,7 @@
 
 {# ---- 3. the evidence the analyst chose to show ---- #}
 <section aria-labelledby="ke">
-  <h2 id="ke">{{ t('home.key_evidence') }}</h2>
+  <div class="section-heading"><span class="section-number">03</span><div><h2 id="ke">{{ t('home.key_evidence') }}</h2></div></div>
   <p class="small muted">{{ t('home.key_evidence_note') }}</p>
   <div class="grid2 evidence-panels">
     <div class="panel">
@@ -77,12 +109,12 @@
 {# ---- 4. policy: what is announced versus what has shown up in data ---- #}
 {% if policy.events %}
 <section aria-labelledby="pc">
-  <h2 id="pc">{{ t('home.policy_title') }}</h2>
-  <div class="grid2">
-    <div class="card"><h3>{{ t('policy.layer.realized') }}</h3>
+  <div class="section-heading"><span class="section-number">04</span><div><h2 id="pc">{{ t('home.policy_title') }}</h2></div></div>
+  <div class="policy-ledger-grid">
+    <div class="policy-ledger-col"><h3>{{ t('policy.layer.realized') }}</h3>
       {% for c in policy.realized %}<p class="small">{{ c.text }}</p>{% endfor %}
       <p class="small muted">{{ t('policy.realized_note') }}</p></div>
-    <div class="card"><h3>{{ t('policy.layer.forward') }}</h3>
+    <div class="policy-ledger-col"><h3>{{ t('policy.layer.forward') }}</h3>
       {% for e in policy.events[:2] %}<p class="small"><span class="tag">{{ e.stage_label }}</span> <strong>{{ e.date }}</strong> · {{ e.institution }}{{ colon_s }}<a href="evidence.html#{{ e.id }}">{{ e.title }}</a></p>{% endfor %}
       <p class="small muted">{{ t('policy.forward_note') }}</p></div>
   </div>
@@ -117,7 +149,7 @@
 
 {# ---- entry points: data lenses, then the daily and research paths ---- #}
 <section class="portal-columns" aria-labelledby="portal-columns">
-  <div id="portal-columns">{{ mx.section_header(t('portal.data_group'), t('portal.data_note')) }}</div>
+  <div id="portal-columns">{{ mx.section_header(t('portal.data_group'), t('portal.data_note'), '05') }}</div>
   <div class="column-grid column-grid-dense">
     {% for c in portal.categories %}{{ mx.column_card(c.url, c.title, c.description, c.kicker, '', '', [t('portal.metrics', n=c.metric_count)], t('portal.last_release', date=c.latest_release|date) if c.latest_release else t('portal.no_release')) }}{% endfor %}
   </div>

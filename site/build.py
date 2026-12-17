@@ -410,7 +410,7 @@ def chart_card(model: dict, v: View, ch: dict) -> dict:
     m = ch["m"]
     label = v.t("chart.aria", name=v.metric_name(m.metric_id))
     svg = Markup(line_chart(ch["pts"], m.unit, ch["ref"], ch["id"], label=label,
-                            empty=v.t("chart.not_enough"),
+                            width=360, height=196, empty=v.t("chart.not_enough"),
                             break_before=('2026-01',) if m.metric_id.startswith('cn_cpi_fuel_') else ())) if ch["pts"] else None
     return {
         "id": m.metric_id, "chart_id": ch["id"], "svg": svg, "name": v.metric_name(m.metric_id),

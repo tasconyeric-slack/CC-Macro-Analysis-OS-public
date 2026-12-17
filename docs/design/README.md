@@ -1,75 +1,80 @@
-# CC Macro 设计指南
+# CC Macro 设计指南 — Intellectual Minimalism (Research Edition)
 
-CC Macro 公开网站（https://ccmacro.byliyz.com/）的视觉设计以 **Masonry Red** 设计系统为准。今后所有页面、组件和样式改动都应按本指南执行。
+CC Macro 公开网站（https://ccmacro.byliyz.com/）现采用 **Intellectual Minimalism — Editorial Research Platform** 作为唯一现行视觉设计体系，与个人主站（https://www.byliyz.com/）共享色彩、字体与排版纪律，并针对宏观研究与数据监测场景做机构级专项适配。
 
-- **设计系统原件：** [Masonry Red（Claude Design System artifact）](https://claude.ai/artifact/PS9FYxjTn9fDANfCXid8Cc)，仅 Owner 可编辑。
-- **仓库内副本：** [`masonry-red/`](masonry-red/)，与原件 2026-11-10 版本一致。
+> **历史档案声明：** 原 **Masonry Red**（[`masonry-red/`](masonry-red/)）与早期 V2 benchmark（[`v2/`](v2/)）正式退役，不再作为当前视觉设计权威；相关目录作为历史设计演进与信息架构参考完整保留，不予删除。
 
-## 1. 文件与权威顺序
+---
 
-| 文件 | 内容 | 用法 |
-|---|---|---|
-| [`masonry-red/tokens.json`](masonry-red/tokens.json) | 全部 token：颜色、字体、间距、圆角、阴影、尺寸 | **唯一数值来源**。与其他文件冲突时以它为准 |
-| [`masonry-red/tokens.css`](masonry-red/tokens.css) | 由 tokens.json 生成的 CSS 变量 | 写样式时对照变量名和数值 |
-| [`masonry-red/api/tokens.md`](masonry-red/api/tokens.md) | 每个 token 的数值与用途表 | 快速查表 |
-| [`masonry-red/README.md`](masonry-red/README.md) | 品牌手册：原则、文案、颜色、字体、布局、层级、形状、响应式、Do/Don't | 设计决策依据 |
-| [`masonry-red/components/<组件>/README.md`](masonry-red/components/) | 14 个组件的规范 | 做对应组件前必读 |
-| `masonry-red/components/<组件>/preview.html` + [`bundle.css`](masonry-red/components/bundle.css) | 组件参考实现（`mr-` 类名） | 结构与样式参考，不直接引入站点 |
+## 1. 设计权威顺序
 
-权威顺序：本文件第 3 节的站点适配 → `tokens.json` → 组件 README → 品牌手册 README → preview 参考实现。
+今后所有模板、样式、图表外框与交互改动均按以下优先级执行：
 
-## 2. 核心规则（摘要）
+1. **本文件（`docs/design/README.md`）** 中的 CC Macro 产品专项规则与组件契约。
+2. **[`RESEARCH_APP_DESIGN_GUIDE.md`](RESEARCH_APP_DESIGN_GUIDE.md)**：金融研究应用专项规范（密度、字号、表格数字对齐、图表语义色分离、无滚动隐藏动效）。
+3. **[`PORTFOLIO_DESIGN_GUIDE.md`](PORTFOLIO_DESIGN_GUIDE.md)**：跨站统一母规范（暖纸画布、深海蓝品牌强调色、双语排版纪律、克制美学）。
+4. **[`intellectual-minimalism/tokens.json`](intellectual-minimalism/tokens.json)** 与 **[`intellectual-minimalism/tokens.css`](intellectual-minimalism/tokens.css)**：现行 CSS Token 唯一数值来源。
+5. 既有产品中仍然有效的功能、可访问性、路由与数据溯源契约（受 [`docs/PRODUCT_STRATEGY.md`](../PRODUCT_STRATEGY.md) 约束；设计规范绝不改变研究结论、指标口径或数据边界）。
 
-1. **一个主色，克制使用。** `primary` #6b1d2f（酒红）只用于主要操作按钮、当前页指示（导航下划线）和品牌字标。每一屏最多一个主色按钮。
-2. **三种圆角。** `radius-md` 16px 用于几乎所有控件和卡片，`radius-lg` 32px 用于大卡片和弹窗，`radius-full` 用于胶囊、圆形按钮和头像。16 与 32 之间不加其他值，交互元素不用直角。
-3. **默认扁平。** 卡片不加阴影；唯一阴影是弹窗下的 `shadow-modal`。层级靠 1px `hairline` 分隔线。
-4. **用字重而非颜色区分层级。** 正文颜色统一 `body`，层级靠 400 → 600 → 700 和字号。
-5. **双层焦点环。** 所有可聚焦元素使用 2px `focus-inner` + 外侧 `focus-outer` #435ee5。
-6. **间距节奏。** 主要区块之间 `space-section` 64px（平板 48px，手机 32px）；内容最大宽度 `size-content` 1280px，两侧 24px。
-7. **文案。** 简短、动词开头、句首大写；界面中不用感叹号。
+---
 
-完整规则见 [`masonry-red/README.md`](masonry-red/README.md) 的 Principles 与 Do & don't。
+## 2. 核心视觉基座（Shared Visual Foundation）
 
-## 3. CC Macro 站点适配（优先于上游文件）
+### 2.1 色彩与语义职责分离
 
-设计系统源自图片发现类网站的分析，CC Macro 是双语宏观研究站点，以下差异已确定：
+- **主画布与承载面**：`--paper` `#f6f4ef`（全站暖米白主画布，低眩光、适合长文与高密度数字阅读）；`--surface` `#fdfcf9`（仅用于有明确功能边界的图表框、核心判断面板、弹窗与抽屉）；`--surface-soft` `#eeeae2`（表头、静默分组、折叠区轻底）。
+- **文本与线条**：`--ink` `#1c2328`（标题、核心数值、正文强调与 `1.5px` 章节墨线）；`--muted` `#535d65`（次级说明、时间、来源与坐标轴刻度，禁止使用 `opacity` 稀释正文色）；`--line` `#dcd8ce`（`1px` Hairline Ledger 分隔线与常规外框）；`--line-strong` `#c3c9c8`；`--control-line` `#7b858a`（交互按钮与表单清晰边界）。
+- **四类色彩职责严格分离**：
+  1. **品牌与交互色**：`--accent` `#295d78`、`--accent-strong` `#1e4a61`、`--accent-wash` `#ecf0ef`，用于主操作按钮、当前导航指示、内联关键链接及默认主数据序列。
+  2. **多序列对比色**：主序列 `--accent` `#295d78`，次序列 `--dusty` `#5b8bb2`，第三/对照序列 `--ink` `#1c2328` 或 `--muted` `#535d65`（辅以虚线区分），特定预警序列 `--signal-warn` `#8a6116`。**禁止将数值正负变化自动染色为经济好坏。**
+  3. **研究证据与状态色**：`--signal-pos` `#1f5c45`（支持/通过/已验证，配 `--signal-pos-wash` `#e8f2ee`）、`--signal-neg` `#9e352b`（挑战/未通过/证伪，配 `--signal-neg-wash` `#f7e9e7`）、`--signal-warn` `#8a6116`（混合/待定/部分满足，配 `--signal-warn-wash` `#f7f0df`）、`--signal-neutral` `#535d65`（基线/未评估/诊断）。所有状态标签必须包含文字（及符号），颜色仅作辅助。
+  4. **局部深色舞台**：`--panel` `#1a2a33`（配 `--panel-ink` `#eef3f2`、`--panel-accent` `#8cc4d2`）仅用于图表悬浮 Tooltip 或重点核心判断眉栏，绝不扩展为整页深色卡片墙。
+- **浅色优先契约**：公开站始终默认渲染浅色暖纸主题（不随系统 `prefers-color-scheme: dark` 自动切换）；`:root[data-theme="dark"]` 保留为显式可选契约。
 
-| 项目 | 站点做法 | 原因 |
-|---|---|---|
-| `primary-pressed` | 使用 **#561726**（比 primary 深一级） | 上游值 #f1f5f9 接近白色，会让按钮上的白字不可读 |
-| 浅色优先 | **站点默认且始终使用浅色 Masonry Red 主题**，不跟随操作系统的暗色外观（不使用 `prefers-color-scheme` 自动切换）。原有暖色暗色主题（底色 #161615、卡片 #1f1f1d、分隔线 #33332f、文字 #f4f3ef；字标、当前页下划线和主按钮改用 ink，主按钮为 ink 底、深色字）保留在 `:root[data-theme="dark"]` 下，仅供今后显式选择 | 设计系统只有浅色主题；黑色正文不等于黑色背景。系统暗色模式自动接管会让站点偏离设计意图；酒红在近黑底上对比度不足 |
-| 警示色 | 状态中的“待定/警示”沿用站点原有 `--warn`（浅色 #a16207，暗色 #d39a2c） | 设计系统没有警示 token；证据状态需要第三种语义色 |
-| 图表 | 单序列折线用 `charcoal`（暗色为 #e5e5e0），网格用 `hairline-soft`，参考线用 `ash` | 主色只用于操作与品牌，不用于数据 |
-| 字体 | `Inter` 仅在用户本机已安装时生效，其余回退到站点现有的中文友好字体栈 `--sans` | 不新增 Google Fonts 等外部依赖（PRODUCT_STRATEGY §20.7）；中文需要 CJK 字体 |
-| CSS 变量 | 站点内使用 `--mr-` 前缀（如 `--mr-primary`），定义在 `site/static/style.css` 开头的 “Masonry Red foundation” 段；旧变量名（`--surface`、`--ink`、`--rule`、`--accent` 等）作为别名指向这些 token | 各页面与样式表读取同一套取值 |
-| 共用控件 | `.mr-btn`（`--primary` / `--tertiary`）与 `.mr-chip`（放在 `.mr-chips` 行内，`aria-current` 或 `aria-pressed="true"` 为选中）定义在 `style.css`，页面直接复用 | 不为每个页面重复写按钮和筛选样式 |
-| 导航主按钮 | 站点没有注册功能，导航右侧放语言切换（胶囊分段控件），不放主色按钮 | 不虚构不存在的功能 |
-| 图片类组件 | PinCard、MasonryGrid、CategoryTile、FeatureCard 的“图片即卡片”规则只在有真实图片时使用；数据卡片、图表沿用 16px 圆角、扁平、hairline 的通用规则 | 站点以数据和图表为主，不使用装饰性图片 |
-| 导航结构 | **Research-First MVP 目标：Overview · Research · Data**；News、Daily、Policy、Evidence、Updates 继续保留实际页面和深链，作为研究的次级资料入口，首页不突出新闻热榜 | PRODUCT_STRATEGY §0（2026-11-10 Owner-directed revision）；Research-First Blueprint |
+### 2.2 字体与双语排版
 
-**已应用：** 页眉与页脚（PR #38）；全站 token、排版、卡片、表格、标签、按钮与筛选控件（Masonry Red foundation）。各栏目页面布局在后续改动中逐步迁移。
+- **自托管字体（零外部网络请求）**：`site/static/fonts/` 自托管 SIL OFL-1.1 授权的 Latin WOFF2 子集：
+  - Display（标题与品牌字标）：`"Bricolage Grotesque Variable"`
+  - Body（正文与交互控件）：`"Manrope Variable"`
+  - Mono（独立定量数值、时间戳、研究编号 `H0–H4` / `T-H1-*`、commit SHA）：`"IBM Plex Mono"`
+  - 中文回退栈：`"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif`
+- **数字对齐**：所有表格数值、核心指标条、概率、涨跌变化与时间戳统一启用 `font-variant-numeric: tabular-nums`；可比数值列右对齐并明确保留单位与期次。
+- **中文排版硬规则（`html[lang="zh-Hans"]` / `:lang(zh)`）**：
+  - 标题与标签一律 `letter-spacing: 0`、`text-transform: none`（不套用英文负字距或强制大写，保留句中 `CPI`、`PPI`、`GDP`、`PBOC`、`AI` 原有大小写）。
+  - 适度放宽行高：标题 `1.2–1.32`，正文 `1.72–1.8`，长文报告 `1.82–1.9`。
 
-## 4. 上游文件中已知的不一致
+---
 
-更新上游设计系统时一并修正；在修正前按下列解释执行：
+## 3. 布局范式：Hairline Ledger & Research First
 
-- `masonry-red/README.md` 正文仍写 `primary` 为 `#e60023`（红色），并称其为“red”。**以 tokens.json 的 #6b1d2f 为准。**
-- `primary-pressed` 为 #f1f5f9，见第 3 节，站点使用 #561726。
-- `error` 与 `primary` 同为 #6b1d2f；用途说明中的对比度数字（4.8:1、8.6:1、3.2:1）是旧值，未随颜色更新。
-- `error-deep` 的说明称其“与 primary-pressed 同值”，现已不成立。
+1. **从卡片墙转向 Hairline Ledger（细线账本）**：
+   - 使用 `1px solid var(--line)` 横向细线、纵向列分隔线、`1.5px solid var(--ink)` 章节顶线以及字号/字重对比建立清晰层级。
+   - 普通新闻流、假设状态条、证据条目、政策记录、更新历史与栏目索引**不再默认包裹独立圆角灰卡**。
+   - 仅在具有明确功能边界处使用 `--surface` 容器：交互式/多序列图表框、首页核心判断摘要框、弹窗与抽屉。
+2. **克制圆角与扁平表面**：
+   - `--radius-sm: 4px` 用于按钮、筛选切换项、状态角标、输入框与 Tooltip。
+   - `--radius-md: 10px` 用于图表框与核心判断容器。
+   - `--radius-lg: 16px` 仅用于大型弹窗（Modal）。
+   - 淘汰 `32px` 大圆角与 `9999px` 消费级胶囊标签；页面默认零阴影（仅弹窗与悬浮浮层保留克制阴影）。
+3. **品牌独立与归属**：
+   - 顶部采用紧凑编辑式导航（高 `58–60px`），品牌字标为克制的 `CC Macro.`，不加 `byliyz /` 前缀，不使用酒红圆章。
+   - 页脚保留低调归属链接 `A project by liyz.`（指向 `https://www.byliyz.com/`）。
 
-## 5. 如何使用与更新
+---
 
-**做页面或组件改动时：**
+## 4. 关键页面设计准则
 
-1. 先读本文件第 2、3 节，再读相关组件的 `components/<组件>/README.md`。
-2. 颜色、间距、圆角、字号只取 `tokens.json` 中的值（或第 3 节的站点适配值），不手写新数值。
-3. 新组件先尝试用现有 token 和组件组合表达；确需新 token 时，先在上游设计系统中添加，再同步到本目录。
-4. 改动需通过浅色（含操作系统为暗色外观时仍显示浅色）、中文、英文，以及 1440px 与 390px 宽度的检查，且无横向滚动；若改动涉及 `data-theme="dark"`，另查暗色。
-5. 页面改动仍须遵守 `docs/PRODUCT_STRATEGY.md`（§0 范围、§15.2 优先级规则、§20 Agent Operating Contract）。设计指南不扩大任何任务范围。
+- **首页（Overview）**：禁止使用消费级口号大 Hero，禁止新闻流反客为主，禁止同一研究结论重复出现三次。首屏直接呈现编辑式非对称研究总览（左：核心宏观研究问题、当前签署结论、论证摘要与政策定调；右：分析师主观概率、置信度、状态与证据/刷新时点），紧接对齐的关键宏观指标条（Headline Ledger Strip）、最新宏观变化与要闻紧凑账本、H0–H4 假设状态矩阵、正反关键证据对照及研究/数据入口；底层审计与预注册细节收纳于底部渐进展开区（`<details class="system reader-method">`）。
+- **数据研究与物价（Data / Prices / Charts）**：参考 Our World in Data——图表标题直接表达研究对象或传导问题，副标题与底栏清晰交代单位、时间跨度、数据源、发布时间与口径限制；时间范围与视图切换统一使用 `4px` 细框分段控件；指标概览采用紧凑对齐的定量行/格。
+- **宏观要闻与每日监测（News / Daily Desk）**：参考 Financial Times——以时间、主题/机构、标题、核心事实与摘要组成高信息密度 Hairline Ledger 列表；保留全部时间/主题筛选、Pagefind 搜索与官方发布日历交互。
+- **研究报告与日本化专题（Memo / Research Editions / Japanification Track 02）**：采用出版物级阅读排版（英文约 `66ch`、中文约 `38–42` 字舒适行宽），配顶栏 `2px` 阅读进度细线、清晰的章节墨线编号、右侧粘性判断/目录栏，以及与正文紧邻的图表和可展开溯源注释。
+- **假设、证据、政策与更新记录（Evidence / Policy / Updates / Method）**：强化可审计结构——使用行式账本、结构化表格与左侧精细时间线，清晰区分已验证事实（Fact）、事件（Event）、AI 候选/解释与分析师签署判断（Analyst Judgment）。
 
-**更新设计系统时：** 在上游 artifact 中修改 → 将 `project/` 下的 README、tokens.json、tokens.css、api/tokens.md、components/ 同步到 `masonry-red/` → 如适配关系变化，更新本文件第 3、4 节 → 同一 PR 内提交。
+---
 
-## 6. 与 V2 benchmark 的关系
+## 5. 动效与可访问性纪律
 
-[`v2/benchmark-spec.md`](v2/benchmark-spec.md) 记录的信息架构、内容取舍（Adopt / Adapt / Skip）和实现约定继续有效。其中的视觉选择（深蓝/金色配色、12px 圆角、68px 深蓝页眉等）由本指南取代。
+- **工具与数据页零隐藏**：数据筛选、图表范围切换、新闻过滤、日历与证据页立即响应（`120–180ms`），**严禁**滚动淡入或预置 `opacity: 0`。
+- **克制悬停**：账本行与目录项悬停可使用 `--accent-wash` 轻底或左侧 `2px` `--accent` 细标尺，禁止卡片上浮、3D 倾斜、玻璃拟态或无限循环动画。
+- **吸顶头部红线**：`<header class="top">` 保持不透明 `--paper` 背景，禁止添加 `backdrop-filter` 或 `transform`。
+- **无障碍与减动效**：所有可聚焦控件统一 `2px solid var(--accent)` 清晰焦点环（`outline-offset: 2px`）；完整支持 `prefers-reduced-motion: reduce`。

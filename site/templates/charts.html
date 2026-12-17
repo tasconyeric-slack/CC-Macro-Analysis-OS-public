@@ -1,10 +1,23 @@
 {% extends "base.html" %}{% import "_macros.html" as mx with context %}
 {% block body %}
-<div class="eyebrow">{{ t('nav.charts') }}</div>
-<h1>{{ t('charts.h1') }}</h1>
-<p class="lede">{{ t('charts.lede') }}</p>
+<header class="memo-head">
+  <div>
+    <div class="eyebrow">{{ t('nav.charts') }}</div>
+    <h1>{{ t('charts.h1') }}</h1>
+    <p class="lede">{{ t('charts.lede') }}</p>
+  </div>
+</header>
+<nav class="mr-chips mr-chips--sm" aria-label="{{ t('nav.charts') }}">
+  {% for h in hypotheses %}{% if charts_by_h[h.id] %}<a class="mr-chip" href="#charts-{{ h.id }}">{{ h.id }} · {{ h.name }}</a>{% endif %}{% endfor %}
+</nav>
 {% for h in hypotheses %}{% set group = charts_by_h[h.id] %}{% if group %}
-<h2>{{ h.id }} · {{ h.name }}</h2>
-<div class="grid2">{% for ch in group %}{{ mx.chartcard(ch) }}{% endfor %}</div>
+<section id="charts-{{ h.id }}">
+  <div class="section-heading">
+    <div>
+      <h2><span class="section-number">{{ h.id }}</span> {{ h.name }}</h2>
+    </div>
+  </div>
+  <div class="grid2">{% for ch in group %}{{ mx.chartcard(ch) }}{% endfor %}</div>
+</section>
 {% endif %}{% endfor %}
 {% endblock %}

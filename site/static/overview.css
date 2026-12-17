@@ -1,0 +1,41 @@
+/* The thesis leads, with the full supporting argument one tap away. */
+.overview-reasoning { color: var(--accent); }
+.overview-reasoning summary { cursor: pointer; padding-block: var(--space-3); font-size: 14px; color: var(--accent); font-weight: 650; }
+.overview-reasoning .policyline { margin-bottom: var(--space-3); }
+.judgment-review-line p { margin: 0; }
+.page-index .section-heading > div { flex: 1; }
+.overview-developments .macro-news { margin: 0; }
+.overview-developments .news-list { grid-template-columns: minmax(0, 1fr); margin: 0; }
+.overview-developments .news-heading { margin-bottom: var(--space-3); align-items: center; }
+.overview-developments .news-heading h2 { font-size: 18px; letter-spacing: normal; }
+.overview-developments .news-story h3 { font-size: 16px; }
+.overview-developments .news-story { padding-block: var(--space-3); }
+.overview-developments .news-links { padding-top: var(--space-2); }
+.overview-developments:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+
+@media (max-width: 600px) {
+  .overview-meta-bar { margin-bottom: var(--space-4); padding-bottom: var(--space-2); gap: var(--space-1); }
+  .overview-meta-items { gap: 0; display: grid; }
+  .overview-lead-grid { gap: var(--space-4); }
+  .overview-thesis h1 { font-size: 25px; margin-bottom: var(--space-2); }
+  .overview-verdict { margin-bottom: var(--space-2); }
+  .overview-synthesis { margin-bottom: var(--space-2); font-size: 14px; }
+  .overview-actions { gap: var(--space-2); margin-top: var(--space-3); }
+  .overview-actions .mr-btn { min-height: 44px; padding-inline: var(--space-2); font-size: 13px; }
+  .judgment-card-bar { padding: var(--space-2) var(--space-3); }
+  .judgment-card-body { padding: var(--space-3); }
+  .judgment-prob { padding-bottom: 0; border-bottom: 0; }
+  .judgment-prob .value { font-size: 32px; }
+  .judgment-meta, .judgment-review-line { margin-top: var(--space-2); padding-top: var(--space-2); gap: var(--space-1); }
+  .overview-strip-section { margin-top: var(--space-4); }
+  .page-index .section-heading { flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-8) var(--space-4); }
+  .page-index .section-heading > .mr-btn { flex-basis: 100%; justify-content: start; }
+  .overview-developments .news-heading { display: flex; gap: var(--space-2); }
+}
+
+.overview-meta-bar, .judgment-meta { border: 0; padding-block: 0; }
+.overview-verdict { text-wrap: balance; }
+@media (max-width: 600px) {
+  .overview-meta-bar { font-family: var(--font-body); }
+  .page-index .reader-indicator > span { min-height: 2.7em; }
+}

@@ -11,11 +11,11 @@
 <article class="research-chart" id="{{ c.metric_id }}">
   <div class="eyebrow">{{ t('research.new') if c.new_in_period else t('research.context') }} · {{ c.hypotheses|join(' / ') }}</div>
   <h3>{{ c.question }}</h3>
-  <p><strong>{{ c.name }} · {{ c.latest.reference_period }} · {{ c.number }}</strong></p>
+  <p><strong>{{ c.name }} · {{ c.latest.reference_period }} · <span class="mono">{{ c.number }}</span></strong></p>
   <p class="small">{{ c.comparison }}</p>
   {% if c.svg %}{{ c.svg }}{% endif %}
   <p>{{ c.interpretation }}</p>
   <p class="small muted">{{ t('research.release') }}: {{ c.latest.release_date or t('research.unknown') }} · {{ t('research.retrieved') }}: {{ c.latest.retrieved_at }}</p>
-  <p class="small"><a href="{{ c.latest.source_url }}" rel="noopener">{{ c.latest.source }} ↗</a> · <a href="data-{{ c.category }}.html#metric-{{ c.metric_id }}">{{ t('nav.data') }} ›</a></p>
+  <p class="small research-chart-links"><a href="{{ c.latest.source_url }}" rel="noopener">{{ c.latest.source }} ↗</a> · <a href="data-{{ c.category }}.html#metric-{{ c.metric_id }}">{{ t('nav.data') }} ›</a></p>
 </article>
 {% endmacro %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}{% import "_macros.html" as mx with context %}
+{% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
 {% block body %}
 <div class="eyebrow">{{ t('nav.updates') }}</div>
 <h1>{{ t('updates.h1') }}</h1>
@@ -9,9 +10,9 @@
   <span><span class="tag">{{ t('kind.data') }}</span> {{ t('updates.legend.data') }}</span>
   <span><span class="tag">{{ t('kind.update') }}</span> {{ t('updates.legend.update') }}</span>
 </div>
-{% if not baseline %}<div class="empty" style="margin-top:24px">{{ t('updates.no_baseline') }}</div>{% else %}
+{% if not baseline %}<div class="empty">{{ t('updates.no_baseline') }}</div>{% else %}
 {% if latest_review %}{% set r = latest_review %}
-<section class="card review review-{{ r.status }}" id="review-{{ r.id }}" style="margin-top:24px" aria-labelledby="review-title">
+<section class="review review-{{ r.status }}" id="review-{{ r.id }}" aria-labelledby="review-title">
   <div class="eyebrow" id="review-title"><span class="tag">{{ t('review.kind') }}</span> {{ t('review.title') }} · <strong>{{ t('review.status.' ~ r.status) }}</strong></div>
   <p class="small">{{ t('review.release', name=r.release, when=r.release_at|when) }} · {{ t('review.drafted', when=r.created_at|when, file=r.refresh_file) }}</p>
   {% if r.status in ('awaiting_analyst', 'rejected', 'superseded') %}<p class="small">{{ t('review.in_force_html', file=r.in_force.file, when=r.in_force.as_of|when) }}</p>{% endif %}
@@ -26,7 +27,7 @@
   <p class="small muted">{{ t('review.legend') }}</p>
 </section>
 {% endif %}
-<div class="timeline" style="margin-top:28px">
+<div class="timeline">
 {% for it in audit_items %}{% set d = it.doc %}
   {% if it.kind == "baseline" %}
   <div class="tl-item base" id="baseline">
@@ -51,7 +52,7 @@
     <strong>{{ t('updates.as_of_when', when=d.as_of|when) }}</strong> · {{ t('updates.new_obs', n=d.new_observations|length) }} · <span class="mono">{{ d._file }}</span>
     <div class="small">{% for o in d.new_observations[:8] %}<span class="mono">{{ o.metric_id }}@{{ o.reference_period }}</span>{% if o.quality_flag == "revised" %} ({{ t('updates.revised') }}){% endif %}{% if not loop.last %} · {% endif %}{% endfor %}{% if d.new_observations|length > 8 %} · {{ t('updates.more', n=d.new_observations|length - 8) }}{% endif %}</div>
     {% if d.flipped_tests %}
-    <div class="tablewrap"><table><thead><tr><th>{{ t('evidence.col.test') }}</th><th>{{ t('updates.before') }}</th><th>{{ t('updates.after') }}</th><th>{{ t('evidence.col.latest') }}</th></tr></thead><tbody>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="{{ t('updates.changed') }}"><table><thead><tr><th>{{ t('evidence.col.test') }}</th><th>{{ t('updates.before') }}</th><th>{{ t('updates.after') }}</th><th>{{ t('evidence.col.latest') }}</th></tr></thead><tbody>
     {% for f in d.flipped_tests %}<tr><td class="mono nowrap">{{ f.test }}</td><td>{{ t('outcome.' ~ f['from']) if t.has('outcome.' ~ f['from']) else f['from'] }}</td><td>{{ t('outcome.' ~ f.to) if t.has('outcome.' ~ f.to) else f.to }}</td><td class="mono small">{{ f.period_from }} → {{ f.period_to }}</td></tr>{% endfor %}
     </tbody></table></div>
     {% else %}<p class="small muted">{{ t('updates.no_flips') }}</p>{% endif %}
@@ -66,7 +67,7 @@
     {% if d.probability_change %}<p class="small">{{ t('updates.why_moved')|labelb }}{% if d.reasoning_fb %}<span lang="en">{{ d.reasoning_l }}</span>{% else %}{{ d.reasoning_l }}{% endif %} <span class="muted">({{ t('updates.evidence_list', evidence=d.probability_change.evidence|join(", "), hyps=d.probability_change.hypotheses|join(", ")) }})</span></p>{% endif %}
     <p>{% if d.does_this_change_the_thesis_fb %}<span lang="en">{{ d.does_this_change_the_thesis_l }}</span>{% else %}{{ d.does_this_change_the_thesis_l }}{% endif %}</p>
     {% if d.flipped_tests %}
-    <div class="tablewrap"><table><thead><tr><th>{{ t('evidence.col.test') }}</th><th>{{ t('updates.before') }}</th><th>{{ t('updates.after') }}</th></tr></thead><tbody>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="{{ t('updates.changed') }}"><table><thead><tr><th>{{ t('evidence.col.test') }}</th><th>{{ t('updates.before') }}</th><th>{{ t('updates.after') }}</th></tr></thead><tbody>
     {% for f in d.flipped_tests %}<tr><td class="mono nowrap">{{ f.test }}</td><td>{{ f['from'] or "–" }}</td><td>{{ f.to }}</td></tr>{% endfor %}
     </tbody></table></div>{% else %}<p class="small muted">{{ t('updates.no_flips') }}</p>{% endif %}
   </div>

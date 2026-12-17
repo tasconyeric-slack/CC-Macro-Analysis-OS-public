@@ -1,11 +1,306 @@
-.price-chain{margin:28px 0;position:relative;border-top:3px solid var(--series-1)}
-.page-data-prices main{padding-top:18px}.page-data-prices .data-intro{margin:12px 0 18px}.page-data-prices .data-category-nav{margin:14px 0}
-.price-chain h2{margin-top:8px}.price-legend{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:13px}
-.price-legend span{border-left:4px solid;padding-left:9px}.price-legend strong{font-variant-numeric:tabular-nums;white-space:nowrap}
-.price-key-0{border-color:var(--series-1)!important}.price-key-1{border-color:var(--mr-primary)!important}.price-key-2{border-color:var(--mr-mute)!important}
-.price-chain svg.chart .price-line-0{stroke:var(--series-1)}.price-chain svg.chart .price-line-1{stroke:var(--mr-primary);stroke-dasharray:8 3}.price-chain svg.chart .price-line-2{stroke:var(--mr-mute);stroke-dasharray:3 3}
-.price-gaps{display:flex;gap:12px 32px;flex-wrap:wrap;font-size:13px}.price-gaps strong{display:block;font-size:23px}
-.price-month{margin:36px 0}.price-month table{width:100%;font-size:13px}.price-month th:first-child{min-width:200px;text-align:left}.price-month td{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}.price-month small{color:var(--ink-3);font-size:10px}
-.price-chain .tip{white-space:normal;max-width:85%;font-size:11px}
-@media(max-width:760px){.price-chain{padding:18px}.price-legend{display:grid;gap:10px}.price-gaps{gap:0}.price-gaps p{width:100%;margin:9px 0}.price-gaps strong{display:inline;font-size:18px;margin-left:8px}.price-month table{font-size:11px}.price-month th:first-child{min-width:140px}.price-month th,.price-month td{padding:8px}.price-chain .tick{font-size:11px}}
-@media(max-width:760px){.page-data-prices .data-intro h1{font-size:30px;margin:6px 0}.page-data-prices .data-intro .lede{font-size:14px;line-height:1.6}.page-data-prices .data-intro .small{margin:0}.page-data-prices .wrap>p.small{margin:10px 0}.price-chain{margin:18px 0}.price-chain>.small:first-child{margin-top:0}.price-chain h2{margin:8px 0}}
+/* ==========================================================================
+   Prices & Inflation Transmission Dashboard — Intellectual Minimalism
+   Authority: docs/design/README.md & docs/design/RESEARCH_APP_DESIGN_GUIDE.md
+   ========================================================================== */
+
+.page-data-prices main {
+  padding-top: 20px;
+}
+
+.page-data-prices .data-intro {
+  margin: 4px 0 20px;
+}
+
+.page-data-prices .data-category-nav {
+  margin: 0 0 18px;
+}
+
+/* Price Transmission Chain Stage: crisp 4px frame with 2px ink top rule (zero curved horn clash) */
+.data-metric.chartcard.price-chain,
+.price-chain {
+  position: relative;
+  margin: 24px 0 36px;
+  padding: 22px 24px;
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--ink);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: var(--surface);
+}
+
+.price-chain .eyebrow {
+  margin: 0 0 6px;
+}
+
+.price-chain h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 650;
+}
+
+.price-common {
+  margin: 0 0 14px;
+}
+
+.price-period {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+html[lang="zh-Hans"] .price-period {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Multi-series legend & SVG strokes: strictly distinct brand blue / dusty blue / ink */
+.price-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.price-legend span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-left: 10px;
+  border-left: 3px solid var(--line-strong);
+}
+
+.price-legend strong {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.price-key-0 {
+  border-color: var(--accent) !important;
+}
+
+.price-key-1 {
+  border-color: var(--dusty) !important;
+}
+
+.price-key-2 {
+  border-color: var(--ink) !important;
+}
+
+.price-chain svg.chart .price-line-0 {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.price-chain svg.chart .price-line-1 {
+  stroke: var(--dusty);
+  stroke-width: 2;
+  stroke-dasharray: 7 3;
+}
+
+.price-chain svg.chart .price-line-2 {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-dasharray: 2.5 3;
+}
+
+/* Compact aligned quantitative comparison strip */
+.price-gaps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 12px 40px;
+  margin: 14px 0 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.price-gaps p {
+  margin: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.price-gaps strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-gaps strong small {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.price-chain-note {
+  margin: 12px 0 6px;
+}
+
+.price-exports {
+  margin: 6px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.price-exports a {
+  font-weight: 620;
+}
+
+.price-chain .tip {
+  white-space: normal;
+  max-width: 85%;
+  font-size: 11.5px;
+}
+
+/* Monthly Component Ledger Table */
+.price-month {
+  margin: 40px 0;
+}
+
+.price-section-head,
+.price-components-head {
+  margin: 36px 0 14px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.price-section-head h2,
+.price-components-head h2 {
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  font-size: clamp(20px, 1.75vw, 25px);
+  font-weight: 640;
+}
+
+.price-section-head p,
+.price-components-head p {
+  margin: 0;
+}
+
+.price-month table {
+  width: 100%;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.price-month thead th {
+  white-space: nowrap;
+}
+
+.price-month thead th.num {
+  text-align: right;
+}
+
+.price-month th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 210px;
+  text-align: left;
+}
+
+.price-month thead th:first-child {
+  background: var(--surface-soft);
+}
+
+.price-month tbody th[scope="row"] {
+  background: var(--surface);
+  font-weight: 600;
+  border-right: 1px solid var(--line);
+}
+
+.price-month tbody th[scope="row"] a {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.price-month tbody th[scope="row"] a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+
+.price-month tbody tr {
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.price-month tbody tr:hover th[scope="row"],
+.price-month tbody tr:hover td {
+  background: var(--accent-wash);
+}
+
+.price-month td {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.price-month small {
+  font-family: var(--font-body);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.price-percentile-note {
+  margin: 10px 0 0;
+}
+
+@media (max-width: 760px) {
+  .data-metric.chartcard.price-chain,
+  .price-chain {
+    margin: 18px 0 28px;
+    padding: 18px;
+  }
+  .price-legend {
+    display: grid;
+    gap: 8px;
+  }
+  .price-gaps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .price-gaps p {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .price-gaps strong {
+    font-size: 19px;
+  }
+  .price-month table {
+    font-size: 12px;
+  }
+  .price-month th:first-child {
+    min-width: 152px;
+  }
+  .price-month th,
+  .price-month td {
+    padding: 8px 10px;
+  }
+  .price-chain .tick {
+    font-size: 11px;
+  }
+  .page-data-prices .data-intro h1 {
+    font-size: 28px;
+  }
+}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}{% import "_macros.html" as mx with context %}
+{% block head %}<link rel="stylesheet" href="{{ asset }}research.css">{% endblock %}
 {% block body %}
 <div class="eyebrow">{{ t('nav.evidence') }}</div>
 <h1>{{ t('evidence.h1') }}</h1>
@@ -7,6 +8,11 @@
 {% if baseline %}{{ t('evidence.asof_html', asof=evidence_as_of|when, base=baseline.as_of|when) }}{% endif %}</p>
 <p class="note"><strong>{{ t('evidence.counts_note') }}</strong> {{ t('evidence.counts_why') }}</p>
 
+<nav class="hypothesis-nav" aria-label="{{ t('evidence.h1') }}">
+  {% for h in hypotheses %}<a href="#{{ h.id }}" title="{{ h.name }}">{{ h.id }}</a>{% endfor %}
+  <a href="#policy-context">{{ t('policy.title') }}</a>
+  <a href="#rules">{{ t('rules.title') }}</a>
+</nav>
 {% for h in hypotheses %}
 <h2 id="{{ h.id }}">{{ h.id }} · {{ h.name }}{% if h.id == 'H0' %} <span class="tag">{{ t('evidence.competing') }}</span>{% endif %}</h2>
 <p>{{ h.claim }}</p>
@@ -15,7 +21,7 @@
 {% if h.id == 'H3' and policy.events %}
 <p class="callout small">{{ policy.summary }} <a href="#policy-context">{{ t('evidence.see_policy') }} ›</a></p>
 {% endif %}
-<div class="tablewrap"><table>
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="{{ h.id }}"><table>
   <thead><tr><th>{{ t('evidence.col.test') }}</th><th>{{ t('evidence.col.condition') }}</th><th>{{ t('evidence.col.window') }}</th><th class="num">{{ t('evidence.col.observed') }}</th><th>{{ t('evidence.col.latest') }}</th><th>{{ t('evidence.col.result') }}</th>{% if baseline %}<th>{{ t('evidence.col.baseline') }}</th>{% endif %}</tr></thead>
   <tbody>
   {% for x in h.tests %}
@@ -41,7 +47,7 @@
 {# ---------------- policy context ---------------- #}
 <h2 id="policy-context">{{ t('policy.title') }}</h2>
 <p>{{ t('policy.intro') }}</p>
-<div class="tablewrap"><table class="layers">
+<div class="tablewrap" tabindex="0" role="region" aria-labelledby="policy-context"><table class="layers">
   <thead><tr><th>{{ t('policy.layer.col_layer') }}</th><th>{{ t('policy.layer.col_what') }}</th><th>{{ t('policy.layer.col_read') }}</th></tr></thead>
   <tbody>
     <tr><th scope="row">{{ t('policy.layer.frozen') }}</th><td class="small">{{ t('policy.layer.frozen_what') }}</td><td class="small">{{ t('policy.layer.frozen_read') }}</td></tr>
@@ -81,7 +87,7 @@
 <p class="small muted">{{ case.otherwise }} {{ t('rules.check_now') }} <strong>{{ terminal_label }}</strong>.
 {% for a in amendments %} {{ t('rules.amended_html', id=a.id, title=a.title_l) }}{% endfor %}</p>
 {% for r in rules %}
-<div class="card rule">
+<div class="rule">
   <h3>{{ r.title }}{% if r.early %} <span class="tag">{{ t('rules.before_window') }}</span>{% endif %}</h3>
   <p class="small muted">{{ t('rules.fires_when') }}</p>
   <ul class="rtree">{{ mx.rule_node(r.tree) }}</ul>

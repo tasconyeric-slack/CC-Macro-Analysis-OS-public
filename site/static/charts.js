@@ -1,5 +1,9 @@
 // Crosshair + tooltip for server-rendered line charts. Data comes from the
 // <script type="application/json" data-for="..."> block next to each SVG.
+var dismissChartTip;
+document.addEventListener("pointerdown", function () {
+  if (dismissChartTip) dismissChartTip();
+}, true);
 document.querySelectorAll("svg.chart").forEach(function (svg) {
   var holder = document.querySelector('script[data-for="' + svg.id + '"]');
   if (!holder) return;
@@ -23,11 +27,23 @@ document.querySelectorAll("svg.chart").forEach(function (svg) {
     screen.x = d.x[best]; screen.y = d.y[best];
     var s = screen.matrixTransform(svg.getScreenCTM());
     var c = card.getBoundingClientRect();
-    tip.style.left = (s.x - c.left) + "px";
     tip.style.top = (s.y - c.top) + "px";
     tip.textContent = d.labels[best] + "  ·  " + d.values[best] + (d.details && d.details[best] ? " · " + d.details[best] : "");
     tip.hidden = false;
+    var inset = tip.offsetWidth / 2 + 8;
+    tip.style.left = Math.max(inset, Math.min(c.width - inset, s.x - c.left)) + "px";
+    dismissChartTip = hide;
   }
+  function hide() {
+    tip.hidden = true;
+    cross.setAttribute("visibility", "hidden");
+    if (dismissChartTip === hide) dismissChartTip = null;
+  }
+  // Linked thumbnails retain one-tap navigation. Full charts support tap to inspect.
+  if (!svg.closest("a")) svg.addEventListener("pointerdown", move);
   svg.addEventListener("pointermove", move);
-  svg.addEventListener("pointerleave", function () { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+  svg.addEventListener("pointercancel", hide);
+  svg.addEventListener("pointerleave", function (evt) {
+    if (evt.pointerType !== "touch" || svg.closest("a")) hide();
+  });
 });
