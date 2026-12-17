@@ -21,7 +21,7 @@
     <p class="jp-verdict">{{ mon.verdict }}</p>
 
     <div class="jp-kpi-grid" role="region" aria-label="{{ '核心宏观指标' if loc == 'zh' else 'Key macro metrics' }}">
-      {% for k in mon.kpis %}
+      {% for k in mon.kpis[:4] %}
       <button type="button" class="jp-kpi-card jp-kpi--{{ k.trend }}" data-drawer-id="{{ k.drawer_id }}">
         <span class="jp-kpi-label">{{ k.label }}</span>
         <strong class="jp-kpi-val mono">{{ k.value }}</strong>
@@ -29,7 +29,42 @@
       </button>
       {% endfor %}
     </div>
+    <details class="more-anchors"><summary>{{ '消费、银行与就业指标' if loc=='zh' else 'Consumption, banks and jobs' }}</summary>
+    <div class="jp-kpi-grid">      {% for k in mon.kpis[4:] %}
+      <button type="button" class="jp-kpi-card jp-kpi--{{ k.trend }}" data-drawer-id="{{ k.drawer_id }}">
+        <span class="jp-kpi-label">{{ k.label }}</span>
+        <strong class="jp-kpi-val mono">{{ k.value }}</strong>
+        <span class="jp-kpi-delta">{{ k.delta }}</span>
+      </button>
+      {% endfor %}
+    </div></details>
   </header>
+  {# ==================== 3. CN-JP EVENT TIME CYCLE EXPLORER ==================== #}
+  <section class="jp-section" id="monitor-explorer" aria-labelledby="explorer-heading">
+    <div class="jp-sec-head">
+      <div>
+        <div class="jp-eyebrow">{{ '核心图谱 · Event Time 同图对比' if loc == 'zh' else 'Core Charts · Same-Chart Event Time' }}</div>
+        <h2 id="explorer-heading">{{ '当下的中国 vs 彼时的日本：五大核心宏观周期对照' if loc == 'zh' else 'China Today vs. Historical Japan: Five Core Macro Cycles' }}</h2>
+      </div>
+    </div>
+
+    <div class="mr-chips jp-explorer-nav" role="tablist" data-explorer-tabs>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="true" data-explorer-target="c01-gdp-deflator">{{ 'C01 · 平减指数与 GDP' if loc == 'zh' else 'C01 · Deflator & GDP' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c02-housing">{{ 'C02 · 房价周期与土地' if loc == 'zh' else 'C02 · Housing & Land' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c03-credit">{{ 'C03 · 部门信用与杠杆' if loc == 'zh' else 'C03 · Credit & Leverage' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c04-flow-of-funds">{{ 'C04 · 资金循环与财政' if loc == 'zh' else 'C04 · Flow of Funds' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c06-households">{{ 'C06 · 居民消费倾向' if loc == 'zh' else 'C06 · Household APC' }}</button>
+    </div>
+
+    <div class="jp-explorer-panels" data-explorer-panels>
+      {% for cid in ['c01-gdp-deflator', 'c02-housing', 'c03-credit', 'c04-flow-of-funds', 'c06-households'] %}
+      <div class="jp-explorer-pane{% if not loop.first %} is-hidden{% endif %}" data-explorer-pane="{{ cid }}">
+        {{ jp_chart_card(jp.charts_by_id[cid]) }}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
 
   {# ==================== 1. JAPAN ICE AGE MACRO ANATOMY (VISUAL TIMELINE) ==================== #}
   <section class="jp-section" id="japan-anatomy" aria-labelledby="jp-anatomy-heading">
@@ -88,32 +123,6 @@
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
-
-  {# ==================== 3. CN-JP EVENT TIME CYCLE EXPLORER ==================== #}
-  <section class="jp-section" id="monitor-explorer" aria-labelledby="explorer-heading">
-    <div class="jp-sec-head">
-      <div>
-        <div class="jp-eyebrow">{{ '核心图谱 · Event Time 同图对比' if loc == 'zh' else 'Core Charts · Same-Chart Event Time' }}</div>
-        <h2 id="explorer-heading">{{ '当下的中国 vs 彼时的日本：五大核心宏观周期对照' if loc == 'zh' else 'China Today vs. Historical Japan: Five Core Macro Cycles' }}</h2>
-      </div>
-    </div>
-
-    <div class="mr-chips jp-explorer-nav" role="tablist" data-explorer-tabs>
-      <button type="button" class="mr-chip" role="tab" aria-pressed="true" data-explorer-target="c01-gdp-deflator">{{ 'C01 · 平减指数与 GDP' if loc == 'zh' else 'C01 · Deflator & GDP' }}</button>
-      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c02-housing">{{ 'C02 · 房价周期与土地' if loc == 'zh' else 'C02 · Housing & Land' }}</button>
-      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c03-credit">{{ 'C03 · 部门信用与杠杆' if loc == 'zh' else 'C03 · Credit & Leverage' }}</button>
-      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c04-flow-of-funds">{{ 'C04 · 资金循环与财政' if loc == 'zh' else 'C04 · Flow of Funds' }}</button>
-      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c06-households">{{ 'C06 · 居民消费倾向' if loc == 'zh' else 'C06 · Household APC' }}</button>
-    </div>
-
-    <div class="jp-explorer-panels" data-explorer-panels>
-      {% for cid in ['c01-gdp-deflator', 'c02-housing', 'c03-credit', 'c04-flow-of-funds', 'c06-households'] %}
-      <div class="jp-explorer-pane{% if not loop.first %} is-hidden{% endif %}" data-explorer-pane="{{ cid }}">
-        {{ jp_chart_card(jp.charts_by_id[cid]) }}
-      </div>
-      {% endfor %}
     </div>
   </section>
 

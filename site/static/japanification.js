@@ -423,15 +423,15 @@
   function renderLine(view, hidden, width, height) {
     var isMob = width < 480;
     var series = (view.series || []).filter(function (s) { return !hidden[s.id]; });
-    var showEndLabels = width >= 520 && series.length <= 4 && view.end_annotations !== false;
-    var padL = isMob ? 42 : 56;
-    var padR = showEndLabels ? 68 : (isMob ? 14 : 22);
-    var padT = 32, padB = isMob ? 38 : 42;
-    var pw = width - padL - padR, ph = height - padT - padB;
     var yUnit = pick(view.y_unit || "");
     var unitSfx = unitSuffix(yUnit);
     var xMode = view.x_mode || "numeric";
 
+    var showEndLabels = (width >= 520 || (xMode === "numeric" && unitSfx === "%")) && series.length <= 4 && view.end_annotations !== false;
+    var padL = isMob ? 42 : 56;
+    var padR = showEndLabels ? 68 : (isMob ? 14 : 22);
+    var padT = 32, padB = isMob ? 38 : 42;
+    var pw = width - padL - padR, ph = height - padT - padB;
     var allY = [];
     series.forEach(function (s) { (s.points || []).forEach(function (p) { if (isFiniteNum(p.y)) allY.push(Number(p.y)); }); });
     (view.ref_lines || []).forEach(function (r) { if (isFiniteNum(r.y)) allY.push(Number(r.y)); });
@@ -450,6 +450,12 @@
       if (xhi === xlo) xhi = xlo + 1;
       sx = function (v) { return padL + (Number(v) - xlo) / (xhi - xlo) * pw; };
       var xt = niceTicks(xlo, xhi, maxXTicks);
+      // Keep event years integral, including the common origin on narrow screens.
+      if (xlo < 0 && xhi > 0 && xhi < 100 && Number.isInteger(xlo) && Number.isInteger(xhi)) {
+        var stride = Math.ceil((xhi - xlo) / (maxXTicks - 1));
+        xt.ticks = [];
+        for (var year = Math.ceil(xlo / stride) * stride; year <= xhi; year += stride) xt.ticks.push(year);
+      }
       xt.ticks.forEach(function (t) {
         if (t >= xlo - 0.01 && t <= xhi + 0.01) {
           var lbl = numericTickLabel(t, xlo, xhi);

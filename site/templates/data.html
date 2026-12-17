@@ -14,41 +14,32 @@
   </div>
 </div>
 
+
 <section id="macro-snapshot">
-  <div class="data-section-head">
+  <div class="series-tools">
     <h2>{{ t('reader.snapshot') }}</h2>
+    <label hidden id="series-toggle"><input type="checkbox"> {{ '显示全部可用指标' if loc=='zh' else 'Show all available series' }}</label>
   </div>
-  <div class="reader-snapshot">
-    {% for c in portal.categories %}{% set group = data_explorer.cards|selectattr('category','equalto',c.id)|selectattr('latest')|list %}{% if group %}{% set k=group[0] %}
-    <a class="reader-indicator" href="{{ c.url }}#metric-{{ k.id }}">
-      <span>{{ c.title }}</span>
-      <h3>{{ k.name }}</h3>
-      <strong>{{ k.value }}<small>{{ k.unit }}</small></strong>
-      <p>{{ k.latest.period|period }}</p>
-      {{ k.thumbnail|replace('thumb-', 'snapshot-') }}
-    </a>
-    {% endif %}{% endfor %}
-  </div>
+  <table class="series-book">
+    <thead><tr>{% for label in (['研究维度','指标与期次','最新值','较上期','较上年同期','近期走势','详情'] if loc=='zh' else ['Category','Indicator / period','Latest','Prior change','Year change','Trend','Detail']) %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for c in portal.categories %}
+      {% for k in data_explorer.cards|selectattr('category','equalto',c.id)|selectattr('latest') %}
+      <tr{% if not loop.first %} data-extra hidden{% endif %}>
+        <td><a href="{{ c.url }}" title="{{ c.description }}">{{ c.title }} ›</a>{% if loop.first %}<small>{{ t('portal.metrics',n=c.metric_count) }}</small>{% endif %}</td>
+        <th scope="row"><a href="{{ c.url }}#metric-{{ k.id }}">{{ k.name }}</a><small>{{ k.latest.period|period }}</small></th>
+        <td><strong>{{ k.value }}</strong> <small>{{ k.unit }}</small></td>
+        <td data-label="{{ '较上期' if loc=='zh' else 'Prior' }}">{{ k.previous_change }}</td>
+        <td data-label="{{ '较上年同期' if loc=='zh' else 'Year' }}">{{ k.year_change }}</td>
+        <td class="mini">{{ k.thumbnail or '—' }}</td>
+        <td><a href="{{ c.url }}#metric-{{ k.id }}" aria-label="{{ k.name }}">{{ '详情' if loc=='zh' else 'View' }} →</a></td>
+      </tr>
+      {% endfor %}
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="small muted">{{ '各行采用独立刻度，展示最近最多24期。变化为数值之差，未经季调的总量受季节性影响。' if loc=='zh' else 'Independent scales, up to 24 observations. Changes are differences in level. Unadjusted totals reflect seasonality.' }}</p>
 </section>
-
-<div class="data-category-grid">
-  {% for c in portal.categories %}
-  <section class="data-category-card">
-    {{ mx.column_card(c.url, c.title, c.description, c.kicker, '', '', [t('portal.metrics', n=c.metric_count)], t('portal.last_release',date=c.latest_release|date) if c.latest_release else t('portal.no_release')) }}
-    {% set samples = data_explorer.cards|selectattr('category','equalto',c.id)|selectattr('latest')|list %}{% if samples %}
-    <div class="data-preview">
-      <div class="data-preview-head">
-        <span class="data-preview-name">{{ samples[0].name }}</span>
-        <span class="data-preview-period">{{ samples[0].latest.period|period }}</span>
-      </div>
-      <strong>{{ samples[0].value }} <small>{{ samples[0].unit }}</small></strong>
-      {{ samples[0].thumbnail }}
-    </div>
-    {% endif %}
-  </section>
-  {% endfor %}
-</div>
-
 <aside class="data-boundary">
   <h2>{{ t('data_explorer.coverage_title') }}</h2>
   <p>{{ t('data_explorer.coverage') }}</p>

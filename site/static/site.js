@@ -131,3 +131,15 @@
     }
   }
 })();
+
+(function () {
+  const toggle = document.getElementById("series-toggle");
+  if (!toggle) return;
+  const input = toggle.querySelector("input");
+  function filterSeries() {
+    document.querySelectorAll(".series-book [data-extra]").forEach(row => row.hidden = !input.checked);
+  }
+  toggle.hidden = false;
+  input.addEventListener("change", filterSeries);
+  filterSeries();
+})();
