@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="{{ asset }}style.css">
 {% if page in ["index", "daily"] %}<link rel="stylesheet" href="{{ asset }}news-feed.css">{% endif %}
 {% block head %}{% endblock %}
-{% if page in ['index','data','japanification'] %}<link rel="stylesheet" href="{{ asset }}research-desk.css">{% endif %}
+<link rel="stylesheet" href="{{ asset }}research-desk.css">
 </head>
 <body class="loc-{{ loc }} page-{{ page }}{% if page in ['memo', 'method', 'japanification-research'] or edition is defined %} has-reading-progress{% endif %}">
 {% if preview %}<div class="banner"><div class="wrap">{{ t('banner.preview_html') }}</div></div>

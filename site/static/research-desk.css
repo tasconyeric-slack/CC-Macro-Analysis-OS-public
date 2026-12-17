@@ -1,9 +1,10 @@
-/* Three-page experiment. Light semantic values from the supplied FOMC kit. */
+/* Shared presentation layer over style.css. Light semantic values from the supplied FOMC kit. */
 :root {
   --paper:#fff; --surface:#fff; --surface-soft:#f6f7f9;
   --ink:#0f1623; --ink-2:#1f2633; --ink-3:#4a5361; --muted:#646d7b;
   --line:#e7e9ed; --line-strong:#d3d8df; --control-line:#646d7b;
   --accent:#1d4fa6; --accent-strong:#0f1623; --accent-wash:#eef0f3;
+  --signal-neutral:var(--muted); --signal-neutral-wash:var(--surface-soft);
   --series-1:var(--ink); --cn:#c2363e; --comparison:#2b66c3;
   --font-display:Georgia,"Songti SC","STSong","SimSun",serif;
   --font-body:"Manrope Variable","PingFang SC","Microsoft YaHei",sans-serif;

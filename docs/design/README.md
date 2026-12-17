@@ -1,6 +1,19 @@
-# CC Macro 设计指南 — Intellectual Minimalism (Research Edition)
+# CC Macro 公开站开发与设计基线
 
-CC Macro 公开网站（https://ccmacro.byliyz.com/）现采用 **Intellectual Minimalism — Editorial Research Platform** 作为唯一现行视觉设计体系，与个人主站（https://www.byliyz.com/）共享色彩、字体与排版纪律，并针对宏观研究与数据监测场景做机构级专项适配。
+**Research First, Visualization Second, Design Third.**
+
+暂停独立的视觉设计探索。后续开发优先研究内容、数据加工与分析逻辑，再根据研究问题完善专业图表和组件。数据页的指标、前值与同比对照可作为展示参考，复用前先核对频率、单位和可比性。
+
+全站由公共模板先加载 style.css 的布局与组件，再加载 [research-desk.css](../../site/static/research-desk.css) 的 OCMacro-inspired 语义变量、字体、分隔线与控件样式。冲突时以后者和本节为准。研究数据、计算、判断及证据独立于主题，模板保留内容与交互，视觉调整优先改共享 CSS。
+
+## 可追溯参考
+
+- #80 的分支为 codex/intellectual-minimalism-redesign，标签为 baseline-pr80-ac2fad5，提交为 ac2fad571a772dfc5c180823f92a6e83cb032ab6。下文保留其设计规范。
+- #81 的三页评审版本为 5f137c6a113bb7ae8f5c3ab7b2acc8bc0a2f5401，后续共享样式推广沿用该 PR。
+
+两者仅作参考，开发统一基于 main。研究内容成熟后，可按展示需求选择或组合样式。通过 git diff 比较指定的样式和模板片段，向当前版本移植所需规则，验证数据与交互。禁止整体回退代码而丢失新增研究成果。
+
+## #80 规范存档
 
 > **历史档案声明：** 原 **Masonry Red**（[`masonry-red/`](masonry-red/)）与早期 V2 benchmark（[`v2/`](v2/)）正式退役，不再作为当前视觉设计权威；相关目录作为历史设计演进与信息架构参考完整保留，不予删除。
 
