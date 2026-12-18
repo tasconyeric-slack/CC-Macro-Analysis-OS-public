@@ -89,8 +89,8 @@ top_evidence_against:
 scenarios:
   - id: upstream_led
     name:
-      en: Upstream-led rebound fades (H0 holds)
-      zh: 上游驱动的反弹逐渐消退（H0成立）
+      en: Upstream-led rebound fades
+      zh: 上游驱动的反弹逐渐消退
     rows:
       rates:
         en: Little case for pricing a durable reflation; long yields are more likely to follow growth and policy signals than inflation expectations.
@@ -135,8 +135,8 @@ scenarios:
         zh: 已公布的措施规模偏小或资金落实偏慢；信贷增速继续放缓；以旧换新资金用尽后零售回落。
   - id: demand_led
     name:
-      en: Demand-led reflation (H2 confirms)
-      zh: 需求拉动型再通胀（H2得到确认）
+      en: Demand-led reflation
+      zh: 需求拉动型再通胀
     rows:
       rates:
         en: Rising nominal growth and inflation expectations would push long yields higher and steepen the curve.
@@ -162,14 +162,14 @@ limitations:
     zh: GDP历史数据为当前修订后的版本，而非首次发布值；今后将记录首次发布值。
   - en: Release dates are official (NBS release agenda) for NBS series. PBOC, FRED and agency series republished on the NBS portal carry no first-release date, so their availability is the time they were retrieved.
     zh: 国家统计局系列的发布时间来自官方发布日程。中国人民银行、FRED以及经国家统计局数据库转载的其他机构系列没有首次发布日期，因此其可得时间按抓取时间计。
-  - en: The China 10-year government bond yield has no redistributable public source and is not part of the public build. Its licensed source (Wind) is used only in the researcher's local Private Research Mode; nothing derived from it is published, and this public site runs on official and open sources alone.
-    zh: 中国10年期国债收益率没有可再分发的公开来源，不在公开版之内。其授权数据源（Wind）仅用于研究者本机的私有研究模式；由此得出的任何数据都不会公开，本公开站点仅使用官方和开放来源。
-  - en: Government fund revenue has no reachable public route (the Ministry of Finance release host refuses automated access), so that diagnostic is absent.
-    zh: 政府性基金收入没有可访问的公开途径（财政部发布网站拒绝自动化访问），因此该诊断指标缺失。
+  - en: Licensing restrictions prevent redistribution of the Chinese 10-year government bond yield.
+    zh: 受授权限制，本站不提供中国10年期国债收益率。
+  - en: Government fund revenue is unavailable in the public series.
+    zh: 公开序列缺少政府性基金收入。
   - en: Exports to the US are missing for 2024-09 and 2024-10, which the customs English bulletin never posted.
     zh: 对美出口缺少2024年9月和10月的数据，海关英文公告从未发布这两个月的数据。
-  - en: The NBS data portal can trail the NBS press release by several days; the refresh picks a release up once the portal carries it.
-    zh: 国家统计局数据库可能比新闻发布晚数日；数据库更新后，刷新程序才会抓取到该次发布。
+  - en: The NBS data portal can trail the NBS press release by several days.
+    zh: 国家统计局数据库可能比新闻发布晚数日。
   - en: Year-to-date indicators smooth recent changes. Where it matters, the site reads the direction of the cumulative rate to infer the latest single month, and says so.
     zh: 累计类指标会平滑近期变化。在影响判断时，本站依据累计增速的变化方向推断最新单月走势，并明确说明。
   - en: Policy events are curated by hand from official sources and are context only. They are not evidence tests, and they do not alter the preregistered baseline.

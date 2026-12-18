@@ -6,7 +6,7 @@
 {% macro tier_badge(tier) -%}<span class="tier-badge tier-{{ tier|lower }}">{{ t('portal.tier.' ~ tier) }}</span>{%- endmacro %}
 
 {% macro source_line(publisher, period='', released='', retrieved='', url='') -%}
-<div class="source-line">{% if url %}<a href="{{ url }}" rel="noopener">{{ publisher }}</a>{% else %}{{ publisher }}{% endif %}{% if period %}<span>{{ period }}</span>{% endif %}{% if released %}<span>{{ t('portal.released') }} {{ released|date }}</span>{% endif %}{% if retrieved %}<span>{{ t('portal.retrieved') }} {{ retrieved|when }}</span>{% endif %}</div>
+<div class="source-line">{% if url %}<a href="{{ url }}" rel="noopener">{{ publisher }}</a>{% else %}{{ publisher }}{% endif %}{% if period %}<span>{{ period }}</span>{% endif %}{% if released %}<span>{{ t('portal.released') }} {{ released|date }}</span>{% endif %}</div>
 {%- endmacro %}
 
 {% macro column_card(url, title, description, kicker='', number='', frequency='', chips=[], meta='') -%}
@@ -47,16 +47,13 @@
     {%- if link %} <a class="more" href="evidence.html#{{ c.id }}">{{ t('claim.open_evidence') }} ›</a>{% endif %}</div>
   <details class="lineage"><summary>{{ t('claim.lineage') }}</summary>
     <dl>
-      <dt>{{ t('claim.id') }}</dt><dd class="mono">{{ c.id }} · {{ c.type }} · {{ c.hypotheses|join(", ") }}</dd>
       <dt>{{ t('claim.as_of') }}</dt><dd>{{ c.as_of|when }}</dd>
-      {% if c.supports %}<dt>{{ t('claim.supports') }}</dt><dd class="mono">{% for s in c.supports %}<a href="evidence.html#{{ s }}">{{ s }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
       {% if c.prov_all|length > c.prov|length %}<dt>{{ t('claim.all_sources') }}</dt><dd>{% for line in c.prov_all %}<div>{{ line }}</div>{% endfor %}</dd>{% endif %}
       <dt>{{ t('claim.refs') }}</dt>
-      <dd>{% for r in c.lineage %}<div class="ref"><span class="mono">{{ r.ref }}</span>{% if r.value is not none %} = <span class="mono">{{ r.value }}</span>{% endif %}
+      <dd>{% for r in c.lineage %}<div class="ref"><span class="mono">{{ reference(r.ref) }}</span>{% if r.value is not none %} = <span class="mono">{{ r.value }}</span>{% endif %}
         {%- if r.source_code %} <span class="muted">· {{ t('claim.source_code') }} {% if r.source_code.startswith('http') %}<a class="mono" href="{{ r.source_code }}" rel="noopener">{{ r.source_code }}</a>{% else %}<span class="mono">{{ r.source_code }}</span>{% endif %}</span>{% endif %}
         {%- if r.release_date %} <span class="muted">· {{ t('claim.release') }} {{ r.release_date|date }} ({{ r.release_basis }})</span>{% endif %}
-        {%- if r.retrieved_at %} <span class="muted">· {{ t('claim.retrieved') }} {{ r.retrieved_at|when }}</span>{% endif %}
-        {%- if r.inputs %}<div class="inputs muted">{{ t('claim.inputs')|colon }}<span class="mono">{{ r.inputs|join(", ") }}</span></div>{% endif %}</div>{% endfor %}</dd>
+        </div>{% endfor %}</dd>
     </dl>
   </details>
 </div>
@@ -65,13 +62,12 @@
 {% macro chartcard(ch) -%}
 <div class="chartcard" id="{{ ch.id }}">
   <div class="title">{{ ch.name }}{% if ch.tier == "diagnostic" %} <span class="tag">{{ ch.tier_label }}</span>{% endif %}</div>
-  <div class="sub">{% if ch.name_alt %}<span lang="{{ 'en' if loc == 'zh' else 'zh-Hans' }}">{{ ch.name_alt }}</span> · {% endif %}{{ ch.unit }} · {{ ch.hypotheses|join(", ") }}</div>
+  <div class="sub">{{ ch.unit }}</div>
   {% if ch.svg %}{{ ch.svg }}{% else %}<p class="muted small">{{ t('chart.no_public') }}</p>{% endif %}
   <div class="meta">{{ t('chart.meta_line', period=ch.period, sources=ch.sources|join(t('common.list_sep'))) }}{% if ch.latest_release %} · {{ t('chart.latest_release', period=ch.latest|period, date=ch.latest_release|date) }}{% endif %}</div>
   <details class="lineage"><summary>{{ t('claim.lineage') }}</summary>
     <dl><dt>{{ t('chart.why') }}</dt><dd>{{ ch.role }}</dd>
-    {% if ch.source_codes %}<dt>{{ t('claim.source_code') }}</dt><dd class="mono">{{ ch.source_codes|join(", ") }}</dd>{% endif %}
-    {% if ch.retrieved %}<dt>{{ t('claim.retrieved') }}</dt><dd>{{ ch.retrieved|when }}</dd>{% endif %}</dl>
+    </dl>
   </details>
 </div>
 {%- endmacro %}
@@ -80,7 +76,7 @@
 {% macro rule_node(n) -%}
 {%- if n.kind == "test" -%}
   <li class="rt"><span class="mark {{ 'ok' if n.met else ('no' if n.met is not none else 'pen') }}" aria-hidden="true">{{ '✓' if n.met else ('✕' if n.met is not none else '○') }}</span>
-    <span>{{ t('rules.test_passes' if n.want else 'rules.test_fails')|colon }}{{ n.description }} <a class="mono" href="#{{ n.hyp }}">{{ n.id }}</a>
+    <span>{{ t('rules.test_passes' if n.want else 'rules.test_fails')|colon }}{{ n.description }}
     <span class="muted small">· {{ t('rules.now_is', state=t('rules.state_met') if n.met else (t('rules.state_not_met') if n.met is not none else t('rules.state_pending'))) }}</span></span></li>
 {%- elif n.kind == "at_least" -%}
   <li><span>{{ t('rules.at_least', n=n.n, total=n.total) }} <span class="muted small">· {{ t('rules.now_count', met=n.met_count) }}{% if n.pending %} {{ t('rules.pending_count', n=n.pending) }}{% endif %}</span></span>
@@ -88,4 +84,10 @@
 {%- elif n.kind in ("all", "any") -%}
   <li><span>{{ t('rules.' ~ n.kind) }}</span><ul>{% for c in n.children %}{{ rule_node(c) }}{% endfor %}</ul></li>
 {%- else -%}<li class="mono small">{{ n.text }}</li>{%- endif -%}
+{%- endmacro %}
+
+{% macro reference(ref) -%}
+  {% set key, sep, period = ref.partition('@') %}
+  {% set metric = key.split(':')[-1] %}
+  {{ v.metric_name(metric) if metric in v.m['metrics'] else t('claim.inputs') }}{% if sep %} · {{ period|period }}{% endif %}
 {%- endmacro %}

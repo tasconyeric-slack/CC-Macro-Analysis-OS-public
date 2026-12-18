@@ -13,7 +13,6 @@
   {# ==================== HERO / MACRO VERDICT ==================== #}
   <header class="jp-hero" id="section-01">
     <div class="jp-hero-meta">
-      <span class="jp-eyebrow-pill">CC Macro · Track 02</span>
       <span class="tag">{{ ('数据截至 ' if loc == 'zh' else 'Data through ') ~ mon.as_of }}</span>
       <span class="tag">{{ ('情景窗口 ' if loc == 'zh' else 'Horizon ') ~ mon.scenario_window }}</span>
     </div>
@@ -49,11 +48,11 @@
     </div>
 
     <div class="mr-chips jp-explorer-nav" role="tablist" data-explorer-tabs>
-      <button type="button" class="mr-chip" role="tab" aria-pressed="true" data-explorer-target="c01-gdp-deflator">{{ 'C01 · 平减指数与 GDP' if loc == 'zh' else 'C01 · Deflator & GDP' }}</button>
-      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c02-housing">{{ 'C02 · 房价周期与土地' if loc == 'zh' else 'C02 · Housing & Land' }}</button>
-      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c03-credit">{{ 'C03 · 部门信用与杠杆' if loc == 'zh' else 'C03 · Credit & Leverage' }}</button>
-      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c04-flow-of-funds">{{ 'C04 · 资金循环与财政' if loc == 'zh' else 'C04 · Flow of Funds' }}</button>
-      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c06-households">{{ 'C06 · 居民消费倾向' if loc == 'zh' else 'C06 · Household APC' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="true" data-explorer-target="c01-gdp-deflator">{{ '平减指数与 GDP' if loc == 'zh' else 'Deflator & GDP' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c02-housing">{{ '房价周期与土地' if loc == 'zh' else 'Housing & Land' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c03-credit">{{ '部门信用与杠杆' if loc == 'zh' else 'Credit & Leverage' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c04-flow-of-funds">{{ '资金循环与财政' if loc == 'zh' else 'Flow of Funds' }}</button>
+      <button type="button" class="mr-chip" role="tab" aria-pressed="false" data-explorer-target="c06-households">{{ '居民消费倾向' if loc == 'zh' else 'Household APC' }}</button>
     </div>
 
     <div class="jp-explorer-panels" data-explorer-panels>
@@ -139,7 +138,6 @@
       <div class="jp-flow-rail" role="list">
         {% for node in mon.transmission_chain %}
         <a class="jp-flow-node jp-flow--{{ node.tone }}" href="{{ node.href }}" role="listitem">
-          <span class="jp-flow-id mono">{{ node.id }}</span>
           <strong class="jp-flow-metric mono">{{ node.metric }}</strong>
           <span class="jp-flow-title">{{ node.title }}</span>
           <span class="jp-flow-sub">{{ node.sub }}</span>
