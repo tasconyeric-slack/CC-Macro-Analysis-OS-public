@@ -23,7 +23,7 @@
     <div class="jp-hero-meta">
       <span class="jp-eyebrow-pill">02 / Deep Research</span>
       <span class="tag">{{ ('数据截至 ' if loc == 'zh' else 'Data through ') ~ jp.as_of }}</span>
-      <span class="jp-signoff-pill">{{ '研究草稿 · 待分析师确认' if loc == 'zh' else 'Research draft · Analyst review pending' }}</span>
+      <span class="jp-signoff-pill">{{ '未经审阅的草稿' if loc == 'zh' else 'Unreviewed draft' }}</span>
     </div>
     <h1>{{ '深度实证 · 日本失落十年解剖、中日宏观对照与青年就业' if loc == 'zh' else 'Deep Research · Japan\'s Lost Decades, CN–JP Macro Cycle & Youth Labor' }}</h1>
     <p class="jp-verdict">{{ rp.bluf if rp.bluf is defined and rp.bluf else ('核心结论：中国未重演 1998–2005 年日本式银行业崩溃与全域企业缩表，而是呈现“结构性资产负债表再平衡”——住宅资产调整更陡（T+19Q 实际房价 −25.3%）、住户率先净缩表，但国有大行、中央财政与高端制造托住总量底盘。2026Q1–Q3 GDP 平减指数连负三年后回正至 +0.88%，研究焦点在于价格转向能否传导至内需与就业修复。' if loc == 'zh' else 'Bottom line: China has avoided a 1998–2005 Japan-style banking collapse and broad corporate deleveraging, entering sectoral balance-sheet rebalancing—real housing fell steeper (−25.3% at T+19Q) and households shifted to net paydown, while state banks, sovereign balance sheets, and advanced manufacturing hold the floor. With the 2026Q1–Q3 GDP deflator turning positive (+0.88%) after three negative years, the test is whether price reflation broadens to domestic demand and labor.') }}</p>
@@ -147,14 +147,14 @@
         <div>
           <span class="jp-code-badge">2026Q1–Q3 · +0.88%</span>
           <h3>{{ rp.thesis_bridge.headline if rp.thesis_bridge is defined and rp.thesis_bridge.headline is defined else ('名义增长拐点正在经历“价格先行、内需待证”的关键检验窗口' if loc == 'zh' else 'Nominal Inflection Enters the “Prices First, Demand Unconfirmed” Test Window') }}</h3>
-          <p class="muted">{{ rp.thesis_bridge.summary if rp.thesis_bridge is defined and rp.thesis_bridge.summary is defined else ('在连续三年负值之后，中国 2026Q1–Q3 隐含 GDP 平减指数转正至 +0.88%。这一变化把 Track 02 的长期结构对照直接接入 CC Macro 的预注册假设 H0–H3：关键不再是“价格是否动了”，而是价格回升能否被广泛内需与居民收入确认。' if loc == 'zh' else 'After three consecutive negative years, China’s implied GDP deflator turned positive at +0.88% in 2026Q1–Q3. This bridges Track 02’s historical comparison directly into CC Macro’s preregistered hypotheses H0–H3: the test is whether price reflation broadens into domestic demand and household income.') }}</p>
+          <p class="muted">{{ '中国隐含 GDP 平减指数在连续三年为负后，于2026年前三季度回升至 +0.88%。复苏能否持续，取决于内需和居民收入能否同步改善。' if loc == 'zh' else 'After three negative years, China’s implied GDP deflator rose to +0.88% in the first three quarters of 2026. A sustained recovery still requires confirmation from domestic demand and household income.' }}</p>
         </div>
       </div>
 
       <div class="jp-hyp-grid">
         {% for hypothesis in rp.thesis_bridge %}
         <div class="jp-hyp-card">
-          <span class="jp-note-k">{{ hypothesis.id }} · {{ hypothesis.label }}</span>
+          <span class="jp-note-k">{{ hypothesis.label }}</span>
           <p class="small">{{ hypothesis.assessment }}</p>
         </div>
         {% endfor %}
@@ -361,8 +361,7 @@
   {# ==================== PORTFOLIO CITATION BAR ==================== #}
   <section class="jp-cite-bar" id="sec-citation" aria-label="{{ '研究署名与引用' if loc == 'zh' else 'Attribution and Citation' }}">
     <div class="jp-cite-meta">
-      <div class="jp-eyebrow">{{ '署名、版本与引用' if loc == 'zh' else 'Attribution & Citation' }}</div>
-      <p class="small"><strong>CC Macro Analysis OS</strong> · {{ '研究草稿 · 待分析师确认' if loc == 'zh' else 'Research draft · Analyst review pending' }} · {{ ('数据截至 ' if loc == 'zh' else 'Data as of ') ~ jp.as_of }}</p>
+      <div class="jp-eyebrow">{{ '引用方式' if loc == 'zh' else 'Attribution & Citation' }}</div>
       <p class="mono small muted" id="jp-cite-text">{{ ('CC Macro (2026). 深度实证：日本失落十年解剖、中日宏观对照与青年就业. https://ccmacro.byliyz.com/zh/japanification-research.html (数据截至 ' ~ jp.as_of ~ ')') if loc == 'zh' else ('CC Macro (2026). Deep Research: Japan\'s Lost Decades, CN–JP Macro Cycle & Youth Labor. https://ccmacro.byliyz.com/en/japanification-research.html (As of ' ~ jp.as_of ~ ')') }}</p>
     </div>
     <div class="jp-cite-actions">

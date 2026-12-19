@@ -39,7 +39,7 @@
         </div>
         <div class="jp-report-foot">
           {% for lnk in p.links %}
-          <a class="jp-ref-chip" href="{{ lnk.href }}">{{ lnk.label }} ›</a>
+          <a class="jp-ref-chip" href="{{ lnk.href }}">{{ lnk.label.split(' · ', 1)[-1] if lnk.label.startswith(('C0','C1')) else lnk.label }} ›</a>
           {% endfor %}
         </div>
       </article>
