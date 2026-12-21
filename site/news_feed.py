@@ -1,6 +1,7 @@
 """Reader-facing News: ranked events, the full feed, daily editions and the monthly archive."""
 from datetime import datetime, timezone
 import json
+import re
 from pathlib import Path
 import localization as L
 from cnmacro.news_feed import TOPICS, classify
@@ -11,14 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 NEWS = ROOT / 'data/news'
 LABELS = {
     'zh': dict(title='宏观要闻', intro='中国宏观的数据发布、政策动作与市场变化，按重要性与热度排序，每小时自动更新。',
-               top='精选', all='全部动态', editions='日报', archive='往期归档', search='搜索新闻', search_ph='搜索标题与摘要',
+               top='精选', all='更多动态', editions='日报', archive='往期归档', search='搜索新闻', search_ph='搜索标题与摘要',
                all_topics='全部主题', sources_n='{n} 个来源', more='查看全部要闻', hot='热', official='官方',
                updated='更新于', empty='暂无内容。', edition_title='{date} 宏观日报', edition_window='覆盖 {start} 至 {end}（北京时间）',
                quick='快讯', open_edition='进行中', archive_title='{month} 新闻归档', items_n='{n} 条', also='同一事件',
                policy='政策文件对比', calendar='发布日历', why='为什么重要', ai_tag='AI', original='原题',
                ai_note='AI 生成的解读，不是原始来源的内容，可能有误；请以所链接的原文为准。'),
     'en': dict(title='Macro news', intro='China macro data releases, policy actions and market moves, ranked by importance and coverage, updated hourly.',
-               top='Top stories', all='All updates', editions='Daily editions', archive='Archive', search='Search news', search_ph='Search headlines and summaries',
+               top='Top stories', all='More news', editions='Daily editions', archive='Archive', search='Search news', search_ph='Search headlines and summaries',
                all_topics='All topics', sources_n='{n} sources', more='See all news', hot='Hot', official='Official',
                updated='Updated', empty='Nothing yet.', edition_title='Daily edition · {date}', edition_window='Covers {start} to {end} Beijing time',
                quick='Briefly', open_edition='in progress', archive_title='News archive · {month}', items_n='{n} items', also='Also reported by',
@@ -99,6 +100,29 @@ def _facts(members, model, loc):
     return facts[:4], action
 
 
+def _summary(item):
+    title = item['title_zh'].strip()
+    text = (item.get('summary_zh') or '').strip()
+    text = text.removeprefix(f'【{title}】').strip()
+    for separator in ('：', ':', '。'):
+        text = text.removeprefix(title + separator).strip()
+    # Only quote intact sentences. Keep the geography and units in the source text.
+    if re.search(r'<[^>]+>|&\w+;|�|…|\.\.\.|责任编辑|原标题|\S+://', text):
+        return ''
+    first = re.match(r'[^。！？]{12,160}[。！？]', text)
+    return first.group() if first and first.group()[:-1] != title.rstrip('。') else ''
+
+
+def _unique(rows, seen=None):
+    seen = set() if seen is None else seen
+    for row in rows:
+        title = re.sub(r'[\s【】“”]', '', row['title'])
+        keys = {('title', title), ('url', row['url'])}
+        if seen.isdisjoint(keys):
+            seen.update(keys)
+            yield row
+
+
 def _official_events(model, cutoff):
     """Items from the existing official intake (NBS, PBOC, gov.cn policy library)."""
     try:
@@ -137,25 +161,26 @@ def news_context(model, loc):
         for x in members:  # one link per other publisher
             if x['canonical_url'] != e['url'] and x['publisher'] not in named:
                 others.append({'publisher': x['publisher'], 'url': x['canonical_url']}); named.add(x['publisher'])
-        is_release = any(x.get('content_type') == 'data_release' for x in members)
-        facts, action = _facts(members, model, loc)
-        events.append({'id': e['event_id'], **_headline(e['title_zh'], e.get('ai'), loc, show), 'summary': e.get('summary_zh', '') if e.get('summary_zh') != e['title_zh'] else '',
+        events.append({'id': e['event_id'], **_headline(e['title_zh'], e.get('ai'), loc, show), 'summary': _summary(e),
                        'url': e['url'], 'publisher': e['publisher'], 'n_sources': len(e['publishers']), 'official': e['official'],
                        'hot': e['heat'] >= 1.5, 'topic': e['topic'], 'topic_name': _topic(e['topic'], loc), 'time': _when(e['last_at'], loc),
-                       'last_at': e['last_at'], 'importance': e['importance'], 'others': others[:6], 'related': _related(model, e['topic'], loc) if is_release else [],
-                       'zh_only': loc == 'en', 'facts': facts, 'action': action})
+                       'last_at': e['last_at'], 'importance': e['importance'], 'others': others[:6], 'related': [],
+                       'zh_only': loc == 'en', 'facts': [], 'action': None})
     # top stories: the last 48 hours by importance, then older selected events
     recent = [e for e in events if (stamp(cutoff) - stamp(e['last_at'])).total_seconds() <= 48 * 3600]
     older = sorted([e for e in events if e not in recent], key=lambda e: e['last_at'], reverse=True)
-    top = sorted(recent, key=lambda e: -e['importance']) + older
-    feed = sorted([x for x in items if x.get('score', 0) >= BROWSE_FLOOR], key=lambda x: stamp(x['published_at']), reverse=True)
+    # Prefer primary releases. Collapse the source cluster before listing other news.
+    top = list(_unique(sorted(recent, key=lambda e: (not e['official'], -e['importance'])) + older))[:40]
+    selected = {e['id'] for e in top}
+    covered = {key for event in snap['events'] if event['event_id'] in selected for key in event['items']}
+    feed = sorted([x for x in items if x['item_id'] not in covered and x.get('score', 0) >= BROWSE_FLOOR], key=lambda x: stamp(x['published_at']), reverse=True)
     feed = [{'title': L.tidy(x['title_zh'], loc), 'url': x['canonical_url'], 'publisher': x['publisher'], 'topic': x['topic'],
              'topic_name': _topic(x['topic'], loc), 'time': _when(x['published_at'], loc), 'day': stamp(x['published_at']).astimezone(BEIJING).date().isoformat(),
              'official': x.get('source_tier') == 'T1'} for x in feed]
     eds = sorted((NEWS / 'editions').glob('*.json'), reverse=True) if (NEWS / 'editions').exists() else []
     editions = [{'date': f.stem, 'file': f'news-edition-{f.stem}.html'} for f in eds]
     months = sorted([f.stem for f in (NEWS / 'archive').glob('*.json')], reverse=True) if (NEWS / 'archive').exists() else []
-    return {'enabled': True, 'labels': lab, 'updated_at': snap.get('as_of'), 'events': top[:40], 'home_events': top[:6], 'items': feed[:200],
+    return {'enabled': True, 'labels': lab, 'updated_at': snap.get('as_of'), 'events': top[:40], 'home_events': top[:6], 'items': list(_unique(feed))[:200],
             'editions': editions[:30], 'months': [{'month': m, 'file': f'news-archive-{m}.html'} for m in months],
             'topics': [{'id': k, 'name': v[0 if loc == 'zh' else 1]} for k, v in TOPICS.items()]}
 
@@ -165,11 +190,12 @@ def edition_context(day, loc):
     lab = LABELS[loc]
     fmt = lambda iso: stamp(iso).astimezone(BEIJING).strftime('%m-%d %H:%M')
     show = _ai_on()
-    row = lambda r: {**_headline(r['title_zh'], r.get('ai'), loc, show), 'summary': r.get('summary_zh', '') if r.get('summary_zh') != r['title_zh'] else '',
+    row = lambda r: {**_headline(r['title_zh'], r.get('ai'), loc, show), 'summary': _summary(r),
                      'url': r['url'], 'publisher': r['publisher'], 'n_sources': len(r['publishers']), 'topic_name': _topic(r['topic'], loc)}
+    seen = set()
     return {'date': day, 'final': ed.get('final', False), 'title': lab['edition_title'].format(date=day),
             'window': lab['edition_window'].format(start=fmt(ed['window'][0]), end=fmt(ed['window'][1])),
-            'body': [row(r) for r in ed['body']], 'quick': [row(r) for r in ed['quick']], 'labels': lab}
+            'body': list(_unique(map(row, ed['body']), seen)), 'quick': list(_unique(map(row, ed['quick']), seen)), 'labels': lab}
 
 
 def archive_context(month, loc):
@@ -179,8 +205,9 @@ def archive_context(month, loc):
     index = news_ai.index_cache(news_ai.load_cache(NEWS)) if show else {}
     ai_of = lambda x: news_ai.shown_fields(index.get((x['item_id'], news_ai.content_hash(news_ai.source_input(x))), {}))
     rows = [{'id': x['item_id'], **_headline(x['title_zh'], ai_of(x), loc, show), 'url': x['canonical_url'], 'publisher': x['publisher'], 'topic_name': _topic(x.get('topic'), loc),
-             'time': _when(x['published_at'], loc), 'summary': x.get('summary_zh', '') if x.get('summary_zh') != x['title_zh'] else ''}
+             'time': _when(x['published_at'], loc), 'summary': _summary(x)}
             for x in rows if x.get('topic') in TOPICS]
+    rows = list(_unique(rows))
     return {'month': month, 'title': lab['archive_title'].format(month=month), 'rows': rows, 'count': lab['items_n'].format(n=len(rows)), 'labels': lab}
 
 

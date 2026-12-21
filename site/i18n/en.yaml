@@ -30,7 +30,7 @@ nav:
   evidence: Thesis & Evidence
   updates: Release Updates
   charts: Evidence Explorer
-  method: Method & Eval
+  method: "Methodology"
 
 page:
   news:
@@ -68,13 +68,13 @@ page:
     description: "Hypotheses, evidence tests, policy context and the preregistered terminal decision rules behind the thesis."
   updates:
     title: Release Updates
-    description: "Append-only record of the baseline, amendments, automatic data refreshes and analyst updates, with commit hashes."
+    description: "Changes to the research view and their rationale."
   charts:
     title: Evidence Explorer
     description: "Every series behind the thesis, with metric, period, unit, source and as-of date."
   method:
-    title: Method & Eval
-    description: "How the system keeps itself honest: deterministic eval checks, data sources and their status, known limitations."
+    title: "Methodology"
+    description: "Assumptions, decision criteria and data limitations."
 
 selector:
   question: Is China forming a sustainable turning point in nominal growth?
@@ -87,9 +87,9 @@ banner:
 footer:
   built_html: 'Built {built} from commit <span class="mono">{commit}</span>.'
   uncommitted: uncommitted
-  boundary: "Public build: official / open sources only (NBS, PBOC, MOF, GACC, FRED). Licensed data is never published; claims that rely on it are marked as withheld."
-  boundary_track02: "Track 02 uses official CN/JP statistics (NBS, PBOC, MOF, SAFE, Japan Cabinet Office ESRI, BOJ, MOF Japan), international bodies (BIS, World Bank, IEA), and authorized public research institutions (NIFD, IFR, Recruit Works, MyCOS, Zhaopin–PKU), with exact scope and definitions documented per chart."
-  not_advice: Research system, not investment advice.
+  boundary: "Figures use official and open sources. Restricted data are withheld under licence."
+  boundary_track02: "This study uses official CN/JP statistics (NBS, PBOC, MOF, SAFE, Japan Cabinet Office ESRI, BOJ, MOF Japan), international bodies (BIS, World Bank, IEA), and authorized public research institutions (NIFD, IFR, Recruit Works, MyCOS, Zhaopin–PKU), with exact scope and definitions documented per chart."
+  not_advice: "For research purposes only. This is not investment advice."
   by_liyz_html: 'A project by <a href="https://www.byliyz.com/" rel="noopener">liyz</a>.'
   col_site: Site
   col_research: "Research & method"
@@ -171,7 +171,7 @@ claim:
   type_hint: "Fact: an observation. Derived: a calculation from observations. Inference: a judgment resting on listed claims."
   more_sources: "+{n} more sources"
   open_evidence: Open in Thesis & Evidence
-  lineage: Technical lineage
+  lineage: "Sources and calculations"
   id: Claim
   as_of: As of
   supports: Rests on
@@ -228,8 +228,8 @@ home:
     confidence: Judgment confidence
     status: Status
     evidence_as_of: Evidence as of
-    refresh: Latest data refresh
-  prob_note: "Discretionary analyst judgment on a 5ppt grid; not a statistically calibrated model probability."
+    refresh: Latest data update
+  prob_note: Analyst estimate in five percentage point increments, without statistical calibration.
   states_title: Where each hypothesis stands
   states_note: "A qualitative read set by the analyst. Test counts are diagnostics on the Evidence page, not a weighted score, and they do not set these states."
   key_evidence: Key evidence
@@ -281,7 +281,7 @@ home:
   sources_link: Method and data boundary
 
 evidence:
-  h1: "Hypotheses, tests and claims"
+  h1: "Drivers of nominal growth"
   intro: "Evidence tests move one hypothesis each. Only the preregistered terminal rules below can confirm or falsify the thesis."
   asof_html: 'Results are the automatic evidence state as of <strong>{asof}</strong>; the last column shows each test at the baseline ({base}).'
   counts_note: "Test counts are diagnostics, not a weighted score."
@@ -305,7 +305,7 @@ evidence:
 
 policy:
   title: Policy context
-  intro: "Official policy events, curated by hand from official sources. They give context for H3 (policy impulse) and are not evidence tests: they never feed a terminal rule and they do not change the preregistered baseline or any earlier judgment."
+  intro: Policy announcements provide context. Only realised outcomes enter the decision criteria.
   realized_note: "Realized impulse is what the credit and budget data show. An announcement or an allocation is not yet realized impulse."
   forward_note: "Announcements, allocations and their stage. Context, not evidence tests."
   stage_label: Stage of the measure
@@ -314,12 +314,12 @@ policy:
     col_what: What it holds
     col_read: Current read
     frozen: Frozen baseline judgment
-    frozen_what: "The information the preregistered baseline used for H3: the credit and budget tests and the claims behind them. No policy announcement is part of it."
+    frozen_what: Credit and budget data available at the initial assessment.
     frozen_read: "Unchanged. It is never rewritten."
     forward: Forward policy stance
     forward_what: "Official events listed below, with their stage."
     realized: Realized quantitative impulse
-    realized_what: "What the latest credit and budget-expenditure data show, on the H3 tests."
+    realized_what: "What the latest credit and budget-expenditure data show, on the policy tests."
   category:
     fiscal: Fiscal
     monetary: Monetary
@@ -401,7 +401,7 @@ charts:
   lede: "The core metrics, grouped by the hypothesis they serve. Each chart states its metric, period, unit, source and as-of date. Licensed series are not shown in the public build."
 
 updates:
-  h1: "Baseline, amendments, data refreshes and updates"
+  h1: "Initial view and revisions"
   lede: "Everything here is append-only. The baseline was frozen before the first tested release; nothing earlier is ever rewritten, and the commit hashes let anyone check."
   legend:
     baseline: "the preregistered thesis, tests and judgment"
@@ -439,9 +439,9 @@ updates:
 
 method:
   h1: How the system keeps itself honest
-  chain_title: Research chain
+  chain_title: "What would confirm a sustained recovery?"
   chain: "Observation → surprise → marginal change → decomposition → mechanism → cross-check → research view → asset implication → evidence test. Every interpretation answers ten questions, from \"compared with what?\" to \"what print would prove this wrong?\""
-  lenses: "Four lenses keep the wording honest. Level: where an indicator stands. Marginal change: which way it is moving now, which cumulative series can hide. Breadth: whether the move is shared. Mechanism: what drives it. A claim that mixes them is rewritten before it is published."
+  lenses: "We compare levels, momentum and breadth to distinguish upstream price pressure from a recovery in domestic demand. Monthly and quarterly readings help identify turning points that cumulative figures can obscure."
   flow_title: From data to thesis
   flow:
     obs_t: Observations
@@ -640,7 +640,7 @@ desk:
   open_evidence: View evidence and hypotheses
   judgment: Analyst research state
   reviewed_update: A reviewed update is available in the research history.
-  judgment_date: Judgment as of
+  judgment_date: Research view as of
   releases_title: Releases and revisions
   no_new_today: No new verified release today. The latest available releases are listed below.
   revision: Data revision
@@ -681,7 +681,7 @@ data_explorer:
   deflator: Implied GDP deflator YoY
   deflator_note: Calculated from nominal and real GDP with the existing deterministic
     formula; input observations remain linked.
-  unknown_release: Release time unknown; retrieval time is shown.
+  unknown_release: First release date unavailable.
   unknown: Unknown
   tooltip: 'Released: {released}; retrieved: {retrieved}; vintage: {vintage}'
   range: Chart range
@@ -714,7 +714,7 @@ data_explorer:
 
 official_inbox:
   kicker: Official announcements
-  description: Official releases and policy documents, with source dates and a separate review trail.
+  description: Changes in policy language and measures across official releases.
   count: '{n} source items'
   archive_count: '{n} archived on first collection'
   quarantine_count: '{n} awaiting a trustworthy date'
@@ -808,7 +808,7 @@ prices:
 research:
   title: Research editions
   description: China macro research from public observations, with charts, counter-evidence and sources.
-  draft: Research draft · awaiting analyst
+  draft: Unreviewed draft
   period: Reporting period · Beijing time
   asof: Evidence cutoff
   generated: Generated
@@ -832,7 +832,7 @@ research:
   prior: Frozen prior
   sources: Sources and coverage
   coverage: Only the available public price, activity, property, orders and money series are assessed. GDP without a verified release date is not treated as a dated release; no asset-price inference is made. Missing sectors are not filled with news or estimates.
-  vintage: Retrospective factual draft generated now, not a report published or signed in the historical period. Public captures made after the cutoff may reconstruct earlier releases; retrieval dates and limitations are disclosed below. This is not an independently archived point-in-time vintage.
+  vintage: Reconstructed using sources that may have become available after the period ended. This limits point-in-time comparisons.
   unknown: Official release time unknown; availability uses capture time.
   release: Released
   retrieved: Retrieved
@@ -842,8 +842,8 @@ research:
   json: Structured research data
   refreshes: Refresh records during the period
   legacy: Research library
-  weekly: Latest Weekly
-  monthly: Latest Monthly
+  weekly: Weekly
+  monthly: Monthly
   chart_shortfall: Fewer than three chartable series are available at this cutoff; coverage is limited to the actual observations below.
 
 review:
@@ -876,8 +876,8 @@ review:
     edit: edit
 
 jp:
-  tracks_heading: Thematic research tracks
-  track02_kicker: "Track 02 · Structural monitor"
+  tracks_heading: Thematic research
+  track02_kicker: China and Japan
   open_special: Open monitor
   baseline_date: Research baseline
   chart_date: Chart data as of

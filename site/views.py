@@ -140,9 +140,17 @@ class View:
             return mid
         return (m.name_zh or self.need(f"metric {mid} name", m.name)) if self.loc == "zh" else m.name
 
+    def prose(self, text: str) -> str:
+        """Expand research shorthand in authored commentary only."""
+        names = ["supply and import costs", "prices", "domestic demand", "policy", "external demand"]
+        if self.loc == "zh":
+            names = ["供给与输入性价格", "价格", "内需", "政策", "外需"]
+        text = re.sub(r" ?[（(]I-\d+[）)]", "", text)
+        return re.sub(r"(?<![A-Za-z0-9-])H([0-4])(?![0-9-])", lambda m: names[int(m[1])], text)
+
     def metric_role(self, mid: str) -> str:
         m = self.m["metrics"][mid]
-        return (m.role_zh or self.need(f"metric {mid} role", m.role)) if self.loc == "zh" else m.role
+        return self.prose((m.role_zh or self.need(f"metric {mid} role", m.role)) if self.loc == "zh" else m.role)
 
     def unit(self, unit: str) -> str:
         key = f"units.{unit}"
@@ -192,6 +200,7 @@ class View:
         if self.loc == "zh":
             t["window"] = self.fz.get("windows", {}).get(row["window"]) or self.need(f"window {row['window']}", row["window"])
             t["check"] = self.fz.get("checks", {}).get(row["check"]) or self.need(f"check {row['check']}", row["check"])
+        t["check"] = t["check"].replace("T-H1-02", "PPI同比增速较六个月前上升" if self.loc == "zh" else "higher PPI inflation than six months ago")
         return t
 
     # ------------------------------------------------------------ claims and provenance
@@ -211,7 +220,7 @@ class View:
         if it.get("released"):
             tail = self.t("prov.released", date=self.date(it["released"]))
         else:
-            tail = self.t("prov.retrieved", date=self.date(it["retrieved"]))
+            return " · ".join([inst, main])
         return " · ".join([inst, main, tail])
 
     def derived_name(self, it: dict) -> str:
@@ -231,7 +240,7 @@ class View:
         prov = [self.prov_line(it) for it in c["prov"]]
         return {
             **{k: c[k] for k in ("id", "type", "stance", "hypotheses", "withheld", "supports", "source", "refs")},
-            "text": c["text"][self.loc],
+            "text": self.prose(c["text"][self.loc]),
             "type_label": self.t(f"claim_type.{c['type']}"),
             "prov": prov[:3], "prov_more": max(0, len(prov) - 3), "prov_all": prov,
             "as_of": c["as_of"], "lineage": c["lineage"],
