@@ -1,0 +1,542 @@
+{
+  "competing_explanation": {
+    "claim": "Any price improvement is driven by supply discipline or imported commodity costs without demand confirmation, so it is not sustainable.",
+    "discriminating_tests": [
+      {
+        "description": "Core CPI inflation is higher than six months earlier.",
+        "outcome": "false",
+        "test": "T-H2-01"
+      },
+      {
+        "description": "M1 growth is higher than six months earlier.",
+        "outcome": "false",
+        "test": "T-H2-02"
+      },
+      {
+        "description": "Property sales are contracting less (or growing more) than six months earlier.",
+        "outcome": "false",
+        "test": "T-H2-03"
+      },
+      {
+        "description": "Manufacturing new orders are expanding on a 3-month average.",
+        "outcome": "false",
+        "test": "T-H2-04"
+      },
+      {
+        "description": "Net new medium and long-term household loans (mortgages) are positive on a 3-month average.",
+        "outcome": "false",
+        "test": "T-H2-06"
+      }
+    ],
+    "hypothesis": "H0",
+    "name": "Supply-led bounce (competing)",
+    "tests_now": {
+      "challenges": 0,
+      "insufficient_data": 0,
+      "supports": 3
+    }
+  },
+  "context_sha256": "47162d88c27a434ddab4f4f1de420ecb1b3c87ba56c52439c1011ffffc818225",
+  "contradicting_evidence": [
+    {
+      "description": "Core CPI inflation is higher than six months earlier.",
+      "effect": "challenges",
+      "hypothesis": "H2",
+      "latest_period": "2026-11",
+      "observed": -0.3,
+      "outcome": "false",
+      "test": "T-H2-01"
+    },
+    {
+      "description": "M1 growth is higher than six months earlier.",
+      "effect": "challenges",
+      "hypothesis": "H2",
+      "latest_period": "2026-11",
+      "observed": -1.3,
+      "outcome": "false",
+      "test": "T-H2-02"
+    },
+    {
+      "description": "Property sales are contracting less (or growing more) than six months earlier.",
+      "effect": "challenges",
+      "hypothesis": "H2",
+      "latest_period": "2026-11",
+      "observed": -3.8,
+      "outcome": "false",
+      "test": "T-H2-03"
+    },
+    {
+      "description": "Manufacturing new orders are expanding on a 3-month average.",
+      "effect": "challenges",
+      "hypothesis": "H2",
+      "latest_period": "2026-11",
+      "observed": 49.7667,
+      "outcome": "false",
+      "test": "T-H2-04"
+    },
+    {
+      "description": "Net new medium and long-term household loans (mortgages) are positive on a 3-month average.",
+      "effect": "challenges",
+      "hypothesis": "H2",
+      "latest_period": "2026-11",
+      "observed": -615.2867,
+      "outcome": "false",
+      "test": "T-H2-06"
+    },
+    {
+      "description": "Aggregate credit growth is not decelerating over the last quarter.",
+      "effect": "challenges",
+      "hypothesis": "H3",
+      "latest_period": "2026-11",
+      "observed": -0.2,
+      "outcome": "false",
+      "test": "T-H3-01"
+    },
+    {
+      "description": "New export orders are expanding on a 3-month average.",
+      "effect": "challenges",
+      "hypothesis": "H4",
+      "latest_period": "2026-11",
+      "observed": 49.2,
+      "outcome": "false",
+      "test": "T-H4-02"
+    },
+    {
+      "description": "Oil is higher than six months earlier (imported cost push).",
+      "effect": "supports",
+      "hypothesis": "H0",
+      "latest_period": "2026-10",
+      "observed": 5.5991,
+      "outcome": "true",
+      "test": "T-H0-01"
+    },
+    {
+      "description": "Copper is higher than six months earlier (global metals cost push).",
+      "effect": "supports",
+      "hypothesis": "H0",
+      "latest_period": "2026-10",
+      "observed": 1617.2859,
+      "outcome": "true",
+      "test": "T-H0-02"
+    },
+    {
+      "description": "Consumer-goods factory prices are still falling, so the PPI rise has not passed downstream.",
+      "effect": "supports",
+      "hypothesis": "H0",
+      "latest_period": "2026-11",
+      "observed": -0.4,
+      "outcome": "true",
+      "test": "T-H0-03"
+    }
+  ],
+  "created_at": "2026-12-29T09:40:49Z",
+  "created_by": "deterministic:cnmacro.review",
+  "flips_since_judgment": [
+    {
+      "effect_from": "challenges",
+      "effect_to": "supports",
+      "from": "false",
+      "hypothesis": "H1",
+      "period_from": "2026-08",
+      "period_to": "2026-11",
+      "test": "T-H1-01",
+      "to": "true"
+    },
+    {
+      "effect_from": "challenges",
+      "effect_to": "supports",
+      "from": "false",
+      "hypothesis": "H1",
+      "period_from": "2026Q2",
+      "period_to": "2026Q3",
+      "test": "T-H1-05",
+      "to": "true"
+    },
+    {
+      "effect_from": "supports",
+      "effect_to": "challenges",
+      "from": "true",
+      "hypothesis": "H2",
+      "period_from": "2026-08",
+      "period_to": "2026-11",
+      "test": "T-H2-03",
+      "to": "false"
+    }
+  ],
+  "hypotheses": {
+    "H0": {
+      "flips": [],
+      "mechanical_delta": "unchanged",
+      "name": "Supply-led bounce (competing)",
+      "tests_now": {
+        "challenges": 0,
+        "insufficient_data": 0,
+        "supports": 3
+      },
+      "tests_prior": {
+        "challenges": 0,
+        "insufficient_data": 0,
+        "supports": 3
+      }
+    },
+    "H1": {
+      "flips": [],
+      "mechanical_delta": "unchanged",
+      "name": "Price turn",
+      "tests_now": {
+        "challenges": 0,
+        "insufficient_data": 0,
+        "supports": 6
+      },
+      "tests_prior": {
+        "challenges": 0,
+        "insufficient_data": 0,
+        "supports": 6
+      }
+    },
+    "H2": {
+      "flips": [],
+      "mechanical_delta": "unchanged",
+      "name": "Domestic demand",
+      "tests_now": {
+        "challenges": 5,
+        "insufficient_data": 0,
+        "supports": 1
+      },
+      "tests_prior": {
+        "challenges": 5,
+        "insufficient_data": 0,
+        "supports": 1
+      }
+    },
+    "H3": {
+      "flips": [],
+      "mechanical_delta": "unchanged",
+      "name": "Policy impulse",
+      "tests_now": {
+        "challenges": 1,
+        "insufficient_data": 0,
+        "supports": 1
+      },
+      "tests_prior": {
+        "challenges": 1,
+        "insufficient_data": 0,
+        "supports": 1
+      }
+    },
+    "H4": {
+      "flips": [],
+      "mechanical_delta": "unchanged",
+      "name": "External demand",
+      "tests_now": {
+        "challenges": 1,
+        "insufficient_data": 0,
+        "supports": 1
+      },
+      "tests_prior": {
+        "challenges": 1,
+        "insufficient_data": 0,
+        "supports": 1
+      }
+    }
+  },
+  "kind": "thesis_review_draft",
+  "new_facts": [
+    {
+      "change": -1.2,
+      "metric_id": "cn_ind_profit_ytd_yoy",
+      "name": "Industrial enterprise profits, YTD YoY",
+      "name_zh": "规模以上工业企业利润总额累计同比",
+      "period": "2026-11",
+      "previous_period": "2026-10",
+      "previous_value": 16.0,
+      "quality_flag": "ok",
+      "ref": "obs:cn_ind_profit_ytd_yoy@2026-11",
+      "release_date": "2026-12-27T09:30:00+08:00",
+      "source": "NBS",
+      "tested": true,
+      "unit": "%",
+      "value": 14.8
+    }
+  ],
+  "previous_state": {
+    "as_of": "2026-10-04T06:00:00Z",
+    "author": "preregistered baseline",
+    "conviction": "LOW",
+    "file": "2026-10-04-baseline.yaml",
+    "kind": "baseline",
+    "last_update_direction": "UNCHANGED",
+    "probability": 0.3,
+    "statement_en": "The deflator turned positive in 2026Q2 and the price leg is more likely than not to hold through 2027Q1 (I-05); the September PMI output price index points to renewed factory-gate momentum. But the turn is concentrated upstream and coincides with the oil and metals shock (I-01). Private domestic demand has not turned (I-02): with the September PMI, new orders slipped below the expansion line on a three-month average, so fewer demand tests pass than the three of six that confirmation requires. Policy impulse is fading (I-03); exports help but do not satisfy the domestic-demand leg (I-04). Price leg roughly 65%, demand leg below even odds given the price leg: 30%.",
+    "statement_zh": null,
+    "status": "ACTIVE",
+    "terminal_rule_fired": null
+  },
+  "proposal": {
+    "conviction": "LOW",
+    "last_update_direction": "UNCHANGED",
+    "probability": 0.3,
+    "status": "ACTIVE",
+    "thesis_change": "none_proposed",
+    "why": "the draft is produced by code; it never proposes a probability, conviction or status change. Only the analyst can, by choosing Edit."
+  },
+  "refresh_record": {
+    "as_of": "2026-12-29T09:40:13+00:00",
+    "file": "2026-12-29T0940Z.json",
+    "previous_evidence_as_of": "2026-12-23T11:39:31+00:00",
+    "sha256": "2aeec265a1fd2802f0c9c574148fad4b32d474d0338d92902ab4dd1a14ed28ac"
+  },
+  "release": {
+    "entries": [
+      {
+        "metrics": [
+          "cn_ind_profit_ytd_yoy"
+        ],
+        "name": "2026-11 industrial profits (工业经济效益月度报告)",
+        "period": "2026-11",
+        "release_at": "2026-12-27T09:30:00+08:00",
+        "url": "https://data.stats.gov.cn/dg/website/publicrelease/web/external/queryAgendas?startDate=2026/10/01%2000:00:00&endDate=2026/12/31%2023:59:59"
+      }
+    ],
+    "name": "2026-11 industrial profits (工业经济效益月度报告)",
+    "period": "2026-11",
+    "release_at": "2026-12-27T09:30:00+08:00"
+  },
+  "research_inputs": {
+    "as_of": "2026-12-28T20:00:00Z",
+    "file": "2026-12-28.json",
+    "items": [
+      {
+        "available_at": "2026-12-25T04:13:13Z",
+        "event_id": "event_6bcab0012084323fd159",
+        "evidence_kind": "first_party_policy",
+        "hypotheses": [
+          "H3"
+        ],
+        "linked_metrics": [
+          "cn_budget_exp_ytd_yoy",
+          "cn_tsf_govbond_flow"
+        ],
+        "mechanism": "policy impulse and transmission",
+        "published_at": "2026-12-23T16:00:00Z",
+        "publisher": "gov.cn",
+        "source_url": "https://www.gov.cn/zhengce/zhengceku/202612/content_7089668.htm",
+        "title": "关于深入贯彻民营经济促进法实施“法治护航民营经济”行动若干重点举措的通知",
+        "triage": "research_needed",
+        "why_relevant": "Policy signals require funding and real-demand confirmation; announcements do not establish effects."
+      },
+      {
+        "available_at": "2026-12-28T04:17:59Z",
+        "event_id": "event_3ea4b80427b6861511df",
+        "evidence_kind": "first_party_policy",
+        "hypotheses": [
+          "H3"
+        ],
+        "linked_metrics": [
+          "cn_budget_exp_ytd_yoy",
+          "cn_tsf_govbond_flow"
+        ],
+        "mechanism": "policy impulse and transmission",
+        "published_at": "2026-12-27T16:00:00Z",
+        "publisher": "gov.cn",
+        "source_url": "https://www.gov.cn/zhengce/zhengceku/202612/content_7089812.htm",
+        "title": "自然资源部关于进一步推进海域分层立体利用的通知",
+        "triage": "research_needed",
+        "why_relevant": "Policy signals require funding and real-demand confirmation; announcements do not establish effects."
+      },
+      {
+        "available_at": "2026-12-22T03:52:44Z",
+        "event_id": "evt-947559432891",
+        "evidence_kind": "media_report",
+        "hypotheses": [
+          "H2"
+        ],
+        "linked_metrics": [
+          "cn_ip_yoy",
+          "cn_retail_sales_yoy",
+          "cn_rgdp_yoy"
+        ],
+        "mechanism": "domestic demand and credit",
+        "published_at": "2026-12-22T02:26:55Z",
+        "publisher": "东方财富",
+        "source_url": "https://finance.eastmoney.com/a/202612223961119458.html",
+        "title": "中央要求慎出“有收缩效应的增量政策” 有何深意？",
+        "triage": "monitor",
+        "why_relevant": "Check consumption, orders, property and credit for domestic-demand transmission."
+      },
+      {
+        "available_at": "2026-12-23T05:52:35Z",
+        "event_id": "evt-233446d3adf3",
+        "evidence_kind": "first_party_policy",
+        "hypotheses": [
+          "H2"
+        ],
+        "linked_metrics": [
+          "cn_ip_yoy",
+          "cn_retail_sales_yoy",
+          "cn_rgdp_yoy"
+        ],
+        "mechanism": "domestic demand and credit",
+        "published_at": "2026-12-22T16:00:00Z",
+        "publisher": "商务部",
+        "source_url": "https://www.mofcom.gov.cn/xwfb/sjfzrfb/art/2026/art_a41fc166e843467db60f9a66cb822e9a.html",
+        "title": "商务部消费促进司负责人谈2026年1-11月我国消费市场情况",
+        "triage": "monitor",
+        "why_relevant": "Check consumption, orders, property and credit for domestic-demand transmission."
+      },
+      {
+        "available_at": "2026-12-23T05:52:35Z",
+        "event_id": "evt-b169603cb65d",
+        "evidence_kind": "first_party_policy",
+        "hypotheses": [
+          "H3"
+        ],
+        "linked_metrics": [
+          "cn_m1_yoy",
+          "cn_tsf_stock_yoy"
+        ],
+        "mechanism": "policy impulse and transmission",
+        "published_at": "2026-12-22T16:00:00Z",
+        "publisher": "财政部",
+        "source_url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202612/t20261223_4007178.htm",
+        "title": "常军红视频出席2026年第三次金砖国家财政和央行副手会议",
+        "triage": "monitor",
+        "why_relevant": "Policy signals require funding and real-demand confirmation; announcements do not establish effects."
+      }
+    ],
+    "sha256": "bdc0ffa457c61e59966be555c31dc4f98ec53222156ed3e9817811d83d39b21b"
+  },
+  "review_id": "2026-12-29T0940Z",
+  "status": "awaiting_analyst",
+  "suggested_direction": {
+    "direction": "neutral",
+    "note": "mechanical tally of evidence-test flips; the analyst judgment is unchanged until an update is appended",
+    "score": 0
+  },
+  "supporting_evidence": [
+    {
+      "description": "PPI month-on-month momentum is positive on a 3-month average.",
+      "effect": "supports",
+      "hypothesis": "H1",
+      "latest_period": "2026-11",
+      "observed": 0.5333,
+      "outcome": "true",
+      "test": "T-H1-01"
+    },
+    {
+      "description": "PPI YoY is higher than six months earlier.",
+      "effect": "supports",
+      "hypothesis": "H1",
+      "latest_period": "2026-11",
+      "observed": 1.4,
+      "outcome": "true",
+      "test": "T-H1-02"
+    },
+    {
+      "description": "PMI output prices signal rising factory-gate prices on average.",
+      "effect": "supports",
+      "hypothesis": "H1",
+      "latest_period": "2026-11",
+      "observed": 50.6667,
+      "outcome": "true",
+      "test": "T-H1-03"
+    },
+    {
+      "description": "The implied GDP deflator is non-negative in the latest quarter.",
+      "effect": "supports",
+      "hypothesis": "H1",
+      "latest_period": "2026Q3",
+      "observed": 1.4394,
+      "outcome": "true",
+      "test": "T-H1-04"
+    },
+    {
+      "description": "The implied GDP deflator is non-negative for two consecutive quarters.",
+      "effect": "supports",
+      "hypothesis": "H1",
+      "latest_period": "2026Q3",
+      "observed": 1.4394,
+      "outcome": "true",
+      "test": "T-H1-05"
+    },
+    {
+      "description": "Industrial profits are growing year-to-date (reflation reaching margins).",
+      "effect": "supports",
+      "hypothesis": "H1",
+      "latest_period": "2026-11",
+      "observed": 14.8,
+      "outcome": "true",
+      "test": "T-H1-06"
+    },
+    {
+      "description": "Retail sales growth is higher than three months earlier.",
+      "effect": "supports",
+      "hypothesis": "H2",
+      "latest_period": "2026-11",
+      "observed": 0.1,
+      "outcome": "true",
+      "test": "T-H2-05"
+    },
+    {
+      "description": "Budget expenditure is growing year-to-date.",
+      "effect": "supports",
+      "hypothesis": "H3",
+      "latest_period": "2026-11",
+      "observed": 0.7,
+      "outcome": "true",
+      "test": "T-H3-02"
+    },
+    {
+      "description": "Exports are growing on a 3-month average.",
+      "effect": "supports",
+      "hypothesis": "H4",
+      "latest_period": "2026-11",
+      "observed": 33.9,
+      "outcome": "true",
+      "test": "T-H4-01"
+    }
+  ],
+  "terminal": {
+    "owner": "code",
+    "rule_fired": null,
+    "status": "ACTIVE"
+  },
+  "test_changes_this_release": {
+    "flipped": [],
+    "marginal": [
+      {
+        "change": -1.2,
+        "hypothesis": "H1",
+        "observed_from": 16.0,
+        "observed_to": 14.8,
+        "period_from": "2026-10",
+        "period_to": "2026-11",
+        "test": "T-H1-06"
+      }
+    ]
+  },
+  "text": {
+    "en": "Release of 2026-12-27: Industrial enterprise profits, YTD YoY 2026-11 14.8% (prior 16.0%). No preregistered evidence test changed outcome on this release; since the judgment in force (2026-10-04-baseline.yaml, 2026-10-04) the changes are: T-H1-01 false→true, T-H1-05 false→true, T-H2-03 true→false. Across all tests, 9 currently read in favour of the thesis and 10 against it (H0, the supply-led explanation, counted against). Terminal status ACTIVE. Proposed: no change to the thesis; probability stays 30%, conviction LOW, status ACTIVE.",
+    "zh": "2026-12-27 发布：规模以上工业企业利润总额累计同比 2026-11 14.8%（前值 16.0%）。本次发布没有预注册证据检验改变结果；相对现行判断（2026-10-04-baseline.yaml，2026-10-04），检验变化为：T-H1-01 false→true、T-H1-05 false→true、T-H2-03 true→false。全部检验中，目前 9 项支持命题、10 项不支持（H0 供给主导解释计为不支持）。终止状态：进行中。建议：命题判断不变；概率维持 30%，信心低，状态进行中。"
+  },
+  "version": 1,
+  "watch_next": [
+    {
+      "metrics": [
+        "cn_pmi_mfg",
+        "cn_pmi_new_export_orders",
+        "cn_pmi_new_orders",
+        "cn_pmi_output_price"
+      ],
+      "periods": [
+        "2026-12"
+      ],
+      "release_at": "2026-12-31T01:30:00Z",
+      "tests": [
+        "T-H1-03",
+        "T-H2-04",
+        "T-H4-02"
+      ]
+    }
+  ]
+}
