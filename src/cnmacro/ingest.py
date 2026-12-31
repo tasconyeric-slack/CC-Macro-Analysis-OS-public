@@ -378,13 +378,14 @@ def with_nbs_release(base, log=print):
     surfaced in logs and freshness monitoring, not silently called current.
     """
     from .firstprint import ACTIVITY_METRICS, activity_release_rows
+    from .pmi_firstprint import PMI_METRICS, pmi_release_rows
 
     def fetch(route_name, ms, held, metrics, calendar, got):
         selected = {m.metric_id for m in ms}
-        if route_name != "nbs" or not (NBS_RELEASE_METRICS | ACTIVITY_METRICS) & selected:
+        if route_name != "nbs" or not (NBS_RELEASE_METRICS | ACTIVITY_METRICS | PMI_METRICS) & selected:
             return base(route_name, ms, held, metrics, calendar, got)
 
-        price, activity, portal = [], [], {}
+        price, activity, pmi, portal = [], [], [], {}
         if selected & NBS_RELEASE_METRICS:
             try:
                 price = nbs_release_rows(ms, held, calendar, got)
@@ -397,16 +398,24 @@ def with_nbs_release(base, log=print):
                 log(f"source nbs (GDP/activity first print): {len(activity)} row(s)")
             except Exception as ex:
                 log(f"source nbs (GDP/activity first print): FAILED ({type(ex).__name__}: {ex})"[:350])
+        if selected & PMI_METRICS:
+            try:
+                pmi = pmi_release_rows(ms, held, calendar, got)
+                log(f"source nbs (PMI first print): {len(pmi)} row(s)")
+            except Exception as ex:
+                log(f"source nbs (PMI first print): FAILED ({type(ex).__name__}: {ex})"[:350])
         try:
             portal = base(route_name, ms, held, metrics, calendar, got)
         except Exception as ex:
-            if not (price or activity):
+            if not (price or activity or pmi):
                 raise
             log(f"source nbs (data portal): FAILED ({type(ex).__name__}: {ex}); keeping first prints"[:350])
         if price:
             portal["nbs_release.csv"] = price
         if activity:
             portal["nbs_activity_release.csv"] = activity
+        if pmi:
+            portal["nbs_pmi_release.csv"] = pmi
         return portal
     return fetch
 
