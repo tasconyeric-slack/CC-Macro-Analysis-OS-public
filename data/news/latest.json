@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31T02:35:46+00:00",
+ "as_of": "2026-12-31T10:41:12+00:00",
  "rule_version": "macro-rank-v1",
  "thresholds": {
   "T1": 55,
@@ -13,9 +13,9 @@
    "tier": "T1",
    "url": "https://www.stats.gov.cn/sj/zxfb/rss.xml",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "items": 16,
-   "new": 2,
+   "new": 0,
    "response_sha256": "2f3f96f057d6809b306f2a9404a660591c04b7be0574ad3e4d92271e3fc80158"
   },
   {
@@ -24,9 +24,9 @@
    "tier": "T1",
    "url": "https://www.stats.gov.cn/sj/sjjd/",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "items": 7,
-   "new": 1,
+   "new": 0,
    "response_sha256": "eec06f9dbbc0502df43623ee42a0c7a456ffb8d10b57e343df4f24f6b42e9927"
   },
   {
@@ -35,7 +35,7 @@
    "tier": "T1",
    "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "items": 9,
    "new": 0,
    "response_sha256": "088baae5dfc52a853c7e25b6599b18eb750822afdc54e3ac50484b6c087da112"
@@ -46,10 +46,10 @@
    "tier": "T1",
    "url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
-   "items": 6,
-   "new": 0,
-   "response_sha256": "c771e66ae6deb6f082771550e4c3623745da0ae97adc05448b8d88c073ce2d7e"
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "items": 8,
+   "new": 2,
+   "response_sha256": "58c086e951eabe6f1250f9da025d63be7641a99f95bab55da597b4df64959935"
   },
   {
    "source": "ndrc",
@@ -57,7 +57,7 @@
    "tier": "T1",
    "url": "https://www.ndrc.gov.cn/xwdt/xwfb/",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "items": 9,
    "new": 0,
    "response_sha256": "f3538b84981aa381caeba51018eed13b1d5389db2f07fdab15bf79ad4d45e594"
@@ -68,10 +68,10 @@
    "tier": "T1",
    "url": "https://www.mofcom.gov.cn/xwfb/index.html",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "items": 12,
-   "new": 0,
-   "response_sha256": "39e86bf2a172bca927591396452dcefbea2bcb6bbbf89a030b3d18acb0e92bac"
+   "new": 1,
+   "response_sha256": "f964fe1c3a5c046a78f64b2fb911f5cc31a492038fed5addcdd4b3ce4ae8ce9b"
   },
   {
    "source": "safe",
@@ -79,7 +79,7 @@
    "tier": "T1",
    "url": "https://www.safe.gov.cn/safe/whxw/index.html",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "items": 5,
    "new": 0,
    "response_sha256": "955b3824ef1d0323215d8338b8fbb497c2e5713700457acdc2fca1d97c522fa3"
@@ -90,10 +90,10 @@
    "tier": "T1",
    "url": "https://www.nfra.gov.cn/cbircweb/DocInfo/SelectDocByItemIdAndChild?itemId=915&pageSize=18&pageIndex=1",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "items": 1,
    "new": 0,
-   "response_sha256": "b4f73e0e091acf99f1b21d8150fea56ca754dab46a6f6ad6cdf3d6297f07a5f5"
+   "response_sha256": "62495b3eca0f37d288cf3b6cccae4fc3acafd72bbb820a0909b846e769d549ff"
   },
   {
    "source": "wallstreetcn",
@@ -101,7 +101,7 @@
    "tier": "T2",
    "url": "https://api-one.wallstcn.com/apiv1/content/lives?channel=global-channel&limit=100",
    "ok": false,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "error": "Command '['curl', '--fail', '--silent', '--show-error', '--location', '--max-time', '25', '-A', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129 Safari/537.36', 'https://api-on"
   },
   {
@@ -109,11 +109,9 @@
    "publisher": "新浪财经",
    "tier": "T2",
    "url": "https://zhibo.sina.com.cn/api/zhibo/feed?page=1&page_size=60&zhibo_id=152",
-   "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
-   "items": 7,
-   "new": 7,
-   "response_sha256": "ec5e048271bb037eb5139c10102865876fdc39e9f6400fed191e7351c3484d63"
+   "ok": false,
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "error": "source URL outside publisher"
   },
   {
    "source": "eastmoney",
@@ -121,10 +119,10 @@
    "tier": "T2",
    "url": "https://np-weblist.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=102&sortEnd=&pageSize=50&req_trace=1",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
-   "items": 6,
-   "new": 3,
-   "response_sha256": "96988c8a0316db4659529dd0d9ddf2f46703e2de29f97a915fca4e3dab0ba80b"
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "items": 4,
+   "new": 4,
+   "response_sha256": "dad21306ad13fa047de469bf27988d01d6f60a3b09ff8374c4cff8f7cab0aab3"
   },
   {
    "source": "yicai",
@@ -132,10 +130,10 @@
    "tier": "T2",
    "url": "https://www.yicai.com/api/ajax/getjuhelist?action=news&page=1&pagesize=25",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "items": 3,
-   "new": 2,
-   "response_sha256": "9e68cc5b479084c414db214ba8c9611c3c1c7b56cccaec8a86c11140fd4e42c1"
+   "new": 3,
+   "response_sha256": "bbace011ab0ef7d64b337bd882d309b2652e1e86fb523a900a4a77293cd05323"
   },
   {
    "source": "chinanews",
@@ -143,10 +141,10 @@
    "tier": "T2",
    "url": "https://www.chinanews.com.cn/rss/finance.xml",
    "ok": true,
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
-   "items": 10,
-   "new": 8,
-   "response_sha256": "50ab4cb5b0876283b704aab1a12ddf1f2d6a5f39369c71590abb5c792649fa73"
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "items": 7,
+   "new": 7,
+   "response_sha256": "b2ed2aca50feffddaab599d218482210d9b4dc0071231d6c5122c4b08c1c0100"
   }
  ],
  "ai_display": false,
@@ -157,7 +155,7 @@
   "prompt_version": "news-ai-prompt/3",
   "max_items": 12,
   "status": "disabled",
-  "candidates": 13,
+  "candidates": 16,
   "cache_hits": 0,
   "items_sent": 0,
   "items_enriched": 0,
@@ -184,7 +182,7 @@
    "first_at": "2026-12-31T09:30:03+08:00",
    "last_at": "2026-12-31T10:31:47+08:00",
    "score": 76,
-   "heat": 2.944,
+   "heat": 2.331,
    "publishers": [
     "东方财富",
     "中国新闻网",
@@ -192,7 +190,7 @@
    ],
    "official": true,
    "selected": true,
-   "importance": 99.09,
+   "importance": 96.64,
    "items": [
     "news_8963194022e19fc74f1b",
     "news_8403f773be75df33188a",
@@ -211,7 +209,7 @@
    "first_at": "2026-12-31",
    "last_at": "2026-12-31T10:31:23+08:00",
    "score": 76,
-   "heat": 2.708,
+   "heat": 2.144,
    "publishers": [
     "中国新闻网",
     "国家统计局",
@@ -219,13 +217,37 @@
    ],
    "official": true,
    "selected": true,
-   "importance": 98.15,
+   "importance": 95.89,
    "items": [
     "news_a091faca174d21d6f07d",
     "news_2891d892e0325f2b938f",
     "news_ba89c229120370fce573",
     "news_000adedf0e665ffc8d5f",
     "news_b11bb296b7b7457f3f65"
+   ]
+  },
+  {
+   "event_id": "evt-6b185223e47c",
+   "topic": "fiscal",
+   "title_zh": "国务院关税税则委员会关于调整对原产于加拿大的部分进口商品加征关税措施的公告",
+   "summary_zh": "国务院关税税则委员会关于调整对原产于加拿大的部分进口商品加征关税措施的公告",
+   "rep_id": "news_6b185223e47cc05753c3",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261231_4007735.htm",
+   "publisher": "财政部",
+   "source_tier": "T1",
+   "first_at": "2026-12-31",
+   "last_at": "2026-12-31",
+   "score": 81,
+   "heat": 0.583,
+   "publishers": [
+    "财政部"
+   ],
+   "official": true,
+   "selected": true,
+   "importance": 90.49,
+   "items": [
+    "news_6b185223e47cc05753c3",
+    "news_29143809fb45c0279449"
    ]
   },
   {
@@ -319,13 +341,13 @@
    "first_at": "2026-12-28T21:27:54+08:00",
    "last_at": "2026-12-30T07:53:24+08:00",
    "score": 77,
-   "heat": 0.462,
+   "heat": 0.366,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": true,
-   "importance": 83.01,
+   "importance": 82.62,
    "items": [
     "news_9b9c9b939d3df86522aa",
     "news_02a7d46740c331b6e2c2"
@@ -354,30 +376,6 @@
    "items": [
     "news_72aeac29892d50396f92",
     "news_7839c96100c925c10f08"
-   ]
-  },
-  {
-   "event_id": "release-trade-2026-11",
-   "topic": "trade",
-   "title_zh": "前11月广州外贸进出口超1.2万亿元创历史同期新高",
-   "summary_zh": "中新社广州12月28日电 (记者许青青)据广州海关28日发布的统计，今年前11月，广州市外贸进出口总值达1.21万亿元(人民币，下同)，同比(下同)增长6.7%，创历史同期新高。",
-   "rep_id": "news_6b49388ee74829751443",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-28/10756198.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-28T21:00:12+08:00",
-   "last_at": "2026-12-29T18:34:12+08:00",
-   "score": 76,
-   "heat": 0.315,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": true,
-   "importance": 81.42,
-   "items": [
-    "news_6b49388ee74829751443",
-    "news_2688c6af3e368e29da64"
    ]
   },
   {
@@ -427,26 +425,50 @@
    ]
   },
   {
-   "event_id": "evt-9c566b981eb8",
-   "topic": "growth",
-   "title_zh": "国家统计局：12月建筑业景气有所回落",
-   "summary_zh": "【国家统计局：12月建筑业景气有所回落】国家统计局服务业调查中心首席统计师霍丽慧解读2026年12月中国采购经理指数表示，建筑业景气有所回落。近期国内部分地区受寒潮天气影响，户外施工进度放缓，建筑业商务活动指数为48.8%，比上月下降0.7个百分点，景气水平较上月回落。建筑业业务活动预期指数为53.5%，比上月下降0.7个百分点，仍高于临界点。",
-   "rep_id": "news_9c566b981eb8c0903d91",
-   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytcs1012931.d.html",
-   "publisher": "新浪财经",
+   "event_id": "release-trade-2026-11",
+   "topic": "trade",
+   "title_zh": "前11月广州外贸进出口超1.2万亿元创历史同期新高",
+   "summary_zh": "中新社广州12月28日电 (记者许青青)据广州海关28日发布的统计，今年前11月，广州市外贸进出口总值达1.21万亿元(人民币，下同)，同比(下同)增长6.7%，创历史同期新高。",
+   "rep_id": "news_6b49388ee74829751443",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-28/10756198.shtml",
+   "publisher": "中国新闻网",
    "source_tier": "T2",
-   "first_at": "2026-12-31T09:44:15+08:00",
-   "last_at": "2026-12-31T09:44:15+08:00",
-   "score": 72,
-   "heat": 0.976,
+   "first_at": "2026-12-28T21:00:12+08:00",
+   "last_at": "2026-12-29T18:34:12+08:00",
+   "score": 76,
+   "heat": 0,
    "publishers": [
-    "新浪财经"
+    "中国新闻网"
    ],
    "official": false,
    "selected": true,
-   "importance": 80.06,
+   "importance": 80.16,
    "items": [
-    "news_9c566b981eb8c0903d91"
+    "news_6b49388ee74829751443",
+    "news_2688c6af3e368e29da64"
+   ]
+  },
+  {
+   "event_id": "evt-44400032721f",
+   "topic": "fiscal",
+   "title_zh": "财政部：1-11月国有企业利润总额38346亿元同比增长1.4%",
+   "summary_zh": "【财政部：1-11月国有企业利润总额38346亿元同比增长1.4%】1-11月，全国国有及国有控股企业（以下称国有企业）营业总收入同比下降3.3%，利润总额同比增长1.4%。1-11月，国有企业应交税费55609.8亿元，同比增长4.3%。",
+   "rep_id": "news_44400032721f5a85c4cd",
+   "url": "https://finance.eastmoney.com/a/202612313969259292.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T17:30:35+08:00",
+   "last_at": "2026-12-31T17:30:35+08:00",
+   "score": 72,
+   "heat": 0.967,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": true,
+   "importance": 80.03,
+   "items": [
+    "news_44400032721f5a85c4cd"
    ]
   },
   {
@@ -461,17 +483,40 @@
    "first_at": "2026-12-29",
    "last_at": "2026-12-29T20:05:32+08:00",
    "score": 69,
-   "heat": 0.329,
+   "heat": 0.26,
    "publishers": [
     "中国新闻网",
     "财政部"
    ],
    "official": true,
    "selected": true,
-   "importance": 79.91,
+   "importance": 79.63,
    "items": [
     "news_d5c2ff4e08339851c0af",
     "news_52fd2808562923587ded"
+   ]
+  },
+  {
+   "event_id": "evt-9c566b981eb8",
+   "topic": "growth",
+   "title_zh": "国家统计局：12月建筑业景气有所回落",
+   "summary_zh": "【国家统计局：12月建筑业景气有所回落】国家统计局服务业调查中心首席统计师霍丽慧解读2026年12月中国采购经理指数表示，建筑业景气有所回落。近期国内部分地区受寒潮天气影响，户外施工进度放缓，建筑业商务活动指数为48.8%，比上月下降0.7个百分点，景气水平较上月回落。建筑业业务活动预期指数为53.5%，比上月下降0.7个百分点，仍高于临界点。",
+   "rep_id": "news_9c566b981eb8c0903d91",
+   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytcs1012931.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T09:44:15+08:00",
+   "last_at": "2026-12-31T09:44:15+08:00",
+   "score": 72,
+   "heat": 0.772,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": true,
+   "importance": 79.25,
+   "items": [
+    "news_9c566b981eb8c0903d91"
    ]
   },
   {
@@ -518,29 +563,6 @@
    "importance": 79.16,
    "items": [
     "news_b5c706f0abcc36a1b89c"
-   ]
-  },
-  {
-   "event_id": "evt-b3bfa1a06989",
-   "topic": "fiscal",
-   "title_zh": "清洁机器人首进补贴清单 2027年“两新”政策上新",
-   "summary_zh": "2027年大规模设备更新和消费品以旧换新政策正式上新，国家发展改革委最新消息显示，第一批约490亿元超长期特别国债资金支持设备更新，400亿元支持消费品以旧换新，合计约890亿元的专项资金已经赶在元旦、春节前下达。延续三年的“两新”政策今年有不少新设备、新消费品进入补贴清单。那么，到底有哪些设备上榜？为什么是这些设备优先上榜？老百姓家里过日子的物件，哪些换新可以享受到政策红利？我们一起来盘点一下。",
-   "rep_id": "news_b3bfa1a069890038f4c8",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757680.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-31T09:18:38+08:00",
-   "last_at": "2026-12-31T09:18:38+08:00",
-   "score": 71,
-   "heat": 0.964,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 79.01,
-   "items": [
-    "news_b3bfa1a069890038f4c8"
    ]
   },
   {
@@ -594,26 +616,26 @@
    ]
   },
   {
-   "event_id": "evt-7ab22125d304",
-   "topic": "policy",
-   "title_zh": "国务院国资委有关负责同志就健全中央企业常态化稳市机制答记者问",
-   "summary_zh": "【国务院国资委有关负责同志就健全中央企业常态化稳市机制答记者问】贯彻落实中央经济工作会议关于“完善资本市场稳市机制，促进资本市场平稳健康发展”要求和国务院常务会议工作部署，国务院国资委配合中国证监会等有关部门，建立健全中央企业常态化稳市机制，积极维护资本市场稳定。近年来国务院国资委和中央企业在稳市方面开展了哪些工作？下一步将如何指导中央企业开展常态化稳市工作？国务院国资委有关负责同志29日接受新华社记者采访。（新华社）",
-   "rep_id": "news_7ab22125d3045f2f4c42",
-   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvaca9748781.d.html",
-   "publisher": "新浪财经",
+   "event_id": "evt-b3bfa1a06989",
+   "topic": "fiscal",
+   "title_zh": "清洁机器人首进补贴清单 2027年“两新”政策上新",
+   "summary_zh": "2027年大规模设备更新和消费品以旧换新政策正式上新，国家发展改革委最新消息显示，第一批约490亿元超长期特别国债资金支持设备更新，400亿元支持消费品以旧换新，合计约890亿元的专项资金已经赶在元旦、春节前下达。延续三年的“两新”政策今年有不少新设备、新消费品进入补贴清单。那么，到底有哪些设备上榜？为什么是这些设备优先上榜？老百姓家里过日子的物件，哪些换新可以享受到政策红利？我们一起来盘点一下。",
+   "rep_id": "news_b3bfa1a069890038f4c8",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757680.shtml",
+   "publisher": "中国新闻网",
    "source_tier": "T2",
-   "first_at": "2026-12-29T18:28:33+08:00",
-   "last_at": "2026-12-29T18:28:33+08:00",
-   "score": 73,
-   "heat": 0.314,
+   "first_at": "2026-12-31T09:18:38+08:00",
+   "last_at": "2026-12-31T09:18:38+08:00",
+   "score": 71,
+   "heat": 0.763,
    "publishers": [
-    "新浪财经"
+    "中国新闻网"
    ],
    "official": false,
-   "selected": true,
-   "importance": 78.41,
+   "selected": false,
+   "importance": 78.21,
    "items": [
-    "news_7ab22125d3045f2f4c42"
+    "news_b3bfa1a069890038f4c8"
    ]
   },
   {
@@ -640,6 +662,29 @@
    ]
   },
   {
+   "event_id": "evt-84ffab6cd2b9",
+   "topic": "trade",
+   "title_zh": "2026年前11个月上海口岸进出口货值突破13万亿元",
+   "summary_zh": "中新社上海12月31日电 (记者姜煜)据上海海关2026年12月31日发布的统计数据显示，2026年前11个月，上海口岸进出口货值突破13万亿元(人民币，下同)，同比增长26.7%，占全国比重提升至26.1%。",
+   "rep_id": "news_84ffab6cd2b9059a856c",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10758101.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T18:36:35+08:00",
+   "last_at": "2026-12-31T18:36:35+08:00",
+   "score": 70,
+   "heat": 0.998,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 78.15,
+   "items": [
+    "news_84ffab6cd2b9059a856c"
+   ]
+  },
+  {
    "event_id": "evt-b560413d6a2c",
    "topic": "growth",
    "title_zh": "企业利润增长14.8%，电子行业利润翻番",
@@ -651,15 +696,38 @@
    "first_at": "2026-12-30T00:26:22+08:00",
    "last_at": "2026-12-30T00:26:22+08:00",
    "score": 72,
-   "heat": 0.373,
+   "heat": 0.295,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 77.65,
+   "importance": 77.34,
    "items": [
     "news_b560413d6a2c34a71760"
+   ]
+  },
+  {
+   "event_id": "evt-7ab22125d304",
+   "topic": "policy",
+   "title_zh": "国务院国资委有关负责同志就健全中央企业常态化稳市机制答记者问",
+   "summary_zh": "【国务院国资委有关负责同志就健全中央企业常态化稳市机制答记者问】贯彻落实中央经济工作会议关于“完善资本市场稳市机制，促进资本市场平稳健康发展”要求和国务院常务会议工作部署，国务院国资委配合中国证监会等有关部门，建立健全中央企业常态化稳市机制，积极维护资本市场稳定。近年来国务院国资委和中央企业在稳市方面开展了哪些工作？下一步将如何指导中央企业开展常态化稳市工作？国务院国资委有关负责同志29日接受新华社记者采访。（新华社）",
+   "rep_id": "news_7ab22125d3045f2f4c42",
+   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvaca9748781.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T18:28:33+08:00",
+   "last_at": "2026-12-29T18:28:33+08:00",
+   "score": 73,
+   "heat": 0,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": true,
+   "importance": 77.16,
+   "items": [
+    "news_7ab22125d3045f2f4c42"
    ]
   },
   {
@@ -812,38 +880,15 @@
    "first_at": "2026-12-30T21:16:59+08:00",
    "last_at": "2026-12-30T21:16:59+08:00",
    "score": 69,
-   "heat": 0.681,
+   "heat": 0.539,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 75.88,
+   "importance": 75.31,
    "items": [
     "news_28fc1caa4206a69109e0"
-   ]
-  },
-  {
-   "event_id": "evt-8da1339429f8",
-   "topic": "trade",
-   "title_zh": "2026年前11个月辽宁货物贸易进出口总值7548亿元",
-   "summary_zh": "中新网沈阳12月29日电 (记者韩宏王景巍)据辽宁省政府新闻办29日召开的发布会消息，2026年前11个月，辽宁省货物贸易进出口总值7548亿元(人民币，下同)，与2025年同期相比增长10.3%。",
-   "rep_id": "news_8da1339429f82b449791",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756654.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T16:28:52+08:00",
-   "last_at": "2026-12-29T16:28:52+08:00",
-   "score": 70,
-   "heat": 0.296,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 75.34,
-   "items": [
-    "news_8da1339429f82b449791"
    ]
   },
   {
@@ -950,63 +995,15 @@
    "first_at": "2026-12-30T20:12:39+08:00",
    "last_at": "2026-12-30T20:12:39+08:00",
    "score": 68,
-   "heat": 0.66,
+   "heat": 0.523,
    "publishers": [
     "第一财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 74.8,
+   "importance": 74.25,
    "items": [
     "news_403312bc8e27f5651400"
-   ]
-  },
-  {
-   "event_id": "evt-d24e4e0593d5",
-   "topic": "policy",
-   "title_zh": "前11个月移动互联网流量达4187亿GB",
-   "summary_zh": "【前11个月移动互联网流量达4187亿GB】前11个月，通信业整体运行平稳。电信业务总量平稳增长，新型基础设施建设有序推进，5G、千兆、物联网等用户规模持续扩大，移动互联网接入流量较快增长。前11个月，电信业务收入累计完成1.57万亿元，同比下降2.8%。按照上年不变价计算的电信业务总量同比增长7.1%。千兆用户规模稳步扩大。截至11月末，三家基础电信企业的固定互联网宽带接入用户达到7.11亿户，比上年末净增2038万户。5G用户数持续",
-   "rep_id": "news_d24e4e0593d5b98086fd",
-   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyun1423452.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T15:51:13+08:00",
-   "last_at": "2026-12-30T15:51:13+08:00",
-   "score": 68,
-   "heat": 0.582,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": true,
-   "importance": 74.49,
-   "items": [
-    "news_d24e4e0593d5b98086fd"
-   ]
-  },
-  {
-   "event_id": "evt-fc2623acc00b",
-   "topic": "growth",
-   "title_zh": "全国铁路今日启动元旦假期运输",
-   "summary_zh": "【全国铁路今日启动元旦假期运输】元旦假期临近，全国铁路12月31日起启动元旦假期运输。铁路部门预计，元旦当日将迎来客流高峰，客流以旅游流、探亲流为主。在加大运力投放的同时，铁路升级雪具托运、车票与景区票务联动等特色服务，进一步激活冬日文旅消费市场。",
-   "rep_id": "news_fc2623acc00bdb26d337",
-   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfyhpw1083692.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-31T05:02:48+08:00",
-   "last_at": "2026-12-31T05:16:36+08:00",
-   "score": 61,
-   "heat": 1.709,
-   "publishers": [
-    "东方财富",
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 74.43,
-   "items": [
-    "news_fc2623acc00bdb26d337",
-    "news_fb833c78630a155a4c18"
    ]
   },
   {
@@ -1033,6 +1030,52 @@
    ]
   },
   {
+   "event_id": "evt-8da1339429f8",
+   "topic": "trade",
+   "title_zh": "2026年前11个月辽宁货物贸易进出口总值7548亿元",
+   "summary_zh": "中新网沈阳12月29日电 (记者韩宏王景巍)据辽宁省政府新闻办29日召开的发布会消息，2026年前11个月，辽宁省货物贸易进出口总值7548亿元(人民币，下同)，与2025年同期相比增长10.3%。",
+   "rep_id": "news_8da1339429f82b449791",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756654.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T16:28:52+08:00",
+   "last_at": "2026-12-29T16:28:52+08:00",
+   "score": 70,
+   "heat": 0,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 74.16,
+   "items": [
+    "news_8da1339429f82b449791"
+   ]
+  },
+  {
+   "event_id": "evt-d24e4e0593d5",
+   "topic": "policy",
+   "title_zh": "前11个月移动互联网流量达4187亿GB",
+   "summary_zh": "【前11个月移动互联网流量达4187亿GB】前11个月，通信业整体运行平稳。电信业务总量平稳增长，新型基础设施建设有序推进，5G、千兆、物联网等用户规模持续扩大，移动互联网接入流量较快增长。前11个月，电信业务收入累计完成1.57万亿元，同比下降2.8%。按照上年不变价计算的电信业务总量同比增长7.1%。千兆用户规模稳步扩大。截至11月末，三家基础电信企业的固定互联网宽带接入用户达到7.11亿户，比上年末净增2038万户。5G用户数持续",
+   "rep_id": "news_d24e4e0593d5b98086fd",
+   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyun1423452.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:51:13+08:00",
+   "last_at": "2026-12-30T15:51:13+08:00",
+   "score": 68,
+   "heat": 0.461,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": true,
+   "importance": 74.0,
+   "items": [
+    "news_d24e4e0593d5b98086fd"
+   ]
+  },
+  {
    "event_id": "evt-a45592444f97",
    "topic": "credit",
    "title_zh": "铜陵有色拟发行H股并在港交所主板上市",
@@ -1056,26 +1099,28 @@
    ]
   },
   {
-   "event_id": "evt-fcd0838bb464",
-   "topic": "credit",
-   "title_zh": "12月31日人民币对美元中间价报6.6988 上调10个基点",
-   "summary_zh": "中新网12月31日电据中国外汇交易中心网站消息，中国人民银行授权中国外汇交易中心公布，2026年12月31日银行间外汇市场人民币汇率中间价为：1美元对人民币6.6988元，上调10个基点。",
-   "rep_id": "news_fcd0838bb464e1fdcffb",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757685.shtml",
-   "publisher": "中国新闻网",
+   "event_id": "evt-fc2623acc00b",
+   "topic": "growth",
+   "title_zh": "全国铁路今日启动元旦假期运输",
+   "summary_zh": "【全国铁路今日启动元旦假期运输】元旦假期临近，全国铁路12月31日起启动元旦假期运输。铁路部门预计，元旦当日将迎来客流高峰，客流以旅游流、探亲流为主。在加大运力投放的同时，铁路升级雪具托运、车票与景区票务联动等特色服务，进一步激活冬日文旅消费市场。",
+   "rep_id": "news_fc2623acc00bdb26d337",
+   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfyhpw1083692.d.html",
+   "publisher": "新浪财经",
    "source_tier": "T2",
-   "first_at": "2026-12-31T09:43:06+08:00",
-   "last_at": "2026-12-31T09:43:06+08:00",
-   "score": 65,
-   "heat": 0.975,
+   "first_at": "2026-12-31T05:02:48+08:00",
+   "last_at": "2026-12-31T05:16:36+08:00",
+   "score": 61,
+   "heat": 1.353,
    "publishers": [
-    "中国新闻网"
+    "东方财富",
+    "新浪财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 73.06,
+   "importance": 73.0,
    "items": [
-    "news_fcd0838bb464e1fdcffb"
+    "news_fc2623acc00bdb26d337",
+    "news_fb833c78630a155a4c18"
    ]
   },
   {
@@ -1090,38 +1135,38 @@
    "first_at": "2026-12-29T21:49:56+08:00",
    "last_at": "2026-12-29T21:49:56+08:00",
    "score": 67,
-   "heat": 0.346,
+   "heat": 0.274,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 72.54,
+   "importance": 72.25,
    "items": [
     "news_0c5bbce5a78ca733aff9"
    ]
   },
   {
-   "event_id": "evt-17d323dc1fb5",
-   "topic": "fiscal",
-   "title_zh": "几内亚比绍首批野生水产品启运中国",
-   "summary_zh": "【几内亚比绍首批野生水产品启运中国】比绍消息：几内亚比绍30日在首都比绍举行野生水产品对华出口启动仪式，首批野生水产品当天启运中国。几内亚比绍过渡政府总理兼财政部长伊利迪奥·维埃拉·特和中国驻几内亚比绍大使杨仁火出席仪式。",
-   "rep_id": "news_17d323dc1fb54fd8f84c",
-   "url": "https://finance.eastmoney.com/a/202612313968492534.html",
-   "publisher": "东方财富",
+   "event_id": "evt-fcd0838bb464",
+   "topic": "credit",
+   "title_zh": "12月31日人民币对美元中间价报6.6988 上调10个基点",
+   "summary_zh": "中新网12月31日电据中国外汇交易中心网站消息，中国人民银行授权中国外汇交易中心公布，2026年12月31日银行间外汇市场人民币汇率中间价为：1美元对人民币6.6988元，上调10个基点。",
+   "rep_id": "news_fcd0838bb464e1fdcffb",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757685.shtml",
+   "publisher": "中国新闻网",
    "source_tier": "T2",
-   "first_at": "2026-12-31T02:28:12+08:00",
-   "last_at": "2026-12-31T02:28:12+08:00",
+   "first_at": "2026-12-31T09:43:06+08:00",
+   "last_at": "2026-12-31T09:43:06+08:00",
    "score": 65,
-   "heat": 0.791,
+   "heat": 0.772,
    "publishers": [
-    "东方财富"
+    "中国新闻网"
    ],
    "official": false,
-   "selected": true,
-   "importance": 72.32,
+   "selected": false,
+   "importance": 72.25,
    "items": [
-    "news_17d323dc1fb54fd8f84c"
+    "news_fcd0838bb464e1fdcffb"
    ]
   },
   {
@@ -1194,28 +1239,26 @@
    ]
   },
   {
-   "event_id": "evt-021bfcd3b918",
-   "topic": "policy",
-   "title_zh": "市场监管总局开展信用监管数据回流试点助力优化营商环境",
-   "summary_zh": "【市场监管总局开展信用监管数据回流试点助力优化营商环境】市场监管总局启动信用监管大数据创新试点工作，试点向江苏省、浙江省、深圳市、成都市回流全国经营主体经营异常名录、市场监督管理严重违法失信名单、信用修复等信用监管数据，通过信用监管大数据的广泛应用，防范、化解市场运行风险，助力优化营商环境。",
-   "rep_id": "news_021bfcd3b91874e972ba",
-   "url": "https://finance.eastmoney.com/a/202612303967934737.html",
+   "event_id": "evt-17d323dc1fb5",
+   "topic": "fiscal",
+   "title_zh": "几内亚比绍首批野生水产品启运中国",
+   "summary_zh": "【几内亚比绍首批野生水产品启运中国】比绍消息：几内亚比绍30日在首都比绍举行野生水产品对华出口启动仪式，首批野生水产品当天启运中国。几内亚比绍过渡政府总理兼财政部长伊利迪奥·维埃拉·特和中国驻几内亚比绍大使杨仁火出席仪式。",
+   "rep_id": "news_17d323dc1fb54fd8f84c",
+   "url": "https://finance.eastmoney.com/a/202612313968492534.html",
    "publisher": "东方财富",
    "source_tier": "T2",
-   "first_at": "2026-12-30T15:01:36+08:00",
-   "last_at": "2026-12-30T15:26:31+08:00",
-   "score": 61,
-   "heat": 1.143,
+   "first_at": "2026-12-31T02:28:12+08:00",
+   "last_at": "2026-12-31T02:28:12+08:00",
+   "score": 65,
+   "heat": 0.626,
    "publishers": [
-    "东方财富",
-    "中国新闻网"
+    "东方财富"
    ],
    "official": false,
-   "selected": false,
-   "importance": 72.16,
+   "selected": true,
+   "importance": 71.66,
    "items": [
-    "news_021bfcd3b91874e972ba",
-    "news_c915713f7062a6689a93"
+    "news_17d323dc1fb54fd8f84c"
    ]
   },
   {
@@ -1230,61 +1273,40 @@
    "first_at": "2026-12-30T21:10:54+08:00",
    "last_at": "2026-12-30T21:10:54+08:00",
    "score": 65,
-   "heat": 0.679,
+   "heat": 0.537,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 71.87,
+   "importance": 71.31,
    "items": [
     "news_6ba10af04c616d1028f8"
    ]
   },
   {
-   "event_id": "evt-409103f9fff0",
-   "topic": "growth",
-   "title_zh": "30项举措为民营企业破壁垒强预期",
-   "summary_zh": "近日，国家发展改革委等7部门联合印发《关于深入贯彻民营经济促进法实施“法治护航民营经济”行动若干重点举措的通知》(以下简称《通知》)，围绕保障公平竞争、规范涉企执法、依法保护合法权益、完善投资融资支持机制、优化涉企服务、引导提升治理水平、营造浓厚氛围7个方面提出30项针对性务实举措，进一步稳定预期、提振信心。",
-   "rep_id": "news_409103f9fff0290c4800",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757063.shtml",
-   "publisher": "中国新闻网",
+   "event_id": "evt-021bfcd3b918",
+   "topic": "policy",
+   "title_zh": "市场监管总局开展信用监管数据回流试点助力优化营商环境",
+   "summary_zh": "【市场监管总局开展信用监管数据回流试点助力优化营商环境】市场监管总局启动信用监管大数据创新试点工作，试点向江苏省、浙江省、深圳市、成都市回流全国经营主体经营异常名录、市场监督管理严重违法失信名单、信用修复等信用监管数据，通过信用监管大数据的广泛应用，防范、化解市场运行风险，助力优化营商环境。",
+   "rep_id": "news_021bfcd3b91874e972ba",
+   "url": "https://finance.eastmoney.com/a/202612303967934737.html",
+   "publisher": "东方财富",
    "source_tier": "T2",
-   "first_at": "2026-12-30T11:41:20+08:00",
-   "last_at": "2026-12-30T11:41:20+08:00",
-   "score": 65,
-   "heat": 0.516,
+   "first_at": "2026-12-30T15:01:36+08:00",
+   "last_at": "2026-12-30T15:26:31+08:00",
+   "score": 61,
+   "heat": 0.905,
    "publishers": [
+    "东方财富",
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 71.22,
+   "importance": 71.21,
    "items": [
-    "news_409103f9fff0290c4800"
-   ]
-  },
-  {
-   "event_id": "evt-791e69da38f1",
-   "topic": "trade",
-   "title_zh": "黑龙江今年前11月外贸规模超去年全年",
-   "summary_zh": "中新社哈尔滨12月23日电 (记者王妮娜)哈尔滨海关23日发布消息，今年前11个月，黑龙江省货物贸易进出口总值3148.8亿元人民币，同比增长10.7%，规模已超去年全年。",
-   "rep_id": "news_791e69da38f1e008cafc",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753560.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T16:18:06+08:00",
-   "last_at": "2026-12-23T16:18:06+08:00",
-   "score": 67,
-   "heat": 0,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 71.16,
-   "items": [
-    "news_791e69da38f1e008cafc"
+    "news_021bfcd3b91874e972ba",
+    "news_c915713f7062a6689a93"
    ]
   },
   {
@@ -1449,6 +1471,29 @@
    ]
   },
   {
+   "event_id": "evt-409103f9fff0",
+   "topic": "growth",
+   "title_zh": "30项举措为民营企业破壁垒强预期",
+   "summary_zh": "近日，国家发展改革委等7部门联合印发《关于深入贯彻民营经济促进法实施“法治护航民营经济”行动若干重点举措的通知》(以下简称《通知》)，围绕保障公平竞争、规范涉企执法、依法保护合法权益、完善投资融资支持机制、优化涉企服务、引导提升治理水平、营造浓厚氛围7个方面提出30项针对性务实举措，进一步稳定预期、提振信心。",
+   "rep_id": "news_409103f9fff0290c4800",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757063.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T11:41:20+08:00",
+   "last_at": "2026-12-30T11:41:20+08:00",
+   "score": 65,
+   "heat": 0.409,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 70.79,
+   "items": [
+    "news_409103f9fff0290c4800"
+   ]
+  },
+  {
    "event_id": "evt-acbc850c8c7b",
    "topic": "credit",
    "title_zh": "四类贷款贴息政策的优化调整将如何惠及企业和居民？",
@@ -1460,13 +1505,13 @@
    "first_at": "2026-12-30T08:12:49+08:00",
    "last_at": "2026-12-30T08:12:49+08:00",
    "score": 65,
-   "heat": 0.467,
+   "heat": 0.369,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 71.03,
+   "importance": 70.63,
    "items": [
     "news_acbc850c8c7bc99031a9"
    ]
@@ -1483,13 +1528,13 @@
    "first_at": "2026-12-30T07:34:27+08:00",
    "last_at": "2026-12-30T07:34:27+08:00",
    "score": 65,
-   "heat": 0.458,
+   "heat": 0.363,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 70.99,
+   "importance": 70.61,
    "items": [
     "news_0d57761e8daa248f25a1"
    ]
@@ -1531,13 +1576,13 @@
    "first_at": "2026-12-29T21:41:50+08:00",
    "last_at": "2026-12-29T21:41:50+08:00",
    "score": 65,
-   "heat": 0.344,
+   "heat": 0.273,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 70.53,
+   "importance": 70.25,
    "items": [
     "news_ac629b1c4784be34b72a"
    ]
@@ -1554,84 +1599,15 @@
    "first_at": "2026-12-29T20:45:08+08:00",
    "last_at": "2026-12-29T20:45:08+08:00",
    "score": 65,
-   "heat": 0.335,
+   "heat": 0.265,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 70.5,
+   "importance": 70.22,
    "items": [
     "news_7d4dca446ed522fa6cb5"
-   ]
-  },
-  {
-   "event_id": "evt-a29cb95bdc76",
-   "topic": "fiscal",
-   "title_zh": "2027年“两新”政策“上新”",
-   "summary_zh": "记者12月29日从国家发展改革委获悉，近日，经国务院同意，国家发展改革委、财政部印发《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》。",
-   "rep_id": "news_a29cb95bdc76d430001b",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756771.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T18:50:19+08:00",
-   "last_at": "2026-12-29T18:50:19+08:00",
-   "score": 65,
-   "heat": 0.317,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 70.43,
-   "items": [
-    "news_a29cb95bdc76d430001b"
-   ]
-  },
-  {
-   "event_id": "evt-6f68e2114a9a",
-   "topic": "credit",
-   "title_zh": "4项贷款贴息政策延续实施至2027年底",
-   "summary_zh": "财政金融协同促内需政策，是今年创新宏观调控、扩大有效需求的重要举措。财政部、国家发展改革委等六部门12月29日对外发布通知，明确自2027年1月1日起，延续并优化实施财政金融协同促内需政策。",
-   "rep_id": "news_6f68e2114a9ac6e67e29",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756678.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T16:32:52+08:00",
-   "last_at": "2026-12-29T16:32:52+08:00",
-   "score": 65,
-   "heat": 0.297,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 70.35,
-   "items": [
-    "news_6f68e2114a9ac6e67e29"
-   ]
-  },
-  {
-   "event_id": "evt-996c7daf81f9",
-   "topic": "fiscal",
-   "title_zh": "财政部出台契税新规，消除买地契税计税争议",
-   "summary_zh": "土地使用权出让的契税计税依据明晰，消除税企争议",
-   "rep_id": "news_996c7daf81f96e0e64d6",
-   "url": "https://www.yicai.com/news/103511833.html",
-   "publisher": "第一财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T16:50:21+08:00",
-   "last_at": "2026-12-29T16:50:21+08:00",
-   "score": 65,
-   "heat": 0.299,
-   "publishers": [
-    "第一财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 70.35,
-   "items": [
-    "news_996c7daf81f96e0e64d6"
    ]
   },
   {
@@ -1658,6 +1634,29 @@
    ]
   },
   {
+   "event_id": "evt-a29cb95bdc76",
+   "topic": "fiscal",
+   "title_zh": "2027年“两新”政策“上新”",
+   "summary_zh": "记者12月29日从国家发展改革委获悉，近日，经国务院同意，国家发展改革委、财政部印发《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》。",
+   "rep_id": "news_a29cb95bdc76d430001b",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756771.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T18:50:19+08:00",
+   "last_at": "2026-12-29T18:50:19+08:00",
+   "score": 65,
+   "heat": 0.251,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 70.16,
+   "items": [
+    "news_a29cb95bdc76d430001b"
+   ]
+  },
+  {
    "event_id": "evt-1a46a59f1512",
    "topic": "credit",
    "title_zh": "中国央行25日开展2000亿元MLF操作",
@@ -1680,29 +1679,6 @@
    "items": [
     "news_1a46a59f1512c377ef57",
     "news_37f0e6d27fb1d1e74fb3"
-   ]
-  },
-  {
-   "event_id": "evt-54d316aebd04",
-   "topic": "policy",
-   "title_zh": "多项政策举措鼓励民营企业参与国家重大项目建设",
-   "summary_zh": "央视网消息(新闻联播)：记者12月22日从国家发展改革委了解到，我国新出台多项政策举措，鼓励民营企业参与国家重大项目建设。",
-   "rep_id": "news_54d316aebd04ff2acd7c",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753569.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T16:37:14+08:00",
-   "last_at": "2026-12-23T16:37:14+08:00",
-   "score": 65,
-   "heat": 0,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 69.16,
-   "items": [
-    "news_54d316aebd04ff2acd7c"
    ]
   },
   {
@@ -2052,6 +2028,98 @@
    ]
   },
   {
+   "event_id": "evt-6f68e2114a9a",
+   "topic": "credit",
+   "title_zh": "4项贷款贴息政策延续实施至2027年底",
+   "summary_zh": "财政金融协同促内需政策，是今年创新宏观调控、扩大有效需求的重要举措。财政部、国家发展改革委等六部门12月29日对外发布通知，明确自2027年1月1日起，延续并优化实施财政金融协同促内需政策。",
+   "rep_id": "news_6f68e2114a9ac6e67e29",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756678.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T16:32:52+08:00",
+   "last_at": "2026-12-29T16:32:52+08:00",
+   "score": 65,
+   "heat": 0,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 69.16,
+   "items": [
+    "news_6f68e2114a9ac6e67e29"
+   ]
+  },
+  {
+   "event_id": "evt-996c7daf81f9",
+   "topic": "fiscal",
+   "title_zh": "财政部出台契税新规，消除买地契税计税争议",
+   "summary_zh": "土地使用权出让的契税计税依据明晰，消除税企争议",
+   "rep_id": "news_996c7daf81f96e0e64d6",
+   "url": "https://www.yicai.com/news/103511833.html",
+   "publisher": "第一财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T16:50:21+08:00",
+   "last_at": "2026-12-29T16:50:21+08:00",
+   "score": 65,
+   "heat": 0,
+   "publishers": [
+    "第一财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 69.16,
+   "items": [
+    "news_996c7daf81f96e0e64d6"
+   ]
+  },
+  {
+   "event_id": "evt-cd96752c0167",
+   "topic": "trade",
+   "title_zh": "海南自贸港药械“零关税”政策落地两年免税超9000万元",
+   "summary_zh": "中新网海口12月31日电 (王子谦苏丹)海南自贸港药品、医疗器械“零关税”政策自2024年12月31日落地以来，政策效应持续释放。海口海关31日披露，政策实施满两年累计进口“零关税”药械货值6.7亿元，免税超9000万元。",
+   "rep_id": "news_cd96752c016766aa8980",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10758094.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T18:23:12+08:00",
+   "last_at": "2026-12-31T18:23:12+08:00",
+   "score": 61,
+   "heat": 0.991,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 69.12,
+   "items": [
+    "news_cd96752c016766aa8980"
+   ]
+  },
+  {
+   "event_id": "evt-ccf7760a1599",
+   "topic": "policy",
+   "title_zh": "国务院批准推广自贸试验区第八批改革试点经验",
+   "summary_zh": "国务院批准推广自贸试验区第八批改革试点经验",
+   "rep_id": "news_ccf7760a1599f393e725",
+   "url": "https://www.mofcom.gov.cn/xwfb/rcxwfb/art/2026/art_94895e29c5eb4b73907c35b4bff646c2.html",
+   "publisher": "商务部",
+   "source_tier": "T1",
+   "first_at": "2026-12-31",
+   "last_at": "2026-12-31",
+   "score": 59,
+   "heat": 0.583,
+   "publishers": [
+    "商务部"
+   ],
+   "official": true,
+   "selected": true,
+   "importance": 68.49,
+   "items": [
+    "news_ccf7760a1599f393e725"
+   ]
+  },
+  {
    "event_id": "evt-c120004d2be0",
    "topic": "growth",
    "title_zh": "河南郑州、洛阳多家麦当劳餐厅已恢复正常营业时间",
@@ -2063,38 +2131,15 @@
    "first_at": "2026-12-31T10:09:48+08:00",
    "last_at": "2026-12-31T10:09:48+08:00",
    "score": 61,
-   "heat": 0.988,
+   "heat": 0.782,
    "publishers": [
     "新浪财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 69.11,
+   "importance": 68.29,
    "items": [
     "news_c120004d2be0ec4f4e83"
-   ]
-  },
-  {
-   "event_id": "evt-95cf3f17615f",
-   "topic": "trade",
-   "title_zh": "多部门发布新政海南自贸港种业发展获重磅政策支持",
-   "summary_zh": "中新网海口12月23日电 (记者王子谦)海口海关23日介绍，《海关总署农业农村部进一步支持全球动植物种质资源引进中转基地发展若干措施》(简称《若干举措》)近日印发，海南自贸港种业发展获重磅政策支持。",
-   "rep_id": "news_95cf3f17615fe3a969bf",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753544.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T16:23:03+08:00",
-   "last_at": "2026-12-23T16:23:03+08:00",
-   "score": 64,
-   "heat": 0,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 68.16,
-   "items": [
-    "news_95cf3f17615fe3a969bf"
    ]
   },
   {
@@ -2144,75 +2189,6 @@
    ]
   },
   {
-   "event_id": "evt-91295019d6f9",
-   "topic": "trade",
-   "title_zh": "人民币跨境支付系统在莱索托启动",
-   "summary_zh": "本报约翰内斯堡电(记者郑翔)马塞卢消息：莱索托标准银行近日举行人民币跨境支付系统启动仪式，成为莱索托首家直接接入该系统的银行。中国驻莱索托大使杨晓坤表示，依托该系统开展人民币结算业务，为中莱两国企业和金融机构新增一条跨境支付结算渠道。对于从事中莱贸易与投资的企业而言，人民币结算丰富了货币选择，提升了跨境资金收付管理的灵活性。莱索托贸易和工商业发展大臣马凯莱波表示，中国是莱索托重要的经济合作伙伴，此举将促进双边贸易和投资，为企业创造更多商",
-   "rep_id": "news_91295019d6f98934dd0b",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757655.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-31T08:26:17+08:00",
-   "last_at": "2026-12-31T08:26:17+08:00",
-   "score": 60,
-   "heat": 0.94,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 67.92,
-   "items": [
-    "news_91295019d6f98934dd0b"
-   ]
-  },
-  {
-   "event_id": "evt-93276a79261d",
-   "topic": "fiscal",
-   "title_zh": "中国经济圆桌会｜专家：形成各方合力落实就业优先战略",
-   "summary_zh": "新华社北京12月30日电(记者张晓洁)中国人事科学研究院院长柳学智在新华社12月30日推出的“中国经济圆桌会”大型全媒体访谈节目中说，切实落实就业优先战略，就要加快构建“大就业”工作格局，在重大政策出台前加强就业影响评估，强化财政、货币、产业等政策的就业优先导向，形成各方合力。",
-   "rep_id": "news_93276a79261d412ef720",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757545.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T21:22:01+08:00",
-   "last_at": "2026-12-30T21:22:01+08:00",
-   "score": 61,
-   "heat": 0.682,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 67.89,
-   "items": [
-    "news_93276a79261d412ef720"
-   ]
-  },
-  {
-   "event_id": "evt-35009e754a5e",
-   "topic": "fiscal",
-   "title_zh": "中国经济圆桌会丨专家：明年财政政策既要加力又要提效",
-   "summary_zh": "新华社北京12月30日电(记者申铖)中国财政科学研究院院长杨志勇在新华社12月30日推出的“中国经济圆桌会”大型全媒体访谈节目中表示，中央经济工作会议提出要实施更加积极有效的财政政策，在此前“更加积极”的基础上加了“有效”，表明2027年财政政策扩张力度不减，同时更加强调政策的有效性。",
-   "rep_id": "news_35009e754a5ec87c8153",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757538.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T21:12:26+08:00",
-   "last_at": "2026-12-30T21:12:26+08:00",
-   "score": 61,
-   "heat": 0.679,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 67.87,
-   "items": [
-    "news_35009e754a5ec87c8153"
-   ]
-  },
-  {
    "event_id": "evt-248b0d571fef",
    "topic": "growth",
    "title_zh": "全国工业和信息化工作会议在京召开",
@@ -2238,74 +2214,72 @@
    ]
   },
   {
-   "event_id": "evt-b90647dd79a6",
-   "topic": "credit",
-   "title_zh": "六部门延续四类贷款贴息至2027年底！红利低波ETF华泰柏瑞（512890）近5年回报超58％机构：以泛红利为底仓",
-   "summary_zh": "【六部门延续四类贷款贴息至2027年底！红利低波ETF华泰柏瑞（512890）近5年回报超58％机构：以泛红利为底仓】12月29日，三大指数震荡收红，创指冲高回落涨0.23％，沪指涨0.25％。在此背景下，红利低波ETF华泰柏瑞（512890）涨0.40％，报1.259元，换手率3.01％，成交额9.03亿元，居同类标的ETF首位。资金面上，红利低波ETF华泰柏瑞（512890）受资金青睐，近5个交易日资金净流入3.5亿元，近10个交易",
-   "rep_id": "news_b90647dd79a6c2661728",
-   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvack1792458.d.html",
-   "publisher": "新浪财经",
+   "event_id": "evt-93276a79261d",
+   "topic": "fiscal",
+   "title_zh": "中国经济圆桌会｜专家：形成各方合力落实就业优先战略",
+   "summary_zh": "新华社北京12月30日电(记者张晓洁)中国人事科学研究院院长柳学智在新华社12月30日推出的“中国经济圆桌会”大型全媒体访谈节目中说，切实落实就业优先战略，就要加快构建“大就业”工作格局，在重大政策出台前加强就业影响评估，强化财政、货币、产业等政策的就业优先导向，形成各方合力。",
+   "rep_id": "news_93276a79261d412ef720",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757545.shtml",
+   "publisher": "中国新闻网",
    "source_tier": "T2",
-   "first_at": "2026-12-29T18:15:12+08:00",
-   "last_at": "2026-12-29T18:15:12+08:00",
-   "score": 62,
-   "heat": 0.312,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 67.41,
-   "items": [
-    "news_b90647dd79a6c2661728"
-   ]
-  },
-  {
-   "event_id": "evt-8a347e6fa205",
-   "topic": "growth",
-   "title_zh": "刘强东启动“涅槃计划” AI、机器人浪潮中尽最大努力保住员工岗位",
-   "summary_zh": "【刘强东启动“涅槃计划” AI、机器人浪潮中尽最大努力保住员工岗位】12月29日，京东集团CEO许冉表示，京东创始人刘强东今年在京东内部启动了“涅槃计划”，根本目的是在AI、机器人的浪潮中，尽最大努力保住员工、尤其是一线员工的就业岗位。为此京东已在全国签约超过120所学校，计划分批对员工开展新技能培训，计划在全国建立80个机器人产业基地、10个培训认证中心，帮助一线员工学习机器人维修等新的技能。",
-   "rep_id": "news_8a347e6fa2053909d8ea",
-   "url": "https://finance.eastmoney.com/a/202612293966884978.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T18:03:46+08:00",
-   "last_at": "2026-12-29T18:03:46+08:00",
+   "first_at": "2026-12-30T21:22:01+08:00",
+   "last_at": "2026-12-30T21:22:01+08:00",
    "score": 61,
-   "heat": 0.31,
+   "heat": 0.54,
    "publishers": [
-    "东方财富"
+    "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 66.4,
+   "importance": 67.32,
    "items": [
-    "news_8a347e6fa2053909d8ea"
+    "news_93276a79261d412ef720"
    ]
   },
   {
-   "event_id": "evt-fe00e8acc45d",
-   "topic": "policy",
-   "title_zh": "2026年能源计量审查95.26%符合要求",
-   "summary_zh": "【2026年能源计量审查95.26%符合要求】记者今天了解到，2026年，市场监管总局组织各地市场监管部门深入开展能源计量审查，以有色金属、纺织印染、建筑建材、石化、化工、能源、钢铁、交通、造纸等多类行业为重点，共对6162家重点用能单位开展审查。经审查，确定为“符合要求”的有5870家，占审查总数的95.26%，另外，全年培训能源计量审查员近2万人次。下一步，市场监管总局将指导各地动态更新重点用能单位名单，制定分行业审查细则。同时，深",
-   "rep_id": "news_fe00e8acc45d06cb6ba5",
-   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyun1403200.d.html",
-   "publisher": "新浪财经",
+   "event_id": "evt-35009e754a5e",
+   "topic": "fiscal",
+   "title_zh": "中国经济圆桌会丨专家：明年财政政策既要加力又要提效",
+   "summary_zh": "新华社北京12月30日电(记者申铖)中国财政科学研究院院长杨志勇在新华社12月30日推出的“中国经济圆桌会”大型全媒体访谈节目中表示，中央经济工作会议提出要实施更加积极有效的财政政策，在此前“更加积极”的基础上加了“有效”，表明2027年财政政策扩张力度不减，同时更加强调政策的有效性。",
+   "rep_id": "news_35009e754a5ec87c8153",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757538.shtml",
+   "publisher": "中国新闻网",
    "source_tier": "T2",
-   "first_at": "2026-12-30T15:30:15+08:00",
-   "last_at": "2026-12-30T15:32:31+08:00",
-   "score": 55,
-   "heat": 1.153,
+   "first_at": "2026-12-30T21:12:26+08:00",
+   "last_at": "2026-12-30T21:12:26+08:00",
+   "score": 61,
+   "heat": 0.538,
    "publishers": [
-    "东方财富",
-    "新浪财经"
+    "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 66.2,
+   "importance": 67.31,
    "items": [
-    "news_fe00e8acc45d06cb6ba5",
-    "news_85d0ee30b51bec822f31"
+    "news_35009e754a5ec87c8153"
+   ]
+  },
+  {
+   "event_id": "evt-91295019d6f9",
+   "topic": "trade",
+   "title_zh": "人民币跨境支付系统在莱索托启动",
+   "summary_zh": "本报约翰内斯堡电(记者郑翔)马塞卢消息：莱索托标准银行近日举行人民币跨境支付系统启动仪式，成为莱索托首家直接接入该系统的银行。中国驻莱索托大使杨晓坤表示，依托该系统开展人民币结算业务，为中莱两国企业和金融机构新增一条跨境支付结算渠道。对于从事中莱贸易与投资的企业而言，人民币结算丰富了货币选择，提升了跨境资金收付管理的灵活性。莱索托贸易和工商业发展大臣马凯莱波表示，中国是莱索托重要的经济合作伙伴，此举将促进双边贸易和投资，为企业创造更多商",
+   "rep_id": "news_91295019d6f98934dd0b",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757655.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T08:26:17+08:00",
+   "last_at": "2026-12-31T08:26:17+08:00",
+   "score": 60,
+   "heat": 0.744,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 67.13,
+   "items": [
+    "news_91295019d6f98934dd0b"
    ]
   },
   {
@@ -2401,6 +2375,75 @@
    ]
   },
   {
+   "event_id": "evt-b90647dd79a6",
+   "topic": "credit",
+   "title_zh": "六部门延续四类贷款贴息至2027年底！红利低波ETF华泰柏瑞（512890）近5年回报超58％机构：以泛红利为底仓",
+   "summary_zh": "【六部门延续四类贷款贴息至2027年底！红利低波ETF华泰柏瑞（512890）近5年回报超58％机构：以泛红利为底仓】12月29日，三大指数震荡收红，创指冲高回落涨0.23％，沪指涨0.25％。在此背景下，红利低波ETF华泰柏瑞（512890）涨0.40％，报1.259元，换手率3.01％，成交额9.03亿元，居同类标的ETF首位。资金面上，红利低波ETF华泰柏瑞（512890）受资金青睐，近5个交易日资金净流入3.5亿元，近10个交易",
+   "rep_id": "news_b90647dd79a6c2661728",
+   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvack1792458.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T18:15:12+08:00",
+   "last_at": "2026-12-29T18:15:12+08:00",
+   "score": 62,
+   "heat": 0,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 66.16,
+   "items": [
+    "news_b90647dd79a6c2661728"
+   ]
+  },
+  {
+   "event_id": "evt-394a452beb4e",
+   "topic": "property",
+   "title_zh": "深圳楼市年末“翘尾”行情显现改善型需求集中释放",
+   "summary_zh": "【深圳楼市年末“翘尾”行情显现改善型需求集中释放】深圳市住建局数据显示，2026年深圳一、二手商品房累计网签成交超1300万平方米，同比增长约2.4%。其中，新建商品房网签面积超640万平方米，同比增长2%；二手商品房网签面积超670万平方米，同比增长2.7%。",
+   "rep_id": "news_394a452beb4eadc99ee3",
+   "url": "https://finance.eastmoney.com/a/202612313969306420.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T18:13:12+08:00",
+   "last_at": "2026-12-31T18:13:12+08:00",
+   "score": 58,
+   "heat": 0.987,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 66.11,
+   "items": [
+    "news_394a452beb4eadc99ee3"
+   ]
+  },
+  {
+   "event_id": "evt-d8ed764c10a7",
+   "topic": "markets",
+   "title_zh": "（年终特稿）A股2026年红盘收官机构看好明年走势",
+   "summary_zh": "中新社北京12月31日电 (记者陈康亮)中国A股2026年“收官战”12月31日落下帷幕，主要股指悉数飘红。截至当天收盘，上证指数报3610点，涨幅为0.76%；深证成指报10497点，涨幅为1.68%；创业板指报2227点，涨1.45%。",
+   "rep_id": "news_d8ed764c10a73a9c26f1",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10758066.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T18:08:37+08:00",
+   "last_at": "2026-12-31T18:08:37+08:00",
+   "score": 58,
+   "heat": 0.984,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 66.09,
+   "items": [
+    "news_d8ed764c10a73a9c26f1"
+   ]
+  },
+  {
    "event_id": "evt-3f97c0cbe5a8",
    "topic": "prices",
    "title_zh": "民航2026年旅客量仅增0.2% 航司砍班保价应对油价冲击",
@@ -2412,84 +2455,40 @@
    "first_at": "2026-12-30T07:55:15+08:00",
    "last_at": "2026-12-30T07:55:15+08:00",
    "score": 60,
-   "heat": 0.463,
+   "heat": 0.366,
    "publishers": [
     "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 66.01,
+   "importance": 65.62,
    "items": [
     "news_3f97c0cbe5a825b25644"
    ]
   },
   {
-   "event_id": "evt-3da9cb5b0480",
-   "topic": "trade",
-   "title_zh": "海南自贸港封关运作成效显现 “零关税”带来多重利好",
-   "summary_zh": "新华社海口12月22日电(记者王存福)2026年3月，满载混合二甲苯的“宁化417”轮顺利清关放行，标志着中国石化海南炼化公司打通了进口二甲苯“零关税”流程。2026年11月下旬，满载5900余吨进口混合二甲苯的“善能号”轮停靠公司成品油码头。按国家规定原本需缴纳2%关税的原料实现免税进厂，全年5.37万吨享惠，减免关税超过650万元。企业成本表上的第一行数字，就这样被改写。",
-   "rep_id": "news_3da9cb5b0480b4e40bb7",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753341.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T10:48:25+08:00",
-   "last_at": "2026-12-23T10:48:25+08:00",
-   "score": 61,
-   "heat": 0,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 65.16,
-   "items": [
-    "news_3da9cb5b0480b4e40bb7"
-   ]
-  },
-  {
-   "event_id": "evt-a22b1f7af2ae",
-   "topic": "credit",
-   "title_zh": "从首尔搬到世宗？韩国央行硬刚李在明，酝酿史上首次大罢工",
-   "summary_zh": "韩国央行测算显示，整体搬迁估计至少需要8年时间，耗资超过1万亿韩元。",
-   "rep_id": "news_a22b1f7af2ae446ec982",
-   "url": "https://www.yicai.com/news/103503055.html",
-   "publisher": "第一财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T13:47:30+08:00",
-   "last_at": "2026-12-23T13:47:30+08:00",
-   "score": 61,
-   "heat": 0,
-   "publishers": [
-    "第一财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 65.16,
-   "items": [
-    "news_a22b1f7af2ae446ec982"
-   ]
-  },
-  {
-   "event_id": "evt-ecf2348f63ac",
+   "event_id": "evt-fe00e8acc45d",
    "topic": "policy",
-   "title_zh": "中国机遇2.0：从本土创新到服务全球",
-   "summary_zh": "中央经济工作会议强调，要推进百年变局下高水平对外开放。海内外专家、企业高管在采访中都认为，从“中国机遇1.0”到“中国机遇2.0”，中国正在走出一条“中国创新、服务全球”的清晰路径。戳视频！(中国日报网出品)",
-   "rep_id": "news_ecf2348f63ac8ad95925",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753564.shtml",
-   "publisher": "中国新闻网",
+   "title_zh": "2026年能源计量审查95.26%符合要求",
+   "summary_zh": "【2026年能源计量审查95.26%符合要求】记者今天了解到，2026年，市场监管总局组织各地市场监管部门深入开展能源计量审查，以有色金属、纺织印染、建筑建材、石化、化工、能源、钢铁、交通、造纸等多类行业为重点，共对6162家重点用能单位开展审查。经审查，确定为“符合要求”的有5870家，占审查总数的95.26%，另外，全年培训能源计量审查员近2万人次。下一步，市场监管总局将指导各地动态更新重点用能单位名单，制定分行业审查细则。同时，深",
+   "rep_id": "news_fe00e8acc45d06cb6ba5",
+   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyun1403200.d.html",
+   "publisher": "新浪财经",
    "source_tier": "T2",
-   "first_at": "2026-12-23T16:33:37+08:00",
-   "last_at": "2026-12-23T16:33:37+08:00",
-   "score": 61,
-   "heat": 0,
+   "first_at": "2026-12-30T15:30:15+08:00",
+   "last_at": "2026-12-30T15:32:31+08:00",
+   "score": 55,
+   "heat": 0.913,
    "publishers": [
-    "中国新闻网"
+    "东方财富",
+    "新浪财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 65.16,
+   "importance": 65.24,
    "items": [
-    "news_ecf2348f63ac8ad95925"
+    "news_fe00e8acc45d06cb6ba5",
+    "news_85d0ee30b51bec822f31"
    ]
   },
   {
@@ -2723,74 +2722,26 @@
    ]
   },
   {
-   "event_id": "evt-7ce4d2d5dee9",
-   "topic": "trade",
-   "title_zh": "中俄两国元首互致新年贺电",
-   "summary_zh": "【中俄两国元首互致新年贺电】2026年12月31日，国家主席习近平和俄罗斯总统普京互致新年贺电。习近平代表中国政府和中国人民，向普京总统和俄罗斯人民致以诚挚祝贺和美好祝愿。习近平指出，2026年是中俄战略协作伙伴关系建立30周年和《中俄睦邻友好合作条约》签署25周年，两国关系继往开来，取得新的重要发展。这一年，中俄双边贸易额再创历史新高，能源合作稳步推进，新兴领域合作动能持续释放，“教育年”活动如火如荼，人员往来更加便利，中俄世代友好的",
-   "rep_id": "news_7ce4d2d5dee95da7c570",
-   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytcn4840075.d.html",
-   "publisher": "新浪财经",
+   "event_id": "evt-8a347e6fa205",
+   "topic": "growth",
+   "title_zh": "刘强东启动“涅槃计划” AI、机器人浪潮中尽最大努力保住员工岗位",
+   "summary_zh": "【刘强东启动“涅槃计划” AI、机器人浪潮中尽最大努力保住员工岗位】12月29日，京东集团CEO许冉表示，京东创始人刘强东今年在京东内部启动了“涅槃计划”，根本目的是在AI、机器人的浪潮中，尽最大努力保住员工、尤其是一线员工的就业岗位。为此京东已在全国签约超过120所学校，计划分批对员工开展新技能培训，计划在全国建立80个机器人产业基地、10个培训认证中心，帮助一线员工学习机器人维修等新的技能。",
+   "rep_id": "news_8a347e6fa2053909d8ea",
+   "url": "https://finance.eastmoney.com/a/202612293966884978.html",
+   "publisher": "东方财富",
    "source_tier": "T2",
-   "first_at": "2026-12-31T10:18:28+08:00",
-   "last_at": "2026-12-31T10:21:52+08:00",
-   "score": 50,
-   "heat": 1.985,
+   "first_at": "2026-12-29T18:03:46+08:00",
+   "last_at": "2026-12-29T18:03:46+08:00",
+   "score": 61,
+   "heat": 0,
    "publishers": [
-    "东方财富",
-    "新浪财经"
+    "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 64.53,
+   "importance": 65.16,
    "items": [
-    "news_7ce4d2d5dee95da7c570",
-    "news_b4eb0e078a521725763c"
-   ]
-  },
-  {
-   "event_id": "evt-55eeafe8a6ba",
-   "topic": "credit",
-   "title_zh": "网络安全担忧推动加拿大圣诞期间现金增量创纪录",
-   "summary_zh": "【网络安全担忧推动加拿大圣诞期间现金增量创纪录】受多轮政府网络风险警示影响，加拿大流通现金规模出现史上最大单周增幅。截至12月23日当周，流通纸币价值环比增加33亿加元，达到1308亿加元。加拿大政府建议民众储备小额应急现金，财政部后续说明家庭应留存可满足72小时基本消费的现金额度。加拿大央行数据显示，该统计序列自1980年12月起，本次增量为历史最高。12月至今现金已累计增加47亿加元，是1999年千年虫准备潮之后同期最高，接近去年1",
-   "rep_id": "news_55eeafe8a6ba5405448f",
-   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfyhpu0487957.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-31T04:13:18+08:00",
-   "last_at": "2026-12-31T04:13:18+08:00",
-   "score": 57,
-   "heat": 0.832,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 64.49,
-   "items": [
-    "news_55eeafe8a6ba5405448f"
-   ]
-  },
-  {
-   "event_id": "evt-d4d849fb4abf",
-   "topic": "markets",
-   "title_zh": "收盘｜上证指数涨0.59% 小金属概念涨幅居前",
-   "summary_zh": "沪深两市成交额1.25万亿，较上一个交易日放量856亿。",
-   "rep_id": "news_d4d849fb4abf2841f3b7",
-   "url": "https://www.yicai.com/news/103513690.html",
-   "publisher": "第一财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T15:19:26+08:00",
-   "last_at": "2026-12-30T15:19:26+08:00",
-   "score": 58,
-   "heat": 0.573,
-   "publishers": [
-    "第一财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 64.45,
-   "items": [
-    "news_d4d849fb4abf2841f3b7"
+    "news_8a347e6fa2053909d8ea"
    ]
   },
   {
@@ -2955,27 +2906,49 @@
    ]
   },
   {
-   "event_id": "evt-48312fc6c175",
+   "event_id": "evt-d4d849fb4abf",
    "topic": "markets",
-   "title_zh": "上期所原油期货夜盘收跌0.91%，报565.70元人民币/桶",
-   "summary_zh": "上期所原油期货夜盘收跌0.91%，报565.70元人民币/桶。沪金夜盘收跌0.83%，沪银收跌1.48%。",
-   "rep_id": "news_48312fc6c175855fde1f",
-   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkftpzy1481304.d.html",
+   "title_zh": "收盘｜上证指数涨0.59% 小金属概念涨幅居前",
+   "summary_zh": "沪深两市成交额1.25万亿，较上一个交易日放量856亿。",
+   "rep_id": "news_d4d849fb4abf2841f3b7",
+   "url": "https://www.yicai.com/news/103513690.html",
+   "publisher": "第一财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:19:26+08:00",
+   "last_at": "2026-12-30T15:19:26+08:00",
+   "score": 58,
+   "heat": 0.454,
+   "publishers": [
+    "第一财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 63.97,
+   "items": [
+    "news_d4d849fb4abf2841f3b7"
+   ]
+  },
+  {
+   "event_id": "evt-55eeafe8a6ba",
+   "topic": "credit",
+   "title_zh": "网络安全担忧推动加拿大圣诞期间现金增量创纪录",
+   "summary_zh": "【网络安全担忧推动加拿大圣诞期间现金增量创纪录】受多轮政府网络风险警示影响，加拿大流通现金规模出现史上最大单周增幅。截至12月23日当周，流通纸币价值环比增加33亿加元，达到1308亿加元。加拿大政府建议民众储备小额应急现金，财政部后续说明家庭应留存可满足72小时基本消费的现金额度。加拿大央行数据显示，该统计序列自1980年12月起，本次增量为历史最高。12月至今现金已累计增加47亿加元，是1999年千年虫准备潮之后同期最高，接近去年1",
+   "rep_id": "news_55eeafe8a6ba5405448f",
+   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfyhpu0487957.d.html",
    "publisher": "新浪财经",
    "source_tier": "T2",
-   "first_at": "2026-12-29T02:30:03+08:00",
-   "last_at": "2026-12-30T02:30:04+08:00",
-   "score": 58,
-   "heat": 0.396,
+   "first_at": "2026-12-31T04:13:18+08:00",
+   "last_at": "2026-12-31T04:13:18+08:00",
+   "score": 57,
+   "heat": 0.659,
    "publishers": [
     "新浪财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 63.74,
+   "importance": 63.79,
    "items": [
-    "news_48312fc6c175855fde1f",
-    "news_32148323cda0f8345611"
+    "news_55eeafe8a6ba5405448f"
    ]
   },
   {
@@ -3005,49 +2978,27 @@
    ]
   },
   {
-   "event_id": "evt-49e843a6381e",
-   "topic": "trade",
-   "title_zh": "中国贸促会：10月全球经贸摩擦指数继续升高",
-   "summary_zh": "中新社北京12月29日电 (记者尹倩芸)中国贸促会12月29日公布的最新数据显示，2026年10月份全球经贸摩擦指数为103，维持高位，较9月小幅回升。贸促会新闻发言人王冠男当日表示，主要原因是贸易救济措施分项指数持续高位运行，触及年内峰值，推动全球经贸摩擦指数继续升高。",
-   "rep_id": "news_49e843a6381e4d2b9418",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756636.shtml",
-   "publisher": "中国新闻网",
+   "event_id": "evt-48312fc6c175",
+   "topic": "markets",
+   "title_zh": "上期所原油期货夜盘收跌0.91%，报565.70元人民币/桶",
+   "summary_zh": "上期所原油期货夜盘收跌0.91%，报565.70元人民币/桶。沪金夜盘收跌0.83%，沪银收跌1.48%。",
+   "rep_id": "news_48312fc6c175855fde1f",
+   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkftpzy1481304.d.html",
+   "publisher": "新浪财经",
    "source_tier": "T2",
-   "first_at": "2026-12-29T16:11:47+08:00",
-   "last_at": "2026-12-29T16:11:47+08:00",
+   "first_at": "2026-12-29T02:30:03+08:00",
+   "last_at": "2026-12-30T02:30:04+08:00",
    "score": 58,
-   "heat": 0.294,
+   "heat": 0.313,
    "publishers": [
-    "中国新闻网"
+    "新浪财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 63.33,
+   "importance": 63.41,
    "items": [
-    "news_49e843a6381e4d2b9418"
-   ]
-  },
-  {
-   "event_id": "evt-823130f4c74f",
-   "topic": "fiscal",
-   "title_zh": "中国税收数据显示：全国统一大市场建设稳步推进",
-   "summary_zh": "中新社北京12月23日电 (记者赵建华)中国国家税务总局23日公布的发票数据显示，今年前11个月，全国统一大市场建设稳步推进，全国省际贸易持续向好，跨省异地销售经营主体户数较快增长，交通物流省际运输稳步增长。",
-   "rep_id": "news_823130f4c74f13d513a4",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753553.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T16:31:15+08:00",
-   "last_at": "2026-12-23T16:31:15+08:00",
-   "score": 59,
-   "heat": 0,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 63.16,
-   "items": [
-    "news_823130f4c74f13d513a4"
+    "news_48312fc6c175855fde1f",
+    "news_32148323cda0f8345611"
    ]
   },
   {
@@ -3143,6 +3094,54 @@
    ]
   },
   {
+   "event_id": "evt-64f4252a0e96",
+   "topic": "growth",
+   "title_zh": "广西2026年实施超1万个农网巩固提升项目驱动乡村产业“加速跑”",
+   "summary_zh": "中新网南宁12月31日电(林洁琪陆冬琦罗天禄)南方电网广西电网公司31日介绍，2026年以来，该公司安排年度投资90亿元推进农村电网巩固提升，持续加快农网数字化、智能化转型，推动“电力+现代农业”深度融合，提升农村生产电气化水平。截至目前，该公司已实施农网巩固提升项目超过1万个，稳定的电力供应正驱动乡村迈向共同富裕的新图景。",
+   "rep_id": "news_64f4252a0e96e4c3666b",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10758084.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T18:25:56+08:00",
+   "last_at": "2026-12-31T18:25:56+08:00",
+   "score": 55,
+   "heat": 0.993,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 63.13,
+   "items": [
+    "news_64f4252a0e96e4c3666b"
+   ]
+  },
+  {
+   "event_id": "evt-7ce4d2d5dee9",
+   "topic": "trade",
+   "title_zh": "中俄两国元首互致新年贺电",
+   "summary_zh": "【中俄两国元首互致新年贺电】2026年12月31日，国家主席习近平和俄罗斯总统普京互致新年贺电。习近平代表中国政府和中国人民，向普京总统和俄罗斯人民致以诚挚祝贺和美好祝愿。习近平指出，2026年是中俄战略协作伙伴关系建立30周年和《中俄睦邻友好合作条约》签署25周年，两国关系继往开来，取得新的重要发展。这一年，中俄双边贸易额再创历史新高，能源合作稳步推进，新兴领域合作动能持续释放，“教育年”活动如火如荼，人员往来更加便利，中俄世代友好的",
+   "rep_id": "news_7ce4d2d5dee95da7c570",
+   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytcn4840075.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T10:18:28+08:00",
+   "last_at": "2026-12-31T10:21:52+08:00",
+   "score": 50,
+   "heat": 1.571,
+   "publishers": [
+    "东方财富",
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 62.88,
+   "items": [
+    "news_7ce4d2d5dee95da7c570",
+    "news_b4eb0e078a521725763c"
+   ]
+  },
+  {
    "event_id": "evt-087a3c169c0e",
    "topic": "growth",
    "title_zh": "举牌退潮仓位升高险资权益配置换挡前行",
@@ -3154,38 +3153,15 @@
    "first_at": "2026-12-30T07:40:09+08:00",
    "last_at": "2026-12-30T07:40:09+08:00",
    "score": 57,
-   "heat": 0.459,
+   "heat": 0.364,
    "publishers": [
     "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 62.99,
+   "importance": 62.61,
    "items": [
     "news_087a3c169c0e2f7d7969"
-   ]
-  },
-  {
-   "event_id": "evt-0c017dad5c10",
-   "topic": "growth",
-   "title_zh": "11月公募基金总规模为37.74万亿元",
-   "summary_zh": "12月30日，中国证券投资基金业协会最新数据显示，11月公募基金总规模为37.74万亿元，总份额为33.42万亿份，基金数量增至14948只。",
-   "rep_id": "news_0c017dad5c103538e679",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757671.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-31T09:02:13+08:00",
-   "last_at": "2026-12-31T09:02:13+08:00",
-   "score": 55,
-   "heat": 0.956,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 62.98,
-   "items": [
-    "news_0c017dad5c103538e679"
    ]
   },
   {
@@ -3200,86 +3176,38 @@
    "first_at": "2026-12-29T19:48:38+08:00",
    "last_at": "2026-12-29T19:48:38+08:00",
    "score": 57,
-   "heat": 0.326,
+   "heat": 0.258,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 62.46,
+   "importance": 62.19,
    "items": [
     "news_8534cb3e2031e13ede70"
    ]
   },
   {
-   "event_id": "evt-14976ba2fae1",
-   "topic": "credit",
-   "title_zh": "下一步，国务院国资委在指导中央企业开展常态化稳市工作方面将开展哪些工作？国资委回应",
-   "summary_zh": "【下一步，国务院国资委在指导中央企业开展常态化稳市工作方面将开展哪些工作？国资委回应】国务院国资委发布有关负责同志就健全中央企业常态化稳市机制答记者问。其中提到，一是加大回购增持力度。国务院国资委将指导中央企业进一步深化落实《关于支持中央企业控股上市公司股票回购增持的意见》，将股票回购注销作为市值管理的重要工具和长期性基础性投资者回报安排，在央企控股上市公司股价非理性下跌等情况下积极增持股票；指导中央企业提前筹划回购增持预案，健全决策和",
-   "rep_id": "news_14976ba2fae11bdf2e8a",
-   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvack1804694.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T18:31:43+08:00",
-   "last_at": "2026-12-29T18:31:43+08:00",
-   "score": 57,
-   "heat": 0.314,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 62.41,
-   "items": [
-    "news_14976ba2fae11bdf2e8a"
-   ]
-  },
-  {
-   "event_id": "evt-5ee2f30271c3",
+   "event_id": "evt-0c017dad5c10",
    "topic": "growth",
-   "title_zh": "证监会核准励嘉资本私人有限公司合格境外投资者资格",
-   "summary_zh": "【证监会核准励嘉资本私人有限公司合格境外投资者资格】证监会核准励嘉资本私人有限公司（ARECA CAPITAL SDN BHD）合格境外投资者资格。",
-   "rep_id": "news_5ee2f30271c3b7ff6e23",
-   "url": "https://finance.eastmoney.com/a/202612303967966633.html",
-   "publisher": "东方财富",
+   "title_zh": "11月公募基金总规模为37.74万亿元",
+   "summary_zh": "12月30日，中国证券投资基金业协会最新数据显示，11月公募基金总规模为37.74万亿元，总份额为33.42万亿份，基金数量增至14948只。",
+   "rep_id": "news_0c017dad5c103538e679",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757671.shtml",
+   "publisher": "中国新闻网",
    "source_tier": "T2",
-   "first_at": "2026-12-30T15:40:56+08:00",
-   "last_at": "2026-12-30T15:41:11+08:00",
-   "score": 51,
-   "heat": 1.158,
+   "first_at": "2026-12-31T09:02:13+08:00",
+   "last_at": "2026-12-31T09:02:13+08:00",
+   "score": 55,
+   "heat": 0.757,
    "publishers": [
-    "东方财富",
-    "新浪财经"
+    "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 62.22,
+   "importance": 62.19,
    "items": [
-    "news_5ee2f30271c3b7ff6e23",
-    "news_78f7300213dafab789ef"
-   ]
-  },
-  {
-   "event_id": "evt-b21ed1943fd0",
-   "topic": "markets",
-   "title_zh": "资金切向应用！12月南向资金净流入超300亿，中概互联或呈现超跌反弹",
-   "summary_zh": "【资金切向应用！12月南向资金净流入超300亿，中概互联或呈现超跌反弹】12月23日，港股市场走出独立行情！恒生指数涨2.15%、恒生科技指数涨2.02%，互联网平台股集体走强！腾讯控股涨近5%，网易涨超5%，阿里巴巴、美团、小米集体上涨。中概互联ETF招商（513220）高开高走，标的指数涨超2%，半日成交额5001.68万元、换手11.32%，量能为昨日全天两倍，呈现超跌反弹态势。",
-   "rep_id": "news_b21ed1943fd0de6eabfb",
-   "url": "https://finance.eastmoney.com/a/202612233962210524.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T13:21:45+08:00",
-   "last_at": "2026-12-23T13:21:45+08:00",
-   "score": 58,
-   "heat": 0,
-   "publishers": [
-    "东方财富"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 62.16,
-   "items": [
-    "news_b21ed1943fd0de6eabfb"
+    "news_0c017dad5c103538e679"
    ]
   },
   {
@@ -3400,49 +3328,26 @@
    ]
   },
   {
-   "event_id": "evt-727a61443faa",
-   "topic": "policy",
-   "title_zh": "“十五五”陕西力争省属企业资产总额达4万亿元",
-   "summary_zh": "中新网西安12月30日电 (记者党田野)陕西省人民政府新闻办公室30日举办“开局起步‘十五五’、奋力谱写中国式现代化建设的陕西新篇章”系列主题新闻发布会，围绕擘画国企发展新蓝图、明晰“十五五”国资发展新布局，解读省属国企“十五五”规划纲要。",
-   "rep_id": "news_727a61443faa51c0de26",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757591.shtml",
+   "event_id": "evt-49e843a6381e",
+   "topic": "trade",
+   "title_zh": "中国贸促会：10月全球经贸摩擦指数继续升高",
+   "summary_zh": "中新社北京12月29日电 (记者尹倩芸)中国贸促会12月29日公布的最新数据显示，2026年10月份全球经贸摩擦指数为103，维持高位，较9月小幅回升。贸促会新闻发言人王冠男当日表示，主要原因是贸易救济措施分项指数持续高位运行，触及年内峰值，推动全球经贸摩擦指数继续升高。",
+   "rep_id": "news_49e843a6381e4d2b9418",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756636.shtml",
    "publisher": "中国新闻网",
    "source_tier": "T2",
-   "first_at": "2026-12-30T22:32:41+08:00",
-   "last_at": "2026-12-30T22:32:41+08:00",
-   "score": 55,
-   "heat": 0.706,
+   "first_at": "2026-12-29T16:11:47+08:00",
+   "last_at": "2026-12-29T16:11:47+08:00",
+   "score": 58,
+   "heat": 0,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 61.98,
+   "importance": 62.16,
    "items": [
-    "news_727a61443faa51c0de26"
-   ]
-  },
-  {
-   "event_id": "evt-0594a4068ab6",
-   "topic": "growth",
-   "title_zh": "国家外汇管理局公布2026年9月末我国国际投资头寸表",
-   "summary_zh": "国家外汇管理局公布2026年9月末我国国际投资头寸表",
-   "rep_id": "news_0594a4068ab6c7449093",
-   "url": "https://www.safe.gov.cn/safe/2026/1230/28312.html",
-   "publisher": "国家外汇管理局",
-   "source_tier": "T1",
-   "first_at": "2026-12-30",
-   "last_at": "2026-12-30",
-   "score": 53,
-   "heat": 0.368,
-   "publishers": [
-    "国家外汇管理局"
-   ],
-   "official": true,
-   "selected": false,
-   "importance": 61.63,
-   "items": [
-    "news_0594a4068ab6c7449093"
+    "news_49e843a6381e4d2b9418"
    ]
   },
   {
@@ -3471,95 +3376,74 @@
    ]
   },
   {
-   "event_id": "evt-7338df1d1cdd",
-   "topic": "growth",
-   "title_zh": "宁德时代旗下宁普时代电池科技公司增资至39.8亿",
-   "summary_zh": "【宁德时代旗下宁普时代电池科技公司增资至39.8亿】天眼查App显示，近日，宁普时代电池科技有限公司发生工商变更，原股东宁德时代（300750）退出，新增宁德时代旗下时代电服（厦门）控股有限公司为股东，同时，注册资本由9亿人民币增至39.8亿人民币，增幅约342%。该公司成立于2020年12月，法定代表人为杨峻，经营范围包括新材料技术研发、电子专用材料研发、蓄电池租赁等，现由宁德市交通投资集团有限公司及上述新增股东共同持股。",
-   "rep_id": "news_7338df1d1cdd24293601",
-   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyun1415961.d.html",
-   "publisher": "新浪财经",
+   "event_id": "evt-727a61443faa",
+   "topic": "policy",
+   "title_zh": "“十五五”陕西力争省属企业资产总额达4万亿元",
+   "summary_zh": "中新网西安12月30日电 (记者党田野)陕西省人民政府新闻办公室30日举办“开局起步‘十五五’、奋力谱写中国式现代化建设的陕西新篇章”系列主题新闻发布会，围绕擘画国企发展新蓝图、明晰“十五五”国资发展新布局，解读省属国企“十五五”规划纲要。",
+   "rep_id": "news_727a61443faa51c0de26",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757591.shtml",
+   "publisher": "中国新闻网",
    "source_tier": "T2",
-   "first_at": "2026-12-30T15:43:39+08:00",
-   "last_at": "2026-12-30T15:43:39+08:00",
+   "first_at": "2026-12-30T22:32:41+08:00",
+   "last_at": "2026-12-30T22:32:41+08:00",
    "score": 55,
-   "heat": 0.58,
+   "heat": 0.559,
    "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 61.39,
+   "items": [
+    "news_727a61443faa51c0de26"
+   ]
+  },
+  {
+   "event_id": "evt-0594a4068ab6",
+   "topic": "growth",
+   "title_zh": "国家外汇管理局公布2026年9月末我国国际投资头寸表",
+   "summary_zh": "国家外汇管理局公布2026年9月末我国国际投资头寸表",
+   "rep_id": "news_0594a4068ab6c7449093",
+   "url": "https://www.safe.gov.cn/safe/2026/1230/28312.html",
+   "publisher": "国家外汇管理局",
+   "source_tier": "T1",
+   "first_at": "2026-12-30",
+   "last_at": "2026-12-30",
+   "score": 53,
+   "heat": 0.291,
+   "publishers": [
+    "国家外汇管理局"
+   ],
+   "official": true,
+   "selected": false,
+   "importance": 61.32,
+   "items": [
+    "news_0594a4068ab6c7449093"
+   ]
+  },
+  {
+   "event_id": "evt-5ee2f30271c3",
+   "topic": "growth",
+   "title_zh": "证监会核准励嘉资本私人有限公司合格境外投资者资格",
+   "summary_zh": "【证监会核准励嘉资本私人有限公司合格境外投资者资格】证监会核准励嘉资本私人有限公司（ARECA CAPITAL SDN BHD）合格境外投资者资格。",
+   "rep_id": "news_5ee2f30271c3b7ff6e23",
+   "url": "https://finance.eastmoney.com/a/202612303967966633.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:40:56+08:00",
+   "last_at": "2026-12-30T15:41:11+08:00",
+   "score": 51,
+   "heat": 0.917,
+   "publishers": [
+    "东方财富",
     "新浪财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 61.48,
+   "importance": 61.26,
    "items": [
-    "news_7338df1d1cdd24293601"
-   ]
-  },
-  {
-   "event_id": "evt-ee67042794fe",
-   "topic": "fiscal",
-   "title_zh": "关于育儿补贴各级财政拨付资金超过1900亿元",
-   "summary_zh": "【关于育儿补贴各级财政拨付资金超过1900亿元】据新华社，国家卫生健康委人口家庭司司长王海东12月30日在国家卫生健康委新闻发布会上介绍，2025年7月育儿补贴制度实施以来，全国已审核发放育儿补贴超过6000万人次，各级财政拨付资金超过1900亿元。",
-   "rep_id": "news_ee67042794fe81b4fb89",
-   "url": "https://finance.eastmoney.com/a/202612303967959720.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T15:26:31+08:00",
-   "last_at": "2026-12-30T15:26:31+08:00",
-   "score": 55,
-   "heat": 0.575,
-   "publishers": [
-    "东方财富"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 61.46,
-   "items": [
-    "news_ee67042794fe81b4fb89"
-   ]
-  },
-  {
-   "event_id": "evt-2a8bd016b2ac",
-   "topic": "credit",
-   "title_zh": "匈牙利政府计划于2027年与央行共同制定加入欧元区的时间表",
-   "summary_zh": "【匈牙利政府计划于2027年与央行共同制定加入欧元区的时间表】匈牙利财政部长卡尔曼称，匈牙利政府计划于2027年与央行共同制定加入欧元区的时间表，还将包括决定匈牙利何时加入欧洲汇率机制Ⅱ（ERM-2）。",
-   "rep_id": "news_2a8bd016b2ac13a7d94c",
-   "url": "https://finance.eastmoney.com/a/202612303967955619.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T15:18:21+08:00",
-   "last_at": "2026-12-30T15:18:21+08:00",
-   "score": 55,
-   "heat": 0.573,
-   "publishers": [
-    "东方财富"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 61.45,
-   "items": [
-    "news_2a8bd016b2ac13a7d94c"
-   ]
-  },
-  {
-   "event_id": "evt-2db9ce88d1e0",
-   "topic": "credit",
-   "title_zh": "黄金三年狂飙后急跌35%，2027年金价走向何方",
-   "summary_zh": "从大国央行购金行为与节奏来看，国际金价跌破每盎司3000美元的概率很低，2027年国际黄金价格有望在每盎司3300～4300美元的区间内波动。",
-   "rep_id": "news_2db9ce88d1e0cfc34cc2",
-   "url": "https://www.yicai.com/news/103503039.html",
-   "publisher": "第一财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T13:50:03+08:00",
-   "last_at": "2026-12-23T13:50:03+08:00",
-   "score": 57,
-   "heat": 0,
-   "publishers": [
-    "第一财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 61.16,
-   "items": [
-    "news_2db9ce88d1e0cfc34cc2"
+    "news_5ee2f30271c3b7ff6e23",
+    "news_78f7300213dafab789ef"
    ]
   },
   {
@@ -3840,26 +3724,164 @@
    ]
   },
   {
-   "event_id": "evt-9ca9db05a1d9",
-   "topic": "global",
-   "title_zh": "Fundstrat预计美联储政策转松标普500明年上看8900点",
-   "summary_zh": "【Fundstrat预计美联储政策转松标普500明年上看8900点】Fundstrat联合创始人兼研究主管Tom Lee在近期致客户报告中表示，他预计2027年市场的重要主题之一，将是美联储脱离“鹰派极值”立场，甚至可能转为鸽派，并将标普500指数的年底目标设在8900点，较原文发稿时水平高约20%。",
-   "rep_id": "news_9ca9db05a1d9ab64f0d6",
-   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytck9003019.d.html",
+   "event_id": "evt-14976ba2fae1",
+   "topic": "credit",
+   "title_zh": "下一步，国务院国资委在指导中央企业开展常态化稳市工作方面将开展哪些工作？国资委回应",
+   "summary_zh": "【下一步，国务院国资委在指导中央企业开展常态化稳市工作方面将开展哪些工作？国资委回应】国务院国资委发布有关负责同志就健全中央企业常态化稳市机制答记者问。其中提到，一是加大回购增持力度。国务院国资委将指导中央企业进一步深化落实《关于支持中央企业控股上市公司股票回购增持的意见》，将股票回购注销作为市值管理的重要工具和长期性基础性投资者回报安排，在央企控股上市公司股价非理性下跌等情况下积极增持股票；指导中央企业提前筹划回购增持预案，健全决策和",
+   "rep_id": "news_14976ba2fae11bdf2e8a",
+   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvack1804694.d.html",
    "publisher": "新浪财经",
    "source_tier": "T2",
-   "first_at": "2026-12-31T10:28:43+08:00",
-   "last_at": "2026-12-31T10:28:43+08:00",
-   "score": 53,
-   "heat": 0.997,
+   "first_at": "2026-12-29T18:31:43+08:00",
+   "last_at": "2026-12-29T18:31:43+08:00",
+   "score": 57,
+   "heat": 0,
    "publishers": [
     "新浪财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 61.15,
+   "importance": 61.16,
    "items": [
-    "news_9ca9db05a1d9ab64f0d6"
+    "news_14976ba2fae11bdf2e8a"
+   ]
+  },
+  {
+   "event_id": "evt-6271a90019e7",
+   "topic": "policy",
+   "title_zh": "中国国家层面已累计复制推广508项自贸试验区改革创新成果",
+   "summary_zh": "中新社北京12月31日电 (记者尹倩芸)中国商务部新闻发言人黄玲在2026年12月31日举行的例行新闻发布会上表示，截至目前，中国国家层面已累计复制推广508项自贸试验区改革创新成果。",
+   "rep_id": "news_6271a90019e78be7d5ac",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10758046.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T17:15:20+08:00",
+   "last_at": "2026-12-31T17:15:20+08:00",
+   "score": 53,
+   "heat": 0.96,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 61.0,
+   "items": [
+    "news_6271a90019e78be7d5ac"
+   ]
+  },
+  {
+   "event_id": "evt-7338df1d1cdd",
+   "topic": "growth",
+   "title_zh": "宁德时代旗下宁普时代电池科技公司增资至39.8亿",
+   "summary_zh": "【宁德时代旗下宁普时代电池科技公司增资至39.8亿】天眼查App显示，近日，宁普时代电池科技有限公司发生工商变更，原股东宁德时代（300750）退出，新增宁德时代旗下时代电服（厦门）控股有限公司为股东，同时，注册资本由9亿人民币增至39.8亿人民币，增幅约342%。该公司成立于2020年12月，法定代表人为杨峻，经营范围包括新材料技术研发、电子专用材料研发、蓄电池租赁等，现由宁德市交通投资集团有限公司及上述新增股东共同持股。",
+   "rep_id": "news_7338df1d1cdd24293601",
+   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyun1415961.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:43:39+08:00",
+   "last_at": "2026-12-30T15:43:39+08:00",
+   "score": 55,
+   "heat": 0.459,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 60.99,
+   "items": [
+    "news_7338df1d1cdd24293601"
+   ]
+  },
+  {
+   "event_id": "evt-2eaaaa741ae5",
+   "topic": "policy",
+   "title_zh": "商务部：近年来我国电子商务呈现平稳发展态势",
+   "summary_zh": "中新网12月31日电商务部新闻发言人黄玲31日表示，近年来，我国电子商务呈现平稳发展态势，积极助力扩大内需、产业转型。",
+   "rep_id": "news_2eaaaa741ae55cd2b30b",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757984.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T17:11:46+08:00",
+   "last_at": "2026-12-31T17:11:46+08:00",
+   "score": 53,
+   "heat": 0.958,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 60.99,
+   "items": [
+    "news_2eaaaa741ae55cd2b30b"
+   ]
+  },
+  {
+   "event_id": "evt-ee67042794fe",
+   "topic": "fiscal",
+   "title_zh": "关于育儿补贴各级财政拨付资金超过1900亿元",
+   "summary_zh": "【关于育儿补贴各级财政拨付资金超过1900亿元】据新华社，国家卫生健康委人口家庭司司长王海东12月30日在国家卫生健康委新闻发布会上介绍，2025年7月育儿补贴制度实施以来，全国已审核发放育儿补贴超过6000万人次，各级财政拨付资金超过1900亿元。",
+   "rep_id": "news_ee67042794fe81b4fb89",
+   "url": "https://finance.eastmoney.com/a/202612303967959720.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:26:31+08:00",
+   "last_at": "2026-12-30T15:26:31+08:00",
+   "score": 55,
+   "heat": 0.455,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 60.98,
+   "items": [
+    "news_ee67042794fe81b4fb89"
+   ]
+  },
+  {
+   "event_id": "evt-2a8bd016b2ac",
+   "topic": "credit",
+   "title_zh": "匈牙利政府计划于2027年与央行共同制定加入欧元区的时间表",
+   "summary_zh": "【匈牙利政府计划于2027年与央行共同制定加入欧元区的时间表】匈牙利财政部长卡尔曼称，匈牙利政府计划于2027年与央行共同制定加入欧元区的时间表，还将包括决定匈牙利何时加入欧洲汇率机制Ⅱ（ERM-2）。",
+   "rep_id": "news_2a8bd016b2ac13a7d94c",
+   "url": "https://finance.eastmoney.com/a/202612303967955619.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:18:21+08:00",
+   "last_at": "2026-12-30T15:18:21+08:00",
+   "score": 55,
+   "heat": 0.453,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 60.97,
+   "items": [
+    "news_2a8bd016b2ac13a7d94c"
+   ]
+  },
+  {
+   "event_id": "evt-6472fc647ef4",
+   "topic": "credit",
+   "title_zh": "三部金融领域重要法律完成制定修改",
+   "summary_zh": "中新网北京12月31日电 (记者谢雁冰)十四届全国人大常委会第二十六次会议12月31日表决通过金融法、新修订的银行业监督管理法、关于修改中国人民银行法的决定，均自2027年4月1日起施行。",
+   "rep_id": "news_6472fc647ef45fd00e40",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757944.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T15:19:05+08:00",
+   "last_at": "2026-12-31T15:19:05+08:00",
+   "score": 53,
+   "heat": 0.907,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 60.79,
+   "items": [
+    "news_6472fc647ef45fd00e40"
    ]
   },
   {
@@ -3874,40 +3896,38 @@
    "first_at": "2026-12-30T23:20:28+08:00",
    "last_at": "2026-12-30T23:20:28+08:00",
    "score": 54,
-   "heat": 0.722,
+   "heat": 0.572,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 61.05,
+   "importance": 60.45,
    "items": [
     "news_e69046f4ccc19af3a67e"
    ]
   },
   {
-   "event_id": "evt-2ad7125cf009",
-   "topic": "growth",
-   "title_zh": "中消协第六届理事会第四次会议在京召开",
-   "summary_zh": "【中消协第六届理事会第四次会议在京召开】12月28日，中国消费者协会第六届理事会第四次会议在北京召开。市场监管总局党组书记、局长刘桂平出席会议并讲话。中消协常务副会长甘霖主持会议，并代表常务理事会作工作报告。会议要求，中消协要自觉服务经济社会高质量发展，积极参与提振消费各项工作，高质量办好促消费公益活动；切实维护广大消费者合法权益，努力提高投诉和解率和调解成功率；大力提升消费者科学消费和依法维权水平，持续做好“消协有话说”“月月3·15",
-   "rep_id": "news_2ad7125cf009ba49abbe",
-   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyuk0823919.d.html",
+   "event_id": "evt-9ca9db05a1d9",
+   "topic": "global",
+   "title_zh": "Fundstrat预计美联储政策转松标普500明年上看8900点",
+   "summary_zh": "【Fundstrat预计美联储政策转松标普500明年上看8900点】Fundstrat联合创始人兼研究主管Tom Lee在近期致客户报告中表示，他预计2027年市场的重要主题之一，将是美联储脱离“鹰派极值”立场，甚至可能转为鸽派，并将标普500指数的年底目标设在8900点，较原文发稿时水平高约20%。",
+   "rep_id": "news_9ca9db05a1d9ab64f0d6",
+   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytck9003019.d.html",
    "publisher": "新浪财经",
    "source_tier": "T2",
-   "first_at": "2026-12-30T15:31:40+08:00",
-   "last_at": "2026-12-30T15:33:28+08:00",
-   "score": 49,
-   "heat": 1.154,
+   "first_at": "2026-12-31T10:28:43+08:00",
+   "last_at": "2026-12-31T10:28:43+08:00",
+   "score": 53,
+   "heat": 0.789,
    "publishers": [
-    "东方财富",
     "新浪财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 60.21,
+   "importance": 60.31,
    "items": [
-    "news_2ad7125cf009ba49abbe",
-    "news_93a0bafb05e96a083093"
+    "news_9ca9db05a1d9ab64f0d6"
    ]
   },
   {
@@ -4095,31 +4115,6 @@
    ]
   },
   {
-   "event_id": "evt-35b4f4105848",
-   "topic": "policy",
-   "title_zh": "深交所发布创业板股票做市交易业务规则及配套业务指南",
-   "summary_zh": "【深交所发布创业板股票做市交易业务规则及配套业务指南】为落实深化创业板改革部署要求，促进增强市场内在稳定性，在中国证监会统筹指导下，深交所制定了《深圳证券交易所创业板股票做市交易业务细则》和《深圳证券交易所创业板股票做市交易业务指南》，已于今日正式发布实施。",
-   "rep_id": "news_35b4f410584818b0eb74",
-   "url": "https://finance.eastmoney.com/a/202612293966856957.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T17:25:12+08:00",
-   "last_at": "2026-12-29T17:39:38+08:00",
-   "score": 51,
-   "heat": 0.611,
-   "publishers": [
-    "东方财富",
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 60.04,
-   "items": [
-    "news_35b4f410584818b0eb74",
-    "news_e92b49a5581a2f870c35"
-   ]
-  },
-  {
    "event_id": "evt-8d96ac42e5f8",
    "topic": "policy",
    "title_zh": "央广财评丨百万亿央企“含科量” 从“量大”向“质优”华丽转身",
@@ -4170,29 +4165,6 @@
    ]
   },
   {
-   "event_id": "evt-91300e4d7776",
-   "topic": "credit",
-   "title_zh": "网络安全风险上升巴基斯坦金融机构或暂停部分线上服务",
-   "summary_zh": "【网络安全风险上升巴基斯坦金融机构或暂停部分线上服务】巴基斯坦央行表示，受网络安全风险上升影响，部分金融机构可能暂停或限制数字银行及在线支付服务，但同时向客户保证，其资金和存款安全不受影响。巴基斯坦央行在一份声明中补充称：“央行将继续密切监测事态发展，推动相关服务及时恢复，并尽可能减少给客户带来的不便。”",
-   "rep_id": "news_91300e4d7776173b6236",
-   "url": "https://finance.eastmoney.com/a/202612303967952192.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T15:17:05+08:00",
-   "last_at": "2026-12-30T15:17:05+08:00",
-   "score": 53,
-   "heat": 0.573,
-   "publishers": [
-    "东方财富"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 59.45,
-   "items": [
-    "news_91300e4d7776173b6236"
-   ]
-  },
-  {
    "event_id": "evt-b2425b99b1d0",
    "topic": "trade",
    "title_zh": "商务部新闻发言人就美拟签署《2026年出口管制现代化法案》答记者问",
@@ -4218,6 +4190,31 @@
     "news_74b9dba4c66fb5d67f4a",
     "news_3c99a4c78ace8c3d91f7",
     "news_232b7eac844ed9df7dc3"
+   ]
+  },
+  {
+   "event_id": "evt-2ad7125cf009",
+   "topic": "growth",
+   "title_zh": "中消协第六届理事会第四次会议在京召开",
+   "summary_zh": "【中消协第六届理事会第四次会议在京召开】12月28日，中国消费者协会第六届理事会第四次会议在北京召开。市场监管总局党组书记、局长刘桂平出席会议并讲话。中消协常务副会长甘霖主持会议，并代表常务理事会作工作报告。会议要求，中消协要自觉服务经济社会高质量发展，积极参与提振消费各项工作，高质量办好促消费公益活动；切实维护广大消费者合法权益，努力提高投诉和解率和调解成功率；大力提升消费者科学消费和依法维权水平，持续做好“消协有话说”“月月3·15",
+   "rep_id": "news_2ad7125cf009ba49abbe",
+   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyuk0823919.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:31:40+08:00",
+   "last_at": "2026-12-30T15:33:28+08:00",
+   "score": 49,
+   "heat": 0.913,
+   "publishers": [
+    "东方财富",
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 59.24,
+   "items": [
+    "news_2ad7125cf009ba49abbe",
+    "news_93a0bafb05e96a083093"
    ]
   },
   {
@@ -4451,6 +4448,29 @@
    ]
   },
   {
+   "event_id": "evt-91300e4d7776",
+   "topic": "credit",
+   "title_zh": "网络安全风险上升巴基斯坦金融机构或暂停部分线上服务",
+   "summary_zh": "【网络安全风险上升巴基斯坦金融机构或暂停部分线上服务】巴基斯坦央行表示，受网络安全风险上升影响，部分金融机构可能暂停或限制数字银行及在线支付服务，但同时向客户保证，其资金和存款安全不受影响。巴基斯坦央行在一份声明中补充称：“央行将继续密切监测事态发展，推动相关服务及时恢复，并尽可能减少给客户带来的不便。”",
+   "rep_id": "news_91300e4d7776173b6236",
+   "url": "https://finance.eastmoney.com/a/202612303967952192.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:17:05+08:00",
+   "last_at": "2026-12-30T15:17:05+08:00",
+   "score": 53,
+   "heat": 0.453,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 58.97,
+   "items": [
+    "news_91300e4d7776173b6236"
+   ]
+  },
+  {
    "event_id": "evt-0a298eff413d",
    "topic": "credit",
    "title_zh": "网络攻击频发多国提醒民众备些现金",
@@ -4462,61 +4482,15 @@
    "first_at": "2026-12-30T08:28:28+08:00",
    "last_at": "2026-12-30T08:28:28+08:00",
    "score": 53,
-   "heat": 0.47,
+   "heat": 0.372,
    "publishers": [
     "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 59.04,
+   "importance": 58.65,
    "items": [
     "news_0a298eff413d9876f18b"
-   ]
-  },
-  {
-   "event_id": "evt-a528e79c73d4",
-   "topic": "trade",
-   "title_zh": "国家外汇管理局公布2026年11月我国国际收支货物和服务贸易数据",
-   "summary_zh": "国家外汇管理局公布2026年11月我国国际收支货物和服务贸易数据",
-   "rep_id": "news_a528e79c73d4394bdb05",
-   "url": "https://www.safe.gov.cn/safe/2026/1230/28313.html",
-   "publisher": "国家外汇管理局",
-   "source_tier": "T1",
-   "first_at": "2026-12-30",
-   "last_at": "2026-12-30",
-   "score": 50,
-   "heat": 0.368,
-   "publishers": [
-    "国家外汇管理局"
-   ],
-   "official": true,
-   "selected": false,
-   "importance": 58.63,
-   "items": [
-    "news_a528e79c73d4394bdb05"
-   ]
-  },
-  {
-   "event_id": "evt-8b79e8c333d2",
-   "topic": "trade",
-   "title_zh": "国家外汇管理局公布2026年三季度及前三季度我国国际收支平衡表",
-   "summary_zh": "国家外汇管理局公布2026年三季度及前三季度我国国际收支平衡表",
-   "rep_id": "news_8b79e8c333d250c91855",
-   "url": "https://www.safe.gov.cn/safe/2026/1230/28311.html",
-   "publisher": "国家外汇管理局",
-   "source_tier": "T1",
-   "first_at": "2026-12-30",
-   "last_at": "2026-12-30",
-   "score": 50,
-   "heat": 0.368,
-   "publishers": [
-    "国家外汇管理局"
-   ],
-   "official": true,
-   "selected": false,
-   "importance": 58.63,
-   "items": [
-    "news_8b79e8c333d250c91855"
    ]
   },
   {
@@ -4545,72 +4519,49 @@
    ]
   },
   {
-   "event_id": "evt-01ca7570cf29",
-   "topic": "credit",
-   "title_zh": "国有六大行积极落实个人消费贷款财政贴息政策",
-   "summary_zh": "【国有六大行积极落实个人消费贷款财政贴息政策】12月29日，财政部、国家发展改革委等六部门联合发布《关于延续并优化实施财政金融协同促内需政策有关工作的通知》（以下简称《通知》），明确自2027年1月1日起，中小微企业贷款贴息政策、设备更新贷款贴息政策、服务业经营主体贷款贴息政策、个人消费贷款贴息政策延续实施至2027年12月31日，到期后可视情况研究延长政策实施期限。",
-   "rep_id": "news_01ca7570cf29f2ece755",
-   "url": "https://finance.eastmoney.com/a/202612313968487563.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-31T01:15:00+08:00",
-   "last_at": "2026-12-31T01:15:00+08:00",
-   "score": 51,
-   "heat": 0.763,
-   "publishers": [
-    "东方财富"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 58.21,
-   "items": [
-    "news_01ca7570cf29f2ece755"
-   ]
-  },
-  {
-   "event_id": "evt-5e2d97996872",
-   "topic": "markets",
-   "title_zh": "A股两大“扫地僧”大幅波动",
-   "summary_zh": "【A股两大“扫地僧”大幅波动】被市场称为A股两大“扫地僧”的扫地机器人龙头股石头科技、科沃斯，早盘快速下跌，随后震荡拉升，跌幅收窄，上午分别下跌6.54%、5.03%。此前石头科技、科沃斯连续上涨，分析人士表示，上涨逻辑来自两方面，一方面是海外扫地机市场仍有结构和渗透率双重提升空间，二是扫地机市场海外竞争格局优化趋势确立，龙头有望受益。",
-   "rep_id": "news_5e2d9799687297d90fb1",
-   "url": "https://finance.eastmoney.com/a/202612233962185369.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T12:38:06+08:00",
-   "last_at": "2026-12-23T12:38:06+08:00",
-   "score": 54,
-   "heat": 0,
-   "publishers": [
-    "东方财富"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 58.16,
-   "items": [
-    "news_5e2d9799687297d90fb1"
-   ]
-  },
-  {
-   "event_id": "evt-92bcdeaca27e",
+   "event_id": "evt-a528e79c73d4",
    "topic": "trade",
-   "title_zh": "商务部新闻发言人就两起行政处罚案答记者问",
-   "summary_zh": "【商务部新闻发言人就两起行政处罚案答记者问】2026年6月和7月，商务部依法分别对涉嫌违反《中华人民共和国出口管制法》相关规定的信越（长汀）科技有限公司和赣州三德稀土产业有限公司立案调查。经查，两家企业规避中国出口管制措施，未经许可擅自大量出口管制物项金属镓。商务部依据相关法律法规，综合案件事实、性质、情节、危害程度等，决定责令两家企业停止违法行为，没收其违法所得，并分别处以罚款约4.45亿元和7355.18万元。",
-   "rep_id": "news_92bcdeaca27e3bcf4159",
-   "url": "https://finance.eastmoney.com/a/202612233962191274.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T13:04:07+08:00",
-   "last_at": "2026-12-23T13:04:07+08:00",
-   "score": 54,
-   "heat": 0,
+   "title_zh": "国家外汇管理局公布2026年11月我国国际收支货物和服务贸易数据",
+   "summary_zh": "国家外汇管理局公布2026年11月我国国际收支货物和服务贸易数据",
+   "rep_id": "news_a528e79c73d4394bdb05",
+   "url": "https://www.safe.gov.cn/safe/2026/1230/28313.html",
+   "publisher": "国家外汇管理局",
+   "source_tier": "T1",
+   "first_at": "2026-12-30",
+   "last_at": "2026-12-30",
+   "score": 50,
+   "heat": 0.291,
    "publishers": [
-    "东方财富"
+    "国家外汇管理局"
    ],
-   "official": false,
+   "official": true,
    "selected": false,
-   "importance": 58.16,
+   "importance": 58.32,
    "items": [
-    "news_92bcdeaca27e3bcf4159"
+    "news_a528e79c73d4394bdb05"
+   ]
+  },
+  {
+   "event_id": "evt-8b79e8c333d2",
+   "topic": "trade",
+   "title_zh": "国家外汇管理局公布2026年三季度及前三季度我国国际收支平衡表",
+   "summary_zh": "国家外汇管理局公布2026年三季度及前三季度我国国际收支平衡表",
+   "rep_id": "news_8b79e8c333d250c91855",
+   "url": "https://www.safe.gov.cn/safe/2026/1230/28311.html",
+   "publisher": "国家外汇管理局",
+   "source_tier": "T1",
+   "first_at": "2026-12-30",
+   "last_at": "2026-12-30",
+   "score": 50,
+   "heat": 0.291,
+   "publishers": [
+    "国家外汇管理局"
+   ],
+   "official": true,
+   "selected": false,
+   "importance": 58.32,
+   "items": [
+    "news_8b79e8c333d250c91855"
    ]
   },
   {
@@ -4637,6 +4588,54 @@
    ]
   },
   {
+   "event_id": "evt-35b4f4105848",
+   "topic": "policy",
+   "title_zh": "深交所发布创业板股票做市交易业务规则及配套业务指南",
+   "summary_zh": "【深交所发布创业板股票做市交易业务规则及配套业务指南】为落实深化创业板改革部署要求，促进增强市场内在稳定性，在中国证监会统筹指导下，深交所制定了《深圳证券交易所创业板股票做市交易业务细则》和《深圳证券交易所创业板股票做市交易业务指南》，已于今日正式发布实施。",
+   "rep_id": "news_35b4f410584818b0eb74",
+   "url": "https://finance.eastmoney.com/a/202612293966856957.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T17:25:12+08:00",
+   "last_at": "2026-12-29T17:39:38+08:00",
+   "score": 51,
+   "heat": 0,
+   "publishers": [
+    "东方财富",
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 57.59,
+   "items": [
+    "news_35b4f410584818b0eb74",
+    "news_e92b49a5581a2f870c35"
+   ]
+  },
+  {
+   "event_id": "evt-01ca7570cf29",
+   "topic": "credit",
+   "title_zh": "国有六大行积极落实个人消费贷款财政贴息政策",
+   "summary_zh": "【国有六大行积极落实个人消费贷款财政贴息政策】12月29日，财政部、国家发展改革委等六部门联合发布《关于延续并优化实施财政金融协同促内需政策有关工作的通知》（以下简称《通知》），明确自2027年1月1日起，中小微企业贷款贴息政策、设备更新贷款贴息政策、服务业经营主体贷款贴息政策、个人消费贷款贴息政策延续实施至2027年12月31日，到期后可视情况研究延长政策实施期限。",
+   "rep_id": "news_01ca7570cf29f2ece755",
+   "url": "https://finance.eastmoney.com/a/202612313968487563.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T01:15:00+08:00",
+   "last_at": "2026-12-31T01:15:00+08:00",
+   "score": 51,
+   "heat": 0.604,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 57.57,
+   "items": [
+    "news_01ca7570cf29f2ece755"
+   ]
+  },
+  {
    "event_id": "evt-4d75f8d08bb1",
    "topic": "trade",
    "title_zh": "2026年巴西大豆出口量将达到创纪录的1.139亿吨，而2025年为1.087亿吨",
@@ -4648,61 +4647,15 @@
    "first_at": "2026-12-30T02:40:38+08:00",
    "last_at": "2026-12-30T02:40:38+08:00",
    "score": 52,
-   "heat": 0.398,
+   "heat": 0.315,
    "publishers": [
     "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 57.75,
+   "importance": 57.42,
    "items": [
     "news_4d75f8d08bb1b46610ae"
-   ]
-  },
-  {
-   "event_id": "evt-4cdc796dd4e8",
-   "topic": "credit",
-   "title_zh": "政策延长优化六大行明确个人消费贷财政贴息细则",
-   "summary_zh": "工商银行、农业银行、中国银行、建设银行、交通银行、邮储银行表示，积极落实有关要求，个人消费贷款(含信用卡分期)财政贴息政策延续实施至2027年12月31日，居民在政策实施期内发生的符合贴息条件的消费可按规定享受最长1年的贴息。",
-   "rep_id": "news_4cdc796dd4e81c2d336e",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757181.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T13:07:22+08:00",
-   "last_at": "2026-12-30T13:07:22+08:00",
-   "score": 51,
-   "heat": 0.538,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 57.31,
-   "items": [
-    "news_4cdc796dd4e81c2d336e"
-   ]
-  },
-  {
-   "event_id": "evt-b64f252aa174",
-   "topic": "credit",
-   "title_zh": "近千亿不规范组织财政收入已整改，相关部门强化监管",
-   "summary_zh": "税务、财政、央行强化监管，严打收“过头税费”、虚增财政收入。",
-   "rep_id": "news_b64f252aa1745d62751d",
-   "url": "https://www.yicai.com/news/103513171.html",
-   "publisher": "第一财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T11:48:04+08:00",
-   "last_at": "2026-12-30T11:48:04+08:00",
-   "score": 51,
-   "heat": 0.518,
-   "publishers": [
-    "第一财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 57.23,
-   "items": [
-    "news_b64f252aa1745d62751d"
    ]
   },
   {
@@ -4959,256 +4912,118 @@
    ]
   },
   {
-   "event_id": "evt-5027426844f8",
-   "topic": "prices",
-   "title_zh": "深观察｜美联储对通胀的担忧“正在加深”",
-   "summary_zh": "【深观察｜美联储对通胀的担忧“正在加深”】当地时间12月30日，美国联邦储备委员会公布了12月货币政策会议纪要。这份文件显示，几乎所有与会者都认为，通胀风险处于较高水平，且偏向上行。同时，美联储对于现有货币政策能否有效抑制通胀的担忧正在加深。",
-   "rep_id": "news_5027426844f8b1803de2",
-   "url": "https://finance.eastmoney.com/a/202612313968999994.html",
+   "event_id": "evt-6cbc698449a8",
+   "topic": "growth",
+   "title_zh": "深圳证监局注销瑞银基金销售（深圳）有限公司公募证券投资基金销售业务许可证",
+   "summary_zh": "深圳证监局注销瑞银基金销售（深圳）有限公司公募证券投资基金销售业务许可证。",
+   "rep_id": "news_6cbc698449a8f6a2c698",
+   "url": "https://finance.eastmoney.com/a/202612313969303368.html",
    "publisher": "东方财富",
    "source_tier": "T2",
-   "first_at": "2026-12-31T10:19:58+08:00",
-   "last_at": "2026-12-31T10:19:58+08:00",
+   "first_at": "2026-12-31T18:07:09+08:00",
+   "last_at": "2026-12-31T18:07:09+08:00",
    "score": 49,
-   "heat": 0.992,
+   "heat": 0.984,
    "publishers": [
     "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 57.13,
-   "items": [
-    "news_5027426844f8b1803de2"
-   ]
-  },
-  {
-   "event_id": "evt-7ac2b94bd20c",
-   "topic": "growth",
-   "title_zh": "中消协发布助听器比较试验结果五成样品关键参数标注不全",
-   "summary_zh": "【中消协发布助听器比较试验结果五成样品关键参数标注不全】中国消费者协会今天（31日）发布助听器比较试验结果显示，20款样品在音质清晰度、内部噪声等测试中表现较好；在满档声增益测试项目中，有4款样品数值不在允许偏差范围内，数值过高易引发反馈啸叫、声音刺耳失真，造成听觉疲劳，影响聆听舒适度，数值偏低说明助听器声音放大能力不足，无法满足消费者的使用需求；此外，有10款样品说明书存在关键性能指标标称值不同程度缺失的问题。（央视新闻）",
-   "rep_id": "news_7ac2b94bd20ca180eebd",
-   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytck8974055.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-31T10:00:25+08:00",
-   "last_at": "2026-12-31T10:00:25+08:00",
-   "score": 49,
-   "heat": 0.983,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
    "importance": 57.09,
    "items": [
-    "news_7ac2b94bd20ca180eebd"
+    "news_6cbc698449a8f6a2c698"
    ]
   },
   {
-   "event_id": "evt-8f3ee71584f5",
-   "topic": "policy",
-   "title_zh": "高速电子收费车道配套新标准来了！2027年6月1日起实施",
-   "summary_zh": "【高速电子收费车道配套新标准来了！2027年6月1日起实施】记者今天了解到，市场监管总局近日批准发布《电子收费车道配套设施技术要求》国家标准，将自2027年6月1日起实施。近年来，我国高速公路建设运营快速发展，各地持续推进收费站数字化、智慧化、集约化改造，高速公路联网收费已形成“一张网运行、一体化服务”的新格局。该标准立足产业发展与实践积累，聚焦技术迭代、管理升级和服务提质需求，更新内容主要体现在三个方面：细化车道分类及设置。该标准将电",
-   "rep_id": "news_8f3ee71584f5db390387",
-   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytcq0447460.d.html",
-   "publisher": "新浪财经",
+   "event_id": "evt-f4423e528c1a",
+   "topic": "credit",
+   "title_zh": "深交所发布新年致辞 2027年四大重点工作出炉",
+   "summary_zh": "【深交所发布新年致辞 2027年四大重点工作出炉】一是全力维护市场平稳运行。加强风险识别研判，强化逆周期调节。深入实施新一轮上市公司治理专项行动，引导上市公司加大分红回购增持力度，用好用足两项结构性货币政策工具。健全完善吸引中长期资金入市的多元产品体系，壮大市场稳定力量。二是全面提升服务科技创新能级。构建更加适配科技创新规律的直接融资服务体系，用足用好深化创业板改革政策，全面落实再融资、并购重组改革举措。进一步发挥债券、REITs等多元",
+   "rep_id": "news_f4423e528c1a8f5550da",
+   "url": "https://finance.eastmoney.com/a/202612313969283015.html",
+   "publisher": "东方财富",
    "source_tier": "T2",
-   "first_at": "2026-12-31T10:00:35+08:00",
-   "last_at": "2026-12-31T10:00:35+08:00",
+   "first_at": "2026-12-31T17:49:21+08:00",
+   "last_at": "2026-12-31T17:49:21+08:00",
    "score": 49,
-   "heat": 0.983,
+   "heat": 0.975,
    "publishers": [
-    "新浪财经"
+    "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 57.09,
+   "importance": 57.06,
    "items": [
-    "news_8f3ee71584f5db390387"
+    "news_f4423e528c1a8f5550da"
    ]
   },
   {
-   "event_id": "evt-cf69ed56e5cb",
-   "topic": "growth",
-   "title_zh": "中兴通讯在深圳成立幂加机器人公司",
-   "summary_zh": "【中兴通讯在深圳成立幂加机器人公司】企查查APP显示，近日，深圳市幂加机器人有限公司成立，经营范围包含智能机器人的研发；智能机器人销售；工业机器人制造；工业机器人销售；服务消费机器人制造等。企查查股权穿透显示，该公司由中兴通讯(000063)全资持股。",
-   "rep_id": "news_cf69ed56e5cb5020c73b",
-   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytcn4809861.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-31T09:47:25+08:00",
-   "last_at": "2026-12-31T09:47:25+08:00",
-   "score": 49,
-   "heat": 0.977,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 57.07,
-   "items": [
-    "news_cf69ed56e5cb5020c73b"
-   ]
-  },
-  {
-   "event_id": "evt-ba9068ea73fe",
-   "topic": "markets",
-   "title_zh": "2026年三季度我国外债延续总体平稳态势",
-   "summary_zh": "国家外汇管理局昨天(30日)发布的数据显示，截至今年9月末，我国全口径(含本外币)外债余额为173301亿元人民币，三季度我国外债延续总体平稳态势。",
-   "rep_id": "news_ba9068ea73fe16912d15",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+   "event_id": "evt-4cdc796dd4e8",
+   "topic": "credit",
+   "title_zh": "政策延长优化六大行明确个人消费贷财政贴息细则",
+   "summary_zh": "工商银行、农业银行、中国银行、建设银行、交通银行、邮储银行表示，积极落实有关要求，个人消费贷款(含信用卡分期)财政贴息政策延续实施至2027年12月31日，居民在政策实施期内发生的符合贴息条件的消费可按规定享受最长1年的贴息。",
+   "rep_id": "news_4cdc796dd4e81c2d336e",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757181.shtml",
    "publisher": "中国新闻网",
    "source_tier": "T2",
-   "first_at": "2026-12-31T08:52:26+08:00",
-   "last_at": "2026-12-31T08:52:26+08:00",
-   "score": 49,
-   "heat": 0.951,
+   "first_at": "2026-12-30T13:07:22+08:00",
+   "last_at": "2026-12-30T13:07:22+08:00",
+   "score": 51,
+   "heat": 0.426,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 56.96,
+   "importance": 56.86,
    "items": [
-    "news_ba9068ea73fe16912d15"
+    "news_4cdc796dd4e81c2d336e"
    ]
   },
   {
-   "event_id": "evt-fcac7148b9b2",
+   "event_id": "evt-b64f252aa174",
    "topic": "credit",
-   "title_zh": "央行长短工具齐发，护资金面平稳跨年",
-   "summary_zh": "央行仍将延续中长期工具灵活调控、短端适时补位的操作思路。",
-   "rep_id": "news_fcac7148b9b29b22f325",
-   "url": "https://www.yicai.com/news/103512331.html",
+   "title_zh": "近千亿不规范组织财政收入已整改，相关部门强化监管",
+   "summary_zh": "税务、财政、央行强化监管，严打收“过头税费”、虚增财政收入。",
+   "rep_id": "news_b64f252aa1745d62751d",
+   "url": "https://www.yicai.com/news/103513171.html",
    "publisher": "第一财经",
    "source_tier": "T2",
-   "first_at": "2026-12-29T20:23:40+08:00",
-   "last_at": "2026-12-29T20:23:40+08:00",
+   "first_at": "2026-12-30T11:48:04+08:00",
+   "last_at": "2026-12-30T11:48:04+08:00",
    "score": 51,
-   "heat": 0.332,
+   "heat": 0.41,
    "publishers": [
     "第一财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 56.49,
+   "importance": 56.8,
    "items": [
-    "news_fcac7148b9b29b22f325"
+    "news_b64f252aa1745d62751d"
    ]
   },
   {
-   "event_id": "evt-143af92977ac",
+   "event_id": "evt-ca31a5e85565",
    "topic": "markets",
-   "title_zh": "A股2026 告别极致分化结构归于均衡",
-   "summary_zh": "【A股2026 告别极致分化结构归于均衡】东方财富证券首席策略官陈果将2027年中国股市策略主题定为“蓄力新均衡”，核心思路是以合理预期收益率为锚，从把握景气胜率转换至布局估值赔率。他认为：站在中期维度，AI产业趋势没有发生改变，AI应用赛道方兴未艾；价值风格与内需方向的潜在机会在增加，自由现金流稳定的资产与各行业拥有竞争壁垒的蓝筹具备重估机会。",
-   "rep_id": "news_143af92977acdf420e0c",
-   "url": "https://finance.eastmoney.com/a/202612313968497013.html",
-   "publisher": "东方财富",
+   "title_zh": "收盘｜沪指涨0.76%重回3600点数据安全概念活跃",
+   "summary_zh": "全市场超4700只个股收涨。",
+   "rep_id": "news_ca31a5e85565ae7937e3",
+   "url": "https://www.yicai.com/news/103515504.html",
+   "publisher": "第一财经",
    "source_tier": "T2",
-   "first_at": "2026-12-31T03:51:14+08:00",
-   "last_at": "2026-12-31T03:51:14+08:00",
+   "first_at": "2026-12-31T15:20:32+08:00",
+   "last_at": "2026-12-31T15:20:32+08:00",
    "score": 49,
-   "heat": 0.823,
+   "heat": 0.908,
    "publishers": [
-    "东方财富"
+    "第一财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 56.45,
+   "importance": 56.79,
    "items": [
-    "news_143af92977acdf420e0c"
-   ]
-  },
-  {
-   "event_id": "evt-f90e8e08d62e",
-   "topic": "fiscal",
-   "title_zh": "国家发展改革委、财政部：支持乘用车新能源替代",
-   "summary_zh": "【国家发展改革委、财政部：支持乘用车新能源替代】国家发展改革委财政部发布关于2027年实施大规模设备更新和消费品以旧换新政策的通知。其中提到，支持乘用车新能源替代。支持个人消费者报废或置换个人名下乘用车、皮卡车，并购置新能源乘用车、新能源皮卡车；支持个人消费者新购新能源乘用车、新能源皮卡车。",
-   "rep_id": "news_f90e8e08d62eb3081443",
-   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvack1817384.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T18:47:28+08:00",
-   "last_at": "2026-12-29T18:47:28+08:00",
-   "score": 51,
-   "heat": 0.317,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 56.43,
-   "items": [
-    "news_f90e8e08d62eb3081443"
-   ]
-  },
-  {
-   "event_id": "evt-edb03ffd7f11",
-   "topic": "fiscal",
-   "title_zh": "国家发展改革委、财政部：持续加强资源回收循环利用",
-   "summary_zh": "【国家发展改革委、财政部：持续加强资源回收循环利用】国家发展改革委、财政部发布关于2027年实施大规模设备更新和消费品以旧换新政策的通知。其中提到，完善废旧产品设备回收体系。健全再生资源回收站点、中转站、分拣中心三级回收网络，提高规范化回收和精细化分拣水平。建设报废退役设备专业化回收体系，强化公共机构资产循环利用。加强报废机动车、废旧动力电池回收管理，严格实施“车电一体报废”。加快循环经济产业升级。深入挖掘“城市矿产”资源潜能。分领域培",
-   "rep_id": "news_edb03ffd7f113ee56dc6",
-   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvach1237189.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T18:48:01+08:00",
-   "last_at": "2026-12-29T18:48:01+08:00",
-   "score": 51,
-   "heat": 0.317,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 56.43,
-   "items": [
-    "news_edb03ffd7f113ee56dc6"
-   ]
-  },
-  {
-   "event_id": "evt-06e524a1c752",
-   "topic": "fiscal",
-   "title_zh": "国家发展改革委、财政部发布关于2027年实施大规模设备更新和消费品以旧换新政策的通知",
-   "summary_zh": "【国家发展改革委、财政部发布关于2027年实施大规模设备更新和消费品以旧换新政策的通知】优化设备更新支持内容。保持设备更新政策支持力度，聚焦民生改善、绿色低碳、产业升级、安全韧性，优化支持领域和内容。改善居民生活品质，支持住宅电梯更新和老旧小区加装电梯、住宅二次供水设施更新改造、教育文体和医疗养老设备更新。加快绿色低碳转型，支持老旧营运货车更新为新能源货车，支持新能源城市公交车及动力电池更新，支持环卫作业等城市管理运维车辆更新为新能源车",
-   "rep_id": "news_06e524a1c75239f891a1",
-   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvace5608694.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T18:45:18+08:00",
-   "last_at": "2026-12-29T18:45:18+08:00",
-   "score": 51,
-   "heat": 0.316,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 56.42,
-   "items": [
-    "news_06e524a1c75239f891a1"
-   ]
-  },
-  {
-   "event_id": "evt-4a174abfd8a6",
-   "topic": "global",
-   "title_zh": "美联储即将发布会议纪要纳斯达克100指数指数跌幅扩大至1%",
-   "summary_zh": "美联储即将发布会议纪要，纳斯达克100指数指数跌幅扩大至1%，标普跌1%，纳指跌1.2%，半导体指数跌1.6%。CoreWeave跌超4.7%，Cerebras跌3.6%，Nebius跌2.9%，英伟达跌2.8%，蔚来跌2.2%，美光跌2%，谷歌A跌1.7%，苹果跌1.4%，Lumentum、SK海力士ADR、闪迪、阿斯麦ADR至少跌0.5%，理想涨0.4%，Anthropic涨0.7%，Ionq涨6.6%。",
-   "rep_id": "news_4a174abfd8a60937053f",
-   "url": "https://finance.eastmoney.com/a/202612313968495740.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-31T02:58:33+08:00",
-   "last_at": "2026-12-31T02:58:33+08:00",
-   "score": 49,
-   "heat": 0.802,
-   "publishers": [
-    "东方财富"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 56.37,
-   "items": [
-    "news_4a174abfd8a60937053f"
+    "news_ca31a5e85565ae7937e3"
    ]
   },
   {
@@ -5239,49 +5054,256 @@
    ]
   },
   {
-   "event_id": "evt-4ba53c5f3157",
-   "topic": "policy",
-   "title_zh": "中共上海市委举行学习讨论会，落实推进重要战略任务、谋划全市改革发展和民生保障重点工作",
-   "summary_zh": "在深入交流中进一步统一思想、凝聚共识。",
-   "rep_id": "news_4ba53c5f3157c6bb6f5c",
-   "url": "https://www.yicai.com/news/103514372.html",
-   "publisher": "第一财经",
+   "event_id": "evt-5027426844f8",
+   "topic": "prices",
+   "title_zh": "深观察｜美联储对通胀的担忧“正在加深”",
+   "summary_zh": "【深观察｜美联储对通胀的担忧“正在加深”】当地时间12月30日，美国联邦储备委员会公布了12月货币政策会议纪要。这份文件显示，几乎所有与会者都认为，通胀风险处于较高水平，且偏向上行。同时，美联储对于现有货币政策能否有效抑制通胀的担忧正在加深。",
+   "rep_id": "news_5027426844f8b1803de2",
+   "url": "https://finance.eastmoney.com/a/202612313968999994.html",
+   "publisher": "东方财富",
    "source_tier": "T2",
-   "first_at": "2026-12-31T00:00:57+08:00",
-   "last_at": "2026-12-31T00:00:57+08:00",
+   "first_at": "2026-12-31T10:19:58+08:00",
+   "last_at": "2026-12-31T10:19:58+08:00",
    "score": 49,
-   "heat": 0.737,
+   "heat": 0.786,
    "publishers": [
-    "第一财经"
+    "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 56.11,
+   "importance": 56.3,
    "items": [
-    "news_4ba53c5f3157c6bb6f5c"
+    "news_5027426844f8b1803de2"
    ]
   },
   {
-   "event_id": "evt-d9c6fce36e7f",
+   "event_id": "evt-7ac2b94bd20c",
+   "topic": "growth",
+   "title_zh": "中消协发布助听器比较试验结果五成样品关键参数标注不全",
+   "summary_zh": "【中消协发布助听器比较试验结果五成样品关键参数标注不全】中国消费者协会今天（31日）发布助听器比较试验结果显示，20款样品在音质清晰度、内部噪声等测试中表现较好；在满档声增益测试项目中，有4款样品数值不在允许偏差范围内，数值过高易引发反馈啸叫、声音刺耳失真，造成听觉疲劳，影响聆听舒适度，数值偏低说明助听器声音放大能力不足，无法满足消费者的使用需求；此外，有10款样品说明书存在关键性能指标标称值不同程度缺失的问题。（央视新闻）",
+   "rep_id": "news_7ac2b94bd20ca180eebd",
+   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytck8974055.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T10:00:25+08:00",
+   "last_at": "2026-12-31T10:00:25+08:00",
+   "score": 49,
+   "heat": 0.778,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 56.27,
+   "items": [
+    "news_7ac2b94bd20ca180eebd"
+   ]
+  },
+  {
+   "event_id": "evt-8f3ee71584f5",
    "topic": "policy",
-   "title_zh": "上海​市委经济工作会议明确2027年经济工作目标任务，张国清讲话，朱忠明作部署",
-   "summary_zh": "持续用好上海在产业基础、腹地纵深、改革开放、创新发展等方面优势，更好赢得发展主动。",
-   "rep_id": "news_d9c6fce36e7f0eef3edc",
-   "url": "https://www.yicai.com/news/103514138.html",
+   "title_zh": "高速电子收费车道配套新标准来了！2027年6月1日起实施",
+   "summary_zh": "【高速电子收费车道配套新标准来了！2027年6月1日起实施】记者今天了解到，市场监管总局近日批准发布《电子收费车道配套设施技术要求》国家标准，将自2027年6月1日起实施。近年来，我国高速公路建设运营快速发展，各地持续推进收费站数字化、智慧化、集约化改造，高速公路联网收费已形成“一张网运行、一体化服务”的新格局。该标准立足产业发展与实践积累，聚焦技术迭代、管理升级和服务提质需求，更新内容主要体现在三个方面：细化车道分类及设置。该标准将电",
+   "rep_id": "news_8f3ee71584f5db390387",
+   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytcq0447460.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T10:00:35+08:00",
+   "last_at": "2026-12-31T10:00:35+08:00",
+   "score": 49,
+   "heat": 0.778,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 56.27,
+   "items": [
+    "news_8f3ee71584f5db390387"
+   ]
+  },
+  {
+   "event_id": "evt-cf69ed56e5cb",
+   "topic": "growth",
+   "title_zh": "中兴通讯在深圳成立幂加机器人公司",
+   "summary_zh": "【中兴通讯在深圳成立幂加机器人公司】企查查APP显示，近日，深圳市幂加机器人有限公司成立，经营范围包含智能机器人的研发；智能机器人销售；工业机器人制造；工业机器人销售；服务消费机器人制造等。企查查股权穿透显示，该公司由中兴通讯(000063)全资持股。",
+   "rep_id": "news_cf69ed56e5cb5020c73b",
+   "url": "https://finance.sina.cn/7x24/2026-12-31/detail-inkfytcn4809861.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T09:47:25+08:00",
+   "last_at": "2026-12-31T09:47:25+08:00",
+   "score": 49,
+   "heat": 0.773,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 56.25,
+   "items": [
+    "news_cf69ed56e5cb5020c73b"
+   ]
+  },
+  {
+   "event_id": "evt-fcac7148b9b2",
+   "topic": "credit",
+   "title_zh": "央行长短工具齐发，护资金面平稳跨年",
+   "summary_zh": "央行仍将延续中长期工具灵活调控、短端适时补位的操作思路。",
+   "rep_id": "news_fcac7148b9b29b22f325",
+   "url": "https://www.yicai.com/news/103512331.html",
    "publisher": "第一财经",
    "source_tier": "T2",
-   "first_at": "2026-12-30T19:44:15+08:00",
-   "last_at": "2026-12-30T19:44:15+08:00",
-   "score": 49,
-   "heat": 0.651,
+   "first_at": "2026-12-29T20:23:40+08:00",
+   "last_at": "2026-12-29T20:23:40+08:00",
+   "score": 51,
+   "heat": 0.263,
    "publishers": [
     "第一财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 55.76,
+   "importance": 56.21,
    "items": [
-    "news_d9c6fce36e7f0eef3edc"
+    "news_fcac7148b9b29b22f325"
+   ]
+  },
+  {
+   "event_id": "evt-ba9068ea73fe",
+   "topic": "markets",
+   "title_zh": "2026年三季度我国外债延续总体平稳态势",
+   "summary_zh": "国家外汇管理局昨天(30日)发布的数据显示，截至今年9月末，我国全口径(含本外币)外债余额为173301亿元人民币，三季度我国外债延续总体平稳态势。",
+   "rep_id": "news_ba9068ea73fe16912d15",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-31/10757666.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T08:52:26+08:00",
+   "last_at": "2026-12-31T08:52:26+08:00",
+   "score": 49,
+   "heat": 0.753,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 56.17,
+   "items": [
+    "news_ba9068ea73fe16912d15"
+   ]
+  },
+  {
+   "event_id": "evt-06e524a1c752",
+   "topic": "fiscal",
+   "title_zh": "国家发展改革委、财政部发布关于2027年实施大规模设备更新和消费品以旧换新政策的通知",
+   "summary_zh": "【国家发展改革委、财政部发布关于2027年实施大规模设备更新和消费品以旧换新政策的通知】优化设备更新支持内容。保持设备更新政策支持力度，聚焦民生改善、绿色低碳、产业升级、安全韧性，优化支持领域和内容。改善居民生活品质，支持住宅电梯更新和老旧小区加装电梯、住宅二次供水设施更新改造、教育文体和医疗养老设备更新。加快绿色低碳转型，支持老旧营运货车更新为新能源货车，支持新能源城市公交车及动力电池更新，支持环卫作业等城市管理运维车辆更新为新能源车",
+   "rep_id": "news_06e524a1c75239f891a1",
+   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvace5608694.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T18:45:18+08:00",
+   "last_at": "2026-12-29T18:45:18+08:00",
+   "score": 51,
+   "heat": 0.25,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 56.16,
+   "items": [
+    "news_06e524a1c75239f891a1"
+   ]
+  },
+  {
+   "event_id": "evt-f90e8e08d62e",
+   "topic": "fiscal",
+   "title_zh": "国家发展改革委、财政部：支持乘用车新能源替代",
+   "summary_zh": "【国家发展改革委、财政部：支持乘用车新能源替代】国家发展改革委财政部发布关于2027年实施大规模设备更新和消费品以旧换新政策的通知。其中提到，支持乘用车新能源替代。支持个人消费者报废或置换个人名下乘用车、皮卡车，并购置新能源乘用车、新能源皮卡车；支持个人消费者新购新能源乘用车、新能源皮卡车。",
+   "rep_id": "news_f90e8e08d62eb3081443",
+   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvack1817384.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T18:47:28+08:00",
+   "last_at": "2026-12-29T18:47:28+08:00",
+   "score": 51,
+   "heat": 0.251,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 56.16,
+   "items": [
+    "news_f90e8e08d62eb3081443"
+   ]
+  },
+  {
+   "event_id": "evt-edb03ffd7f11",
+   "topic": "fiscal",
+   "title_zh": "国家发展改革委、财政部：持续加强资源回收循环利用",
+   "summary_zh": "【国家发展改革委、财政部：持续加强资源回收循环利用】国家发展改革委、财政部发布关于2027年实施大规模设备更新和消费品以旧换新政策的通知。其中提到，完善废旧产品设备回收体系。健全再生资源回收站点、中转站、分拣中心三级回收网络，提高规范化回收和精细化分拣水平。建设报废退役设备专业化回收体系，强化公共机构资产循环利用。加强报废机动车、废旧动力电池回收管理，严格实施“车电一体报废”。加快循环经济产业升级。深入挖掘“城市矿产”资源潜能。分领域培",
+   "rep_id": "news_edb03ffd7f113ee56dc6",
+   "url": "https://finance.sina.cn/7x24/2026-12-29/detail-inkfvach1237189.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T18:48:01+08:00",
+   "last_at": "2026-12-29T18:48:01+08:00",
+   "score": 51,
+   "heat": 0.251,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 56.16,
+   "items": [
+    "news_edb03ffd7f113ee56dc6"
+   ]
+  },
+  {
+   "event_id": "evt-143af92977ac",
+   "topic": "markets",
+   "title_zh": "A股2026 告别极致分化结构归于均衡",
+   "summary_zh": "【A股2026 告别极致分化结构归于均衡】东方财富证券首席策略官陈果将2027年中国股市策略主题定为“蓄力新均衡”，核心思路是以合理预期收益率为锚，从把握景气胜率转换至布局估值赔率。他认为：站在中期维度，AI产业趋势没有发生改变，AI应用赛道方兴未艾；价值风格与内需方向的潜在机会在增加，自由现金流稳定的资产与各行业拥有竞争壁垒的蓝筹具备重估机会。",
+   "rep_id": "news_143af92977acdf420e0c",
+   "url": "https://finance.eastmoney.com/a/202612313968497013.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T03:51:14+08:00",
+   "last_at": "2026-12-31T03:51:14+08:00",
+   "score": 49,
+   "heat": 0.652,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 55.77,
+   "items": [
+    "news_143af92977acdf420e0c"
+   ]
+  },
+  {
+   "event_id": "evt-4a174abfd8a6",
+   "topic": "global",
+   "title_zh": "美联储即将发布会议纪要纳斯达克100指数指数跌幅扩大至1%",
+   "summary_zh": "美联储即将发布会议纪要，纳斯达克100指数指数跌幅扩大至1%，标普跌1%，纳指跌1.2%，半导体指数跌1.6%。CoreWeave跌超4.7%，Cerebras跌3.6%，Nebius跌2.9%，英伟达跌2.8%，蔚来跌2.2%，美光跌2%，谷歌A跌1.7%，苹果跌1.4%，Lumentum、SK海力士ADR、闪迪、阿斯麦ADR至少跌0.5%，理想涨0.4%，Anthropic涨0.7%，Ionq涨6.6%。",
+   "rep_id": "news_4a174abfd8a60937053f",
+   "url": "https://finance.eastmoney.com/a/202612313968495740.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T02:58:33+08:00",
+   "last_at": "2026-12-31T02:58:33+08:00",
+   "score": 49,
+   "heat": 0.635,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 55.7,
+   "items": [
+    "news_4a174abfd8a60937053f"
    ]
   },
   {
@@ -5385,118 +5407,49 @@
    ]
   },
   {
-   "event_id": "evt-0664a0be8851",
-   "topic": "fiscal",
-   "title_zh": "国家卫生健康委：全国已有620多万名适龄女孩接种HPV疫苗",
-   "summary_zh": "【国家卫生健康委：全国已有620多万名适龄女孩接种HPV疫苗】国家卫生健康委今天举行新闻发布会，介绍2026年为民服务实事进展成效。国家卫生健康委妇幼健康司司长傅卫介绍，宫颈癌是严重威胁女性健康的常见恶性肿瘤，接种HPV疫苗是预防宫颈癌最有效的一级预防措施，对保障广大女性健康具有重要意义。2026年是我国将HPV疫苗纳入国家免疫规划实施的第一年，国家卫生健康委、国家疾控局把这项工作列入为民服务实事，会同教育、财政、工业和信息化、药监等部",
-   "rep_id": "news_0664a0be88514aa31ba4",
-   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyuh5204811.d.html",
-   "publisher": "新浪财经",
+   "event_id": "evt-4ba53c5f3157",
+   "topic": "policy",
+   "title_zh": "中共上海市委举行学习讨论会，落实推进重要战略任务、谋划全市改革发展和民生保障重点工作",
+   "summary_zh": "在深入交流中进一步统一思想、凝聚共识。",
+   "rep_id": "news_4ba53c5f3157c6bb6f5c",
+   "url": "https://www.yicai.com/news/103514372.html",
+   "publisher": "第一财经",
    "source_tier": "T2",
-   "first_at": "2026-12-30T15:39:18+08:00",
-   "last_at": "2026-12-30T15:39:18+08:00",
+   "first_at": "2026-12-31T00:00:57+08:00",
+   "last_at": "2026-12-31T00:00:57+08:00",
    "score": 49,
-   "heat": 0.579,
+   "heat": 0.583,
    "publishers": [
-    "新浪财经"
+    "第一财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 55.47,
+   "importance": 55.49,
    "items": [
-    "news_0664a0be88514aa31ba4"
+    "news_4ba53c5f3157c6bb6f5c"
    ]
   },
   {
-   "event_id": "evt-c4e577895179",
-   "topic": "growth",
-   "title_zh": "百度旗下基金等入股拓宇揽月航天科技公司",
-   "summary_zh": "【百度旗下基金等入股拓宇揽月航天科技公司】天眼查App显示，近日，北京拓宇揽月航天科技有限公司发生工商变更，新增深圳市方舟空天产业私募股权投资基金合伙企业（有限合伙）、百度旗下三亚百川致新私募股权投资基金合伙企业（有限合伙）等为股东，同时，注册资本由约235.3万人民币增至约259.9万人民币。该公司成立于2026年4月，法定代表人为朱玉玲，经营范围包括技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广等，现由星辰拓宇（北京）科",
-   "rep_id": "news_c4e57789517948d8d7ea",
-   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyuh5195450.d.html",
-   "publisher": "新浪财经",
+   "event_id": "evt-d9c6fce36e7f",
+   "topic": "policy",
+   "title_zh": "上海​市委经济工作会议明确2027年经济工作目标任务，张国清讲话，朱忠明作部署",
+   "summary_zh": "持续用好上海在产业基础、腹地纵深、改革开放、创新发展等方面优势，更好赢得发展主动。",
+   "rep_id": "news_d9c6fce36e7f0eef3edc",
+   "url": "https://www.yicai.com/news/103514138.html",
+   "publisher": "第一财经",
    "source_tier": "T2",
-   "first_at": "2026-12-30T15:28:38+08:00",
-   "last_at": "2026-12-30T15:28:38+08:00",
+   "first_at": "2026-12-30T19:44:15+08:00",
+   "last_at": "2026-12-30T19:44:15+08:00",
    "score": 49,
-   "heat": 0.576,
+   "heat": 0.515,
    "publishers": [
-    "新浪财经"
+    "第一财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 55.46,
+   "importance": 55.22,
    "items": [
-    "news_c4e57789517948d8d7ea"
-   ]
-  },
-  {
-   "event_id": "evt-0cdc30cc241a",
-   "topic": "fiscal",
-   "title_zh": "全国已有1100多个基层机构能够开展血液透析服务",
-   "summary_zh": "【全国已有1100多个基层机构能够开展血液透析服务】国家卫生健康委今天举行新闻发布会，介绍2026年为民服务实事进展成效。国家卫生健康委基层司副司长陈凯介绍，针对群众希望能够在“家门口”接受透析治疗的需求，国家卫生健康委积极推动将血液透析服务向基层延伸。今年在乡镇卫生院和社区卫生服务中心建成并有效运行360家血液透析室，中央财政对每个机构补助100万元，年内已服务患者超过34万人次。目前，全国已有1100多个基层机构能够开展血液透析服务",
-   "rep_id": "news_0cdc30cc241a660011fb",
-   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyue9349937.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T15:30:58+08:00",
-   "last_at": "2026-12-30T15:30:58+08:00",
-   "score": 49,
-   "heat": 0.576,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 55.46,
-   "items": [
-    "news_0cdc30cc241a660011fb"
-   ]
-  },
-  {
-   "event_id": "evt-33801f2abcab",
-   "topic": "growth",
-   "title_zh": "华为哈勃入股记忆驱动AI模型公司记忆张量",
-   "summary_zh": "【华为哈勃入股记忆驱动AI模型公司记忆张量】记忆张量（上海）科技有限公司近日发生工商变更，新增华为关联公司深圳哈勃科技投资合伙企业（有限合伙）等为股东，同时注册资本增至715万元。企查查信息显示，该公司成立于2024年，经营范围包含：人工智能基础软件开发；人工智能理论与算法软件开发；人工智能双创服务平台等。公开信息显示，记忆张量是一家记忆驱动AI模型公司。",
-   "rep_id": "news_33801f2abcab353f74cf",
-   "url": "https://finance.eastmoney.com/a/202612303967950477.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T15:15:58+08:00",
-   "last_at": "2026-12-30T15:15:58+08:00",
-   "score": 49,
-   "heat": 0.572,
-   "publishers": [
-    "东方财富"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 55.45,
-   "items": [
-    "news_33801f2abcab353f74cf"
-   ]
-  },
-  {
-   "event_id": "evt-98111bfa00ee",
-   "topic": "growth",
-   "title_zh": "中国2027年首批设备更新项目清单和消费品以旧换新资金已下达",
-   "summary_zh": "中新社北京12月30日电 (记者王恩博)记者12月30日自中国国家发改委获悉，2027年第一批设备更新项目清单和消费品以旧换新资金已经下达。",
-   "rep_id": "news_98111bfa00ee77622c97",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757172.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T13:05:58+08:00",
-   "last_at": "2026-12-30T13:05:58+08:00",
-   "score": 49,
-   "heat": 0.537,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 55.31,
-   "items": [
-    "news_98111bfa00ee77622c97"
+    "news_d9c6fce36e7f0eef3edc"
    ]
   },
   {
@@ -5914,6 +5867,121 @@
    ]
   },
   {
+   "event_id": "evt-0664a0be8851",
+   "topic": "fiscal",
+   "title_zh": "国家卫生健康委：全国已有620多万名适龄女孩接种HPV疫苗",
+   "summary_zh": "【国家卫生健康委：全国已有620多万名适龄女孩接种HPV疫苗】国家卫生健康委今天举行新闻发布会，介绍2026年为民服务实事进展成效。国家卫生健康委妇幼健康司司长傅卫介绍，宫颈癌是严重威胁女性健康的常见恶性肿瘤，接种HPV疫苗是预防宫颈癌最有效的一级预防措施，对保障广大女性健康具有重要意义。2026年是我国将HPV疫苗纳入国家免疫规划实施的第一年，国家卫生健康委、国家疾控局把这项工作列入为民服务实事，会同教育、财政、工业和信息化、药监等部",
+   "rep_id": "news_0664a0be88514aa31ba4",
+   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyuh5204811.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:39:18+08:00",
+   "last_at": "2026-12-30T15:39:18+08:00",
+   "score": 49,
+   "heat": 0.458,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 54.99,
+   "items": [
+    "news_0664a0be88514aa31ba4"
+   ]
+  },
+  {
+   "event_id": "evt-c4e577895179",
+   "topic": "growth",
+   "title_zh": "百度旗下基金等入股拓宇揽月航天科技公司",
+   "summary_zh": "【百度旗下基金等入股拓宇揽月航天科技公司】天眼查App显示，近日，北京拓宇揽月航天科技有限公司发生工商变更，新增深圳市方舟空天产业私募股权投资基金合伙企业（有限合伙）、百度旗下三亚百川致新私募股权投资基金合伙企业（有限合伙）等为股东，同时，注册资本由约235.3万人民币增至约259.9万人民币。该公司成立于2026年4月，法定代表人为朱玉玲，经营范围包括技术服务、技术开发、技术咨询、技术交流、技术转让、技术推广等，现由星辰拓宇（北京）科",
+   "rep_id": "news_c4e57789517948d8d7ea",
+   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyuh5195450.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:28:38+08:00",
+   "last_at": "2026-12-30T15:28:38+08:00",
+   "score": 49,
+   "heat": 0.456,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 54.98,
+   "items": [
+    "news_c4e57789517948d8d7ea"
+   ]
+  },
+  {
+   "event_id": "evt-0cdc30cc241a",
+   "topic": "fiscal",
+   "title_zh": "全国已有1100多个基层机构能够开展血液透析服务",
+   "summary_zh": "【全国已有1100多个基层机构能够开展血液透析服务】国家卫生健康委今天举行新闻发布会，介绍2026年为民服务实事进展成效。国家卫生健康委基层司副司长陈凯介绍，针对群众希望能够在“家门口”接受透析治疗的需求，国家卫生健康委积极推动将血液透析服务向基层延伸。今年在乡镇卫生院和社区卫生服务中心建成并有效运行360家血液透析室，中央财政对每个机构补助100万元，年内已服务患者超过34万人次。目前，全国已有1100多个基层机构能够开展血液透析服务",
+   "rep_id": "news_0cdc30cc241a660011fb",
+   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyue9349937.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:30:58+08:00",
+   "last_at": "2026-12-30T15:30:58+08:00",
+   "score": 49,
+   "heat": 0.456,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 54.98,
+   "items": [
+    "news_0cdc30cc241a660011fb"
+   ]
+  },
+  {
+   "event_id": "evt-33801f2abcab",
+   "topic": "growth",
+   "title_zh": "华为哈勃入股记忆驱动AI模型公司记忆张量",
+   "summary_zh": "【华为哈勃入股记忆驱动AI模型公司记忆张量】记忆张量（上海）科技有限公司近日发生工商变更，新增华为关联公司深圳哈勃科技投资合伙企业（有限合伙）等为股东，同时注册资本增至715万元。企查查信息显示，该公司成立于2024年，经营范围包含：人工智能基础软件开发；人工智能理论与算法软件开发；人工智能双创服务平台等。公开信息显示，记忆张量是一家记忆驱动AI模型公司。",
+   "rep_id": "news_33801f2abcab353f74cf",
+   "url": "https://finance.eastmoney.com/a/202612303967950477.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:15:58+08:00",
+   "last_at": "2026-12-30T15:15:58+08:00",
+   "score": 49,
+   "heat": 0.453,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 54.97,
+   "items": [
+    "news_33801f2abcab353f74cf"
+   ]
+  },
+  {
+   "event_id": "evt-98111bfa00ee",
+   "topic": "growth",
+   "title_zh": "中国2027年首批设备更新项目清单和消费品以旧换新资金已下达",
+   "summary_zh": "中新社北京12月30日电 (记者王恩博)记者12月30日自中国国家发改委获悉，2027年第一批设备更新项目清单和消费品以旧换新资金已经下达。",
+   "rep_id": "news_98111bfa00ee77622c97",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757172.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T13:05:58+08:00",
+   "last_at": "2026-12-30T13:05:58+08:00",
+   "score": 49,
+   "heat": 0.425,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 54.86,
+   "items": [
+    "news_98111bfa00ee77622c97"
+   ]
+  },
+  {
    "event_id": "evt-7100d601af7c",
    "topic": "markets",
    "title_zh": "A股近期连涨股出炉 21股连续上涨超5天",
@@ -5925,13 +5993,13 @@
    "first_at": "2026-12-30T08:01:00+08:00",
    "last_at": "2026-12-30T08:01:00+08:00",
    "score": 49,
-   "heat": 0.464,
+   "heat": 0.367,
    "publishers": [
     "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 55.01,
+   "importance": 54.63,
    "items": [
     "news_7100d601af7c44430fa5"
    ]
@@ -5948,13 +6016,13 @@
    "first_at": "2026-12-30T07:32:39+08:00",
    "last_at": "2026-12-30T07:32:39+08:00",
    "score": 49,
-   "heat": 0.458,
+   "heat": 0.362,
    "publishers": [
     "新浪财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 54.99,
+   "importance": 54.61,
    "items": [
     "news_a7a5adfa03a130ff4f40"
    ]
@@ -5971,38 +6039,15 @@
    "first_at": "2026-12-30T07:36:13+08:00",
    "last_at": "2026-12-30T07:36:13+08:00",
    "score": 49,
-   "heat": 0.459,
+   "heat": 0.363,
    "publishers": [
     "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 54.99,
+   "importance": 54.61,
    "items": [
     "news_781fc922bacd65e52663"
-   ]
-  },
-  {
-   "event_id": "evt-1920f94601b8",
-   "topic": "fiscal",
-   "title_zh": "人大常委会｜财政预算事项备案审查工作取得新进展",
-   "summary_zh": "【人大常委会｜财政预算事项备案审查工作取得新进展】全国人大常委会预算工作委员会关于2026年财政预算事项备案审查工作情况的报告于12月29日提请全国人大常委会会议审议。根据报告，2026年，预算工委持续推动改进备案工作，努力提高备案的及时性和覆盖面，不断提高审查工作质量，推动改进预算管理、完善财税制度和政策措施，备案审查工作取得新进展新成效。",
-   "rep_id": "news_1920f94601b8bd8e883a",
-   "url": "https://finance.eastmoney.com/a/202612293967241653.html",
-   "publisher": "东方财富",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T23:47:40+08:00",
-   "last_at": "2026-12-29T23:47:40+08:00",
-   "score": 49,
-   "heat": 0.366,
-   "publishers": [
-    "东方财富"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 54.62,
-   "items": [
-    "news_1920f94601b8bd8e883a"
    ]
   },
   {
@@ -6031,6 +6076,29 @@
    ]
   },
   {
+   "event_id": "evt-1920f94601b8",
+   "topic": "fiscal",
+   "title_zh": "人大常委会｜财政预算事项备案审查工作取得新进展",
+   "summary_zh": "【人大常委会｜财政预算事项备案审查工作取得新进展】全国人大常委会预算工作委员会关于2026年财政预算事项备案审查工作情况的报告于12月29日提请全国人大常委会会议审议。根据报告，2026年，预算工委持续推动改进备案工作，努力提高备案的及时性和覆盖面，不断提高审查工作质量，推动改进预算管理、完善财税制度和政策措施，备案审查工作取得新进展新成效。",
+   "rep_id": "news_1920f94601b8bd8e883a",
+   "url": "https://finance.eastmoney.com/a/202612293967241653.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T23:47:40+08:00",
+   "last_at": "2026-12-29T23:47:40+08:00",
+   "score": 49,
+   "heat": 0.29,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 54.32,
+   "items": [
+    "news_1920f94601b8bd8e883a"
+   ]
+  },
+  {
    "event_id": "evt-5d4dca7d00cf",
    "topic": "fiscal",
    "title_zh": "手机国补退出全国统一支持范围，2027年手机市场承压",
@@ -6042,61 +6110,15 @@
    "first_at": "2026-12-29T22:11:46+08:00",
    "last_at": "2026-12-29T22:11:46+08:00",
    "score": 49,
-   "heat": 0.349,
+   "heat": 0.277,
    "publishers": [
     "第一财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 54.55,
+   "importance": 54.27,
    "items": [
     "news_5d4dca7d00cf876178f5"
-   ]
-  },
-  {
-   "event_id": "evt-ef38ca39121f",
-   "topic": "trade",
-   "title_zh": "亚洲航运股上涨市场押注古巴风险推高运费",
-   "summary_zh": "【亚洲航运股上涨市场押注古巴风险推高运费】在美国周一对古巴发动空袭之后，市场猜测运费可能上涨，亚洲航运企业股价走高。信金资产管理资深基金经理藤原直树表示：市场猜测，如果古巴局势进一步复杂化，运费有可能上行。目前局势大概率不会大幅升级。不过美国经由佛罗里达和古巴附近海域出口石油，一旦这些航道受阻或受到干扰，就可能引发连锁影响。",
-   "rep_id": "news_ef38ca39121f1fab8c82",
-   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyuk0836843.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T15:45:09+08:00",
-   "last_at": "2026-12-30T15:45:09+08:00",
-   "score": 48,
-   "heat": 0.58,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 54.48,
-   "items": [
-    "news_ef38ca39121f1fab8c82"
-   ]
-  },
-  {
-   "event_id": "evt-9f85d8e43b08",
-   "topic": "trade",
-   "title_zh": "商务部：2027年下半年部分反倾销和反补贴措施即将到期",
-   "summary_zh": "【商务部：2027年下半年部分反倾销和反补贴措施即将到期】根据《中华人民共和国反倾销条例》第四十八条规定，反倾销税的征收期限和价格承诺的履行期限不超过５年；但是，经复审确定终止征收反倾销税有可能导致倾销和损害的继续或者再度发生的，反倾销税的征收期限可以适当延长。根据《中华人民共和国反补贴条例》第四十七条规定，反补贴税的征收期限和承诺的履行期限不超过５年；但是，经复审确定终止征收反补贴税有可能导致补贴和损害的继续或者再度发生的，反补贴税的",
-   "rep_id": "news_9f85d8e43b088c0528e8",
-   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyue9364330.d.html",
-   "publisher": "新浪财经",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T15:45:50+08:00",
-   "last_at": "2026-12-30T15:45:50+08:00",
-   "score": 48,
-   "heat": 0.58,
-   "publishers": [
-    "新浪财经"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 54.48,
-   "items": [
-    "news_9f85d8e43b088c0528e8"
    ]
   },
   {
@@ -6111,38 +6133,15 @@
    "first_at": "2026-12-29T20:00:11+08:00",
    "last_at": "2026-12-29T20:00:11+08:00",
    "score": 49,
-   "heat": 0.328,
+   "heat": 0.26,
    "publishers": [
     "第一财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 54.47,
+   "importance": 54.2,
    "items": [
     "news_afd49f3925fd28d46759"
-   ]
-  },
-  {
-   "event_id": "evt-186d1972a975",
-   "topic": "trade",
-   "title_zh": "广东省内海关保税LNG监管加注量占全国总量超三成",
-   "summary_zh": "中新网广州12月29日电 (许青青陈琳)中国海关总署广东分署28日介绍，今年前11个月，广东省内海关保税LNG(液化天然气)监管加注量达22.13万吨，创历史新高，约占全国总量的34.8%。",
-   "rep_id": "news_186d1972a975dbeb7bb4",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756692.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T16:43:59+08:00",
-   "last_at": "2026-12-29T16:43:59+08:00",
-   "score": 49,
-   "heat": 0.298,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 54.35,
-   "items": [
-    "news_186d1972a975dbeb7bb4"
    ]
   },
   {
@@ -6215,26 +6214,49 @@
    ]
   },
   {
-   "event_id": "evt-a43863826de0",
+   "event_id": "evt-9f85d8e43b08",
    "topic": "trade",
-   "title_zh": "（经济观察）“运单”变“信用”，郑州外贸企业“有单不敢接”能否破局？",
-   "summary_zh": "中新网郑州12月29日电 (陈贵洋)郑州航空港经济综合实验区(以下简称郑州航空港区)近日在全国首发“丝路通达”“丝路通途”两款物流金融产品，尝试将仓单、运单等真实数据转化为银行授信依据。业内认为，此举瞄准的是通道流量持续走高背后的老问题：不少郑州外贸企业长期“有单不敢接”。",
-   "rep_id": "news_a43863826de02dec3005",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756940.shtml",
-   "publisher": "中国新闻网",
+   "title_zh": "商务部：2027年下半年部分反倾销和反补贴措施即将到期",
+   "summary_zh": "【商务部：2027年下半年部分反倾销和反补贴措施即将到期】根据《中华人民共和国反倾销条例》第四十八条规定，反倾销税的征收期限和价格承诺的履行期限不超过５年；但是，经复审确定终止征收反倾销税有可能导致倾销和损害的继续或者再度发生的，反倾销税的征收期限可以适当延长。根据《中华人民共和国反补贴条例》第四十七条规定，反补贴税的征收期限和承诺的履行期限不超过５年；但是，经复审确定终止征收反补贴税有可能导致补贴和损害的继续或者再度发生的，反补贴税的",
+   "rep_id": "news_9f85d8e43b088c0528e8",
+   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyue9364330.d.html",
+   "publisher": "新浪财经",
    "source_tier": "T2",
-   "first_at": "2026-12-29T23:31:35+08:00",
-   "last_at": "2026-12-29T23:31:35+08:00",
+   "first_at": "2026-12-30T15:45:50+08:00",
+   "last_at": "2026-12-30T15:45:50+08:00",
    "score": 48,
-   "heat": 0.363,
+   "heat": 0.46,
    "publishers": [
-    "中国新闻网"
+    "新浪财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 53.61,
+   "importance": 54.0,
    "items": [
-    "news_a43863826de02dec3005"
+    "news_9f85d8e43b088c0528e8"
+   ]
+  },
+  {
+   "event_id": "evt-ef38ca39121f",
+   "topic": "trade",
+   "title_zh": "亚洲航运股上涨市场押注古巴风险推高运费",
+   "summary_zh": "【亚洲航运股上涨市场押注古巴风险推高运费】在美国周一对古巴发动空袭之后，市场猜测运费可能上涨，亚洲航运企业股价走高。信金资产管理资深基金经理藤原直树表示：市场猜测，如果古巴局势进一步复杂化，运费有可能上行。目前局势大概率不会大幅升级。不过美国经由佛罗里达和古巴附近海域出口石油，一旦这些航道受阻或受到干扰，就可能引发连锁影响。",
+   "rep_id": "news_ef38ca39121f1fab8c82",
+   "url": "https://finance.sina.cn/7x24/2026-12-30/detail-inkfwyuk0836843.d.html",
+   "publisher": "新浪财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T15:45:09+08:00",
+   "last_at": "2026-12-30T15:45:09+08:00",
+   "score": 48,
+   "heat": 0.459,
+   "publishers": [
+    "新浪财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 53.99,
+   "items": [
+    "news_ef38ca39121f1fab8c82"
    ]
   },
   {
@@ -6260,6 +6282,29 @@
    "items": [
     "news_0fc697e3cff948edc5a9",
     "news_41a49ddee8abcc2f5b46"
+   ]
+  },
+  {
+   "event_id": "evt-a43863826de0",
+   "topic": "trade",
+   "title_zh": "（经济观察）“运单”变“信用”，郑州外贸企业“有单不敢接”能否破局？",
+   "summary_zh": "中新网郑州12月29日电 (陈贵洋)郑州航空港经济综合实验区(以下简称郑州航空港区)近日在全国首发“丝路通达”“丝路通途”两款物流金融产品，尝试将仓单、运单等真实数据转化为银行授信依据。业内认为，此举瞄准的是通道流量持续走高背后的老问题：不少郑州外贸企业长期“有单不敢接”。",
+   "rep_id": "news_a43863826de02dec3005",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756940.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T23:31:35+08:00",
+   "last_at": "2026-12-29T23:31:35+08:00",
+   "score": 48,
+   "heat": 0.288,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 53.31,
+   "items": [
+    "news_a43863826de02dec3005"
    ]
   },
   {
@@ -7299,6 +7344,29 @@
    ]
   },
   {
+   "event_id": "evt-186d1972a975",
+   "topic": "trade",
+   "title_zh": "广东省内海关保税LNG监管加注量占全国总量超三成",
+   "summary_zh": "中新网广州12月29日电 (许青青陈琳)中国海关总署广东分署28日介绍，今年前11个月，广东省内海关保税LNG(液化天然气)监管加注量达22.13万吨，创历史新高，约占全国总量的34.8%。",
+   "rep_id": "news_186d1972a975dbeb7bb4",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756692.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T16:43:59+08:00",
+   "last_at": "2026-12-29T16:43:59+08:00",
+   "score": 49,
+   "heat": 0,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 53.16,
+   "items": [
+    "news_186d1972a975dbeb7bb4"
+   ]
+  },
+  {
    "event_id": "evt-7b53b0d5ca84",
    "topic": "trade",
    "title_zh": "琼港缔结伙伴港口港航合作促红利释放",
@@ -7310,61 +7378,15 @@
    "first_at": "2026-12-30T20:03:58+08:00",
    "last_at": "2026-12-30T20:03:58+08:00",
    "score": 46,
-   "heat": 0.657,
+   "heat": 0.52,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 52.79,
+   "importance": 52.24,
    "items": [
     "news_7b53b0d5ca847b3d678b"
-   ]
-  },
-  {
-   "event_id": "evt-e1b9d572fb7e",
-   "topic": "trade",
-   "title_zh": "山东民企踏浪“闯三关” 潮起处见儒商底色",
-   "summary_zh": "中新网济南12月30日电 (吕妍)回望2026年，齐鲁大地民营经济的活力，藏在坚守与求变之中。作为稳增长、促创新、拓开放的重要力量，山东民营企业承儒商之道，闯“创新关”“出海关”“传承关”，三条赛道同步发力，以守正出新的儒商底色，书写变局之下的破局答卷。",
-   "rep_id": "news_e1b9d572fb7e2a2ebf1d",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757156.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-30T12:04:56+08:00",
-   "last_at": "2026-12-30T12:04:56+08:00",
-   "score": 46,
-   "heat": 0.522,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 52.25,
-   "items": [
-    "news_e1b9d572fb7e2a2ebf1d"
-   ]
-  },
-  {
-   "event_id": "evt-7c184d6bf6e1",
-   "topic": "trade",
-   "title_zh": "以全面绿色转型培育绿色贸易发展新动能——解读《中国绿色贸易发展实践》",
-   "summary_zh": "中新网北京12月23日电当前，全球绿色低碳转型持续推进，正在重塑国际贸易的产品结构、生产方式和竞争格局。绿色低碳要求不仅影响产品设计和市场需求，也逐步融入原材料采购、生产制造、供应链管理和国际经贸规则。如何以全面绿色转型培育贸易发展新动能，成为推动高质量发展与全球可持续发展的重要课题。",
-   "rep_id": "news_7c184d6bf6e1d4c43b28",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753390.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T11:40:55+08:00",
-   "last_at": "2026-12-23T11:40:55+08:00",
-   "score": 48,
-   "heat": 0,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 52.16,
-   "items": [
-    "news_7c184d6bf6e1d4c43b28"
    ]
   },
   {
@@ -7529,6 +7551,29 @@
    ]
   },
   {
+   "event_id": "evt-e1b9d572fb7e",
+   "topic": "trade",
+   "title_zh": "山东民企踏浪“闯三关” 潮起处见儒商底色",
+   "summary_zh": "中新网济南12月30日电 (吕妍)回望2026年，齐鲁大地民营经济的活力，藏在坚守与求变之中。作为稳增长、促创新、拓开放的重要力量，山东民营企业承儒商之道，闯“创新关”“出海关”“传承关”，三条赛道同步发力，以守正出新的儒商底色，书写变局之下的破局答卷。",
+   "rep_id": "news_e1b9d572fb7e2a2ebf1d",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-30/10757156.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-30T12:04:56+08:00",
+   "last_at": "2026-12-30T12:04:56+08:00",
+   "score": 46,
+   "heat": 0.413,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 51.81,
+   "items": [
+    "news_e1b9d572fb7e2a2ebf1d"
+   ]
+  },
+  {
    "event_id": "evt-6d3d222b0e54",
    "topic": "trade",
    "title_zh": "AI产业强劲拉动全球投资贸易",
@@ -7540,13 +7585,13 @@
    "first_at": "2026-12-30T07:45:56+08:00",
    "last_at": "2026-12-30T07:45:56+08:00",
    "score": 46,
-   "heat": 0.461,
+   "heat": 0.365,
    "publishers": [
     "东方财富"
    ],
    "official": false,
    "selected": false,
-   "importance": 52.0,
+   "importance": 51.62,
    "items": [
     "news_6d3d222b0e54651573f3"
    ]
@@ -7563,13 +7608,13 @@
    "first_at": "2026-12-30T07:39:11+08:00",
    "last_at": "2026-12-30T07:39:11+08:00",
    "score": 46,
-   "heat": 0.459,
+   "heat": 0.364,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 51.99,
+   "importance": 51.61,
    "items": [
     "news_17897efe457e4c4404fd"
    ]
@@ -7586,38 +7631,15 @@
    "first_at": "2026-12-29T23:30:12+08:00",
    "last_at": "2026-12-29T23:30:12+08:00",
    "score": 46,
-   "heat": 0.363,
+   "heat": 0.287,
    "publishers": [
     "中国新闻网"
    ],
    "official": false,
    "selected": false,
-   "importance": 51.61,
+   "importance": 51.31,
    "items": [
     "news_1de5fec611f90292277d"
-   ]
-  },
-  {
-   "event_id": "evt-a68e9ef379f6",
-   "topic": "fiscal",
-   "title_zh": "山东省省级政府投资基金累计投资2128个项目总金额2573亿元",
-   "summary_zh": "中新网济南12月29日电 (孙倩)山东省财政厅副厅长薛军12月29日通报，截至2026年11月底，该省省级政府投资基金参股基金201只，累计投资项目2128个，投资金额2573亿元(人民币，下同)，带动社会资本投融资6384亿元，在服务重大战略、构建现代化产业体系、培育新质生产力等方面发挥了重要作用。",
-   "rep_id": "news_a68e9ef379f6deeaed34",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756714.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-29T16:59:20+08:00",
-   "last_at": "2026-12-29T16:59:20+08:00",
-   "score": 46,
-   "heat": 0.301,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 51.36,
-   "items": [
-    "news_a68e9ef379f6deeaed34"
    ]
   },
   {
@@ -7782,95 +7804,49 @@
    ]
   },
   {
-   "event_id": "evt-85adac96a9ba",
-   "topic": "global",
-   "title_zh": "盘前必读丨中国诚通、中国国新最新发声；美联储会议纪要重磅信号",
-   "summary_zh": "机构认为，指数二浪调整末端，节前资金流出符合预期。",
-   "rep_id": "news_85adac96a9ba77dbacdb",
-   "url": "https://www.yicai.com/news/103514547.html",
+   "event_id": "evt-5795a30d6983",
+   "topic": "markets",
+   "title_zh": "晓数点｜一图回顾2026年A股大事记",
+   "summary_zh": "第一财经带你回顾2026年那些刷屏的A股大事记>>",
+   "rep_id": "news_5795a30d69833d9778d0",
+   "url": "https://www.yicai.com/news/103515761.html",
    "publisher": "第一财经",
    "source_tier": "T2",
-   "first_at": "2026-12-31T08:07:00+08:00",
-   "last_at": "2026-12-31T08:07:00+08:00",
+   "first_at": "2026-12-31T17:28:59+08:00",
+   "last_at": "2026-12-31T17:28:59+08:00",
    "score": 43,
-   "heat": 0.931,
+   "heat": 0.966,
    "publishers": [
     "第一财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 50.88,
+   "importance": 51.02,
    "items": [
-    "news_85adac96a9ba77dbacdb"
+    "news_5795a30d69833d9778d0"
    ]
   },
   {
-   "event_id": "evt-0359916b7977",
-   "topic": "trade",
-   "title_zh": "中泰国际首席经济学家李迅雷：2027年中国AI产业出口有望继续增长机器人有望成为新的经济增长点",
-   "summary_zh": "【中泰国际首席经济学家李迅雷：2027年中国AI产业出口有望继续增长机器人有望成为新的经济增长点】中泰国际首席经济学家李迅雷表示，AI的发展对全球及中国经济产生了深刻影响，巨额资本开支带动全球贸易繁荣，AI产业链对中国出口贡献显著。考虑到大量已获批及在建项目的投资需求，预计2027年全球AI资本开支仍将保持较大规模，中国AI产业出口量有望继续回升。",
-   "rep_id": "news_0359916b797784c248a1",
-   "url": "https://finance.eastmoney.com/a/202612293966873554.html",
-   "publisher": "东方财富",
+   "event_id": "evt-889d153999d7",
+   "topic": "markets",
+   "title_zh": "晓数点｜2026年十大牛熊股出炉",
+   "summary_zh": "2026年度A股收官，十大牛熊股一图速览>>",
+   "rep_id": "news_889d153999d7cb759e0a",
+   "url": "https://www.yicai.com/news/103515682.html",
+   "publisher": "第一财经",
    "source_tier": "T2",
-   "first_at": "2026-12-29T17:46:01+08:00",
-   "last_at": "2026-12-29T17:46:01+08:00",
-   "score": 45,
-   "heat": 0.308,
+   "first_at": "2026-12-31T16:46:55+08:00",
+   "last_at": "2026-12-31T16:46:55+08:00",
+   "score": 43,
+   "heat": 0.946,
    "publishers": [
-    "东方财富"
+    "第一财经"
    ],
    "official": false,
    "selected": false,
-   "importance": 50.39,
+   "importance": 50.94,
    "items": [
-    "news_0359916b797784c248a1"
-   ]
-  },
-  {
-   "event_id": "evt-ea8bbc604605",
-   "topic": "trade",
-   "title_zh": "从线上接单到班列出海沈阳探索“中欧班列＋跨境电商”融合发展实践路径",
-   "summary_zh": "中新网沈阳12月23日电(记者赵桂华)记者23日由沈阳市获悉，从企业备案、线上销售，到海外仓布局、班列运输，沈阳市于洪区正以“平台赋能、主体集聚、通道联动、服务提质”的系统举措，推动跨境电商与中欧班列深度融合，为外贸企业拓展国际市场提供更便捷、更稳定的履约通道。",
-   "rep_id": "news_ea8bbc604605f055eea6",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753409.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T13:23:47+08:00",
-   "last_at": "2026-12-23T13:23:47+08:00",
-   "score": 46,
-   "heat": 0,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 50.16,
-   "items": [
-    "news_ea8bbc604605f055eea6"
-   ]
-  },
-  {
-   "event_id": "evt-9d83fad27312",
-   "topic": "trade",
-   "title_zh": "调查显示人工智能在中国内地企业的贸易部署中已广泛普及",
-   "summary_zh": "中新网上海12月23日电 (记者姜煜)汇丰集团23日在上海发布的一项面向全球企业的调查报告显示，人工智能(AI)在中国内地企业的贸易部署中已广泛普及。",
-   "rep_id": "news_9d83fad27312498bb3e4",
-   "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753431.shtml",
-   "publisher": "中国新闻网",
-   "source_tier": "T2",
-   "first_at": "2026-12-23T13:49:29+08:00",
-   "last_at": "2026-12-23T13:49:29+08:00",
-   "score": 46,
-   "heat": 0,
-   "publishers": [
-    "中国新闻网"
-   ],
-   "official": false,
-   "selected": false,
-   "importance": 50.16,
-   "items": [
-    "news_9d83fad27312498bb3e4"
+    "news_889d153999d7cb759e0a"
    ]
   },
   {
@@ -8198,6 +8174,52 @@
    ]
   },
   {
+   "event_id": "evt-a68e9ef379f6",
+   "topic": "fiscal",
+   "title_zh": "山东省省级政府投资基金累计投资2128个项目总金额2573亿元",
+   "summary_zh": "中新网济南12月29日电 (孙倩)山东省财政厅副厅长薛军12月29日通报，截至2026年11月底，该省省级政府投资基金参股基金201只，累计投资项目2128个，投资金额2573亿元(人民币，下同)，带动社会资本投融资6384亿元，在服务重大战略、构建现代化产业体系、培育新质生产力等方面发挥了重要作用。",
+   "rep_id": "news_a68e9ef379f6deeaed34",
+   "url": "https://www.chinanews.com.cn/cj/2026/12-29/10756714.shtml",
+   "publisher": "中国新闻网",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T16:59:20+08:00",
+   "last_at": "2026-12-29T16:59:20+08:00",
+   "score": 46,
+   "heat": 0,
+   "publishers": [
+    "中国新闻网"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 50.16,
+   "items": [
+    "news_a68e9ef379f6deeaed34"
+   ]
+  },
+  {
+   "event_id": "evt-85adac96a9ba",
+   "topic": "global",
+   "title_zh": "盘前必读丨中国诚通、中国国新最新发声；美联储会议纪要重磅信号",
+   "summary_zh": "机构认为，指数二浪调整末端，节前资金流出符合预期。",
+   "rep_id": "news_85adac96a9ba77dbacdb",
+   "url": "https://www.yicai.com/news/103514547.html",
+   "publisher": "第一财经",
+   "source_tier": "T2",
+   "first_at": "2026-12-31T08:07:00+08:00",
+   "last_at": "2026-12-31T08:07:00+08:00",
+   "score": 43,
+   "heat": 0.737,
+   "publishers": [
+    "第一财经"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 50.11,
+   "items": [
+    "news_85adac96a9ba77dbacdb"
+   ]
+  },
+  {
    "event_id": "evt-36297ca5c300",
    "topic": "property",
    "title_zh": "中国住建部：预计2026年实施城市更新项目近4.8万个",
@@ -8218,6 +8240,29 @@
    "importance": 49.16,
    "items": [
     "news_36297ca5c30016a90b7a"
+   ]
+  },
+  {
+   "event_id": "evt-0359916b7977",
+   "topic": "trade",
+   "title_zh": "中泰国际首席经济学家李迅雷：2027年中国AI产业出口有望继续增长机器人有望成为新的经济增长点",
+   "summary_zh": "【中泰国际首席经济学家李迅雷：2027年中国AI产业出口有望继续增长机器人有望成为新的经济增长点】中泰国际首席经济学家李迅雷表示，AI的发展对全球及中国经济产生了深刻影响，巨额资本开支带动全球贸易繁荣，AI产业链对中国出口贡献显著。考虑到大量已获批及在建项目的投资需求，预计2027年全球AI资本开支仍将保持较大规模，中国AI产业出口量有望继续回升。",
+   "rep_id": "news_0359916b797784c248a1",
+   "url": "https://finance.eastmoney.com/a/202612293966873554.html",
+   "publisher": "东方财富",
+   "source_tier": "T2",
+   "first_at": "2026-12-29T17:46:01+08:00",
+   "last_at": "2026-12-29T17:46:01+08:00",
+   "score": 45,
+   "heat": 0,
+   "publishers": [
+    "东方财富"
+   ],
+   "official": false,
+   "selected": false,
+   "importance": 49.16,
+   "items": [
+    "news_0359916b797784c248a1"
    ]
   },
   {
@@ -8544,6 +8589,367 @@
   }
  ],
  "items": [
+  {
+   "item_id": "news_84ffab6cd2b9059a856c",
+   "kind": "media",
+   "title_zh": "2026年前11个月上海口岸进出口货值突破13万亿元",
+   "title_en": null,
+   "publisher": "中国新闻网",
+   "source": "chinanews",
+   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758101.shtml",
+   "published_at": "2026-12-31T18:36:35+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "中新社上海12月31日电 (记者姜煜)据上海海关2026年12月31日发布的统计数据显示，2026年前11个月，上海口岸进出口货值突破13万亿元(人民币，下同)，同比增长26.7%，占全国比重提升至26.1%。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "trade",
+   "metric_ids": [
+    "cn_exports_usd_yoy",
+    "cn_pmi_new_export_orders"
+   ],
+   "event_group_id": "news_event_da52134b0c8a008ac1b2b9c76e03632f706aa22bb6a84cbc2f47edaec661d12e",
+   "content_hash": "a73a95fe55bd1858",
+   "content_type": "data_release",
+   "score": 70,
+   "event_id": "evt-84ffab6cd2b9"
+  },
+  {
+   "item_id": "news_64f4252a0e96e4c3666b",
+   "kind": "media",
+   "title_zh": "广西2026年实施超1万个农网巩固提升项目驱动乡村产业“加速跑”",
+   "title_en": null,
+   "publisher": "中国新闻网",
+   "source": "chinanews",
+   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758084.shtml",
+   "published_at": "2026-12-31T18:25:56+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "中新网南宁12月31日电(林洁琪陆冬琦罗天禄)南方电网广西电网公司31日介绍，2026年以来，该公司安排年度投资90亿元推进农村电网巩固提升，持续加快农网数字化、智能化转型，推动“电力+现代农业”深度融合，提升农村生产电气化水平。截至目前，该公司已实施农网巩固提升项目超过1万个，稳定的电力供应正驱动乡村迈向共同富裕的新图景。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "growth",
+   "metric_ids": [
+    "cn_rgdp_yoy",
+    "cn_ip_yoy",
+    "cn_retail_sales_yoy"
+   ],
+   "event_group_id": "news_event_1ee0ed1b554a8f80432730688eb10ea70a92f51f7e1644af81f8a2ded0ea7434",
+   "content_hash": "6c1c3572a0873ae9",
+   "content_type": "other",
+   "score": 55,
+   "event_id": "evt-64f4252a0e96"
+  },
+  {
+   "item_id": "news_cd96752c016766aa8980",
+   "kind": "media",
+   "title_zh": "海南自贸港药械“零关税”政策落地两年免税超9000万元",
+   "title_en": null,
+   "publisher": "中国新闻网",
+   "source": "chinanews",
+   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758094.shtml",
+   "published_at": "2026-12-31T18:23:12+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "中新网海口12月31日电 (王子谦苏丹)海南自贸港药品、医疗器械“零关税”政策自2024年12月31日落地以来，政策效应持续释放。海口海关31日披露，政策实施满两年累计进口“零关税”药械货值6.7亿元，免税超9000万元。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "trade",
+   "metric_ids": [
+    "cn_exports_usd_yoy",
+    "cn_pmi_new_export_orders"
+   ],
+   "event_group_id": "news_event_c023ebbd86f39bfe0d1134f13ad9b0069ff80cb48300b6db66d346e7adb9c423",
+   "content_hash": "c08a5028dab4ffa3",
+   "content_type": "other",
+   "score": 61,
+   "event_id": "evt-cd96752c0167"
+  },
+  {
+   "item_id": "news_394a452beb4eadc99ee3",
+   "kind": "media",
+   "title_zh": "深圳楼市年末“翘尾”行情显现改善型需求集中释放",
+   "title_en": null,
+   "publisher": "东方财富",
+   "source": "eastmoney",
+   "canonical_url": "https://finance.eastmoney.com/a/202612313969306420.html",
+   "published_at": "2026-12-31T18:13:12+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "【深圳楼市年末“翘尾”行情显现改善型需求集中释放】深圳市住建局数据显示，2026年深圳一、二手商品房累计网签成交超1300万平方米，同比增长约2.4%。其中，新建商品房网签面积超640万平方米，同比增长2%；二手商品房网签面积超670万平方米，同比增长2.7%。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "property",
+   "metric_ids": [
+    "cn_property_sales_area_ytd_yoy"
+   ],
+   "event_group_id": "news_event_2dd53459485ea931000c57a3818d4075641ba0aed11fef53189f67be287804c8",
+   "content_hash": "fb1217a0348c500c",
+   "content_type": "data_release",
+   "score": 58,
+   "event_id": "evt-394a452beb4e"
+  },
+  {
+   "item_id": "news_d8ed764c10a73a9c26f1",
+   "kind": "media",
+   "title_zh": "（年终特稿）A股2026年红盘收官机构看好明年走势",
+   "title_en": null,
+   "publisher": "中国新闻网",
+   "source": "chinanews",
+   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758066.shtml",
+   "published_at": "2026-12-31T18:08:37+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "中新社北京12月31日电 (记者陈康亮)中国A股2026年“收官战”12月31日落下帷幕，主要股指悉数飘红。截至当天收盘，上证指数报3610点，涨幅为0.76%；深证成指报10497点，涨幅为1.68%；创业板指报2227点，涨1.45%。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "markets",
+   "metric_ids": [],
+   "event_group_id": "news_event_48cbf84de1a0010a68b7c2d6f1c4cf45696c21c8598336fe1b28a5b335331865",
+   "content_hash": "78496d5cbc7f2713",
+   "content_type": "market",
+   "score": 58,
+   "event_id": "evt-d8ed764c10a7"
+  },
+  {
+   "item_id": "news_6cbc698449a8f6a2c698",
+   "kind": "media",
+   "title_zh": "深圳证监局注销瑞银基金销售（深圳）有限公司公募证券投资基金销售业务许可证",
+   "title_en": null,
+   "publisher": "东方财富",
+   "source": "eastmoney",
+   "canonical_url": "https://finance.eastmoney.com/a/202612313969303368.html",
+   "published_at": "2026-12-31T18:07:09+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "深圳证监局注销瑞银基金销售（深圳）有限公司公募证券投资基金销售业务许可证。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "growth",
+   "metric_ids": [
+    "cn_rgdp_yoy",
+    "cn_ip_yoy",
+    "cn_retail_sales_yoy"
+   ],
+   "event_group_id": "news_event_3af3822628f72aa9420b533b9feb2e3bd71b5023f41069471ce7784fb7759141",
+   "content_hash": "256f38628a614a78",
+   "content_type": "other",
+   "score": 49,
+   "event_id": "evt-6cbc698449a8"
+  },
+  {
+   "item_id": "news_f4423e528c1a8f5550da",
+   "kind": "media",
+   "title_zh": "深交所发布新年致辞 2027年四大重点工作出炉",
+   "title_en": null,
+   "publisher": "东方财富",
+   "source": "eastmoney",
+   "canonical_url": "https://finance.eastmoney.com/a/202612313969283015.html",
+   "published_at": "2026-12-31T17:49:21+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "【深交所发布新年致辞 2027年四大重点工作出炉】一是全力维护市场平稳运行。加强风险识别研判，强化逆周期调节。深入实施新一轮上市公司治理专项行动，引导上市公司加大分红回购增持力度，用好用足两项结构性货币政策工具。健全完善吸引中长期资金入市的多元产品体系，壮大市场稳定力量。二是全面提升服务科技创新能级。构建更加适配科技创新规律的直接融资服务体系，用足用好深化创业板改革政策，全面落实再融资、并购重组改革举措。进一步发挥债券、REITs等多元",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "credit",
+   "metric_ids": [
+    "cn_m1_yoy",
+    "cn_tsf_stock_yoy"
+   ],
+   "event_group_id": "news_event_33a0a2fbf665537a0587bd4609eec95c345c12a5f588edd92285f00353f2387c",
+   "content_hash": "22ab867eddbbdb5a",
+   "content_type": "other",
+   "score": 49,
+   "event_id": "evt-f4423e528c1a"
+  },
+  {
+   "item_id": "news_44400032721f5a85c4cd",
+   "kind": "media",
+   "title_zh": "财政部：1-11月国有企业利润总额38346亿元同比增长1.4%",
+   "title_en": null,
+   "publisher": "东方财富",
+   "source": "eastmoney",
+   "canonical_url": "https://finance.eastmoney.com/a/202612313969259292.html",
+   "published_at": "2026-12-31T17:30:35+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "【财政部：1-11月国有企业利润总额38346亿元同比增长1.4%】1-11月，全国国有及国有控股企业（以下称国有企业）营业总收入同比下降3.3%，利润总额同比增长1.4%。1-11月，国有企业应交税费55609.8亿元，同比增长4.3%。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "fiscal",
+   "metric_ids": [
+    "cn_budget_exp_ytd_yoy",
+    "cn_tsf_govbond_flow"
+   ],
+   "event_group_id": "news_event_bae812123cea1f867092ccb1e9c22e5421e9b934293164100dd4480d1d4e6717",
+   "content_hash": "925550fe30fb358d",
+   "content_type": "data_release",
+   "score": 72,
+   "event_id": "evt-44400032721f"
+  },
+  {
+   "item_id": "news_5795a30d69833d9778d0",
+   "kind": "media",
+   "title_zh": "晓数点｜一图回顾2026年A股大事记",
+   "title_en": null,
+   "publisher": "第一财经",
+   "source": "yicai",
+   "canonical_url": "https://www.yicai.com/news/103515761.html",
+   "published_at": "2026-12-31T17:28:59+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "第一财经带你回顾2026年那些刷屏的A股大事记>>",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "markets",
+   "metric_ids": [],
+   "event_group_id": "news_event_b9bd890cfc794582ac6214d02e23eff1e81cb9180587a9fd47b28fa1058f95b9",
+   "content_hash": "fec0d41efb5bcc5c",
+   "content_type": "other",
+   "score": 43,
+   "event_id": "evt-5795a30d6983"
+  },
+  {
+   "item_id": "news_6271a90019e78be7d5ac",
+   "kind": "media",
+   "title_zh": "中国国家层面已累计复制推广508项自贸试验区改革创新成果",
+   "title_en": null,
+   "publisher": "中国新闻网",
+   "source": "chinanews",
+   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-31/10758046.shtml",
+   "published_at": "2026-12-31T17:15:20+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "中新社北京12月31日电 (记者尹倩芸)中国商务部新闻发言人黄玲在2026年12月31日举行的例行新闻发布会上表示，截至目前，中国国家层面已累计复制推广508项自贸试验区改革创新成果。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "policy",
+   "metric_ids": [],
+   "event_group_id": "news_event_8d61b0f61192b8de7bc19785b0110ad92a0cc143485d1462f642e70e5d9d3b79",
+   "content_hash": "12af156377abbe07",
+   "content_type": "meeting",
+   "score": 53,
+   "event_id": "evt-6271a90019e7"
+  },
+  {
+   "item_id": "news_2eaaaa741ae55cd2b30b",
+   "kind": "media",
+   "title_zh": "商务部：近年来我国电子商务呈现平稳发展态势",
+   "title_en": null,
+   "publisher": "中国新闻网",
+   "source": "chinanews",
+   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757984.shtml",
+   "published_at": "2026-12-31T17:11:46+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "中新网12月31日电商务部新闻发言人黄玲31日表示，近年来，我国电子商务呈现平稳发展态势，积极助力扩大内需、产业转型。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "policy",
+   "metric_ids": [],
+   "event_group_id": "news_event_fe555ad695d27ac39afd32ef82857da7413a53710d151642118701d953fce8db",
+   "content_hash": "dd0900bd99515157",
+   "content_type": "commentary",
+   "score": 53,
+   "event_id": "evt-2eaaaa741ae5"
+  },
+  {
+   "item_id": "news_889d153999d7cb759e0a",
+   "kind": "media",
+   "title_zh": "晓数点｜2026年十大牛熊股出炉",
+   "title_en": null,
+   "publisher": "第一财经",
+   "source": "yicai",
+   "canonical_url": "https://www.yicai.com/news/103515682.html",
+   "published_at": "2026-12-31T16:46:55+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "2026年度A股收官，十大牛熊股一图速览>>",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "markets",
+   "metric_ids": [],
+   "event_group_id": "news_event_eac7d31478c19c05b2192aa59991028e8d2576a754b9fb59d9d64f402f1de68e",
+   "content_hash": "1681fe705155aeb4",
+   "content_type": "other",
+   "score": 43,
+   "event_id": "evt-889d153999d7"
+  },
+  {
+   "item_id": "news_ca31a5e85565ae7937e3",
+   "kind": "media",
+   "title_zh": "收盘｜沪指涨0.76%重回3600点数据安全概念活跃",
+   "title_en": null,
+   "publisher": "第一财经",
+   "source": "yicai",
+   "canonical_url": "https://www.yicai.com/news/103515504.html",
+   "published_at": "2026-12-31T15:20:32+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "全市场超4700只个股收涨。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "markets",
+   "metric_ids": [],
+   "event_group_id": "news_event_2c360739c9cb07923789784395951c4bee0436900e22da7cdf4f565f691660a4",
+   "content_hash": "c1b16a76b02c35b9",
+   "content_type": "other",
+   "score": 49,
+   "event_id": "evt-ca31a5e85565"
+  },
+  {
+   "item_id": "news_6472fc647ef45fd00e40",
+   "kind": "media",
+   "title_zh": "三部金融领域重要法律完成制定修改",
+   "title_en": null,
+   "publisher": "中国新闻网",
+   "source": "chinanews",
+   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-31/10757944.shtml",
+   "published_at": "2026-12-31T15:19:05+08:00",
+   "publication_precision": "second",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "中新网北京12月31日电 (记者谢雁冰)十四届全国人大常委会第二十六次会议12月31日表决通过金融法、新修订的银行业监督管理法、关于修改中国人民银行法的决定，均自2027年4月1日起施行。",
+   "source_tier": "T2",
+   "tier": "EVENT",
+   "topic": "credit",
+   "metric_ids": [
+    "cn_m1_yoy",
+    "cn_tsf_stock_yoy"
+   ],
+   "event_group_id": "news_event_c72cec10d7dcc6580f93eb8b5686dc5ba273476af047cbe49b08e19136a7ab9a",
+   "content_hash": "f69ba7e8890b70dd",
+   "content_type": "meeting",
+   "score": 53,
+   "event_id": "evt-6472fc647ef4"
+  },
   {
    "item_id": "news_41432fa06c6da609d3eb",
    "kind": "media",
@@ -8963,7 +9369,7 @@
    "published_at": "2026-12-31T09:30:03+08:00",
    "publication_precision": "second",
    "first_seen_at": "2026-12-31T02:35:46+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "国家统计局国家知识产权局2026年12月31日经核算，2025年全国专利密集型产业增加值为193613亿元，占国内生产总值（GDP）的比重为13.82%，比上年提高0.44个百分点。从内部构成看，新装备制造业规模最大，增加值为55232亿元，占专利密集型产业增加值的比重为28.5%；其次是信息通信技术服务业，增加值为48008...",
    "source_tier": "T1",
@@ -8991,7 +9397,7 @@
    "published_at": "2026-12-31T09:30:01+08:00",
    "publication_precision": "second",
    "first_seen_at": "2026-12-31T02:35:46+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "国家统计局服务业调查中心中国物流与采购联合会一、中国制造业采购经理指数运行情况 12月份，制造业采购经理指数（PMI）为49.5%，比上月上升0.1个百分点，制造业景气水平略有回升。从企业规模看，大型企业PMI为50.8%，比上月上升1.2个百分点，高于临界点；中、小型企业PMI分别为48.1%和47.0%，比上月...",
    "source_tier": "T1",
@@ -9358,7 +9764,7 @@
    "published_at": "2026-12-31",
    "publication_precision": "date",
    "first_seen_at": "2026-12-31T02:35:46+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "国家统计局服务业调查中心首席统计师霍丽慧解读2026年12月中国采购经理指数",
    "source_tier": "T1",
@@ -9374,6 +9780,84 @@
    "content_type": "data_release",
    "score": 67,
    "event_id": "release-pmi-2026-12"
+  },
+  {
+   "item_id": "news_6b185223e47cc05753c3",
+   "kind": "announcement",
+   "title_zh": "国务院关税税则委员会关于调整对原产于加拿大的部分进口商品加征关税措施的公告",
+   "title_en": null,
+   "publisher": "财政部",
+   "source": "mof",
+   "canonical_url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261231_4007735.htm",
+   "published_at": "2026-12-31",
+   "publication_precision": "date",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "国务院关税税则委员会关于调整对原产于加拿大的部分进口商品加征关税措施的公告",
+   "source_tier": "T1",
+   "tier": "EVENT",
+   "topic": "fiscal",
+   "metric_ids": [
+    "cn_budget_exp_ytd_yoy",
+    "cn_tsf_govbond_flow"
+   ],
+   "event_group_id": "news_event_81ec5c660057d842a30428b97a098f60871f315e86b82493c0f44707c4675836",
+   "content_hash": "6d447f0fad608542",
+   "content_type": "policy_action",
+   "score": 81,
+   "event_id": "evt-6b185223e47c"
+  },
+  {
+   "item_id": "news_29143809fb45c0279449",
+   "kind": "announcement",
+   "title_zh": "国务院关税税则委员会发布公告调整对原产于加拿大的部分进口商品加征关税措施",
+   "title_en": null,
+   "publisher": "财政部",
+   "source": "mof",
+   "canonical_url": "https://gss.mof.gov.cn/gzdt/zhengcejiedu/202612/t20261231_4007737.htm",
+   "published_at": "2026-12-31",
+   "publication_precision": "date",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "国务院关税税则委员会发布公告调整对原产于加拿大的部分进口商品加征关税措施",
+   "source_tier": "T1",
+   "tier": "EVENT",
+   "topic": "fiscal",
+   "metric_ids": [
+    "cn_budget_exp_ytd_yoy",
+    "cn_tsf_govbond_flow"
+   ],
+   "event_group_id": "news_event_5d0798d8a329ea919d19c1ca8334c4531f93b229bc014cb56becb1cca9659efe",
+   "content_hash": "ced590cb9cf40e72",
+   "content_type": "policy_action",
+   "score": 81,
+   "event_id": "evt-6b185223e47c"
+  },
+  {
+   "item_id": "news_ccf7760a1599f393e725",
+   "kind": "announcement",
+   "title_zh": "国务院批准推广自贸试验区第八批改革试点经验",
+   "title_en": null,
+   "publisher": "商务部",
+   "source": "mofcom",
+   "canonical_url": "https://www.mofcom.gov.cn/xwfb/rcxwfb/art/2026/art_94895e29c5eb4b73907c35b4bff646c2.html",
+   "published_at": "2026-12-31",
+   "publication_precision": "date",
+   "first_seen_at": "2026-12-31T10:41:12+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
+   "language": "zh",
+   "summary_zh": "国务院批准推广自贸试验区第八批改革试点经验",
+   "source_tier": "T1",
+   "tier": "EVENT",
+   "topic": "policy",
+   "metric_ids": [],
+   "event_group_id": "news_event_248e080fdacc7fe4557934fcae2ad3615a289267c6c2a3ee56f133152f2e249f",
+   "content_hash": "e4e091c8d83e4172",
+   "content_type": "other",
+   "score": 59,
+   "event_id": "evt-ccf7760a1599"
   },
   {
    "item_id": "news_e69046f4ccc19af3a67e",
@@ -10665,7 +11149,7 @@
    "published_at": "2026-12-30",
    "publication_precision": "date",
    "first_seen_at": "2026-12-30T16:00:43+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "国家外汇管理局公布2026年11月我国国际收支货物和服务贸易数据",
    "source_tier": "T1",
@@ -10692,7 +11176,7 @@
    "published_at": "2026-12-30",
    "publication_precision": "date",
    "first_seen_at": "2026-12-30T16:00:43+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "国家外汇管理局公布2026年9月末我国国际投资头寸表",
    "source_tier": "T1",
@@ -10720,7 +11204,7 @@
    "published_at": "2026-12-30",
    "publication_precision": "date",
    "first_seen_at": "2026-12-30T16:00:43+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "国家外汇管理局公布2026年三季度及前三季度我国国际收支平衡表",
    "source_tier": "T1",
@@ -11886,7 +12370,7 @@
    "published_at": "2026-12-29T03:00:03+08:00",
    "publication_precision": "second",
    "first_seen_at": "2026-12-29T10:49:37+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "经核算，2025年全国农业及相关产业增加值为209870亿元，占国内生产总值（GDP）的比重为14.98%。分三次产业看，农业及相关产业增加值中，第一产业、第二产业、第三产业增加值占比分别为44.6%、25.7%、29.7%。第一产业增加值规模最大、占比最高。从农业及相关产业大类看，农林牧渔业、食用农林牧渔产品加...",
    "source_tier": "T1",
@@ -11914,7 +12398,7 @@
    "published_at": "2026-12-29T03:00:02+08:00",
    "publication_precision": "second",
    "first_seen_at": "2026-12-29T10:49:37+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "经核算，2025年全国旅游及相关产业增加值为62714亿元，占国内生产总值（GDP）的比重为4.48%，比上年提高0.13个百分点。从内部构成看，旅游业增加值为57428亿元，占旅游及相关产业增加值比重为91.6%，比上年提高0.3个百分点。旅游相关产业增加值为5285亿元，占旅游及相关产业增加值比重为8.4%，比上年下降0.3个...",
    "source_tier": "T1",
@@ -11942,7 +12426,7 @@
    "published_at": "2026-12-29T03:00:01+08:00",
    "publication_precision": "second",
    "first_seen_at": "2026-12-29T10:49:37+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "经核算，2025年全国文化及相关产业增加值为66494亿元，占国内生产总值（GDP）的比重为4.75%，比上年提高0.14个百分点。分行业看，2025年，文化服务业增加值为46604亿元，占文化及相关产业增加值的比重为70.1%，比上年提高0.4个百分点；文化制造业增加值为12992亿元，占比为19.5%，比上年下降0.8个百分点；文化...",
    "source_tier": "T1",
@@ -11970,7 +12454,7 @@
    "published_at": "2026-12-29T03:00:00+08:00",
    "publication_precision": "second",
    "first_seen_at": "2026-12-29T10:49:37+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "经核算，2025年全国数字经济核心产业增加值为153423亿元，占国内生产总值（GDP）的比重为11.0%。从数字经济核心产业内部构成看，数字技术应用业增加值为68942亿元，占数字经济核心产业的比重最高，为44.9%；数字产品制造业增加值为51497亿元，所占比重为33.6%；数字要素驱动业增加值为28443亿元，所占比重为18...",
    "source_tier": "T1",
@@ -12230,7 +12714,7 @@
    "published_at": "2026-12-29",
    "publication_precision": "date",
    "first_seen_at": "2026-12-29T10:49:37+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "财政部等六部门印发通知延续并优化实施财政金融协同促内需有关政策",
    "source_tier": "T1",
@@ -12807,7 +13291,7 @@
    "published_at": "2026-12-28T09:30:00+08:00",
    "publication_precision": "second",
    "first_seen_at": "2026-12-28T08:00:39+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "按照我国国内生产总值（GDP）核算和数据发布制度规定，年度GDP核算包括初步核算和最终核实两个步骤。近日，根据国家统计局统计年报、财政部财政决算和有关部门年度财务资料等，国家统计局对2025年GDP数据进行了最终核实，主要结果如下：经最终核实，2025年，GDP现价总量为1400573亿元，比初步核算数减少1306亿...",
    "source_tier": "T1",
@@ -13268,7 +13752,7 @@
    "published_at": "2026-12-28",
    "publication_precision": "date",
    "first_seen_at": "2026-12-29T02:21:46+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "《学习与研究》杂志刊发财政部党组书记、部长蓝佛安署名文章：大力加强财政科学管理",
    "source_tier": "T1",
@@ -13295,7 +13779,7 @@
    "published_at": "2026-12-28",
    "publication_precision": "date",
    "first_seen_at": "2026-12-29T10:49:37+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "财政部关于修订金融企业财务快报有关事项的通知",
    "source_tier": "T1",
@@ -13322,7 +13806,7 @@
    "published_at": "2026-12-28",
    "publication_precision": "date",
    "first_seen_at": "2026-12-28T18:57:07+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "《中华人民共和国进出口税则（2027）》发布",
    "source_tier": "T1",
@@ -13349,7 +13833,7 @@
    "published_at": "2026-12-28",
    "publication_precision": "date",
    "first_seen_at": "2026-12-28T18:57:07+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "国务院关税税则委员会关于2027年关税调整方案的公告",
    "source_tier": "T1",
@@ -13877,7 +14361,7 @@
    "published_at": "2026-12-27T09:30:01+08:00",
    "publication_precision": "second",
    "first_seen_at": "2026-12-27T08:44:37+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "1—11月份，全国规模以上工业企业实现利润总额74548.5亿元，同比增长14.8%（按可比口径计算，详见附注二）。 1—11月份，规模以上工业企业中，国有控股企业实现利润总额22676.9亿元，同比增长12.1%；股份制企业实现利润总额57958.6亿元，增长19.6%；外商及港澳台投资企业实现利润总额16289.6亿元，增长0.6%；私...",
    "source_tier": "T1",
@@ -14120,7 +14604,7 @@
    "published_at": "2026-12-27",
    "publication_precision": "date",
    "first_seen_at": "2026-12-27T08:44:37+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "国家统计局工业司首席统计师于卫宁解读2026年1—11月份工业企业利润数据",
    "source_tier": "T1",
@@ -14148,7 +14632,7 @@
    "published_at": "2026-12-27",
    "publication_precision": "date",
    "first_seen_at": "2026-12-27T16:05:07+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "商务部新闻发言人就对美两起贸易壁垒调查有关情况答记者问",
    "source_tier": "T1",
@@ -17122,7 +17606,7 @@
    "published_at": "2026-12-25",
    "publication_precision": "date",
    "first_seen_at": "2026-12-25T13:36:40+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "中国人民银行货币政策委员会召开2026年第四季度例会",
    "source_tier": "T1",
@@ -17149,7 +17633,7 @@
    "published_at": "2026-12-25",
    "publication_precision": "date",
    "first_seen_at": "2026-12-25T13:36:40+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "中国人民银行有关部门负责人就《储值账户运营Ⅱ类（预付卡发行与受理）业务...",
    "source_tier": "T1",
@@ -17176,7 +17660,7 @@
    "published_at": "2026-12-25",
    "publication_precision": "date",
    "first_seen_at": "2026-12-25T13:36:40+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "国家发展改革委召开基础设施REITs工作协调推进会",
    "source_tier": "T1",
@@ -17200,7 +17684,7 @@
    "published_at": "2026-12-25",
    "publication_precision": "date",
    "first_seen_at": "2026-12-25T13:36:40+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "商务部新闻发言人就美拟签署《2026年出口管制现代化法案》答记者问",
    "source_tier": "T1",
@@ -17227,7 +17711,7 @@
    "published_at": "2026-12-25",
    "publication_precision": "date",
    "first_seen_at": "2026-12-25T13:36:40+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "2026年1-11月全国吸收外资6616.3亿元人民币",
    "source_tier": "T1",
@@ -17251,7 +17735,7 @@
    "published_at": "2026-12-25",
    "publication_precision": "date",
    "first_seen_at": "2026-12-25T05:51:26+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "全国财政工作会议在北京召开",
    "source_tier": "T1",
@@ -18660,7 +19144,7 @@
    "published_at": "2026-12-24",
    "publication_precision": "date",
    "first_seen_at": "2026-12-24T13:43:25+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "中国人民银行行长潘功胜与中国证监会主席吴清举行会谈",
    "source_tier": "T1",
@@ -18687,7 +19171,7 @@
    "published_at": "2026-12-24",
    "publication_precision": "date",
    "first_seen_at": "2026-12-24T13:43:25+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "中国人民银行行长潘功胜会见香港金融管理局总裁余伟文",
    "source_tier": "T1",
@@ -18714,7 +19198,7 @@
    "published_at": "2026-12-24",
    "publication_precision": "date",
    "first_seen_at": "2026-12-24T13:43:25+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "中国人民银行副行长宣昌能出席金砖国家财政和央行副手视频会",
    "source_tier": "T1",
@@ -18741,7 +19225,7 @@
    "published_at": "2026-12-24",
    "publication_precision": "date",
    "first_seen_at": "2026-12-24T13:43:25+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "中国人民银行与哈萨克斯坦国家银行举行中哈合作委员会金融合作分委会第十四...",
    "source_tier": "T1",
@@ -18768,7 +19252,7 @@
    "published_at": "2026-12-24",
    "publication_precision": "date",
    "first_seen_at": "2026-12-24T06:03:31+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "国家发展改革委在青岛召开2026年推动集装箱铁水联运高质量发展现场会",
    "source_tier": "T1",
@@ -18792,7 +19276,7 @@
    "published_at": "2026-12-24",
    "publication_precision": "date",
    "first_seen_at": "2026-12-24T13:43:25+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "2026年12月24日国内成品油价格调整",
    "source_tier": "T1",
@@ -18819,7 +19303,7 @@
    "published_at": "2026-12-24",
    "publication_precision": "date",
    "first_seen_at": "2026-12-24T06:03:31+00:00",
-   "retrieved_at": "2026-12-31T02:35:46+00:00",
+   "retrieved_at": "2026-12-31T10:41:12+00:00",
    "language": "zh",
    "summary_zh": "中华人民共和国国际贸易谈判副代表张力会见沙特阿美高级副总裁杜拜卜",
    "source_tier": "T1",
@@ -19171,372 +19655,6 @@
    "content_type": "market",
    "score": 64,
    "event_id": "evt-92fd8ec42214"
-  },
-  {
-   "item_id": "news_54d316aebd04ff2acd7c",
-   "kind": "media",
-   "title_zh": "多项政策举措鼓励民营企业参与国家重大项目建设",
-   "title_en": null,
-   "publisher": "中国新闻网",
-   "source": "chinanews",
-   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-23/10753569.shtml",
-   "published_at": "2026-12-23T16:37:14+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T13:37:56+00:00",
-   "retrieved_at": "2026-12-23T13:37:56+00:00",
-   "language": "zh",
-   "summary_zh": "央视网消息(新闻联播)：记者12月22日从国家发展改革委了解到，我国新出台多项政策举措，鼓励民营企业参与国家重大项目建设。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "policy",
-   "metric_ids": [],
-   "event_group_id": "news_event_8f4d09ec7884314189374a69954a4a77c1866fb79bcafbab393c779066df2014",
-   "content_hash": "5fea59e053d2dca0",
-   "content_type": "policy_action",
-   "score": 65,
-   "event_id": "evt-54d316aebd04"
-  },
-  {
-   "item_id": "news_ecf2348f63ac8ad95925",
-   "kind": "media",
-   "title_zh": "中国机遇2.0：从本土创新到服务全球",
-   "title_en": null,
-   "publisher": "中国新闻网",
-   "source": "chinanews",
-   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-23/10753564.shtml",
-   "published_at": "2026-12-23T16:33:37+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T13:37:56+00:00",
-   "retrieved_at": "2026-12-23T13:37:56+00:00",
-   "language": "zh",
-   "summary_zh": "中央经济工作会议强调，要推进百年变局下高水平对外开放。海内外专家、企业高管在采访中都认为，从“中国机遇1.0”到“中国机遇2.0”，中国正在走出一条“中国创新、服务全球”的清晰路径。戳视频！(中国日报网出品)",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "policy",
-   "metric_ids": [],
-   "event_group_id": "news_event_06fbdc5164167d5e1c0a73dcd4f37d3118a526eeb423bba89608d5624255852e",
-   "content_hash": "f05f535d538bec21",
-   "content_type": "policy_action",
-   "score": 61,
-   "event_id": "evt-ecf2348f63ac"
-  },
-  {
-   "item_id": "news_823130f4c74f13d513a4",
-   "kind": "media",
-   "title_zh": "中国税收数据显示：全国统一大市场建设稳步推进",
-   "title_en": null,
-   "publisher": "中国新闻网",
-   "source": "chinanews",
-   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-23/10753553.shtml",
-   "published_at": "2026-12-23T16:31:15+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T13:37:56+00:00",
-   "retrieved_at": "2026-12-23T13:37:56+00:00",
-   "language": "zh",
-   "summary_zh": "中新社北京12月23日电 (记者赵建华)中国国家税务总局23日公布的发票数据显示，今年前11个月，全国统一大市场建设稳步推进，全国省际贸易持续向好，跨省异地销售经营主体户数较快增长，交通物流省际运输稳步增长。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "fiscal",
-   "metric_ids": [
-    "cn_budget_exp_ytd_yoy",
-    "cn_tsf_govbond_flow"
-   ],
-   "event_group_id": "news_event_432024cd3dff4084d3c53b1eb082f1ef23c93e9ca2e3c235f5f520e81ace8bc8",
-   "content_hash": "1c6703554fa07a07",
-   "content_type": "data_release",
-   "score": 59,
-   "event_id": "evt-823130f4c74f"
-  },
-  {
-   "item_id": "news_95cf3f17615fe3a969bf",
-   "kind": "media",
-   "title_zh": "多部门发布新政海南自贸港种业发展获重磅政策支持",
-   "title_en": null,
-   "publisher": "中国新闻网",
-   "source": "chinanews",
-   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-23/10753544.shtml",
-   "published_at": "2026-12-23T16:23:03+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T13:37:56+00:00",
-   "retrieved_at": "2026-12-23T13:37:56+00:00",
-   "language": "zh",
-   "summary_zh": "中新网海口12月23日电 (记者王子谦)海口海关23日介绍，《海关总署农业农村部进一步支持全球动植物种质资源引进中转基地发展若干措施》(简称《若干举措》)近日印发，海南自贸港种业发展获重磅政策支持。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "trade",
-   "metric_ids": [
-    "cn_exports_usd_yoy",
-    "cn_pmi_new_export_orders"
-   ],
-   "event_group_id": "news_event_6d75c9d6311f9c60a1a1a86809424b5271184a0283897b7ef443e710236c1872",
-   "content_hash": "ba3c9fcb1ccd6bd4",
-   "content_type": "policy_action",
-   "score": 64,
-   "event_id": "evt-95cf3f17615f"
-  },
-  {
-   "item_id": "news_791e69da38f1e008cafc",
-   "kind": "media",
-   "title_zh": "黑龙江今年前11月外贸规模超去年全年",
-   "title_en": null,
-   "publisher": "中国新闻网",
-   "source": "chinanews",
-   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-23/10753560.shtml",
-   "published_at": "2026-12-23T16:18:06+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T13:37:56+00:00",
-   "retrieved_at": "2026-12-23T13:37:56+00:00",
-   "language": "zh",
-   "summary_zh": "中新社哈尔滨12月23日电 (记者王妮娜)哈尔滨海关23日发布消息，今年前11个月，黑龙江省货物贸易进出口总值3148.8亿元人民币，同比增长10.7%，规模已超去年全年。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "trade",
-   "metric_ids": [
-    "cn_exports_usd_yoy",
-    "cn_pmi_new_export_orders"
-   ],
-   "event_group_id": "news_event_9145eb688ecba5afd29d8fec7eed0afafd6aea0b4c89e3a50c6cff63756a98c5",
-   "content_hash": "1e58150dde29f77f",
-   "content_type": "data_release",
-   "score": 67,
-   "event_id": "evt-791e69da38f1"
-  },
-  {
-   "item_id": "news_2db9ce88d1e0cfc34cc2",
-   "kind": "media",
-   "title_zh": "黄金三年狂飙后急跌35%，2027年金价走向何方",
-   "title_en": null,
-   "publisher": "第一财经",
-   "source": "yicai",
-   "canonical_url": "https://www.yicai.com/news/103503039.html",
-   "published_at": "2026-12-23T13:50:03+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T05:52:35+00:00",
-   "retrieved_at": "2026-12-23T05:52:35+00:00",
-   "language": "zh",
-   "summary_zh": "从大国央行购金行为与节奏来看，国际金价跌破每盎司3000美元的概率很低，2027年国际黄金价格有望在每盎司3300～4300美元的区间内波动。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "credit",
-   "metric_ids": [
-    "cn_m1_yoy",
-    "cn_tsf_stock_yoy"
-   ],
-   "event_group_id": "news_event_4ac8f8b14c25b79dbb3f03fdfc8a726e13d2ed27b157201337bd097e9a8e5a0c",
-   "content_hash": "f26e3e43547d8ef4",
-   "content_type": "other",
-   "score": 57,
-   "event_id": "evt-2db9ce88d1e0"
-  },
-  {
-   "item_id": "news_9d83fad27312498bb3e4",
-   "kind": "media",
-   "title_zh": "调查显示人工智能在中国内地企业的贸易部署中已广泛普及",
-   "title_en": null,
-   "publisher": "中国新闻网",
-   "source": "chinanews",
-   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-23/10753431.shtml",
-   "published_at": "2026-12-23T13:49:29+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T05:52:35+00:00",
-   "retrieved_at": "2026-12-23T05:52:35+00:00",
-   "language": "zh",
-   "summary_zh": "中新网上海12月23日电 (记者姜煜)汇丰集团23日在上海发布的一项面向全球企业的调查报告显示，人工智能(AI)在中国内地企业的贸易部署中已广泛普及。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "trade",
-   "metric_ids": [
-    "cn_exports_usd_yoy",
-    "cn_pmi_new_export_orders"
-   ],
-   "event_group_id": "news_event_009a8524979b3c81d753baac21219e0a1afd560d3b0c7ad550c09e83bbaa4116",
-   "content_hash": "ef8b112c0a5fd2dd",
-   "content_type": "other",
-   "score": 46,
-   "event_id": "evt-9d83fad27312"
-  },
-  {
-   "item_id": "news_a22b1f7af2ae446ec982",
-   "kind": "media",
-   "title_zh": "从首尔搬到世宗？韩国央行硬刚李在明，酝酿史上首次大罢工",
-   "title_en": null,
-   "publisher": "第一财经",
-   "source": "yicai",
-   "canonical_url": "https://www.yicai.com/news/103503055.html",
-   "published_at": "2026-12-23T13:47:30+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T05:52:35+00:00",
-   "retrieved_at": "2026-12-23T05:52:35+00:00",
-   "language": "zh",
-   "summary_zh": "韩国央行测算显示，整体搬迁估计至少需要8年时间，耗资超过1万亿韩元。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "credit",
-   "metric_ids": [
-    "cn_m1_yoy",
-    "cn_tsf_stock_yoy"
-   ],
-   "event_group_id": "news_event_6e368eec14cf5a5755e65388c74d1ad2b683d91a7cc33a9c52f6c959ac8faf07",
-   "content_hash": "b0d58bd638a2c039",
-   "content_type": "other",
-   "score": 61,
-   "event_id": "evt-a22b1f7af2ae"
-  },
-  {
-   "item_id": "news_ea8bbc604605f055eea6",
-   "kind": "media",
-   "title_zh": "从线上接单到班列出海沈阳探索“中欧班列＋跨境电商”融合发展实践路径",
-   "title_en": null,
-   "publisher": "中国新闻网",
-   "source": "chinanews",
-   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-23/10753409.shtml",
-   "published_at": "2026-12-23T13:23:47+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T05:52:35+00:00",
-   "retrieved_at": "2026-12-23T05:52:35+00:00",
-   "language": "zh",
-   "summary_zh": "中新网沈阳12月23日电(记者赵桂华)记者23日由沈阳市获悉，从企业备案、线上销售，到海外仓布局、班列运输，沈阳市于洪区正以“平台赋能、主体集聚、通道联动、服务提质”的系统举措，推动跨境电商与中欧班列深度融合，为外贸企业拓展国际市场提供更便捷、更稳定的履约通道。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "trade",
-   "metric_ids": [
-    "cn_exports_usd_yoy",
-    "cn_pmi_new_export_orders"
-   ],
-   "event_group_id": "news_event_b84dd2a33d8cbd56d4e2e50038d30b3bf778cedbd7270bceb61d8edaa132ba7f",
-   "content_hash": "c68a6dea2ba944ee",
-   "content_type": "other",
-   "score": 46,
-   "event_id": "evt-ea8bbc604605"
-  },
-  {
-   "item_id": "news_b21ed1943fd0de6eabfb",
-   "kind": "media",
-   "title_zh": "资金切向应用！12月南向资金净流入超300亿，中概互联或呈现超跌反弹",
-   "title_en": null,
-   "publisher": "东方财富",
-   "source": "eastmoney",
-   "canonical_url": "https://finance.eastmoney.com/a/202612233962210524.html",
-   "published_at": "2026-12-23T13:21:45+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T05:52:35+00:00",
-   "retrieved_at": "2026-12-23T05:52:35+00:00",
-   "language": "zh",
-   "summary_zh": "【资金切向应用！12月南向资金净流入超300亿，中概互联或呈现超跌反弹】12月23日，港股市场走出独立行情！恒生指数涨2.15%、恒生科技指数涨2.02%，互联网平台股集体走强！腾讯控股涨近5%，网易涨超5%，阿里巴巴、美团、小米集体上涨。中概互联ETF招商（513220）高开高走，标的指数涨超2%，半日成交额5001.68万元、换手11.32%，量能为昨日全天两倍，呈现超跌反弹态势。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "markets",
-   "metric_ids": [],
-   "event_group_id": "news_event_41e7ab8c074c7b11ad7581f320ff583cea41a2b6bd5f6baf1de769409dd55399",
-   "content_hash": "1703c2b3699c0674",
-   "content_type": "market",
-   "score": 58,
-   "event_id": "evt-b21ed1943fd0"
-  },
-  {
-   "item_id": "news_92bcdeaca27e3bcf4159",
-   "kind": "media",
-   "title_zh": "商务部新闻发言人就两起行政处罚案答记者问",
-   "title_en": null,
-   "publisher": "东方财富",
-   "source": "eastmoney",
-   "canonical_url": "https://finance.eastmoney.com/a/202612233962191274.html",
-   "published_at": "2026-12-23T13:04:07+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T05:52:35+00:00",
-   "retrieved_at": "2026-12-23T05:52:35+00:00",
-   "language": "zh",
-   "summary_zh": "【商务部新闻发言人就两起行政处罚案答记者问】2026年6月和7月，商务部依法分别对涉嫌违反《中华人民共和国出口管制法》相关规定的信越（长汀）科技有限公司和赣州三德稀土产业有限公司立案调查。经查，两家企业规避中国出口管制措施，未经许可擅自大量出口管制物项金属镓。商务部依据相关法律法规，综合案件事实、性质、情节、危害程度等，决定责令两家企业停止违法行为，没收其违法所得，并分别处以罚款约4.45亿元和7355.18万元。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "trade",
-   "metric_ids": [
-    "cn_exports_usd_yoy",
-    "cn_pmi_new_export_orders"
-   ],
-   "event_group_id": "news_event_1a78f032fa2ed77674db071411f6585047b278837de316a5f070d0d886a7e151",
-   "content_hash": "4e76fbe2231e656a",
-   "content_type": "other",
-   "score": 54,
-   "event_id": "evt-92bcdeaca27e"
-  },
-  {
-   "item_id": "news_5e2d9799687297d90fb1",
-   "kind": "media",
-   "title_zh": "A股两大“扫地僧”大幅波动",
-   "title_en": null,
-   "publisher": "东方财富",
-   "source": "eastmoney",
-   "canonical_url": "https://finance.eastmoney.com/a/202612233962185369.html",
-   "published_at": "2026-12-23T12:38:06+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T05:52:35+00:00",
-   "retrieved_at": "2026-12-23T05:52:35+00:00",
-   "language": "zh",
-   "summary_zh": "【A股两大“扫地僧”大幅波动】被市场称为A股两大“扫地僧”的扫地机器人龙头股石头科技、科沃斯，早盘快速下跌，随后震荡拉升，跌幅收窄，上午分别下跌6.54%、5.03%。此前石头科技、科沃斯连续上涨，分析人士表示，上涨逻辑来自两方面，一方面是海外扫地机市场仍有结构和渗透率双重提升空间，二是扫地机市场海外竞争格局优化趋势确立，龙头有望受益。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "markets",
-   "metric_ids": [],
-   "event_group_id": "news_event_97407a472c90b09f06e436c2ca9b3e33bd37915a6d4ceff4f2eda05474eae20d",
-   "content_hash": "570476923b6db623",
-   "content_type": "commentary",
-   "score": 54,
-   "event_id": "evt-5e2d97996872"
-  },
-  {
-   "item_id": "news_7c184d6bf6e1d4c43b28",
-   "kind": "media",
-   "title_zh": "以全面绿色转型培育绿色贸易发展新动能——解读《中国绿色贸易发展实践》",
-   "title_en": null,
-   "publisher": "中国新闻网",
-   "source": "chinanews",
-   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-23/10753390.shtml",
-   "published_at": "2026-12-23T11:40:55+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T05:52:35+00:00",
-   "retrieved_at": "2026-12-23T05:52:35+00:00",
-   "language": "zh",
-   "summary_zh": "中新网北京12月23日电当前，全球绿色低碳转型持续推进，正在重塑国际贸易的产品结构、生产方式和竞争格局。绿色低碳要求不仅影响产品设计和市场需求，也逐步融入原材料采购、生产制造、供应链管理和国际经贸规则。如何以全面绿色转型培育贸易发展新动能，成为推动高质量发展与全球可持续发展的重要课题。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "trade",
-   "metric_ids": [
-    "cn_exports_usd_yoy",
-    "cn_pmi_new_export_orders"
-   ],
-   "event_group_id": "news_event_c6acb7bac31fbde9dc2f9dcde49524cdeba7390761e41256112279acdfbb7d27",
-   "content_hash": "08c527ba46ef28d5",
-   "content_type": "commentary",
-   "score": 48,
-   "event_id": "evt-7c184d6bf6e1"
-  },
-  {
-   "item_id": "news_3da9cb5b0480b4e40bb7",
-   "kind": "media",
-   "title_zh": "海南自贸港封关运作成效显现 “零关税”带来多重利好",
-   "title_en": null,
-   "publisher": "中国新闻网",
-   "source": "chinanews",
-   "canonical_url": "https://www.chinanews.com.cn/cj/2026/12-23/10753341.shtml",
-   "published_at": "2026-12-23T10:48:25+08:00",
-   "publication_precision": "second",
-   "first_seen_at": "2026-12-23T05:52:35+00:00",
-   "retrieved_at": "2026-12-23T05:52:35+00:00",
-   "language": "zh",
-   "summary_zh": "新华社海口12月22日电(记者王存福)2026年3月，满载混合二甲苯的“宁化417”轮顺利清关放行，标志着中国石化海南炼化公司打通了进口二甲苯“零关税”流程。2026年11月下旬，满载5900余吨进口混合二甲苯的“善能号”轮停靠公司成品油码头。按国家规定原本需缴纳2%关税的原料实现免税进厂，全年5.37万吨享惠，减免关税超过650万元。企业成本表上的第一行数字，就这样被改写。",
-   "source_tier": "T2",
-   "tier": "EVENT",
-   "topic": "trade",
-   "metric_ids": [
-    "cn_exports_usd_yoy",
-    "cn_pmi_new_export_orders"
-   ],
-   "event_group_id": "news_event_9b20ee79f8d3742784af7129e8264b1d2f77071ae1bcba2416c75f254a448a70",
-   "content_hash": "7fb9eda37f5fb99e",
-   "content_type": "other",
-   "score": 61,
-   "event_id": "evt-3da9cb5b0480"
   }
  ]
 }
