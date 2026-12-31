@@ -89,3 +89,19 @@ def test_news_page_renders_ranked_events(model):
     assert data['enabled'] and 'news.html' in html
     for e in data['home_events']:
         assert e['url'] in html
+
+
+def test_reader_excerpt_preserves_regional_scope_and_drops_broken_text():
+    from news_feed import _summary
+    item = {'title_zh': '地方统计公报'}
+    sentence = '上海市本月发布了本地区的消费统计。'
+    assert _summary({**item, 'summary_zh': '【地方统计公报】' + sentence}) == sentence
+    assert not _summary({**item, 'summary_zh': '<div>不完整的摘录…'})
+
+
+def test_reader_event_duplicates_across_sections():
+    from news_feed import _unique
+    seen = set()
+    first = {'title': '【数据发布】', 'url': 'a'}
+    assert list(_unique([first], seen)) == [first]
+    assert not list(_unique([{'title': '数据发布', 'url': 'b'}, {'title': '转载', 'url': 'a'}], seen))

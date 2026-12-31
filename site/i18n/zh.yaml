@@ -30,7 +30,7 @@ nav:
   evidence: 命题与证据
   updates: 发布更新
   charts: 证据浏览
-  method: 方法与评估
+  method: "研究方法"
 
 page:
   news:
@@ -68,13 +68,13 @@ page:
     description: "支撑该命题的假设、证据检验、政策背景和预先登记的终点判定规则。"
   updates:
     title: 发布更新
-    description: "基线、修订、自动数据刷新和分析师更新的只增不改记录，附提交哈希。"
+    description: "研究判断及其修订依据。"
   charts:
     title: 证据浏览
     description: "命题背后的每一条序列，标明指标、期间、单位、来源和截至日期。"
   method:
-    title: 方法与评估
-    description: "系统如何保持严谨：确定性评估检查、数据来源及其状态、已知局限。"
+    title: "研究方法"
+    description: "研究假设、判断标准和数据局限。"
 
 selector:
   question: 中国名义增长是否正在形成可持续拐点？
@@ -87,9 +87,9 @@ banner:
 footer:
   built_html: '构建于 {built}，对应提交 <span class="mono">{commit}</span>。'
   uncommitted: 未提交
-  boundary: "公开版本仅使用官方和开放来源（国家统计局、中国人民银行、财政部、海关总署、FRED）。授权数据从不公开；依赖授权数据的结论会标注为“未公开”。"
-  boundary_track02: "Track 02 专题仅使用中日官方统计（国家统计局、中国人民银行、财政部、外汇局、日本内阁府 ESRI、日本央行、日本财务省）、国际组织（BIS、世界银行、IEA）及经授权披露的公开研究机构数据（NIFD、IFR、Recruit Works、麦可思、智联×北大），各图逐一标明口径与覆盖边界。"
-  not_advice: 本站为研究系统，不构成投资建议。
+  boundary: "仅展示官方及公开数据，受授权限制的数据不予披露。"
+  boundary_track02: "中日比较专题仅使用中日官方统计（国家统计局、中国人民银行、财政部、外汇局、日本内阁府 ESRI、日本央行、日本财务省）、国际组织（BIS、世界银行、IEA）及经授权披露的公开研究机构数据（NIFD、IFR、Recruit Works、麦可思、智联×北大），各图逐一标明口径与覆盖边界。"
+  not_advice: "仅供研究参考，不构成投资建议。"
   by_liyz_html: '由 <a href="https://www.byliyz.com/" rel="noopener">liyz</a> 构建的研究项目。'
   col_site: 本站
   col_research: "研究与方法"
@@ -171,7 +171,7 @@ claim:
   type_hint: "事实：一项观测值。推算：由观测值计算得出。推断：建立在所列结论之上的判断。"
   more_sources: "另有 {n} 个来源"
   open_evidence: 在“命题与证据”中查看
-  lineage: 技术溯源
+  lineage: "数据来源与计算"
   id: 结论
   as_of: 截至
   supports: 依据
@@ -228,8 +228,8 @@ home:
     confidence: 判断置信度
     status: 状态
     evidence_as_of: 证据截至
-    refresh: 最近一次数据刷新
-  prob_note: "分析师主观判断，以5个百分点为刻度；并非经统计校准的模型概率。"
+    refresh: 数据更新
+  prob_note: 分析师主观估计，以5个百分点为单位，未经统计校准。
   states_title: 各假设目前的状态
   states_note: "由分析师给出的定性判断。检验计数只是“证据”页上的诊断信息，并非加权得分，也不决定这些状态。"
   key_evidence: 关键证据
@@ -281,7 +281,7 @@ home:
   sources_link: 方法与数据边界
 
 evidence:
-  h1: "假设、检验与结论"
+  h1: "名义增长的驱动因素"
   intro: "每项证据检验只作用于一个假设。只有下方预先登记的终点规则才能确认或证伪该命题。"
   asof_html: '结果为截至<strong>{asof}</strong>的自动证据状态；最后一列为各项检验在基线时（{base}）的结果。'
   counts_note: "检验计数只是诊断信息，并非加权得分。"
@@ -305,7 +305,7 @@ evidence:
 
 policy:
   title: 政策背景
-  intro: "人工从官方来源整理的政策事件。它们为H3（政策力度）提供背景，并非证据检验：不会进入任何终点规则，也不会改变预先登记的基线或任何此前的判断。"
+  intro: 政策公告仅作背景，判断依据是实际落地效果。
   realized_note: "已实现的力度是信贷和预算数据所显示的内容。政策公布或资金下达本身尚不等于已实现的力度。"
   forward_note: "政策公布、资金下达及其所处阶段。仅作背景，不是证据检验。"
   stage_label: 措施所处阶段
@@ -314,12 +314,12 @@ policy:
     col_what: 内容
     col_read: 当前判读
     frozen: 冻结的基线判断
-    frozen_what: "预先登记的基线在H3上所使用的信息：信贷和预算检验及其背后的结论。任何政策公布都不在其中。"
+    frozen_what: "预先登记的基线在政策力度上所使用的信息：信贷和预算检验及其背后的结论。任何政策公布都不在其中。"
     frozen_read: "保持不变，永不改写。"
     forward: 前瞻性政策取向
     forward_what: "下方列出的官方事件及其所处阶段。"
     realized: 已实现的量化政策力度
-    realized_what: "最新的信贷和预算支出数据在H3检验上的表现。"
+    realized_what: "最新的信贷和预算支出数据在政策力度检验上的表现。"
   category:
     fiscal: 财政
     monetary: 货币
@@ -401,7 +401,7 @@ charts:
   lede: "核心指标按其服务的假设分组。每张图都标明指标、期间、单位、来源和截至日期。公开版本不展示授权序列。"
 
 updates:
-  h1: "基线、修订、数据刷新与更新"
+  h1: "初始判断与历次修订"
   lede: "这里的一切都只增不改。基线在第一次受检验的发布之前冻结；此前的内容从不改写，提交哈希可供任何人核对。"
   legend:
     baseline: "预先登记的命题、检验和判断"
@@ -439,9 +439,9 @@ updates:
 
 method:
   h1: 系统如何保持严谨
-  chain_title: 研究链条
+  chain_title: "如何判断复苏能否持续"
   chain: "观测 → 意外 → 边际变化 → 分解 → 传导机制 → 交叉验证 → 研究观点 → 资产含义 → 证据检验。每一项解读都要回答十个问题，从“和什么比？”到“什么样的数据会证明它是错的？”。"
-  lenses: "四个视角让措辞保持准确。水平：指标当前所处的位置。边际变化：它眼下的运行方向，累计类序列可能掩盖这一点。广度：变化是否具有普遍性。传导机制：驱动力量是什么。把它们混在一起的结论，在发布前会被改写。"
+  lenses: "结合指标水平、近期变化和改善范围，区分上游涨价与内需回暖。累计数据可能掩盖近期转折，因此还需对照单月及季度数据。"
   flow_title: 从数据到命题
   flow:
     obs_t: 观测值
@@ -640,7 +640,7 @@ desk:
   open_evidence: 查看证据与假设
   judgment: 分析师研究状态
   reviewed_update: 已审核的更新可在研究历史中查看。
-  judgment_date: 判断截至
+  judgment_date: 研究判断日期
   releases_title: 数据发布与修订
   no_new_today: 今日暂无新核实的数据发布，以下为最近可用的发布记录。
   revision: 数据修订
@@ -680,7 +680,7 @@ data_explorer:
   not_available: 暂无可比值
   deflator: 隐含 GDP 平减指数同比
   deflator_note: 沿用确定性公式，由名义与实际 GDP 计算；保留输入观测值的引用链。
-  unknown_release: 发布时间未知；展示真实抓取时间。
+  unknown_release: 首次发布日期未知。
   unknown: 未知
   tooltip: 发布：{released}；抓取：{retrieved}；版本：{vintage}
   range: 图表区间
@@ -707,7 +707,7 @@ data_explorer:
 
 official_inbox:
   kicker: 官方发布与政策文件
-  description: 追踪官方原文、发布时间与收集时间，保留独立的审阅记录。
+  description: 对照政策原文，跟踪措辞与措施的变化。
   count: '{n} 条官方资料'
   archive_count: '{n} 条首次收集时已归档'
   quarantine_count: '{n} 条等待确认发布日期'
@@ -801,7 +801,7 @@ prices:
 research:
   title: 研究报告
   description: 基于公开观测的中国宏观研究，呈现关键图表、反方证据及原始来源。
-  draft: 研究草稿 · 待分析师审阅
+  draft: 草稿 · 未经审阅
   period: 报告周期 · 北京时间
   asof: 证据截止
   generated: 生成时间
@@ -825,7 +825,7 @@ research:
   prior: 冻结的既有判断
   sources: 来源与覆盖范围
   coverage: 仅评估现有公开价格、活动、地产、订单和货币序列。没有核实发布日期的GDP不作为已定时发布事件；不推导资产价格结论。缺失领域不以新闻或估算填补。
-  vintage: 这是现在生成的历史事实草稿，并非在历史周期内发布或签署的报告。截止后采集的公开数据可用于重建早期发布，下方披露采集日期与局限；这不等于独立存档的历史时点版本。
+  vintage: 本期为事后回溯，可能包含期末之后取得的资料，不能代表当时完整可得的信息。
   unknown: 官方发布时间未知；可用时间取采集时间。
   release: 发布时间
   retrieved: 采集时间
@@ -835,8 +835,8 @@ research:
   json: 结构化研究数据
   refreshes: 周期内的数据刷新记录
   legacy: 研究资料库
-  weekly: 最新周报
-  monthly: 最新月报
+  weekly: 周报
+  monthly: 月报
   chart_shortfall: 当前截止时点不足三条序列可绘图；仅展示下方真实可用观测。
 
 review:
@@ -869,8 +869,8 @@ review:
     edit: 修改后批准
 
 jp:
-  tracks_heading: 专题研究主线
-  track02_kicker: "Track 02 · 结构专题"
+  tracks_heading: 专题研究
+  track02_kicker: 中日比较
   open_special: 进入专题
   baseline_date: 研究基线
   chart_date: 图表数据截至

@@ -9,12 +9,12 @@
 <p class="note"><strong>{{ t('evidence.counts_note') }}</strong> {{ t('evidence.counts_why') }}</p>
 
 <nav class="hypothesis-nav" aria-label="{{ t('evidence.h1') }}">
-  {% for h in hypotheses %}<a href="#{{ h.id }}" title="{{ h.name }}">{{ h.id }}</a>{% endfor %}
+  {% for h in hypotheses %}<a href="#{{ h.id }}" title="{{ h.name }}">{{ h.short }}</a>{% endfor %}
   <a href="#policy-context">{{ t('policy.title') }}</a>
   <a href="#rules">{{ t('rules.title') }}</a>
 </nav>
 {% for h in hypotheses %}
-<h2 id="{{ h.id }}">{{ h.id }} · {{ h.name }}{% if h.id == 'H0' %} <span class="tag">{{ t('evidence.competing') }}</span>{% endif %}</h2>
+<h2 id="{{ h.id }}">{{ h.name }}{% if h.id == 'H0' %} <span class="tag">{{ t('evidence.competing') }}</span>{% endif %}</h2>
 <p>{{ h.claim }}</p>
 <p class="small hstateline">{{ mx.pill(h.state) }} <span>{{ h.state.note }}</span></p>
 {% if h.assessment %}<p class="small">{{ t('evidence.baseline_assessment')|labelb }}{{ h.assessment }}</p>{% endif %}
@@ -22,12 +22,11 @@
 <p class="callout small">{{ policy.summary }} <a href="#policy-context">{{ t('evidence.see_policy') }} ›</a></p>
 {% endif %}
 <div class="tablewrap" tabindex="0" role="region" aria-labelledby="{{ h.id }}"><table>
-  <thead><tr><th>{{ t('evidence.col.test') }}</th><th>{{ t('evidence.col.condition') }}</th><th>{{ t('evidence.col.window') }}</th><th class="num">{{ t('evidence.col.observed') }}</th><th>{{ t('evidence.col.latest') }}</th><th>{{ t('evidence.col.result') }}</th>{% if baseline %}<th>{{ t('evidence.col.baseline') }}</th>{% endif %}</tr></thead>
+  <thead><tr><th>{{ t('evidence.col.condition') }}</th><th>{{ t('evidence.col.window') }}</th><th class="num">{{ t('evidence.col.observed') }}</th><th>{{ t('evidence.col.latest') }}</th><th>{{ t('evidence.col.result') }}</th>{% if baseline %}<th>{{ t('evidence.col.baseline') }}</th>{% endif %}</tr></thead>
   <tbody>
   {% for x in h.tests %}
   <tr>
-    <td class="mono nowrap">{{ x.id }}</td>
-    <td>{{ x.description }}<details class="inline"><summary class="small muted">{{ t('claim.lineage') }}</summary><div class="small muted mono">{{ x.indicator }} · {{ x.rule }}{% if x.n > 1 %}({{ x.n }}){% endif %} {{ x.op }} {{ x.threshold }}</div></details></td>
+    <td>{{ x.description }}</td>
     <td class="small">{{ x.window }}<div class="muted">{{ x.check }}</div></td>
     <td class="num">{{ x.result.observed|num }}</td>
     <td class="small">{{ x.result.latest_period|period if x.result.latest_period else "–" }}</td>
@@ -67,15 +66,13 @@
   <dl class="eventdl">
     <dt>{{ t('policy.f.measure') }}</dt><dd>{{ e.measure }}</dd>
     <dt>{{ t('policy.f.channel') }}</dt><dd>{{ e.channel }}</dd>
-    <dt>{{ t('policy.f.hypothesis') }}</dt><dd><a href="#{{ e.hypothesis }}">{{ e.hypothesis }}</a>{% for a in e.also %}, <a href="#{{ a }}">{{ a }}</a>{% endfor %}</dd>
-    <dt>{{ t('policy.f.interpretation') }}</dt><dd>{{ e.interpretation }}</dd>
+    <dt>{{ t('policy.f.interpretation') }}</dt><dd>{{ v.prose(e.interpretation) }}</dd>
     <dt>{{ t('policy.f.next') }}</dt><dd>{{ e.next }}</dd>
   </dl>
   <p class="small muted">{{ t('policy.f.source')|colon }}<a href="{{ e.url }}" rel="noopener">{{ e.publisher }}</a>
     {% if e.source_kind == 'primary' %}· {{ t('policy.source.primary') }}{% else %}· {{ t('policy.source.official_media') }} <a href="{{ e.primary_listing }}" rel="noopener">{{ t('policy.source.listing') }}</a>{% endif %}
-    {% if e.reviewed %}· {{ t('policy.f.reviewed', date=e.reviewed) }}{% endif %}</p>
+  </p>
   <details class="lineage"><summary>{{ t('claim.lineage') }}</summary><dl>
-    <dt>{{ t('claim.id') }}</dt><dd class="mono">{{ e.id }} · {{ e.stage }}</dd>
     <dt>{{ t('policy.f.headline') }}</dt><dd lang="zh-Hans">{{ e.headline_zh }}</dd>
     <dt>URL</dt><dd class="mono">{{ e.url }}</dd></dl></details>
 </article>
@@ -85,13 +82,12 @@
 <h2 id="rules">{{ t('rules.title') }}</h2>
 <p><strong>{{ t('rules.sustainable') }}</strong> {{ case.sustainable }}</p>
 <p class="small muted">{{ case.otherwise }} {{ t('rules.check_now') }} <strong>{{ terminal_label }}</strong>.
-{% for a in amendments %} {{ t('rules.amended_html', id=a.id, title=a.title_l) }}{% endfor %}</p>
+</p>
 {% for r in rules %}
 <div class="rule">
   <h3>{{ r.title }}{% if r.early %} <span class="tag">{{ t('rules.before_window') }}</span>{% endif %}</h3>
   <p class="small muted">{{ t('rules.fires_when') }}</p>
   <ul class="rtree">{{ mx.rule_node(r.tree) }}</ul>
-  <details class="lineage"><summary>{{ t('rules.technical') }}</summary><pre class="mono small">{{ r.raw }}</pre></details>
 </div>
 {% endfor %}
 

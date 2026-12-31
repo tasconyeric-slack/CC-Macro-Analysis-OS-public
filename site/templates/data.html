@@ -4,13 +4,7 @@
 {% block body %}
 <div class="data-intro">
   <div>
-    <p class="eyebrow">{{ t('portal.public_sources') }}</p>
     <h1>{{ t('portal.data_group') }}</h1>
-    <p class="lede">{{ t('portal.data_note') }}</p>
-  </div>
-  <div class="data-total">
-    <strong>{{ data_explorer.available }}</strong>
-    <span>{{ t('data_explorer.series') }}</span>
   </div>
 </div>
 
@@ -26,7 +20,7 @@
     {% for c in portal.categories %}
       {% for k in data_explorer.cards|selectattr('category','equalto',c.id)|selectattr('latest') %}
       <tr{% if not loop.first %} data-extra hidden{% endif %}>
-        <td><a href="{{ c.url }}" title="{{ c.description }}">{{ c.title }} ›</a>{% if loop.first %}<small>{{ t('portal.metrics',n=c.metric_count) }}</small>{% endif %}</td>
+        <td><a href="{{ c.url }}" title="{{ c.description }}">{{ c.title }} ›</a></td>
         <th scope="row"><a href="{{ c.url }}#metric-{{ k.id }}">{{ k.name }}</a><small>{{ k.latest.period|period }}</small></th>
         <td><strong>{{ k.value }}</strong> <small>{{ k.unit }}</small></td>
         <td data-label="{{ '较上期' if loc=='zh' else 'Prior' }}">{{ k.previous_change }}</td>

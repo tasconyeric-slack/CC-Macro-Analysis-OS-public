@@ -1,22 +1,22 @@
 {# Shared macros for Track 02 v3.1 (Monitor / Research / Structural Alpha / Library) #}
 
 {% macro jp_subnav(active) -%}
-<nav class="jp-subnav" aria-label="{{ '专题导航' if loc == 'zh' else 'Track 02 navigation' }}">
+<nav class="jp-subnav" aria-label="{{ '专题导航' if loc == 'zh' else 'Japanification' }}">
   <a class="jp-subnav-link{% if active == 'monitor' %} is-active{% endif %}" href="japanification.html"{% if active == 'monitor' %} aria-current="page"{% endif %}>
     <span class="jp-subnav-num">01</span>
-    <span>{{ 'Monitor · 中日宏观总览' if loc == 'zh' else 'Macro Monitor' }}</span>
+    <span>{{ '中日宏观总览' if loc == 'zh' else 'Macro Monitor' }}</span>
   </a>
   <a class="jp-subnav-link{% if active == 'research' %} is-active{% endif %}" href="japanification-research.html"{% if active == 'research' %} aria-current="page"{% endif %}>
     <span class="jp-subnav-num">02</span>
-    <span>{{ 'Research · 深度实证' if loc == 'zh' else 'Deep Research' }}</span>
+    <span>{{ '深度实证' if loc == 'zh' else 'Deep Research' }}</span>
   </a>
   <a class="jp-subnav-link{% if active == 'alpha' %} is-active{% endif %}" href="japanification-alpha.html"{% if active == 'alpha' %} aria-current="page"{% endif %}>
     <span class="jp-subnav-num">03</span>
-    <span>{{ 'Alpha · 产业与投资机会' if loc == 'zh' else 'Structural Alpha' }}</span>
+    <span>{{ '产业与投资机会' if loc == 'zh' else 'Structural Alpha' }}</span>
   </a>
   <a class="jp-subnav-link{% if active == 'library' %} is-active{% endif %}" href="library.html"{% if active == 'library' %} aria-current="page"{% endif %}>
     <span class="jp-subnav-num">04</span>
-    <span>{{ 'Framework · 研究框架与方法' if loc == 'zh' else 'Framework & Method' }}</span>
+    <span>{{ '研究框架与方法' if loc == 'zh' else 'Framework & Method' }}</span>
   </a>
 </nav>
 {%- endmacro %}
@@ -25,10 +25,6 @@
 <section class="card jp-chart-card" id="{{ ch.anchor }}" data-jp-chart="{{ ch.id }}" data-default-view="{{ ch.default_view }}">
   <div class="jp-chart-head">
     <div class="jp-chart-titles">
-      <div class="jp-chart-kicker">
-        <span class="jp-code-badge">{{ fig_label or ch.display_num or ch.code }}</span>
-        <span class="jp-chart-q">{{ ch.question }}</span>
-      </div>
       <h3>{{ ch.title }}</h3>
     </div>
     <div class="jp-chart-tools">
@@ -71,7 +67,6 @@
     <div class="jp-note-col">
       <div class="jp-note-head">
         <span class="jp-note-k">{{ '经济机制' if loc == 'zh' else 'Mechanism' }}</span>
-        <span class="jp-signoff-inline">{{ '分析师判断 · Owner 已签署' if loc == 'zh' else 'Analyst View · Signed' }}</span>
       </div>
       <span>{{ ch.commentary.mechanism }}</span>
     </div>
@@ -103,7 +98,6 @@
   <div class="jp-modal-card">
     <div class="jp-modal-head">
       <div>
-        <div class="jp-drawer-eyebrow" id="jp-modal-code"></div>
         <h2 id="jp-modal-title"></h2>
       </div>
       <button type="button" class="jp-close-btn" id="jp-modal-close" aria-label="{{ '关闭' if loc == 'zh' else 'Close' }}">✕</button>

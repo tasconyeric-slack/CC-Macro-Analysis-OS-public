@@ -120,7 +120,7 @@ def data_context(model, v, category=None):
         unit = v.unit(item["unit"])
         diff_unit = v.t("data_explorer.pp") if item["unit"] == "%" else (v.t("data_explorer.points") if item["unit"].startswith("index") else unit)
         def delta_text(x):
-            return f"{x:+,.2f} {diff_unit}" if x is not None else v.t("data_explorer.not_available")
+            return format(x, '+,.2f').rstrip('0').rstrip('.') + ' ' + diff_unit if x is not None else v.t("data_explorer.not_available")
         ranges = []
         if pts:
             last = pd.Period(pts[-1]["period"], freq=item["frequency"])
@@ -142,7 +142,7 @@ def data_context(model, v, category=None):
         cards.append({"id": mid, "category": item["category"], "name": name,
                       "role": v.t("data_explorer.deflator_note") if derived else v.metric_role(mid),
                       "unit": unit, "frequency": item["frequency"], "latest": latest,
-                      "value": f"{latest['value']:,.2f}" if latest else "–", "previous_change": delta_text(prior), "year_change": delta_text(year),
+                      "value": format(latest["value"], ",.2f").rstrip("0").rstrip(".") if latest else "–", "previous_change": delta_text(prior), "year_change": delta_text(year),
                       "publisher": v.source_name(latest["source"]) if latest else v.source_name(m.source_primary if m else "NBS"),
                       "source_url": source_url(latest or {}, m, source_rows), "source_code": (latest or {}).get("source_code") or (m.source_code if m else ""),
                       "notes": m.caliber_notes if m else [], "ranges": ranges, "points": pts,

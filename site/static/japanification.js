@@ -1225,7 +1225,6 @@
     var ch = CHARTS_BY_ID[cid];
     if (!ch || !modal) return;
     var vid = ACTIVE_VIEWS[cid] || ch.default_view;
-    document.getElementById("jp-modal-code").textContent = ch.code + " · " + pick(ch.question);
     document.getElementById("jp-modal-title").textContent = pick(ch.title);
 
     var ctrl = document.getElementById("jp-modal-controls");

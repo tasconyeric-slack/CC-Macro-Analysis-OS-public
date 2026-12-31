@@ -221,17 +221,14 @@ def build_editions(model, history, config, inputs_dir=LIVE_INPUTS):
         ppi, core = by.get('cn_ppi_yoy'), by.get('cn_core_cpi_yoy')
         # Conditional, explicitly draft synthesis; no new thesis, probability or conviction.
         split = ppi and core and ppi['latest']['value'] > core['latest']['value']
-        takeaway = bi('生产端与消费端价格信号分化，持续性仍需内需确认。' if split else '价格与需求需要交叉验证，现有证据尚不能独立确认持续拐点。',
-                      'Producer and consumer price signals diverge; durability still needs domestic-demand confirmation.' if split else 'Prices and demand require cross-checking; the available evidence alone cannot confirm a durable turn.')
+        takeaway = bi('PPI同比增速高于核心CPI，回升能否持续仍待内需确认。' if split else '价格与需求需要交叉验证，现有证据尚不能独立确认持续拐点。',
+                      'Producer prices outpace core inflation. Domestic demand has yet to confirm a lasting rebound.' if split else 'Prices and demand require cross-checking; the available evidence alone cannot confirm a durable turn.')
         store_refs = {f'obs:{r.metric_id}@{r.reference_period}' for r in store.itertuples()} if not store.empty else set()
         leads = period_inputs(inputs, period, cutoff, store_refs)
         if not any(c['new_in_period'] for c in cards):
             # Say plainly that the selected indicators did not move, instead of repeating last period's lead.
-            n = sum(1 for x in leads if x['triage'] == 'research_needed')
-            takeaway = bi(f"本期所选指标没有新发布读数；{n} 条官方或政策线索待研究，价格与需求判断沿用此前证据。" if n else
-                          '本期所选指标没有新发布读数；价格与需求判断沿用此前证据。',
-                          f"No selected indicator printed a new reading this period; {n} official or policy lead{'s need' if n != 1 else ' needs'} research, and the price/demand reading carries forward." if n else
-                          'No selected indicator printed a new reading this period; the price/demand reading carries forward.')
+            takeaway = bi('本期所选指标暂无新数据，价格与需求判断沿用上期依据。',
+                          'No new readings for the selected indicators. The previous assessment of prices and demand still applies.')
         events = []
         for e in model.get('policy', {}).get('events', []):
             if str(e['published']) <= period['period_end'] and str(e.get('reviewed', e['published'])) <= str(generated)[:10]:
@@ -282,7 +279,7 @@ def edition_context(edition, v):
     i = 0 if loc == 'zh' else 1
     names = {c['metric_id']: c['name'] for c in cards}
     since = edition.get('since_previous')
-    return {**edition, 'title': f"Macro {'Weekly' if edition['edition_type']=='weekly' else 'Monthly'} · {edition['key']}",
+    return {**edition, 'title': edition['takeaway'][loc],
             'labels': {k: v[i] for k, v in LABELS.items()},
             'inputs': [{**x, 'mechanism': x['mechanism'][loc], 'kind_label': KIND_LABEL[x['evidence_kind']][i],
                         'triage_label': TRIAGE_LABEL[x['triage']][i],
