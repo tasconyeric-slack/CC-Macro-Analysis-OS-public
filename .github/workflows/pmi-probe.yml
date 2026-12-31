@@ -1,0 +1,33 @@
+name: PMI live probe
+on:
+  push:
+    branches: [codex/pmi-live-probe]
+    paths: [.github/workflows/pmi-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: pip install -e .
+      - name: Read NBS first print without writing data
+        run: |
+          python - <<'PY'
+          from cnmacro import ingest, refresh
+          from cnmacro.store import load_dictionary, load_observations, utc_naive
+          from cnmacro.pmi_firstprint import PMI_METRICS, pmi_release_rows
+          now = ingest.now_iso()
+          paths = refresh.Paths.default()
+          metrics = load_dictionary(paths.dictionary)
+          obs = load_observations(paths.obs_dir)
+          cal, note = refresh.full_calendar(paths, utc_naive(now))
+          held = {mid: str(refresh.held_latest(obs, metrics[mid]) or '') for mid in PMI_METRICS}
+          rows = pmi_release_rows([metrics[m] for m in PMI_METRICS], held, cal, now)
+          print(note, held)
+          for r in rows: print(r['metric_id'], r['reference_period'], r['value'], r['source_code'])
+          assert len(rows) == 8, f'expected eight PMI first-print rows, got {len(rows)}'
+          PY
